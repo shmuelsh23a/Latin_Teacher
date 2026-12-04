@@ -13,8 +13,8 @@ two differences:
 
 Status: the corpus is collected and in this repository (see
 [`corpus/README.md`](../corpus/README.md)). Nothing of the app is built yet.
-This document is the proposal to build from. The decisions I need from you are
-in [section 10](#10-decisions-needed-from-you).
+The design decisions were made on 2026-12-04 and are listed in
+[section 10](#10-decisions); the rest of this document reflects them.
 
 ---
 
@@ -22,40 +22,39 @@ in [section 10](#10-decisions-needed-from-you).
 
 | | |
 |---|---|
-| Latin works | 351, in 364 editions |
-| Authors | 56, from Plautus (c. 200 BCE) to Bede (c. 730 CE) |
-| Latin words | about 7.0 million |
-| Unique sentences | about 334,000 (253,000 prose, 81,000 verse) |
-| English translations | 156, covering 148 works, divided by the same book/chapter/section numbers as the Latin |
+| Classical and later Latin | 351 works in 364 editions, 56 authors from Plautus (c. 200 BCE) to Bede (c. 730 CE), 7.0 million words |
+| Vulgate Bible | 73 books, 35,809 verses, 0.6 million words |
+| Unique sentences | about 367,000 (286,000 prose, 81,000 verse) |
+| English translations | 156 Perseus translations covering 148 works, divided by the same book/chapter/section numbers as the Latin; the Douay-Rheims Bible, matched to the Vulgate verse by verse |
 
-Perseus publishes its library twice: on the Hopper website you pointed me to,
-and as a data release on GitHub. I collected both. They are largely the same
-texts; the data release is more complete, more recently corrected, and has the
-more permissive licence (section 9), so it is the base. From the Hopper I got
-281 of its 283 Latin documents. Missing are the Latin Vulgate (the server cuts
-the download off every time) and one edition of Propertius that the site does
-not allow to be downloaded; Propertius is in the data release in another
-edition. Details are in [`corpus/README.md`](../corpus/README.md).
+Perseus publishes its library twice: on the Hopper website and as a data
+release on GitHub. Both were collected. They are largely the same texts; the
+data release is more complete, more recently corrected, and has the more
+permissive licence (section 9), so it is the base. From the Hopper came 281 of
+its 283 Latin documents. The two missing are one edition of Propertius that the
+site does not allow to be downloaded (the data release has another edition) and
+the Vulgate, whose download fails every time; the Vulgate was taken instead from
+a public-domain edition. Details are in [`corpus/README.md`](../corpus/README.md).
 
 Sentence length is the first constraint on the design:
 
 | Words in sentence | Sentences | Share |
 |---|---|---|
-| 2–5 | 34,268 | 10% |
-| 6–10 | 63,223 | 19% |
-| 11–20 | 114,813 | 34% |
-| 21–40 | 90,966 | 27% |
-| 41+ | 30,576 | 9% |
+| 2–5 | 35,835 | 10% |
+| 6–10 | 70,384 | 19% |
+| 11–20 | 129,032 | 35% |
+| 21–40 | 99,753 | 27% |
+| 41+ | 32,267 | 9% |
 
-There are about 97,000 sentences of ten words or fewer. That is plenty in
+There are about 106,000 sentences of ten words or fewer. That is plenty in
 total, but real authors do not write beginner sentences: a five-word sentence
 from Cicero can still contain a subjunctive and a rare verb. So the app cannot
 pick sentences by length. It has to know the grammar and vocabulary inside each
-sentence. That drives the largest piece of work, the annotation pipeline
+sentence. That drives the largest piece of work, the content pipeline
 (section 4).
 
-The texts carry no linguistic annotation, no macrons, and no sentence-level
-translations. Those have to be added.
+The texts carry no linguistic annotation, no macrons, and (outside the Vulgate)
+no sentence-level translations. Those have to be added.
 
 ## 2. How a learner experiences it
 
@@ -75,8 +74,9 @@ Each unit teaches one or two grammar points and about 15–20 new words.
    Caesar, a Phaedrus fable, a Catullus poem) with tap-to-gloss, parse-on-demand
    and comprehension questions.
 
-**A lesson** is 10–15 exercises, about five minutes. A missed exercise comes
-back at the end of the lesson until it is answered correctly.
+**A lesson** is 10–15 exercises, about five minutes. There are no hearts or
+lives: a missed exercise comes back at the end of the lesson until it is
+answered correctly.
 
 **Feedback explains.** A wrong answer shows the right one and the reason:
 "*puellam* is accusative singular: it is the direct object of *videt*. →
@@ -91,12 +91,13 @@ Unit 3: the accusative". The link opens the grammar card.
 - Achievements tied to real milestones ("read your first paragraph of Caesar")
 - Reminder notifications
 
-Not in the first version: leaderboards, friends, accounts. They need a server.
-I also recommend **no hearts/lives**. Losing lives for mistakes punishes exactly
-the trial and error that grammar learning needs.
+Not in the first version: leaderboards, friends, accounts, sync. They need a
+server, and version 1 is offline only.
 
 **Always available:** a reference grammar (every card and paradigm, browsable
 and searchable), a dictionary, and a library of the passages unlocked so far.
+
+The interface and explanations are in English, with all text kept translatable.
 
 ## 3. Exercise types
 
@@ -107,7 +108,7 @@ checkable answer that still test grammar.
 | # | Exercise | What the learner does | Tests |
 |---|---|---|---|
 | 1 | Parse the word | A word is highlighted in a real sentence; pick its case/number/gender or person/tense/mood/voice | Morphology in context |
-| 2 | Find the word | "Tap the direct object" / "Tap the verb this adjective's noun belongs to" | Syntax, agreement |
+| 2 | Find the word | "Tap the direct object" / "Tap the noun this adjective agrees with" | Syntax, agreement |
 | 3 | Fill the gap | One word is removed; given its dictionary form, choose or type the form the author wrote | Producing forms |
 | 4 | Name the construction | "*ut … veniret* here is: purpose / result / indirect command" | Clause syntax |
 | 5 | Build the translation | Arrange English word tiles to translate the sentence | Comprehension |
@@ -118,8 +119,8 @@ checkable answer that still test grammar.
 | 10 | Passage questions | Multiple-choice questions on a paragraph | Reading |
 | 11 | Scan the line (late stages) | Mark long and short syllables of a hexameter | Verse |
 
-Types 1–4, 7 and 8 can be generated automatically from annotated sentences.
-Types 5, 6, 9 and 10 need a sentence-level English translation.
+Types 1–4, 7 and 8 are generated from annotated sentences. Types 5, 6, 9 and
+10 need a sentence-level English translation.
 
 ## 4. Content pipeline (the hard part)
 
@@ -128,34 +129,78 @@ that ships inside the app.
 
 ```mermaid
 flowchart LR
-  A[Perseus texts<br/>in this repo] --> B[Sentences<br/>+ citations]
-  B --> C[Annotate every word:<br/>lemma, part of speech,<br/>morphology, syntax]
-  C --> D[Detect constructions<br/>ablative absolute,<br/>indirect statement, ...]
+  A[Texts<br/>in this repo] --> B[Sentences<br/>+ citations]
+  B --> C[Attach analysis:<br/>hand-annotated where it exists,<br/>machine elsewhere]
+  C --> D[Tag constructions<br/>ablative absolute,<br/>indirect statement, ...]
   D --> E[Grade difficulty<br/>and match to units]
   E --> F[Add translations<br/>and glosses]
-  F --> G[Human review<br/>of lesson items]
+  F --> G[Automatic checks;<br/>failures are dropped]
   G --> H[(content.db<br/>shipped in the app)]
 ```
 
-**Annotation.** Each word needs a lemma, part of speech, full morphology and
-its syntactic role. Three sources, in order of trust:
+### Nobody reviews the content, so it is grounded instead
 
-1. *Hand-annotated treebanks.* The Perseus Latin Dependency Treebank covers
-   parts of Caesar, Cicero, Sallust, Vergil, Ovid, Propertius, Petronius and
-   others. Gold standard, small. These sentences get priority in lessons.
-2. *Automatic parsing* of everything else with an existing Latin model
-   (LatinCy or Stanza; both open source).
-3. *A morphological analyser* (Perseus's Morpheus or Whitaker's Words) as a
-   cross-check. A sentence is used for a morphology exercise only where the
-   parser's answer is among the analyser's possible readings.
+No Latinist will check the lessons. The rule that replaces review: **a lesson
+may only teach something a scholar has already checked, or that independent
+sources agree on. Anything else is left out of lessons.** Material that fails a
+check is dropped, never repaired by guesswork.
 
-From memory of the published figures, these tools get lemma and morphology
-right for roughly 90–95% of words and syntax less often. Milestone 1 measures
-the real figure on our texts. Either way it is not good enough to teach from
-unchecked, hence the review step below.
+**Grammar rules and explanations** are written fresh for the app and grounded
+on published grammars. Each card cites the section it rests on (e.g. "Allen &
+Greenough §419") so a learner or teacher can verify it.
 
-**Constructions.** Rules over the parse mark which grammar points each sentence
-contains, using the same list as the curriculum (section 5).
+| Grammar | Status | Use |
+|---|---|---|
+| Allen & Greenough, *New Latin Grammar* (1903) | Public domain; digitised by Perseus | Primary reference. Rules, paradigms, and its quoted examples may be used directly. |
+| Bennett, *New Latin Grammar* (1918) | Public domain | Second reference; a rule goes in only if the two agree. |
+| D'Ooge, *Latin for Beginners* (1911) | Public domain | A beginner's course: guide for teaching order and wording. |
+| Wheelock, *Latin* (3rd ed., 1963), the book you linked | © Barnes & Noble 1956–1963 and still in print; I am treating it as under copyright | Cross-check for the order of topics and the statement of rules. Nothing is copied from it: not its wording, its exercises, or its adapted sentences. |
+
+Facts of grammar are free for anyone to state, so Wheelock can confirm that our
+cards are right. Its text cannot go into the app, and that matters most if the
+app ever becomes commercial.
+
+**Paradigms** are generated from stem-and-ending tables and tested
+automatically: every generated form must be recognised by a morphological
+analyser (Perseus's Morpheus or Whitaker's Words) with the intended meaning,
+and the tables must match Allen & Greenough's.
+
+**Sentence analysis** comes in four grades. Lessons use the first three.
+
+| Grade | Source | Size | Used for |
+|---|---|---|---|
+| A. Hand-annotated | Perseus Latin Dependency Treebank: full syntax for parts of Caesar, Cicero, Sallust, Vergil, Ovid, Propertius, Petronius, Phaedrus, Suetonius, Tacitus, Augustus and the Vulgate | about 80,000 words | Every exercise type |
+| A. Hand-annotated | PROIEL treebank: full syntax for most of the Vulgate New Testament and selections of Caesar, Cicero and Palladius | to be measured | Every exercise type |
+| A. Hand-verified | LASLA corpus: dictionary form and morphology of every word in 242 texts by 22 classical authors, among them Caesar, Cicero, Vergil, Ovid, Horace, Catullus, Livy, Sallust, Seneca, Tacitus, Plautus | to be measured; large | Parse the word, fill the gap, vocabulary |
+| B. From the grammars | The classical sentences Allen & Greenough quote under each rule, with their citation and translation | to be measured | Examples on grammar cards; name-the-construction |
+| C. Certain by form | Words whose form has only one possible analysis (*amavissent* can only be one thing; *puellae* can be three) | most of the corpus | Parse the word, in sentences outside grade A |
+| D. Machine only | Automatic parser (LatinCy or Stanza) | everything else | The reader, labelled "machine-analysed". Never lessons. |
+
+A parser's guess is never the answer key in a lesson. Where syntax is needed
+(find the word, name the construction), only grades A and B are used.
+
+**Translations.**
+
+- Vulgate sentences use the Douay-Rheims translation, which is human, literal
+  and already matched verse by verse.
+- Where Allen & Greenough translate an example, theirs is used.
+- Other lesson sentences get a plain, literal translation written by an AI
+  model at build time. Each is then checked automatically: a second,
+  independent pass must account for every Latin word and agree with the hand
+  annotation on who does what to whom, and the result is compared with the
+  published Perseus translation of the same passage. A translation that fails
+  is dropped along with the exercises that need it.
+- The reader shows the published Perseus translation as the literary version.
+
+**In the app,** every sentence's detail sheet says where its analysis comes
+from ("hand-annotated: Perseus Treebank", "Allen & Greenough §419",
+"machine-analysed"), and a "report a problem" button collects corrections.
+
+### Other pipeline steps
+
+**Constructions.** For grade A sentences, rules over the hand annotation mark
+which grammar points each sentence contains, using the same list as the
+curriculum (section 5). Grade B sentences inherit the rule they illustrate.
 
 **Difficulty and unit matching.** A sentence is eligible for unit *N* when
 every construction in it has been taught by unit *N*, it contains unit *N*'s
@@ -163,29 +208,50 @@ target, and most of its words are known (the rest get a gloss). Within a unit,
 sentences are ordered by length, vocabulary frequency and word order (prose
 before verse).
 
-**Translations and glosses.** Perseus translations are aligned by section, not
-by sentence, and many are Victorian or older (Dryden's *Aeneid* is from 1697).
-For lesson sentences I propose generating a plain, literal learner translation
-with an AI model at build time, to be checked in review, and showing the
-published Perseus translation in the reader as the literary version. Short
-dictionary glosses come from Whitaker's Words; full entries from Lewis &
-Short, which Perseus publishes.
+**Glosses.** Short dictionary glosses come from Whitaker's Words; full entries
+from Lewis & Short, which Perseus publishes.
 
 **Macrons.** The corpus prints *puella* for both nominative *puella* and
-ablative *puellā*. Grammar cards and paradigms will always carry macrons;
-corpus sentences get them from an automatic macroniser, with a setting to
-turn them off.
+ablative *puellā*. Grammar cards and paradigms always carry macrons. Corpus
+sentences get them only where the hand-verified analysis fixes the form;
+elsewhere they are shown as printed.
 
-**Review.** A small review tool (a local web page) shows each candidate lesson
-item with its annotation and translation for approve / fix / reject. Target for
-the lesson path: 40–60 approved sentences per unit. The unreviewed remainder of
-the corpus is used only in the reader and in self-rated exercises, labelled as
-machine-analysed.
+**Clean-up found during extraction:** line-break hyphens (*doma-retur*),
+inconsistent *u/v* and *i/j* spelling between editions, editions that do not
+capitalise sentence starts, and obscene passages (Catullus, Martial,
+Petronius), which need a flag and a default-on filter.
 
-**Other clean-up found during extraction:** line-break hyphens
-(*doma-retur*), inconsistent *u/v* and *i/j* spelling between editions,
-editions that do not capitalise sentence starts, and obscene passages
-(Catullus, Martial, Petronius), which need a flag and a default-on filter.
+### Sources are modules
+
+The app is free for now, which allows every dataset above. To keep a
+commercial version possible, each source is a separate module with a manifest
+(licence, whether commercial use is allowed, the credit line). Every row of the
+content database records which modules its text, analysis and translation came
+from, and the build takes a profile:
+
+- `free` — all modules.
+- `commercial` — only modules whose licence allows it; everything depending on
+  the others is left out and the unit lists are recomputed.
+
+| Module | Provides | Licence | In `commercial` |
+|---|---|---|---|
+| `perseus-dl` | Classical texts, Perseus translations | CC BY-SA 4.0 | yes |
+| `vulgate` | Clementine Vulgate, Douay-Rheims | Public domain | yes |
+| `perseus-treebank` | Hand syntax, about 80,000 words | CC BY-SA 3.0 US | yes |
+| `lewis-short` | Dictionary | CC BY-SA | yes |
+| `grammars` | Allen & Greenough, Bennett, D'Ooge | Public domain (taken from a digital copy without added restrictions) | yes |
+| `hopper-only` | Servius, Cicero *De Legibus*, *Res Gestae* | Non-commercial | no |
+| `proiel` | Hand syntax | CC BY-NC-SA 3.0 | no |
+| `lasla` | Hand-verified lemma and morphology | CC BY-NC-SA 4.0 | no |
+
+Dropping the three non-commercial modules would cost most of the hand-verified
+analysis, and with it most lesson sentences outside the Perseus treebank. A
+commercial version would therefore be much thinner unless those licences were
+negotiated or the analysis redone. Milestone 1 reports the size of the path
+under both profiles.
+
+All of these licences, commercial or not, require credit, and the share-alike
+ones require the content database to be published under the same terms.
 
 ## 5. Curriculum outline
 
@@ -204,12 +270,20 @@ learned are the 1,000 most useful for reading.
 | 6. Advanced syntax | Conditionals; gerund and gerundive; passive periphrastic; supine; impersonal verbs; subordinate clauses in indirect speech | Cicero, *In Catilinam* 1, opening |
 | 7. Reading authors | Prose style by author; verse: metre, scansion, poetic word order (Catullus, Vergil, Ovid, Horace) | *Aeneid* 1.1–33 |
 
-The first few units are where authentic Latin is scarcest: a learner who knows
-only the nominative and the verb *sum* can read very little real Latin. There
-the app will use short authentic phrases and single clauses excerpted from
-longer sentences, shown with their source, plus more form drills. How many
-sentences qualify for each early unit is unknown until the annotation exists;
-measuring it is the first task of milestone 1.
+**Authors.** Lesson sentences come from classical authors (to about 200 CE)
+and from the Vulgate. Late and Christian authors (Augustine, Jerome's letters,
+Tertullian, Boethius, Bede) are optional reading packs.
+
+**Authentic Latin only,** including the first units. Those are where real
+Latin is scarcest: a learner who knows only the nominative and the verb *sum*
+can read very little of it. There the app uses short authentic phrases and
+single clauses excerpted from longer sentences, shown with their source, plus
+more form drills. The Vulgate is the main help here: its sentences are short,
+its syntax simple, its New Testament is hand-annotated, and every verse has a
+literal translation. Sentences from it are labelled as later Latin, since its
+idiom differs from Cicero's in places. How many sentences qualify for each
+early unit is unknown until the analysis is attached; measuring it is the first
+task of milestone 1.
 
 ## 6. Spaced repetition
 
@@ -221,21 +295,19 @@ Three kinds of item are tracked separately, each with its own schedule:
 - **Constructions** (e.g. "ablative absolute"): reviewed by parse and
   name-the-construction exercises on sentences the learner has not seen.
 
-Scheduling uses FSRS, the open algorithm available in Anki. Review never repeats a
-memorised sentence: it draws a new sentence containing the item, which is what
-a 334,000-sentence corpus makes possible.
+Scheduling uses FSRS, the open algorithm available in Anki. Review does not
+repeat a memorised sentence where a fresh one containing the item exists.
 
 ## 7. Technical design
 
 - **Platform:** native Android, Kotlin, Jetpack Compose. Minimum Android 8.0
   (API 26). The app is Android-only, so a cross-platform framework buys nothing.
-- **Offline first:** no server, no account. Content is a read-only SQLite
+- **Offline only:** no server, no account. Content is a read-only SQLite
   database inside the app; progress is a second local database (Room),
   included in Android's automatic backup.
-- **Size:** annotating all 7 million words would give a database of several
-  hundred MB. The app ships the lesson path plus roughly 25,000 graded
-  sentences (estimated 40–60 MB); complete works are optional downloads per
-  author.
+- **Size:** the app ships the lesson path and its sentences; complete works for
+  the reader are optional downloads per author. Sizes to be measured in
+  milestone 1.
 - **Structure:**
 
   ```
@@ -251,19 +323,22 @@ a 334,000-sentence corpus makes possible.
     feature/reader     passage reader with glosses
     feature/practice   review sessions
     feature/profile    stats, settings, attributions
-  pipeline/            Python: annotation, grading, review tool, builds content.db
-  corpus/              the Perseus texts (done)
+  pipeline/            Python: one module per source, checks, builds content.db
+  corpus/              the texts (done)
   tools/               scraping and extraction scripts (done)
   ```
 
-- **Content database, main tables:** `work`, `sentence` (text, citation,
-  difficulty, flags), `token` (form, lemma, part of speech, morphology, head,
-  relation, gold/auto), `lemma` (dictionary form, gloss, frequency rank),
-  `grammar_topic` (card text, paradigm), `sentence_topic`, `unit`,
-  `unit_sentence` (reviewed lesson items), `translation`.
+- **Content database, main tables:** `module` (licence, credit), `work`,
+  `sentence` (text, citation, difficulty, flags), `token` (form, lemma, part of
+  speech, morphology, head, relation, grade A–D, module), `lemma` (dictionary
+  form, gloss, frequency rank), `grammar_topic` (card text, paradigm, grammar
+  citations), `sentence_topic`, `unit`, `unit_sentence`, `translation` (text,
+  module, checks passed).
 - **Testing:** unit tests for the scheduler, exercise generation and answer
-  checking; screenshot/UI tests for each exercise type; a pipeline test that
-  fails the build if a reviewed sentence loses its annotation.
+  checking; screenshot/UI tests for each exercise type; pipeline tests that
+  fail the build if a paradigm form is rejected by the analyser, if a lesson
+  uses a grade D analysis, or if the `commercial` profile contains a
+  non-commercial module.
 - **Builds:** GitHub Actions builds a debug APK on every push, so each
   milestone ends with something you can install on a phone.
 
@@ -273,17 +348,17 @@ Each ends with something you can check.
 
 | # | Milestone | Done when |
 |---|---|---|
-| 0 | **Corpus** | Done. Texts extracted with citations; sentence bank measured. |
-| 1 | **Annotation pipeline** | Every sentence has lemma/morphology/syntax and construction tags; accuracy measured against the gold treebank; a report shows how many sentences qualify for each unit of Stages 1–2. |
-| 2 | **Vertical slice** | Installable APK with Stage 1 complete: path, grammar cards, exercise types 1, 3, 5, 7 and 8, explained feedback, XP and streak. Content reviewed for those units. |
+| 0 | **Corpus** | Done. Texts extracted with citations; sentence bank measured; Vulgate added. |
+| 1 | **Grounded content** | Treebanks, LASLA and the grammar examples are loaded as modules and matched to the corpus sentences; constructions tagged; a report shows, for each unit of Stages 1–2 and each build profile, how many sentences qualify and at which grade. |
+| 2 | **Vertical slice** | Installable APK with Stage 1 complete: path, grammar cards with citations, exercise types 1, 3, 5, 7 and 8, explained feedback, XP and streak. |
 | 3 | **Review and reading** | Practice tab with spaced repetition; passage reader with glosses; dictionary; reference grammar. |
-| 4 | **Stages 2–4** | Remaining exercise types; review tool used for all lesson content; placement test. |
+| 4 | **Stages 2–4** | Remaining exercise types; placement test. |
 | 5 | **Stages 5–7** | Subjunctive and advanced syntax; verse and scansion; downloadable author packs. |
 | 6 | **Release** | Accessibility pass, attribution screen, privacy policy, Play Store listing. |
 
-Milestone 1 carries the most risk and should come before any app code: if
-automatic annotation proves too unreliable or early units have too few
-sentences, the design in sections 2–5 changes.
+Milestone 1 carries the most risk and comes before any app code. If too few
+sentences reach grades A–C for some units, the options are fewer exercises in
+those units or a narrower curriculum; that report decides.
 
 ## 9. Licensing
 
@@ -295,44 +370,27 @@ sentences, the design in sections 2–5 changes.
 - The files downloaded from the Hopper website each say "non-commercial
   purposes only". That affects only what the Hopper has and the data release
   lacks: Servius's commentaries, Cicero's *De Legibus* and the *Res Gestae*.
-- Perseus's own treebank and its Lewis & Short dictionary are also
-  Attribution-ShareAlike, so the same terms cover them.
-- Three larger annotated datasets that would improve accuracy are
-  **non-commercial** (CC BY-NC-SA, checked in their repositories on
-  2026-12-04): the PROIEL treebank, the LASLA corpus (about 1.7 million
-  hand-lemmatised words of classical Latin) and the Universal Dependencies
-  version of the Perseus treebank. Whether we may use them depends on
-  decision 3 below.
+- The Clementine Vulgate and the Douay-Rheims translation are public domain.
+- Perseus's own treebank and its Lewis & Short dictionary are
+  Attribution-ShareAlike.
+- PROIEL, LASLA and the Universal Dependencies version of the Perseus treebank
+  are non-commercial (CC BY-NC-SA, checked in their repositories on
+  2026-12-04).
+- Wheelock's *Latin* is treated as under copyright and is used only as a check.
 
-## 10. Decisions needed from you
+The module table in section 4 is how these are kept separable.
 
-My recommendation is listed first for each.
+## 10. Decisions
 
-1. **Authentic Latin only, or simplified sentences for beginners?**
-   *Recommended:* authentic only, using excerpts and glosses in early units.
-   Alternative: allow clearly labelled adapted sentences in Stage 1 if too few
-   real ones qualify.
-2. **Hearts/lives?** *Recommended:* none; missed items repeat instead.
-3. **Free or paid app?** Decides which datasets we may use (section 9).
-   *Recommended:* free, with no ads or purchases, which keeps every dataset
-   available.
-4. **Which authors?** The corpus runs to Bede. *Recommended:* the lesson path
-   uses classical authors only (to about 200 CE); late and Christian authors
-   (Augustine, Jerome, Tertullian, Boethius, Bede) are optional reading packs.
-   Separately: the Vulgate Bible is the largest body of easy authentic Latin
-   there is, and would help most with the shortage of beginner sentences. It
-   is not classical and I could not get it from Perseus, but it is in the
-   public domain and available elsewhere. Say if you want it in.
-5. **Language of instruction.** *Recommended:* English first, with all
-   interface text kept translatable. Say if you want another language from the
-   start.
-6. **AI-written learner translations** (section 4), checked in review.
-   *Recommended:* yes. The alternative is hand-writing several thousand
-   translations or dropping exercise types 5, 6 and 9.
-7. **Who reviews lesson content?** About 3,000–4,000 sentences for the full
-   path. I can pre-check everything and flag doubtful items, but someone who
-   reads Latin should sign off. If that is you, the review tool will be built
-   around your time; if nobody, the app must say that the analysis is automatic.
-8. **Online features later** (accounts, sync across devices, an AI tutor that
-   marks free translations)? *Recommended:* leave out of version 1 but keep the
-   design open to them.
+Made on 2026-12-04.
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Authentic Latin only, or simplified sentences for beginners? | Authentic only. |
+| 2 | Hearts/lives? | None; missed items repeat. |
+| 3 | Free or paid? | Free for now. Build the dataset in modules so the non-commercial material can be dropped if the app goes commercial. |
+| 4 | Which authors? | Classical authors plus the Vulgate; later authors as optional reading. |
+| 5 | Language of instruction | English first, text kept translatable. |
+| 6 | Sentence translations | AI-written and checked, except where a human translation already matches (Vulgate, grammar examples). |
+| 7 | Who reviews lesson content? | Nobody. Content is grounded on validated grammars and hand-annotated data instead (section 4). |
+| 8 | Online features | None in version 1. |

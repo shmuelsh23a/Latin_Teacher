@@ -1,18 +1,23 @@
 # Corpus
 
 Latin texts from the [Perseus Digital Library](https://www.perseus.tufts.edu/hopper/),
-collected on 2026-12-04, converted from TEI XML to plain text with citations.
+collected on 2026-12-04, converted from TEI XML to plain text with citations,
+plus the Vulgate Bible from a public-domain edition.
 
-There are two copies of largely the same library, because Perseus publishes it
-in two places and they differ in coverage and in licence.
+There are two copies of largely the same Perseus library, because Perseus
+publishes it in two places and they differ in coverage and in licence.
 
 | Folder | Source | Latin documents | Latin words | Licence |
 |---|---|---|---|---|
 | `perseus-dl/` | Perseus's data release, [PerseusDL/canonical-latinLit](https://github.com/PerseusDL/canonical-latinLit) at commit `73723c2` | 364 editions of 351 works, 56 authors | 7.04 million | CC BY-SA 4.0 |
 | `hopper/` | The Hopper website, every document its Greco-Roman collection lists as Latin | 281 of 283 | 7.33 million (6.34 million of ancient text) | free for non-commercial use, see below |
+| `vulgate/` | [seven1m/open-bibles](https://github.com/seven1m/open-bibles) at commit `3c3298f`: the Clementine Vulgate | 73 books, 35,809 verses | 0.61 million | public domain |
 
 `perseus-dl/` also holds 156 English translations (8.6 million words) covering
 148 of the works, divided by the same book/chapter/section numbers as the Latin.
+`vulgate/` also holds the Douay-Rheims translation (1899 American edition),
+which follows the Vulgate verse by verse: all but 6 Latin verses have an English
+verse with the same number.
 
 **Use `perseus-dl/` as the base.** It is newer, corrected, more complete and
 has the more permissive licence. The Hopper copy adds only:
@@ -33,7 +38,8 @@ Two Hopper documents could not be downloaded:
 - **Latin Vulgate** (`1999.02.0060`): the server cuts the file off partway on
   every attempt. The only other route is one request per verse (about 31,000),
   which is not a reasonable load to put on their server. Not in the data
-  release either.
+  release either. `vulgate/` replaces it with the Clementine edition from
+  another source, so it is not Perseus's text.
 - **Propertius, *Elegies*, ed. Katz** (`1999.02.0066`): the site answers "this
   text is not available for download". Propertius is in the data release in
   another edition.
@@ -75,7 +81,8 @@ In `hopper/catalog.json`:
 - Words hyphenated across a line break in the printed edition sometimes keep
   the hyphen (*doma-retur*).
 - Spelling conventions differ between editions (*u/v*, *i/j*, whether a
-  sentence starts with a capital).
+  sentence starts with a capital). The Vulgate uses *j* (*juxta*, *cujus*); its
+  *æ/œ* ligatures have been written out as *ae/oe*.
 - A few short works have no internal numbering in the source and come out as a
   single unit.
 - No macrons, no lemmas, no grammatical annotation. See `docs/PLAN.md`.
@@ -88,7 +95,8 @@ python3 tools/hopper_fetch.py catalog.json raw/                # one request per
 python3 tools/build_corpus.py hopper catalog.json raw/ corpus/hopper
 python3 tools/build_corpus.py github path/to/canonical-latinLit corpus/perseus-dl
 python3 tools/compare_sources.py corpus/hopper corpus/perseus-dl
-python3 tools/build_sentences.py corpus/perseus-dl corpus/hopper --out sentences.jsonl.gz
+python3 tools/build_vulgate.py lat-clementine.usfx.xml eng-dra.usfx.xml corpus/vulgate   # files from seven1m/open-bibles
+python3 tools/build_sentences.py corpus/perseus-dl corpus/hopper corpus/vulgate --out sentences.jsonl.gz
 ```
 
 Needs Python 3 and `lxml`. The raw XML is not kept in this repository.
@@ -117,3 +125,7 @@ Postsecondary Education, the National Library of Medicine):
 
 So the `hopper/` files may not be used commercially. Three of them (including
 the *Res Gestae*) carry no statement at all; treat them the same way.
+
+**`vulgate/`** — The Clementine Latin Vulgate and the Douay-Rheims Bible (1899
+American edition) are in the public domain. Files taken from
+[seven1m/open-bibles](https://github.com/seven1m/open-bibles).
