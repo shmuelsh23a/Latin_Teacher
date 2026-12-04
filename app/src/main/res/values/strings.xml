@@ -80,7 +80,7 @@
     <string name="find_antecedent">A relative pronoun has the gender and number of the word it refers to; its case comes from its own clause.</string>
     <string name="compound_tense">%1$s passive</string>
     <string name="degree_pos">positive</string>
-    <string name="use_answer">It is the **%1$s**.</string>
+    <string name="use_answer">The answer is **%1$s**.</string>
     <string name="desc_passive_inf">*%1$s* is the present passive infinitive of *%2$s* (%3$s).</string>
     <string name="desc_participle">*%1$s* is the perfect participle of *%4$s* (%5$s), %2$s %3$s.</string>
     <string name="desc_degree">*%1$s* is the %6$s of *%4$s* (%5$s), %2$s %3$s.</string>

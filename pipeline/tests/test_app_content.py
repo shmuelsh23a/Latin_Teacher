@@ -1,6 +1,6 @@
 """Checks on the database that ships inside the app (app/src/main/assets/content.db).
 It is built by export_app.py and committed, so these run without any download."""
-import json, os, sqlite3, unittest
+import csv, json, os, sqlite3, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DB = os.path.join(ROOT, "app", "src", "main", "assets", "content.db")
@@ -85,7 +85,7 @@ class AppContentTest(unittest.TestCase):
 
     def test_links_join_words_that_go_together(self):
         tokens = {}
-        columns = "sentence, n, pos, gcase, number, vform, link, link_to"
+        columns = "sentence, n, pos, gcase, number, vform, link, link_to, lemma"
         for row in self.db.execute(f"select {columns} from token"):
             tokens[(row[0], row[1])] = dict(zip(columns.split(", "), row))
         seen = set()
@@ -102,12 +102,50 @@ class AppContentTest(unittest.TestCase):
             elif t["link"] == "obj":          # a direct object and its verb
                 self.assertEqual(t["gcase"], "acc")
                 self.assertEqual(to["pos"], "verb")
+            elif t["link"] == "aux":          # a perfect participle and the form of sum that makes its tense
+                self.assertEqual((t["pos"], t["vform"]), ("verb", "part"))
+                self.assertEqual(t["gcase"], "nom")
+                self.assertEqual((to["lemma"], to["vform"]), ("sum", "fin"))
+                self.assertEqual(t["number"], to["number"])
+            elif t["link"] == "ant":          # a relative pronoun and the word it refers to: same number, and before it
+                self.assertEqual(t["lemma"], "qui")
+                self.assertEqual(t["number"], to["number"])
+                self.assertLess(to["n"], t["n"])
+                self.assertIn(to["pos"], ("noun", "propn", "pron", "det", "adj"))
             else:                             # a subject and its verb: same number
                 self.assertEqual(t["link"], "subj")
                 self.assertEqual(t["gcase"], "nom")
                 self.assertEqual((to["pos"], to["vform"]), ("verb", "fin"))
                 self.assertEqual(t["number"], to["number"])
-        self.assertEqual(seen, {"agr", "obj", "subj"})
+        self.assertEqual(seen, {"agr", "obj", "subj", "aux", "ant"})
+
+    def test_uses_have_a_name_and_fit_the_word(self):
+        named = {key[4:]: (unit, label) for key, unit, label in
+                 self.db.execute("select key, unit, label from explain where key like 'use.%'")}
+        self.assertTrue(all(label for _, label in named.values()), "a use without a name to choose")
+        marked = self.db.execute("select t.use, t.gcase, s.unit, s.text from token t join sentence s on s.id = t.sentence "
+                                 "where t.use is not null").fetchall()
+        self.assertGreater(len(marked), 100)
+        groups = {}
+        for use, gcase, unit, text in marked:
+            self.assertIn(use, named, text)
+            self.assertLessEqual(named[use][0], unit, text)        # never asked before it is taught
+            group = use.split(".")[0]
+            if group != "q":
+                self.assertEqual(gcase, group, text)
+            groups.setdefault(group, set()).add(use)
+        for group, uses in groups.items():                         # a question needs something else to choose
+            self.assertGreater(len(uses), 1, group)
+
+    def test_a_sentence_may_be_kept_for_a_later_unit_but_never_an_earlier_one(self):
+        held = [r for r in csv.reader(open(os.path.join(ROOT, "content", "stage3", "sentences.tsv"), encoding="utf8"),
+                                      delimiter="\t", quoting=csv.QUOTE_NONE) if len(r) == 5]
+        self.assertGreater(len(held), 20)
+        units = {uid: n for n, uid in self.db.execute("select n, id from unit")}
+        for edition, cite, text, english, unit in held:
+            rows = self.db.execute("select unit from sentence where edition = ? and translation = ?",
+                                   (edition, english.split("||")[0])).fetchall()
+            self.assertEqual(set(rows), {(units[unit],)}, text)
 
 
     # ---------------------------------------------------------------- reading passages

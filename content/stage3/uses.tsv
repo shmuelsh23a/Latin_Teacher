@@ -1,0 +1,150 @@
+# What a word is doing in its sentence, marked by hand, for the exercise that asks the learner to name it.
+# sentence as shown | the word (word#2 for the second time it occurs) | the use, explained in explain.tsv as use.<name>
+Amatur a me	me	abl.agent
+exspectatur ab omnibus supplicium.	omnibus	abl.agent
+Non est turpe ab his vinci	his	abl.agent
+amamur a fratre et a filia.	fratre	abl.agent
+amamur a fratre et a filia.	filia	abl.agent
+A parentibus fere vincimur.	parentibus	abl.agent
+Rex ab suis appellatur.	suis	abl.agent
+servatus a me vitam mihi dederis.	me	abl.agent
+Omnia mihi tradita sunt a Patre meo.	Patre	abl.agent
+capti a Gallis sumus	Gallis	abl.agent
+brevis a natura vita nobis data est	natura	abl.agent
+Dicta est a me causa, iudices, et perorata.	me	abl.agent
+et consumptus a vermibus, expiravit.	vermibus	abl.agent
+Vixit Domitius et servatus a Caesare est	Caesare	abl.agent
+Amatur a me plurimum nec tamen vincitur.	me	abl.agent
+Pugnatum est ab utrisque acriter.	utrisque	abl.agent
+et tentabatur a Satana	Satana	abl.agent
+Corde enim creditur ad justitiam	Corde	abl.means
+tempore vincor ego.	tempore	abl.means
+Verbis non moveor tuis	Verbis	abl.means
+at iste ordo lege ea non tenetur.	lege	abl.means
+tacere multis discitur vitae malis.	malis	abl.means
+His indulgemus, illis vincimur.	illis	abl.means
+erant enim timore exterriti.	timore	abl.means
+Sic cito sum verbis capta puella tuis.	verbis	abl.means
+Ipse manu mortem inveniam	manu	abl.means
+dente lupus, cornu taurus petit	dente	abl.means
+Non potest beneficium manu tangi	manu	abl.means
+manibus tene	manibus	abl.means
+equidem et consensu gentium moveor	consensu	abl.means
+verba rebus proba.	rebus	abl.means
+Spe enim salvi facti sumus.	Spe	abl.means
+Tu autem fide stas	fide	abl.means
+Prodita sum causis una puella tribus!	causis	abl.means
+et tertia die resurget.	die	abl.time
+illo die in nomine meo petetis	die	abl.time
+hac illi sunt data templa die.	die	abl.time
+hoc idem reliquis fecit diebus.	diebus	abl.time
+Qui enim dormiunt, nocte dormiunt	nocte	abl.time
+num igitur hoc tempore causa mutata est?	tempore	abl.time
+tertio die magna iam pars operis Caesaris processerat.	die	abl.time
+Altero quoque die et tertio idem fecit	die	abl.time
+Hora nona illo ipso die tu es adoptatus.	Hora	abl.time
+Hora nona illo ipso die tu es adoptatus.	die	abl.time
+Quinto quoque anno Sicilia tota censetur.	anno	abl.time
+sexto die Delum Athenis venimus.	die	abl.time
+Licet sabbatis benefacere, an male?	sabbatis	abl.time
+Non sum materia fortior ipsa mea.	materia	abl.comparison
+quia Pater major me est.	me	abl.comparison
+quia prior me erat.	me	abl.comparison
+Maius hoc ira est malum.	ira	abl.comparison
+turpis autem fuga mortis omni est morte peior.	morte	abl.comparison
+non est servus major domino suo	domino	abl.comparison
+peior est bello timor ipse belli.	bello	abl.comparison
+in publicis nihil est lege gravius	lege	abl.comparison
+accepi Roma sine epistula tua fasciculum litterarum	Roma	abl.from
+sexto die Delum Athenis venimus.	Athenis	abl.from
+haec me domo mea pellet?	domo	abl.from
+Et mansit ibi duos dies.	dies	acc.duration
+at tecum plus annum vixit.	annum	acc.duration
+et sic venimus Romam.	Romam	acc.to
+nunc publice litteras Romam mittere parabam.	Romam	acc.to
+sexto die Delum Athenis venimus.	Delum	acc.to
+deinde se ex curia domum proripuit.	domum	acc.to
+Da veniam servaque duos!	veniam	acc.object
+tria tenet oppida toto in orbe terrarum	oppida	acc.object
+Bella ciuilia quinque gessit	Bella	acc.object
+Quintam legionem novam conscribit.	legionem	acc.object
+tertium locum Aegyptii habent.	locum	acc.object
+Accipe litteras tuas, et scribe octoginta.	litteras	acc.object
+meliorem illi vitam reddidit quam accepit.	vitam	acc.object
+Terentia tibi maximas gratias agit.	gratias	acc.object
+Maximum negotium tecum habes	negotium	acc.object
+Deum nemo vidit umquam	Deum	acc.object
+modo uterque horum exercitum habuit.	exercitum	acc.object
+ipse enim domum emit.	domum	acc.object
+equidem valde ipsas Athenas amo.	Athenas	acc.object
+Vrbem Romam a principio reges habuere	Vrbem	acc.object
+Hectora flemus.	Hectora	acc.object
+castra Aeneas aciemque movebat	castra	acc.object
+Cicuta magnum Socratem fecit.	Socratem	acc.object
+quid patrem appello Iovem?	Iovem	acc.object
+nunc publice litteras Romam mittere parabam.	litteras	acc.object
+Quid enim mali fecit iste?	mali	gen.whole
+Quid tibi mali factum est?	mali	gen.whole
+quid ergo horum negari potest?	horum	gen.whole
+Plus negotii habes quam existimas	negotii	gen.whole
+Plurimum mali credulitas facit.	mali	gen.whole
+estne adhuc aliquid mali in orbe mecum?	mali	gen.whole
+imperabitur aliquid muneris; non recusabunt.	muneris	gen.whole
+hic vero nihil mali gessit.	mali	gen.whole
+Nihil novi facio, nihil novi video	novi#1	gen.whole
+Nihil invenio causae in hoc homine.	causae	gen.whole
+modo uterque horum exercitum habuit.	horum	gen.whole
+neutrum facis eorum.	eorum	gen.whole
+Facies enim, quod multa milia servorum, multa milia pauperum faciunt	servorum	gen.whole
+Facies enim, quod multa milia servorum, multa milia pauperum faciunt	pauperum	gen.whole
+Multa annorum milia, multa populorum supervenient	annorum	gen.whole
+tertio die magna iam pars operis Caesaris processerat.	operis	gen.whole
+Nonne hic est fabri filius?	fabri	gen.poss
+deinde quis aget causam populi Romani?	populi	gen.poss
+Duodecim autem Apostolorum nomina sunt haec.	Apostolorum	gen.poss
+ira Iovis magni causa timoris erat.	Iovis	gen.poss
+In domo Patris mei mansiones multae sunt	Patris	gen.poss
+Hic est Jesus rex Judaeorum.	Judaeorum	gen.poss
+puppis vero solvebatur a vi maris.	maris	gen.poss
+Non hominum video, non ego facta boum.	hominum	gen.poss
+Non hominum video, non ego facta boum.	boum	gen.poss
+Nonne stultam fecit Deus sapientiam hujus mundi?	mundi	gen.poss
+simillima est accusatorum ratio.	accusatorum	gen.poss
+Quod est summum hominis bonum?	hominis	gen.poss
+tertio die magna iam pars operis Caesaris processerat.	Caesaris	gen.poss
+num conturbo te?	num	q.no
+num sibi soli vicit?	num	q.no
+num petivit?	num	q.no
+num repugnavit?	num	q.no
+num is est Cluentius?	num	q.no
+num Latine scit?	num	q.no
+num furis?	num	q.no
+num igitur hoc tempore causa mutata est?	num	q.no
+num aliter censuit senatus?	num	q.no
+Num ratio vobis reddita est vitae meae?	Num	q.no
+Num lumina flexit?	Num	q.no
+Num fletu ingemuit nostro?	Num	q.no
+num quis postulat?	num	q.no
+num quis negat?	num	q.no
+num quid tale habemus?	num	q.no
+num quid simile populus Romanus audierat aut viderat?	num	q.no
+et sorores ejus, nonne omnes apud nos sunt?	nonne	q.yes
+Nonne ego te vidi in horto cum illo?	Nonne	q.yes
+Nonne manus mea fecit haec omnia?	Nonne	q.yes
+nonne eodem spiritu ambulavimus?	nonne	q.yes
+ea plaga nonne ad multos bonos viros pertinet?	nonne	q.yes
+nonne et publicani hoc faciunt?	nonne	q.yes
+Domine, nonne bonum semen seminasti in agro tuo?	nonne	q.yes
+Nonne hic est fabri filius?	Nonne	q.yes
+Nonne hic est, quem quaerunt interficere?	Nonne	q.yes
+Nonne hic est qui sedebat, et mendicabat?	Nonne	q.yes
+Nonne stultam fecit Deus sapientiam hujus mundi?	Nonne	q.yes
+Nonne decem mundati sunt?	Nonne	q.yes
+Iam pax est inter vos duos?	est	q.open
+dixit adhuc aliquid?	dixit	q.open
+nemo te condemnavit?	condemnavit	q.open
+Achilles timidus est?	est	q.open
+Mortem aliquid ultra est?	est	q.open
+de mea domo dicere audes?	audes	q.open
+haec me domo mea pellet?	pellet	q.open
+estne adhuc aliquid mali in orbe mecum?	estne	q.open

@@ -512,6 +512,8 @@ def item_of(t, head=""):
         if key in SAME_FOR_ALL_GENDERS:
             return "%s.%s" % (lemma, key)
         gender = pronoun_gender(t)
+        if lemma == "quis" and gender == "f" and key.endswith(".sg"):
+            gender = "m"                                      # quis, quem of a woman: the same form, one column in the table
         return "%s.%s.%s" % (lemma, key, gender) if gender else None
     if t["degree"] == "cmp":
         table = CMP_N if t["gender"] == "n" else CMP_MF
@@ -745,7 +747,7 @@ def other_forms(t, printed, head, W=None, u_only=False):
     if t["degree"] == "sup":
         oblique = None
     ending = table[key]
-    special_nom = oblique is not None and table is D2M
+    special_nom = oblique is not None and table["nom.sg"] == "us"     # alter, altera: the masculine table of unus too
     if special_nom and key in ("nom.sg", "voc.sg"):
         if plain(printed) != plain(nominative):
             return {}
@@ -994,7 +996,11 @@ def find_link(i, aligned, has_syntax):
 ENDINGS = set("""a ae am ā ārum īs ās us ī ō um e ōrum ōs mus tis s t nt re te sum sumus es estis est sunt
     is em ēs ibus ium ia m
     bam bās bat bāmus bātis bant bō bis bit bimus bitis bunt ēs et ēmus ētis ent
-    istī it imus istis ērunt eram erās erat erāmus erātis erant erō eris erit erimus eritis erint erunt""".split())
+    istī it imus istis ērunt eram erās erat erāmus erātis erant erō eris erit erimus eritis erint erunt
+    or ris tur mur minī ntur bar bāris bātur bāmur bāminī bantur bor beris bitur bimur biminī buntur
+    ar ēris ētur ēmur ēminī entur rī
+    ūs uī ū uum ua eī ēī ē ērum ēbus
+    ior ius iōris iōrī iōrem iōre iōrēs iōra iōrum iōribus issimus rimus limus""".split())
 LABELS = [("nominative", ("case", "nom")), ("genitive", ("case", "gen")), ("dative", ("case", "dat")),
           ("accusative", ("case", "acc")), ("ablative", ("case", "abl")), ("vocative", ("case", "voc")),
           ("singular", ("number", "sg")), ("plural", ("number", "pl")),
@@ -1016,6 +1022,8 @@ def expected(table, row, col):
         for word, (k, v) in LABELS:
             if word in low:
                 want[k] = v
+        if "masculine and feminine" in low:          # one form for both: the dictionary may call it masculine
+            want["gender"] = "m"
         for name in TENSE_LABEL.findall(low):
             want["tense"] = TENSE_NAME[name]
     if "imperative" in table["title"].lower():
@@ -1417,11 +1425,21 @@ def main():
     problems += p_problems
 
     # sentences
-    rows = [r for d in stages for r in read_tsv(os.path.join(d, "sentences.tsv"), "\t", 4)]
+    rows = [r for d in stages for r in read_tsv(os.path.join(d, "sentences.tsv"), "\t")]
     chosen, used_modules, dropped, forms_dropped = [], set(), 0, set()
-    for edition, cite, text, english in rows:
+    for row in rows:
+        if len(row) not in (4, 5):
+            fail("sentences.tsv: expected 4 or 5 fields: " + "\t".join(row))
+        edition, cite, text, english = row[:4]
+        # A fifth field keeps a sentence for a later unit than its forms need: a question
+        # with num has nothing new in its endings, but belongs with the unit on questions.
+        if len(row) == 5 and row[4] not in unit_n:
+            fail("sentences.tsv: no unit %s: %s" % (row[4], text))
+        held_for = unit_n[row[4]] if len(row) == 5 else 0
         r = src.execute("select * from sentence where edition=? and cite_from=? and text=? and grade='A'",
                         (edition, cite, text)).fetchall()
+        if len(r) > 1:        # the same words analysed in two sources: the one with the syntax, if the profile has it
+            r = sorted(r, key=lambda x: (x["module"] not in allowed, not x["has_syntax"], x["id"]))[:1]
         if len(r) != 1:
             dropped += 1
             notes.append("not in the %s profile, left out: %s %s %s" % (a.profile, edition, cite, text))
@@ -1450,7 +1468,7 @@ def main():
         title = TITLES.get(entry["id"], entry["title"])
         used_modules.update((r["module"], edition.split("/")[0]))
         chosen.append({"row": r, "text": shown, "english": english, "aligned": aligned, "id": stable_id(edition, cite, text),
-                       "citation": "%s, %s %s" % (author, title, cite), "unit": r["unit_grammar"]})
+                       "citation": "%s, %s %s" % (author, title, cite), "unit": max(r["unit_grammar"], held_for)})
     if not chosen:
         fail("no sentences left in profile " + a.profile)
 
