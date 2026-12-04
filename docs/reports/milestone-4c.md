@@ -29,7 +29,7 @@ screen behaves when the keyboard opens. Installing the APK is the first
 real-device check.
 
 **Everything new was read a second time, independently, and the reading
-found mistakes.** Four separate passes read the 457 translations, the 41
+found mistakes.** Four separate passes read the translations, the 41
 cards, the tables, the marked words, the answer keys and the passage
 questions. They found 8 translations that said the wrong thing, 4 words whose
 dictionary entry was that of a different word, one sentence whose analysis in
@@ -304,6 +304,10 @@ is what the rules corrected in Milestone 4b were meant to achieve.
   is grounded on Allen & Greenough and the forms on Whitaker's dictionary; the
   translations are mine, read a second time by a separate pass.
 - **A written translation is judged by the learner**, not by the app.
+- **The rule that makes each lesson ask about its own unit was added last**,
+  after the fault described under "How it was checked". It is covered by the
+  tests, over 60 random draws of every lesson, but nobody has played a lesson
+  built with it.
 - **The sources contain errors, and the app repeats what they say.** One
   more sentence was dropped in this milestone for a wrong dictionary form in
   a treebank. There will be others that nobody has noticed.
