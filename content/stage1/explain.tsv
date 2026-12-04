@@ -1,0 +1,17 @@
+# key | unit that teaches it | what is shown when the learner gets it wrong
+case.nom	1.01	The nominative names the subject, or says what the subject is.
+case.acc	1.03	The accusative marks the direct object, or follows a preposition such as per, ad, inter.
+case.gen	1.07	The genitive attaches one noun to another: "of".
+case.dat	1.08	The dative names the person to or for whom; some verbs and adjectives require it.
+case.abl	1.09	The ablative means by, with, from or in, often after a preposition such as in, cum, sine, a.
+case.voc	1.10	The vocative is used to address someone.
+number.sg	1.01	The ending shows that the word is singular.
+number.pl	1.01	The ending shows that the word is plural.
+person.1sg	1.02	The ending -o (or -m in sum) means "I".
+person.2sg	1.02	The ending -s means "you" (one person).
+person.3sg	1.02	The ending -t means "he", "she" or "it".
+person.1pl	1.02	The ending -mus means "we".
+person.2pl	1.02	The ending -tis means "you" (several people).
+person.3pl	1.02	The ending -nt means "they".
+mood.imp	1.10	The imperative gives an order: the bare stem to one person, -te to several.
+vform.inf	1.11	The infinitive ends in -re (esse, posse) and means "to ...".

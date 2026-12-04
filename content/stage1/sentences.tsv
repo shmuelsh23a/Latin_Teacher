@@ -1,0 +1,298 @@
+# Stage 1 practice sentences. Each line: edition in corpus/ | citation | text as in that edition | English (alternatives after ||)
+# The translations were written for this course; they are literal on purpose. See docs/reports/milestone-2.md.
+vulgate/vulgate.LUK	22.38	Satis est.	It is enough.
+vulgate/vulgate.JHN	1.21	Non sum.	I am not.
+vulgate/vulgate.JHN	9.17	propheta est.	He is a prophet.
+vulgate/vulgate.JHN	13.13	sum etenim.	For indeed I am.
+vulgate/vulgate.2CO	11.22	Israëlitae sunt,	They are Israelites.
+perseus-dl/phi0474.phi005.perseus-lat2	2.5.65.26	coniectura est.	It is a guess.||It is a conjecture.
+perseus-dl/phi0474.phi010.perseus-lat2	143.52	itane est?	Is it so?
+perseus-dl/phi0893.phi004.perseus-lat2	2.6.4	bene est.	It is well.
+perseus-dl/phi0119.phi002.perseus-lat2	2.3.394b	Vbi est?	Where is he?||Where is she?||Where is it?
+perseus-dl/phi0119.phi004.perseus-lat2	5.1.1108b	Sic est.	So it is.||It is so.
+perseus-dl/phi0119.phi004.perseus-lat2	5.2.1180b	Ita sum.	So I am.
+perseus-dl/phi0119.phi006.perseus-lat2	2.2.198b	Ita est.	It is so.||So it is.
+perseus-dl/phi0119.phi009.perseus-lat2	1.1.15b	Scurra es.	You are a buffoon.||You are a joker.
+perseus-dl/phi0119.phi009.perseus-lat2	3.4.483b	Non est.	It is not.
+perseus-dl/phi1017.phi015.perseus-lat2	1.8.3	Insidiae sunt.	It is an ambush.||There is an ambush.
+perseus-dl/phi1017.phi015.perseus-lat2	19.110.17	Pompa est.	It is a procession.
+perseus-dl/phi1017.phi007.perseus-lat2	726	Vbi sum?	Where am I?
+perseus-dl/phi1017.phi013.perseus-lat2	5.15.2	Non sunt?	Are they not?
+perseus-dl/stoa0255.stoa010.perseus-lat2	3.26.4	Pestilentia est.	There is a plague.||It is a plague.
+perseus-dl/phi0975.phi001.perseus-lat2	3.15.9	Non ita est.	It is not so.
+vulgate/vulgate.MAT	28.6	Non est hic:	He is not here.
+perseus-dl/phi0474.phi011.perseus-lat2	1.12	non est satis.	It is not enough.
+perseus-dl/phi0474.phi010.perseus-lat2	149	certe non est.	Certainly it is not.
+perseus-dl/phi0893.phi005.perseus-lat2	1.7.16	iam satis est.	Now it is enough.||It is enough now.
+perseus-dl/phi0119.phi005.perseus-lat2	4.2.830	Heus ubi estis?	Hey, where are you?
+perseus-dl/phi1017.phi007.perseus-lat2	795	Hic Troia non est.	Troy is not here.
+vulgate/vulgate.ROM	11.6	alioquin gratia jam non est gratia.	Otherwise grace is no longer grace.
+perseus-dl/phi0474.phi035.perseus-lat2	2.110.43	conlegae sumus;	We are colleagues.
+perseus-dl/stoa0255.stoa007.perseus-lat2	6.21.1	quantum est?	How much is it?
+perseus-dl/phi0959.phi004.perseus-lat2	1.659	Et lacrimae prosunt:	Tears also help.||Tears too are useful.
+perseus-dl/phi0972.phi001.perseus-lat2	88	Ubi est dialectica?	Where is dialectic?
+perseus-dl/phi1017.phi004.perseus-lat2	910	Medea nunc sum;	Now I am Medea.||I am Medea now.
+perseus-dl/phi0972.phi001.perseus-lat2	84	Non dubie ita est:	Undoubtedly it is so.
+perseus-dl/phi0474.phi013.perseus-lat2	1.10.5	patent portae;	The gates are open.||The gates stand open.
+vulgate/vulgate.LUK	12.27	non laborant,	They do not toil.||They do not work.
+vulgate/vulgate.LUK	17.10	non puto.	I do not think so.||I do not think.
+vulgate/vulgate.1CO	7.36	non peccat,	He does not sin.
+vulgate/vulgate.1CO	8.1	Scientia inflat,	Knowledge puffs up.
+vulgate/vulgate.REV	18.7	Sedeo regina:	I sit as a queen.||I sit a queen.
+perseus-dl/phi0474.phi011.perseus-lat2	1.15	non licet.	It is not allowed.||It is not permitted.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.28	non recusat.	He does not refuse.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.39	at videtis.	But you see.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.133	non perseveras?	Do you not persist?
+perseus-dl/phi0474.phi035.perseus-lat2	6.12.5	rursus reclamatis?	Are you protesting again?||Do you protest again?
+perseus-dl/phi0474.phi001.perseus-lat2	56.18	non negas.	You do not deny it.||You do not deny.
+perseus-dl/phi0474.phi003.perseus-lat2	27.10	sic puto.	So I think.||I think so.
+perseus-dl/phi0474.phi002.perseus-lat2	78	cur recusatis?	Why do you refuse?
+perseus-dl/phi0119.phi001.perseus-lat2	1.1.292	non placet.	It does not please.||It is not pleasing.
+perseus-dl/phi0119.phi001.perseus-lat2	2.2.700c	Non taces?	Are you not silent?||Are you not quiet?
+perseus-dl/phi0119.phi002.perseus-lat2	3.3.606b	Quo properas?	Where are you hurrying?||Where are you hurrying to?
+perseus-dl/phi0119.phi004.perseus-lat2	2.3.331b	Etiam rogas?	Do you even ask?||Are you even asking?
+perseus-dl/phi0119.phi004.perseus-lat2	5.2.1162c	An amas?	Are you in love?||Do you love?
+perseus-dl/phi0119.phi005.perseus-lat2	3.1.481	ubi cenamus?	Where are we dining?||Where do we dine?
+perseus-dl/phi0119.phi006.perseus-lat2	2.3.231d	Non maneo.	I am not staying.||I do not stay.
+perseus-dl/phi0119.phi008.perseus-lat2	1.3.171	Recte obiurgat.	He scolds rightly.||He rebukes rightly.
+perseus-dl/phi0119.phi009.perseus-lat2	1.1.9	ut vales?	How are you?||How do you fare?
+perseus-dl/phi0119.phi009.perseus-lat2	3.2.357b	Iam teneo.	Now I understand.||Now I grasp it.
+perseus-dl/phi0119.phi009.perseus-lat2	3.3.401	iam tenes?	Do you understand now?||Do you grasp it now?
+perseus-dl/phi0119.phi009.perseus-lat2	3.4.504b	Vbi habitat?	Where does he live?||Where does she live?
+perseus-dl/phi0119.phi009.perseus-lat2	4.2.594b	Non voco.	I am not calling.||I do not call.
+perseus-dl/phi1318.phi001.perseus-lat1	2.8.2	Numquam, puto.	Never, I think.
+vulgate/vulgate.MAT	27.65	Habetis custodiam,	You have a guard.
+vulgate/vulgate.1CO	14.26	doctrinam habet,	He has a teaching.
+vulgate/vulgate.1CO	14.26	linguam habet,	He has a tongue.
+perseus-dl/phi0119.phi003.perseus-lat2	2.2.209b	Habeo gratiam.	I am grateful.||I have gratitude.||I feel gratitude.
+perseus-dl/phi0972.phi001.perseus-lat1	38	Vides tot culcitras:	You see so many cushions.
+perseus-dl/phi0474.phi035.perseus-lat2	2.111	exspecto enim eloquentiam.	For I am waiting for eloquence.||For I await eloquence.
+perseus-dl/phi0474.phi057.perseus-lat2	2.3.4.4	et Pomponiam Terentia rogat;	And Terentia asks Pomponia.
+perseus-dl/phi1351.phi004.perseus-lat2	4.77	aquilas videt.	He sees the eagles.||He sees eagles.
+perseus-dl/phi0448.phi002.perseus-lat2	1.75.2	armat familiam;	He arms his household.||He arms the household.
+perseus-dl/phi0119.phi003.perseus-lat2	3.5.476	filiam laudant.	They praise the daughter.||They praise their daughter.
+perseus-dl/phi0119.phi008.perseus-lat2	5.3.679	nugas praedicant:	They are talking nonsense.||They proclaim trifles.
+perseus-dl/phi0620.phi001.perseus-lat3	4.6.57	dat femina poenas:	The woman pays the penalty.
+vulgate/vulgate.ROM	8.25	per patientiam exspectamus.	We wait through patience.||We wait with patience.
+perseus-dl/phi0472.phi001.perseus-lat2	long_poems.62.16	amat victoria curam.	Victory loves care.
+perseus-dl/phi1017.phi015.perseus-lat2	1.10.1	Sic est, non muto sententiam:	So it is; I do not change my opinion.||It is so; I do not change my opinion.
+perseus-dl/stoa0255.stoa012.perseus-lat2	1.4.2	coronam habes, victoriam non habes.	You have the crown; you do not have the victory.
+perseus-dl/phi1017.phi014.perseus-lat2	2.5.1	Misericordia non causam, sed fortunam spectat;	Pity looks not at the cause but at the fortune.||Pity regards not the cause but the fortune.
+perseus-dl/phi1017.phi009.perseus-lat2	308	iam cessat ira.	Now anger ceases.||Anger now ceases.
+perseus-dl/phi0959.phi007.perseus-lat2	2.105	dant veniam ridentque moram,	They grant pardon and laugh at the delay.
+perseus-dl/phi0975.phi001.perseus-lat2	3.13.12	Fuci recusant:	The drones refuse.
+vulgate/vulgate.JHN	10.34	Dii estis?	You are gods.
+vulgate/vulgate.JHN	21.7	Dominus est.	It is the Lord.
+perseus-dl/phi0474.phi005.perseus-lat2	2.2.191.78	videtis Verrucium?	Do you see Verrucius?
+perseus-dl/phi1276.phi001.perseus-lat2	2.6.197	digitos habet,	He has fingers.||She has fingers.||It has fingers.
+perseus-dl/phi0119.phi008.perseus-lat2	1.3.167c	Sum deus.	I am a god.
+perseus-dl/phi1017.phi015.perseus-lat2	5.47.1	Servi sunt.	They are slaves.
+perseus-dl/phi1017.phi015.perseus-lat2	5.47.17	Servus est.	He is a slave.
+perseus-dl/phi1017.phi009.perseus-lat2	1595	mundus sonat,	The world resounds.
+vulgate/vulgate.JHN	4.17	Non habeo virum.	I do not have a husband.||I have no husband.
+vulgate/vulgate.1CO	9.1	non sum Apostolus?	Am I not an apostle?
+perseus-dl/phi0474.phi057.perseus-lat2	2.12.4	Dicaearchum recte amas;	You rightly love Dicaearchus.||You are right to love Dicaearchus.
+perseus-dl/phi0119.phi002.perseus-lat2	2.2.328b	Vbinam est erus?	Where is the master?
+perseus-dl/phi1017.phi004.perseus-lat2	549b	Sic natos amat?	Does he love his sons so?||Does she love her sons so?
+vulgate/vulgate.MAT	13.38	Ager autem est mundus.	But the field is the world.||And the field is the world.
+vulgate/vulgate.MRK	14.70	nam et Galilaeus es.	For you are also a Galilean.||For you too are a Galilean.
+perseus-dl/phi0474.phi057.perseus-lat2	7.1.3	nam Pompeius non dubitat;	For Pompey does not doubt.||For Pompey does not hesitate.
+perseus-dl/phi1017.phi015.perseus-lat2	4.33.2	Ita enim plerique iudicant.	For so most people judge.
+perseus-dl/phi1017.phi015.perseus-lat2	11_13.88.4	Si docent, philosophi sunt.	If they teach, they are philosophers.
+vulgate/vulgate.GAL	3.28	Non est Judaeus, neque Graecus:	There is neither Jew nor Greek.||There is not Jew nor Greek.
+perseus-dl/phi0474.phi005.perseus-lat2	2.1.123	libertus iurat;	The freedman swears.
+perseus-dl/phi0474.phi005.perseus-lat2	2.2.98	citat reum;	He summons the defendant.
+perseus-dl/stoa0255.stoa010.perseus-lat2	2.30.1	Puer est;	He is a boy.
+perseus-dl/phi0690.phi001.perseus-lat2	7.57	Aret ager;	The field is dry.||The field is parched.
+perseus-dl/phi0690.phi003.perseus-lat2	7.383	dant animos plagae:	The blows give courage.||Blows give courage.
+perseus-dl/phi0959.phi006.perseus-lat2	9.Nessus. Herculis mors..172	Nec modus est:	And there is no limit.||Nor is there a limit.
+vulgate/vulgate.JHN	9.19	quomodo ergo nunc videt?	How then does he now see?
+perseus-dl/phi0119.phi001.perseus-lat2	1.1.420	ubi patera nunc est?	Where is the bowl now?
+vulgate/vulgate.MAT	11.18	Daemonium habet.	He has a demon.
+vulgate/vulgate.JHN	7.20	Daemonium habes:	You have a demon.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.73.31	Parum est.	It is too little.||It is not enough.
+perseus-dl/phi0119.phi001.perseus-lat2	1.1.270	caelum aspectat.	He looks at the sky.||She looks at the sky.
+perseus-dl/phi0119.phi006.perseus-lat2	3.2.544c	Otium est.	There is leisure.||There is time.
+perseus-dl/phi1017.phi015.perseus-lat2	16.99.2	Solacia expectas?	Do you expect consolations?||Are you expecting consolations?
+perseus-dl/phi0972.phi001.perseus-lat1	34	vita vinum est.	Wine is life.||Life is wine.
+perseus-dl/phi0972.phi001.perseus-lat1	77	nunc templum est.	Now it is a temple.
+vulgate/vulgate.JHN	2.3	Vinum non habent.	They do not have wine.||They have no wine.
+perseus-dl/phi0119.phi004.perseus-lat2	5.2.1164	Quia flagitium est.	Because it is a disgrace.
+perseus-dl/phi0119.phi008.perseus-lat2	1.1.94b	Quin das savium?	Why don't you give a kiss?||Why do you not give a kiss?
+perseus-dl/phi1017.phi009.perseus-lat2	1343	ubi membra sunt?	Where are the limbs?
+perseus-dl/phi0119.phi001.perseus-lat2	2.2.805c	Ei, non placet convivium.	Alas, the banquet does not please.
+perseus-dl/phi1017.phi015.perseus-lat2	2.19.12	Beneficia non parant amicitias?	Do favours not win friendships?||Do benefits not win friendships?
+perseus-dl/phi1017.phi013.perseus-lat2	4.5.1	Non dat deus beneficia."	God does not give benefits.||God does not give favours.
+perseus-dl/phi0474.phi005.perseus-lat2	2.2.37	adprobat consilium;	He approves the plan.
+perseus-dl/phi1017.phi013.perseus-lat2	3.21.2	beneficium est.	It is a favour.||It is a benefit.
+perseus-dl/phi0620.phi001.perseus-lat3	4.11.7	uota mouent superos:	Prayers move the gods.||Vows move the gods.
+perseus-dl/phi0690.phi003.perseus-lat2	7.637	Classica iamque sonant;	And now the trumpets sound.
+perseus-dl/phi1351.phi004.perseus-lat2	5.8	habent et oppida;	They also have towns.||They have towns too.
+perseus-dl/phi0474.phi035.perseus-lat2	8.5	non est bellum?	Is it not war?||Is there not a war?
+perseus-dl/phi1017.phi015.perseus-lat2	19.117.9	ergo bonum est.	Therefore it is a good thing.||Therefore it is a good.
+perseus-dl/phi0660.phi001.perseus-lat2	1.5.57	dat signa deus;	The god gives signs.||God gives signs.
+perseus-dl/phi0474.phi001.perseus-lat2	61	iudicium postulas, non recusat.	You demand a trial; he does not refuse.
+perseus-dl/phi0959.phi001.perseus-lat2	3.11b.36	Nec iuga taurus amat;	And the bull does not love the yoke.||Nor does the bull love yokes.
+perseus-dl/phi0959.phi004.perseus-lat2	2.43	Ingenium mala saepe movent:	Troubles often stir genius.||Misfortunes often stir talent.
+perseus-dl/phi1017.phi015.perseus-lat2	11_13.85.30	ergo mala non sunt.	Therefore they are not evils.
+perseus-dl/phi1017.phi013.perseus-lat2	5.11.3	ergo non est beneficium.	Therefore it is not a favour.||Therefore it is not a benefit.
+perseus-dl/stoa0255.stoa012.perseus-lat2	1.5.2	Non sunt divitiae bonum;	Riches are not a good.||Riches are not a good thing.
+perseus-dl/phi1017.phi001.perseus-lat2	403	arma non servant modum;	Weapons do not keep a limit.||Arms do not observe a limit.
+vulgate/vulgate.MAT	11.5	Caeci vident,	The blind see.
+vulgate/vulgate.MAT	11.5	claudi ambulant,	The lame walk.
+vulgate/vulgate.JHN	7.12	bonus est.	He is good.
+perseus-dl/phi0474.phi020.perseus-lat2	95	falsum est.	It is false.
+perseus-dl/phi0474.phi010.perseus-lat2	148.54	infinitum est.	It is endless.||It is infinite.
+perseus-dl/phi0119.phi008.perseus-lat2	1.1.45b	Odiosus es.	You are tiresome.||You are hateful.||You are annoying.
+perseus-dl/phi0119.phi008.perseus-lat2	1.1.94	est lepidus.	He is charming.
+perseus-dl/phi0119.phi008.perseus-lat2	1.3.167	Est lepida.	She is charming.
+perseus-dl/phi1017.phi015.perseus-lat2	3.29.2	Gratuita sunt.	They are free.||They are free of charge.
+perseus-dl/phi1017.phi001.perseus-lat2	1200	nostrum est.	It is ours.
+perseus-dl/phi1017.phi005.perseus-lat2	240	Ferus est?	Is he savage?||Is he wild?
+perseus-dl/phi0975.phi001.perseus-lat2	3.6.2	Quam tarda es!	How slow you are!
+vulgate/vulgate.1CO	9.1	Non sum liber?	Am I not free?
+vulgate/vulgate.1CO	13.5	non est ambitiosa,	It is not ambitious.||She is not ambitious.
+vulgate/vulgate.1CO	13.5	non cogitat malum,	It does not think evil.||It thinks no evil.
+vulgate/vulgate.GAL	3.3	sic stulti estis,	Are you so foolish?||You are so foolish.
+perseus-dl/phi0474.phi057.perseus-lat2	5.21.10	habes consilia nostra;	You have our plans.
+perseus-dl/phi0474.phi057.perseus-lat2	6.1.14	Parthicum bellum impendet.	A Parthian war is looming.||A Parthian war threatens.
+perseus-dl/phi0474.phi057.perseus-lat2	6.1.14	Magna turba est.	There is a great commotion.||There is a great crowd.
+perseus-dl/phi0474.phi055.perseus-lat2	3.30	est enim iniusta.	For it is unjust.
+perseus-dl/phi0474.phi035.perseus-lat2	6.17	an ingratus sum?	Or am I ungrateful?||Am I ungrateful?
+perseus-dl/phi0474.phi017.perseus-lat2	83	num dubium est?	Is there any doubt?||Is it doubtful?
+perseus-dl/phi0972.phi001.perseus-lat2	119.33	Ingeniosa gula est.	Appetite is ingenious.||The gullet is ingenious.
+perseus-dl/phi0119.phi002.perseus-lat2	1.3.190	Non meum est.	It is not mine.
+perseus-dl/phi1017.phi015.perseus-lat2	9.79.6	Sunt enim publica.	For they are public.
+perseus-dl/phi1017.phi015.perseus-lat2	15.94.11	Quia iustum est.	Because it is just.
+perseus-dl/stoa0255.stoa007.perseus-lat2	6.17.1	Sed humanum est.	But it is human.
+perseus-dl/phi1017.phi004.perseus-lat2	894	nuptias specto novas,	I behold a new marriage.||I am watching a new wedding.
+perseus-dl/phi0959.phi006.perseus-lat2	6.Agrestes Lycii..348	Rustica turba vetat.	The rustic crowd forbids it.||The country crowd forbids.
+vulgate/vulgate.1CO	3.9	Dei agricultura estis,	You are God's field.||You are the field of God.
+vulgate/vulgate.2CO	11.23	Ministri Christi sunt	They are servants of Christ.||They are ministers of Christ.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.172.74	improbas frumentum Siculorum.	You reject the grain of the Sicilians.
+perseus-dl/phi0474.phi030.perseus-lat2	37	ubi terrarum sumus?	Where in the world are we?||Where on earth are we?
+vulgate/vulgate.MAT	14.33	Vere Filius Dei es.	Truly you are the Son of God.
+vulgate/vulgate.JHN	12.31	Nunc judicium est mundi:	Now is the judgment of the world.
+vulgate/vulgate.ROM	13.4	Dei enim minister est:	For he is God's servant.||For he is the servant of God.||For he is God's minister.
+vulgate/vulgate.EPH	2.8	Dei enim donum est:	For it is the gift of God.||For it is God's gift.
+vulgate/vulgate.MRK	12.27	Non est Deus mortuorum, sed vivorum.	He is not the God of the dead, but of the living.
+perseus-dl/phi0448.phi001.perseus-lat2	5.31.3	superat sententia Sabini.	The opinion of Sabinus prevails.||Sabinus's opinion prevails.
+vulgate/vulgate.JHN	10.36	Filius Dei sum?	I am the Son of God.
+perseus-dl/phi1318.phi001.perseus-lat1	7.6.4	habeo decretum provinciae.'	I have the decree of the province.
+perseus-dl/phi0474.phi051.perseus-lat2	76	sunt pueritiae studia certa:	There are definite pursuits of boyhood.||Boyhood has its definite pursuits.
+perseus-dl/phi1017.phi013.perseus-lat2	7.16.6	Stultitia morbus est animi.	Folly is a disease of the mind.
+perseus-dl/phi0959.phi005.perseus-lat2	496	Non sunt imperii tam fera iussa mei.	The orders of my command are not so harsh.
+vulgate/vulgate.JHN	4.11	unde ergo habes aquam vivam?	From where then do you have living water?||Where then do you get living water?
+perseus-dl/phi0959.phi002.perseus-lat2	3.22	cessas, iraque lenta tua est.	You delay, and your anger is slow.
+perseus-dl/phi1017.phi013.perseus-lat2	2.19.1	Num ergo beneficium est ferae auxilium?	Is a wild beast's help then a favour?||Is the help of a wild beast then a benefit?
+perseus-dl/phi1017.phi013.perseus-lat2	1.5.2	Multum interest inter materiam beneficii et beneficium;	There is a great difference between the material of a favour and the favour.
+perseus-dl/phi0472.phi001.perseus-lat2	lyrics.13.7	nam tui Catulli plenus sacculus est aranearum.	For your Catullus's purse is full of cobwebs.||For the purse of your Catullus is full of cobwebs.
+perseus-dl/phi0474.phi027.perseus-lat2	43.19	supplicium autem est poena peccati.	But punishment is the penalty of sin.||And punishment is the penalty for a fault.
+perseus-dl/phi0474.phi057.perseus-lat2	4.15.7	Scauro studet,	He supports Scaurus.||He favours Scaurus.
+perseus-dl/phi1276.phi001.perseus-lat2	2.6.224	imperat ergo viro.	So she gives orders to her husband.||Therefore she commands the man.
+perseus-dl/phi0959.phi007.perseus-lat2	3.199	festa parat Conso.	He prepares a festival for Consus.
+vulgate/vulgate.2CO	5.11	Deo autem manifesti sumus.	But we are plain to God.||But to God we are manifest.
+perseus-dl/phi0959.phi001.perseus-lat2	2.2.17	domina est obnoxia servo;	The mistress is beholden to the slave.
+perseus-dl/phi1017.phi015.perseus-lat2	9.75.3	neque enim philosophia ingenio renuntiat.	For philosophy does not renounce talent.
+perseus-dl/phi1318.phi001.perseus-lat1	10.40.2	Gymnasiis indulgent Graeculi;	The little Greeks are devoted to gymnasiums.||The Greeklings indulge in gymnasiums.
+perseus-dl/phi1017.phi002.perseus-lat2	593	bella Telemacho paras.	You are preparing wars for Telemachus.
+perseus-dl/phi0660.phi001.perseus-lat2	2.1.13	casta placent superis:	Pure things please the gods.
+perseus-dl/phi0959.phi005.perseus-lat2	514	frenis saepe repugnat equus.	A horse often fights against the reins.||The horse often resists the reins.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.202	debet populo Romano Sicilia decumas;	Sicily owes tithes to the Roman people.
+perseus-dl/phi0959.phi005.perseus-lat2	323	Et mala sunt vicina bonis;	And evils are neighbours to goods.||And bad things are close to good ones.
+perseus-dl/phi1017.phi002.perseus-lat2	56	non tamen superis sat est:	Yet it is not enough for the gods.
+perseus-dl/phi0959.phi007.perseus-lat2	5.673	est aqua Mercurii portae vicina Capenae;	There is a spring of Mercury near the Capene Gate.
+perseus-dl/phi0660.phi001.perseus-lat2	1.4.78	cunctis ianua nostra patet.	Our door is open to all.
+perseus-dl/phi0474.phi028.perseus-lat2	59.1	multae insidiae sunt bonis.	There are many plots against good men.||There are many traps for the good.
+vulgate/vulgate.JHN	9.41	peccatum vestrum manet.	Your sin remains.
+perseus-dl/phi0893.phi005.perseus-lat2	1.2.56	semper avarus eget;	The greedy man is always in need.||A miser is always in want.
+perseus-dl/phi1017.phi015.perseus-lat2	5.50.9	deinde non est acerba medicina.	Then the medicine is not bitter.
+vulgate/vulgate.2CO	5.20	Obsecramus pro Christo,	We beseech on behalf of Christ.||We plead on behalf of Christ.
+perseus-dl/phi0474.phi003.perseus-lat2	26	perstat in impudentia.	He persists in his shamelessness.||He persists in shamelessness.
+perseus-dl/phi0474.phi002.perseus-lat2	120	cum Chrysogono sunt.	They are with Chrysogonus.
+perseus-dl/phi0474.phi035.perseus-lat2	2.15	dat nataliciam in hortis.	He is giving a birthday party in the gardens.
+perseus-dl/phi0474.phi057.perseus-lat2	6.1.14	hiemant in nostra provincia Parthi;	The Parthians are wintering in our province.
+perseus-dl/phi1017.phi015.perseus-lat2	15.95.46	Vita sine proposito vaga est:	Life without a purpose is aimless.
+vulgate/vulgate.MAT	10.10	dignus enim est operarius cibo suo.	For the workman is worthy of his food.
+vulgate/vulgate.MRK	12.34	Non es longe a regno Dei.	You are not far from the kingdom of God.
+vulgate/vulgate.ROM	13.4	non enim sine causa gladium portat.	For he does not carry the sword without cause.
+vulgate/vulgate.1CO	15.17	adhuc enim estis in peccatis vestris.	For you are still in your sins.
+perseus-dl/phi0474.phi057.perseus-lat2	4.16.5	Hirrus cum Domitio in gratia est.	Hirrus is in favour with Domitius.
+perseus-dl/phi0959.phi007.perseus-lat2	2.424	Faunus in Arcadia templa Lycaeus habet.	Lycaean Faunus has temples in Arcadia.
+perseus-dl/phi0119.phi002.perseus-lat2	2.2.317b	Magna est praeda cum magno malo.	Great is the plunder, with great trouble.||The booty is great, with great trouble.
+perseus-dl/phi1017.phi015.perseus-lat2	5.45.6	Pugnant vota nostra cum votis, consilia cum consiliis.	Our prayers fight with prayers, our plans with plans.
+perseus-dl/phi0690.phi003.perseus-lat2	4.149	tela sonant umeris:	The weapons rattle on his shoulders.
+perseus-dl/phi0474.phi025.perseus-lat2	8	de provincia disputo.	I am arguing about the province.||I argue about the province.
+perseus-dl/phi0474.phi017.perseus-lat2	41	ambulat cum lorica;	He walks about with a breastplate.||He walks with a breastplate.
+perseus-dl/phi1017.phi013.perseus-lat2	1.11.1	meo contentus sum."	I am content with what is mine.||I am content with my own.
+perseus-dl/phi0474.phi052.perseus-lat2	10.3	sed non egeo medicina:	But I do not need medicine.
+perseus-dl/phi1318.phi001.perseus-lat1	5.13.8	est in publicis actis.	It is in the public records.
+perseus-dl/phi1017.phi007.perseus-lat2	963	vir caret vita tuus.	Your husband lacks life.||Your husband is without life.
+perseus-dl/phi0959.phi001.perseus-lat2	3.15.7	Mantua Vergilio, gaudet Verona Catullo;	Mantua rejoices in Vergil, Verona in Catullus.
+perseus-dl/stoa0255.stoa004.perseus-lat2	10.7.9	vita iam in tuto est.	Life is now in safety.||Life is now safe.
+perseus-dl/phi1017.phi004.perseus-lat2	196	Iniqua numquam regna perpetuo manent.	Unjust kingdoms never last forever.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.56.23	Polemarchus est Murgentinus, vir bonus atque honestus.	Polemarchus is from Murgentia, a good and honourable man.
+perseus-dl/phi1351.phi002.perseus-lat2	26.2	arva per annos mutant, et superest ager.	They change the ploughlands yearly, and there is land to spare.
+perseus-dl/phi0959.phi006.perseus-lat2	1.Daphne..505	nympha, mane!	Nymph, stay!
+perseus-dl/phi0972.phi001.perseus-lat1	51	vide modo.	Just look.
+vulgate/vulgate.REV	19.10	Deum adora.	Worship God.
+vulgate/vulgate.MAT	10.8	Infirmos curate,	Heal the sick.
+vulgate/vulgate.MAT	10.8	mortuos suscitate,	Raise the dead.
+vulgate/vulgate.MAT	10.8	leprosos mundate,	Cleanse the lepers.
+vulgate/vulgate.MAT	10.8	gratis date.	Give freely.
+vulgate/vulgate.MAT	14.27	Habete fiduciam:	Have confidence.||Take courage.
+vulgate/vulgate.1TH	5.16	Semper gaudete.	Rejoice always.||Always rejoice.
+vulgate/vulgate.2TI	4.2	praedica verbum,	Preach the word.
+perseus-dl/phi0474.phi057.perseus-lat2	1.16.9	erras, Clodi;	You are wrong, Clodius.||You are mistaken, Clodius.
+perseus-dl/phi0472.phi001.perseus-lat2	lyrics.8.12	vale, puella!	Farewell, girl!||Goodbye, girl!
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.126	recita cetera.	Read out the rest.
+perseus-dl/phi0474.phi001.perseus-lat2	60.19	recita edictum.	Read out the edict.
+perseus-dl/phi0893.phi003.perseus-lat2	7.14	responsum date.	Give an answer.
+perseus-dl/phi0119.phi001.perseus-lat2	4.2.1034_frg6	medicum quaerita.	Look for a doctor.||Fetch a doctor.
+perseus-dl/phi0119.phi002.perseus-lat2	3.3.619	ere, salve.	Hello, master.||Master, hello.
+perseus-dl/phi0119.phi002.perseus-lat2	5.2.869	Tace modo.	Just be quiet.
+perseus-dl/phi0119.phi004.perseus-lat2	2.2.182b	Salve, Chrysale.	Hello, Chrysalus.
+perseus-dl/phi0119.phi004.perseus-lat2	5.1.1106	Philoxene, salve.	Hello, Philoxenus.||Philoxenus, hello.
+perseus-dl/phi0119.phi005.perseus-lat2	2.3.452c	Bene vale.	Farewell.||Fare well.
+perseus-dl/phi0119.phi006.perseus-lat2	2.2.168_170b	Myrrhina, salve.	Hello, Myrrhina.||Myrrhina, hello.
+perseus-dl/phi0119.phi006.perseus-lat2	2.2.216	nunc vale.	Now farewell.||Farewell now.
+perseus-dl/phi0119.phi006.perseus-lat2	2.5.350	tace parumper.	Be quiet for a moment.
+perseus-dl/phi0119.phi006.perseus-lat2	2.6.362	Tace, Chaline.	Be quiet, Chalinus.
+perseus-dl/phi0119.phi006.perseus-lat2	3.1.526b	Bene ambula.	Walk well.||Have a good journey.
+perseus-dl/phi0119.phi008.perseus-lat2	2.1.234b	Salve, Palinure.	Hello, Palinurus.
+perseus-dl/phi1017.phi009.perseus-lat2	987	ignave dubitas?	Coward, do you hesitate?
+perseus-dl/phi1017.phi009.perseus-lat2	1415	favete, superi,	Be favourable, gods.
+perseus-dl/phi1017.phi009.perseus-lat2	1977	Mane parumper,	Wait a moment.||Stay a moment.
+perseus-dl/phi0690.phi003.perseus-lat2	8.443	Praecipitate moras.	Cast off delay.||Throw off delays.
+perseus-dl/phi0690.phi003.perseus-lat2	11.827	Iamque vale.	And now farewell.
+vulgate/vulgate.MAT	3.3	Parate viam Domini;	Prepare the way of the Lord.
+vulgate/vulgate.MRK	13.33	vigilate, et orate:	Watch and pray.
+perseus-dl/phi0474.phi057.perseus-lat2	4.17.3	vix possum.	I scarcely can.||I can scarcely.
+perseus-dl/phi1276.phi001.perseus-lat2	3.7.150	Declamare doces?	Do you teach declamation?||Do you teach how to declaim?
+perseus-dl/phi0959.phi001.perseus-lat2	2.2.18	dissimulare licet.	It is permitted to pretend.||One may pretend.
+perseus-dl/phi0959.phi002.perseus-lat2	17.152	dissimulare potes.	You can pretend.||You are able to pretend.
+perseus-dl/phi0474.phi013.perseus-lat2	1.8.4	num negare audes?	Do you dare to deny it?
+perseus-dl/phi0474.phi021.perseus-lat2	60.28	iam non potest.	He can no longer.||Now he cannot.
+perseus-dl/phi0972.phi001.perseus-lat2	129	Vale, si potes.”	Farewell, if you can.
+perseus-dl/phi0119.phi006.perseus-lat2	2.3.233b	Non potes impetrare.	You cannot obtain it.||You are not able to obtain it.
+perseus-dl/phi1017.phi001.perseus-lat2	1279	purgare terras propero,	I hasten to cleanse the lands.
+perseus-dl/phi1017.phi015.perseus-lat2	3.28.1	Animum debes mutare, non caelum.	You must change your mind, not your sky.||You ought to change your soul, not your climate.
+perseus-dl/phi1017.phi015.perseus-lat2	19.113.19	Nam nec ambulare potest nec sedere.	For he can neither walk nor sit.
+perseus-dl/phi1351.phi004.perseus-lat2	4.74	non potest:	He cannot.||She cannot.||It cannot.
+perseus-dl/phi0474.phi035.perseus-lat2	12.27.12	non possumus;	We cannot.
+perseus-dl/phi0474.phi024.perseus-lat2	36	non potes;	You cannot.
+perseus-dl/phi1017.phi015.perseus-lat2	15.95.49	non possunt.	They cannot.
+perseus-dl/phi0474.phi005.perseus-lat2	2.1.78.31	negare non potes;	You cannot deny it.
+perseus-dl/phi0474.phi007.perseus-lat2	21.10	negare non possumus.	We cannot deny it.
+perseus-dl/phi1276.phi001.perseus-lat2	1.3.290	parere necesse est;	It is necessary to obey.
+perseus-dl/phi1017.phi015.perseus-lat2	3.27.8	Et quomodo possum?	And how can I?
+perseus-dl/phi1017.phi015.perseus-lat2	17_18.102.12	Dissidere non possunt;	They cannot disagree.
+perseus-dl/phi1017.phi014.perseus-lat2	1.2.2	Modum tenere debemus;	We ought to keep a limit.||We must keep moderation.
+perseus-dl/phi1017.phi014.perseus-lat2	2.4.2	possumus insaniam vocare:	We can call it madness.
+perseus-dl/stoa0255.stoa013.perseus-lat2	9.4.2	Militare non licet?	Is it not permitted to serve as a soldier?
+perseus-dl/stoa0079.stoa001.perseus-lat1	141.1	Agrum lustrare sic oportet.	It is proper to purify a field in this way.||One ought to purify a field in this way.||This is how a field ought to be purified.
+perseus-dl/phi0474.phi035.perseus-lat2	8.25	privatus esse non recuso.	I do not refuse to be a private citizen.
+perseus-dl/phi0474.phi035.perseus-lat2	11.37	certe timere non debeo.	Certainly I ought not to fear.||Certainly I should not be afraid.
+perseus-dl/phi0959.phi007.perseus-lat2	4.922	posse nocere sat est.	To be able to harm is enough.
+perseus-dl/phi0972.phi001.perseus-lat1	72	Sic calet tanquam furnus.	It is hot like an oven.||It is as hot as an oven.
+perseus-dl/phi1017.phi015.perseus-lat2	15.93.1	Obiurgamus cotidie fatum:	We reproach fate every day.||We scold fate daily.
