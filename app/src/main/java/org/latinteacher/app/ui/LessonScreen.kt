@@ -207,7 +207,7 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
             val person = partner?.formKey?.let(org.latinteacher.app.exercise.Forms::person)
             lines += when {
                 ex.kind == QuestionKind.COMPOUND && person != null -> stringResource(R.string.desc_compound, compoundForm(ex),
-                    stringResource(R.string.compound_tense, tenseName(ex.answer)), personName(person),
+                    stringResource(R.string.compound_tense, tenseLabel(ex.answer)), personName(person),
                     word?.simple ?: t.lemma, word?.shortGloss ?: "")
                 ex.kind == QuestionKind.INFINITIVE && partner != null -> stringResource(R.string.desc_compound_inf,
                     compoundForm(ex), stringResource(if (ex.answer == "fut") R.string.inf_fut_act else R.string.inf_perf_pass),

@@ -53,7 +53,7 @@ fun optionLabel(content: Content, kind: QuestionKind, key: String): String = whe
     QuestionKind.PARTICIPLE -> stringResource(R.string.participle_name, tenseName(key)).replaceFirstChar { it.uppercase() }
     QuestionKind.INFINITIVE -> stringResource(R.string.infinitive_name, tenseName(key)).replaceFirstChar { it.uppercase() }
     QuestionKind.DEGREE -> degreeName(key).replaceFirstChar { it.uppercase() }
-    QuestionKind.COMPOUND -> stringResource(R.string.compound_tense, tenseName(key)).replaceFirstChar { it.uppercase() }
+    QuestionKind.COMPOUND -> stringResource(R.string.compound_tense, tenseLabel(key)).replaceFirstChar { it.uppercase() }
     QuestionKind.USE -> content.explanations["use.$key"]?.label ?: key
     QuestionKind.CASE -> caseName(key)
     QuestionKind.NUMBER -> numberName(key)
@@ -71,6 +71,7 @@ fun optionLabel(content: Content, kind: QuestionKind, key: String): String = whe
         when (key) {
             "imp" -> R.string.form_imp
             "inf" -> R.string.form_inf
+            "subj" -> R.string.form_subj
             else -> R.string.form_ind
         }
     )
@@ -143,6 +144,17 @@ fun findQuestion(ex: FindExercise): String = when (ex.kind) {
     FindKind.ANTECEDENT -> stringResource(R.string.q_find_antecedent, ex.sentence.tokens[ex.about!!].form)
 }
 
+/** "imperfect", or "imperfect subjunctive" for the key "subj.impf". */
+@Composable
+fun tenseLabel(key: String): String =
+    if (key.startsWith("subj.")) stringResource(R.string.subjunctive_tense, tenseName(key.removePrefix("subj.")))
+    else tenseName(key)
+
+/** The tense of a finite form in words, with its mood where that is the subjunctive: "subj.impf.3sg" -> "imperfect subjunctive". */
+@Composable
+private fun tenseOf(formKey: String): String =
+    tenseLabel((if (Forms.subjunctive(formKey)) "subj." else "") + (Forms.tense(formKey) ?: "pres"))
+
 /** A sentence saying what form a word is: "*aquilas* is the accusative plural of *aquila* (eagle)." */
 @Composable
 fun describe(content: Content, t: Token): String {
@@ -160,17 +172,17 @@ fun describe(content: Content, t: Token): String {
         nominal && t.pos == "verb" -> stringResource(R.string.desc_participle, t.form, case, number, head, gloss,
             tenseName(t.tense ?: "perf"))
         t.voice == "dep" && Forms.person(key) != null -> stringResource(R.string.desc_deponent, t.form,
-            tenseName(Forms.tense(key) ?: "pres"), personName(Forms.person(key) ?: key), head, gloss)
+            tenseOf(key), personName(Forms.person(key) ?: key), head, gloss)
         nominal && t.degree != null -> stringResource(R.string.desc_degree, t.form, case, number, head, gloss, degreeName(t.degree))
         Forms.passive(key) -> stringResource(R.string.desc_tense, t.form,
-            stringResource(R.string.compound_tense, tenseName(Forms.tense(key) ?: "pres")), personName(Forms.person(key) ?: key), head, gloss)
+            stringResource(R.string.compound_tense, tenseOf(key)), personName(Forms.person(key) ?: key), head, gloss)
         key == "inf" -> stringResource(R.string.desc_inf, t.form, head, gloss)
         key == "imp.sg" -> stringResource(R.string.desc_imp_sg, t.form, head, gloss)
         key == "imp.pl" -> stringResource(R.string.desc_imp_pl, t.form, head, gloss)
         Forms.isNominal(t) -> stringResource(R.string.desc_nominal, t.form,
             caseName(key.substringBefore(".")), numberName(key.substringAfter(".")), head, gloss)
-        Forms.tense(key) == "pres" -> stringResource(R.string.desc_person, t.form, personName(key), head, gloss)
-        else -> stringResource(R.string.desc_tense, t.form, tenseName(Forms.tense(key) ?: "pres"),
+        Forms.tense(key) == "pres" && !Forms.subjunctive(key) -> stringResource(R.string.desc_person, t.form, personName(key), head, gloss)
+        else -> stringResource(R.string.desc_tense, t.form, tenseOf(key),
             personName(Forms.person(key) ?: key), head, gloss)
     }
 }
@@ -181,7 +193,7 @@ fun explainKey(kind: QuestionKind, answer: String, t: Token): String = when (kin
     QuestionKind.NUMBER -> "number.$answer"
     QuestionKind.PERSON -> "person.$answer"
     QuestionKind.VERB_FORM -> Forms.explainKey(t.formKey ?: answer)
-    QuestionKind.TENSE -> "tense.$answer"
+    QuestionKind.TENSE -> if (t.formKey?.let(Forms::subjunctive) == true) "subj.$answer" else "tense.$answer"
     QuestionKind.VOICE -> "voice.$answer"
     QuestionKind.DEGREE -> "degree.$answer"
     QuestionKind.COMPOUND -> "compound.$answer"
@@ -232,12 +244,12 @@ fun itemLabel(item: String): String {
         form == "inf.pass" -> stringResource(R.string.form_name_inf_pass)
         form == "inf.perf" -> stringResource(R.string.form_name_inf_perf)
         person != null && Forms.passive(form) ->
-            stringResource(R.string.tense_person, stringResource(R.string.compound_tense, tenseName(tense ?: "pres")), personName(person))
+            stringResource(R.string.tense_person, stringResource(R.string.compound_tense, tenseOf(form)), personName(person))
         form == "inf" -> stringResource(R.string.form_name_inf)
         form == "imp.sg" -> stringResource(R.string.form_name_imp_sg)
         form == "imp.pl" -> stringResource(R.string.form_name_imp_pl)
-        person != null && tense != null && tense != "pres" ->
-            stringResource(R.string.tense_person, tenseName(tense), personName(person))
+        person != null && tense != null && (tense != "pres" || Forms.subjunctive(form)) ->
+            stringResource(R.string.tense_person, tenseOf(form), personName(person))
         person != null -> personName(person)
         else -> {
             val parts = form.split(".")

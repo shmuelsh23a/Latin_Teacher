@@ -64,6 +64,8 @@
     <string name="form_ind">a statement or question (indicative)</string>
     <string name="form_imp">an order (imperative)</string>
     <string name="form_inf">the infinitive: “to …”</string>
+    <string name="form_subj">a wish, a purpose, something thought of (subjunctive)</string>
+    <string name="subjunctive_tense">%1$s subjunctive</string>
 
     <!-- Exercises -->
     <string name="q_case">What case is **%1$s**?</string>

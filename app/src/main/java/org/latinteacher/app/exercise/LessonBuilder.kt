@@ -115,7 +115,8 @@ class LessonBuilder(private val content: Content, private val random: Random = R
     private fun kindsTaught(unit: Int): List<QuestionKind> {
         val topics = (focus(unit) + focus(unit - 1).filter { it.startsWith("inf.") }).map { it.substringBefore(".") }.toSet()
         return listOf("part" to QuestionKind.PARTICIPLE, "inf" to QuestionKind.INFINITIVE, "voice" to QuestionKind.VOICE,
-            "compound" to QuestionKind.COMPOUND, "degree" to QuestionKind.DEGREE, "use" to QuestionKind.USE)
+            "compound" to QuestionKind.COMPOUND, "degree" to QuestionKind.DEGREE, "use" to QuestionKind.USE,
+            "subj" to QuestionKind.VERB_FORM)
             .filter { it.first in topics }.map { it.second }
     }
 
@@ -132,6 +133,8 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             QuestionKind.COMPOUND -> "compound.${ex.answer}" in focus
             QuestionKind.DEGREE -> "degree.${ex.answer}" in focus
             QuestionKind.USE -> "use.${ex.answer}" in focus
+            // which mood, asked of a subjunctive in the tense this unit teaches
+            QuestionKind.VERB_FORM -> ex.answer == "subj" && ex.token.formKey?.let(Forms::explainKey) in focus
             else -> false
         }
     }
@@ -218,8 +221,9 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             val partner = t.linkTo?.takeIf { t.link == "aux" }?.let(s.tokens::getOrNull)
             val compound = partner?.formKey?.let(Forms::compound)
             if (compound != null && unitOf("compound.$compound") <= unit) {
-                // missus est: what the two words are together
-                candidates += ParseExercise(s, i, QuestionKind.COMPOUND, COMPOUNDS, compound, partner.n) to
+                // missus est: what the two words are together. missus sit: asked beside the indicative it looks like
+                val options = if (compound.startsWith("subj.")) SUBJUNCTIVE_COMPOUNDS else COMPOUNDS
+                candidates += ParseExercise(s, i, QuestionKind.COMPOUND, options, compound, partner.n) to
                     (4 + if ("compound.$compound" in focus) 5 else 0)
             }
             if (t.vform == "part" && t.tense in PARTICIPLES && unitOf("part.pres") <= unit) {
@@ -251,12 +255,19 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                 val form = Forms.verbForm(key)
                 val person = Forms.person(key)
                 val tense = Forms.tense(key)
-                if (form == "ind" && person != null && tense != null) {
+                if ((form == "ind" || form == "subj") && person != null && tense != null) {
                     candidates += ParseExercise(s, i, QuestionKind.PERSON, Forms.PERSONS, person) to
                         (2 + if ("person.$person" in focus) 3 else 0)
                     // est beside a participle is half of a perfect: its own tense is not asked
                     val auxiliary = s.tokens.any { it.link == "aux" && it.linkTo == i }
-                    if (knownTenses.size >= 2 && !auxiliary) {
+                    if (form == "subj") {
+                        // amet, amaret, amaverit, amavisset: among the tenses the subjunctive has
+                        val tenses = Forms.SUBJUNCTIVE_TENSES.filter { unitOf("subj.$it") <= unit }
+                        if (tenses.size >= 2 && !auxiliary) {
+                            candidates += ParseExercise(s, i, QuestionKind.TENSE, tenses, tense) to
+                                (2 + if ("subj.$tense" in focus) 5 else 0)
+                        }
+                    } else if (knownTenses.size >= 2 && !auxiliary) {
                         candidates += ParseExercise(s, i, QuestionKind.TENSE, knownTenses, tense) to
                             (2 + (if ("tense.$tense" in focus) 5 else 0) + (if (focus.any { it.startsWith("tense.") }) 1 else 0))
                     }
@@ -279,9 +290,12 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                         (2 + if ("inf.$answer" in focus) 4 else 0)
                 }
                 if (formsTaught) {
-                    val options = listOf("ind", "imp", "inf").filter { it != "inf" || unitOf("vform.inf") <= unit }
+                    val moods = unitOf("subj.pres") <= unit
+                    val options = listOf("ind", "subj", "imp", "inf")
+                        .filter { (it != "inf" || unitOf("vform.inf") <= unit) && (it != "subj" || moods) }
+                    // once the subjunctive is known, telling it from the indicative is asked of both
                     candidates += ParseExercise(s, i, QuestionKind.VERB_FORM, options, form) to
-                        (1 + if (Forms.explainKey(key) in focus) 5 else 0)
+                        (1 + (if (Forms.explainKey(key) in focus) 5 else 0) + (if (moods && form in MOODS) 1 else 0))
                 }
             }
         }
@@ -563,6 +577,8 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         private val PLAIN_ADJECTIVES = setOf("d1", "d2", "a3")
         /** The tenses offered for a participle with a form of sum; "pres" is the tempting wrong answer for missus est. */
         val COMPOUNDS = listOf("pres", "perf", "plup", "futp")
+        val SUBJUNCTIVE_COMPOUNDS = listOf("perf", "subj.perf", "plup", "subj.plup")
+        val MOODS = listOf("ind", "subj")
         val PARTICIPLES = listOf("pres", "perf", "fut")
         val INFINITIVES = listOf("pres", "perf", "fut")
         /** Verbs of which "active or passive?" is not a fair question. */

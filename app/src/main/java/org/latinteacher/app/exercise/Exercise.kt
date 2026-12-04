@@ -10,7 +10,8 @@ import org.latinteacher.app.model.Token
  * What a parse question asks for. COMPOUND is the tense of a participle with a form of sum (missus est);
  * USE is what a case is doing in the sentence ("ablative of the agent"), or what answer a question expects.
  * PARTICIPLE is which participle a word is (present, perfect, future); INFINITIVE which infinitive, in one word
- * (amavisse) or two (amatum esse, amaturum esse).
+ * (amavisse) or two (amatum esse, amaturum esse). VERB_FORM is the mood: indicative, imperative, subjunctive, or
+ * the infinitive. TENSE of a subjunctive is asked among the four tenses the subjunctive has.
  */
 enum class QuestionKind { CASE, NUMBER, PERSON, VERB_FORM, TENSE, VOICE, DEGREE, COMPOUND, USE, PARTICIPLE, INFINITIVE }
 
@@ -115,7 +116,7 @@ data class TableExercise(val paradigm: Paradigm, val blanks: List<CellRef>, val 
  * What the grammar of the course says about forms: which key explains which form.
  *
  * A form key is "acc.pl" for a noun, adjective, pronoun or participle; for a verb "3sg", "impf.3sg",
- * "pass.3sg", "impf.pass.3sg", "imp.sg", "inf", "inf.pass".
+ * "pass.3sg", "impf.pass.3sg", "imp.sg", "inf", "inf.pass"; in the subjunctive "subj.3sg", "subj.impf.pass.3sg".
  */
 object Forms {
     val CASES = listOf("nom", "gen", "dat", "acc", "abl", "voc", "loc")
@@ -123,8 +124,13 @@ object Forms {
 
     val TENSES = listOf("pres", "impf", "fut", "perf", "plup", "futp")
 
+    /** The tenses the subjunctive has. */
+    val SUBJUNCTIVE_TENSES = listOf("pres", "impf", "perf", "plup")
+
+    fun subjunctive(formKey: String): Boolean = formKey.startsWith("subj.")
+
     /** Whether a form key is a finite verb's with its tense in front: "impf.3sg". The present has none: "3sg". */
-    private fun hasTense(formKey: String): Boolean = formKey.substringBefore(".") in TENSES
+    private fun hasTense(formKey: String): Boolean = formKey.removePrefix("subj.").substringBefore(".") in TENSES
 
     fun isVerbKey(formKey: String): Boolean =
         formKey == "inf" || formKey == "inf.pass" || formKey == "inf.perf" || formKey.startsWith("imp.") || person(formKey) != null
@@ -134,7 +140,7 @@ object Forms {
     /** The tense of a finite verb form: "impf.3sg" -> "impf", "3sg" and "pass.3sg" -> "pres"; null for other forms. */
     fun tense(formKey: String): String? = when {
         person(formKey) == null -> null
-        hasTense(formKey) -> formKey.substringBefore(".")
+        hasTense(formKey) -> formKey.removePrefix("subj.").substringBefore(".")
         else -> "pres"
     }
 
@@ -143,9 +149,11 @@ object Forms {
 
     /**
      * The key of the explanation for a form, which is also the last thing a learner must have been taught to
-     * know it: "acc.pl" -> "case.acc", "3sg" -> "person.3sg", "impf.3sg" -> "tense.impf", "pass.3sg" -> "voice.pass".
+     * know it: "acc.pl" -> "case.acc", "3sg" -> "person.3sg", "impf.3sg" -> "tense.impf", "pass.3sg" -> "voice.pass",
+     * "subj.impf.3sg" -> "subj.impf".
      */
     fun explainKey(formKey: String): String = when {
+        subjunctive(formKey) -> "subj." + tense(formKey)
         formKey == "inf.perf" -> "inf.perf"
         passive(formKey) -> "voice.pass"
         formKey == "inf" -> "vform.inf"
@@ -158,6 +166,7 @@ object Forms {
     fun verbForm(formKey: String): String = when {
         formKey == "inf" || formKey == "inf.pass" || formKey == "inf.perf" -> "inf"
         formKey.startsWith("imp.") -> "imp"
+        subjunctive(formKey) -> "subj"
         else -> "ind"
     }
 
@@ -167,11 +176,14 @@ object Forms {
     /** Two forms of one verb that differ in one thing only: the same tense, or the same person. */
     fun near(a: String, b: String): Boolean = tense(a) == tense(b) || person(a) == person(b)
 
-    /** The tense a perfect participle makes with a form of sum: est -> perfect, erat -> pluperfect, erit -> future perfect. */
+    /**
+     * The tense a perfect participle makes with a form of sum: est -> perfect, erat -> pluperfect, erit -> future
+     * perfect; sit -> "subj.perf", esset -> "subj.plup".
+     */
     fun compound(auxiliary: String): String? = when (tense(auxiliary)) {
         "pres" -> "perf"
         "impf" -> "plup"
         "fut" -> "futp"
         else -> null
-    }
+    }?.let { if (subjunctive(auxiliary)) "subj.$it" else it }
 }
