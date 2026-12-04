@@ -278,6 +278,26 @@ def _passive(pres, impf, fut, inf):
     return t
 
 
+ACTIVE_ENDINGS = "m s t mus tis nt".split()
+PASSIVE_ENDINGS = "r ris tur mur mini ntur".split()
+
+
+def _subjunctive(present, imperfect, passive=False):
+    """The present and imperfect subjunctive from their first persons without the -m: 'ame', 'amare'.
+    Keys: 'subj.3sg', 'subj.impf.3sg'; in the passive 'subj.pass.3sg', 'subj.impf.pass.3sg'."""
+    voice, endings = ("pass.", PASSIVE_ENDINGS) if passive else ("", ACTIVE_ENDINGS)
+    t = {"subj.%s%s" % (voice, k): present + e for k, e in zip(PERSONS, endings)}
+    t.update({"subj.impf.%s%s" % (voice, k): imperfect + e for k, e in zip(PERSONS, endings)})
+    return t
+
+
+# The subjunctive on the present stem: amem, habeam, ducam, capiam, audiam; amarem, haberem, ducerem, caperem, audirem.
+SUBJUNCTIVE = {"c1": ("e", "are"), "c2": ("ea", "ere"), "c3": ("a", "ere"), "c3io": ("ia", "ere"), "c4": ("ia", "ire")}
+
+
+for _cls, (_pres, _impf) in SUBJUNCTIVE.items():
+    CONJUGATIONS[_cls].update(_subjunctive(_pres, _impf))
+
 # The passive of the present, imperfect and future, on the same stems.
 PASSIVE = {
     "c1": _passive("or aris atur amur amini antur", "abar abaris abatur abamur abamini abantur",
@@ -291,6 +311,8 @@ PASSIVE = {
     "c4": _passive("ior iris itur imur imini iuntur", "iebar iebaris iebatur iebamur iebamini iebantur",
                    "iar ieris ietur iemur iemini ientur", "iri"),
 }
+for _cls, (_pres, _impf) in SUBJUNCTIVE.items():
+    PASSIVE[_cls].update(_subjunctive(_pres, _impf, passive=True))
 D4M = {"nom.sg": "us", "gen.sg": "us", "dat.sg": "ui", "acc.sg": "um", "abl.sg": "u", "voc.sg": "us",
        "nom.pl": "us", "gen.pl": "uum", "dat.pl": "ibus", "acc.pl": "us", "abl.pl": "ibus", "voc.pl": "us"}
 D4N = {"nom.sg": "u", "gen.sg": "us", "dat.sg": "u", "acc.sg": "u", "abl.sg": "u", "voc.sg": "u",
@@ -303,13 +325,15 @@ CMP_MF = {"nom.sg": "ior", "gen.sg": "ioris", "dat.sg": "iori", "acc.sg": "iorem
 CMP_N = dict(CMP_MF, **{"nom.sg": "ius", "acc.sg": "ius", "voc.sg": "ius", "nom.pl": "iora", "acc.pl": "iora", "voc.pl": "iora"})
 # Endings on the perfect stem: the same for every verb.
 PERFECT = {**_persons("i isti it imus istis erunt", "perf."), **_persons("eram eras erat eramus eratis erant", "plup."),
-           **_persons("ero eris erit erimus eritis erint", "futp.")}
+           **_persons("ero eris erit erimus eritis erint", "futp."),
+           **_persons("erim eris erit erimus eritis erint", "subj.perf."),
+           **_persons("issem isses isset issemus issetis issent", "subj.plup.")}
 SUM = {**_persons("sum es est sumus estis sunt"), **_persons("eram eras erat eramus eratis erant", "impf."),
-       **_persons("ero eris erit erimus eritis erunt", "fut."), "inf": "esse",
+       **_persons("ero eris erit erimus eritis erunt", "fut."), "inf": "esse", **_subjunctive("si", "esse"),
        **{k: "fu" + e for k, e in PERFECT.items()}}
 POSSUM = {**_persons("possum potes potest possumus potestis possunt"),
           **{"impf." + k: "pot" + SUM["impf." + k] for k in PERSONS},
-          **{"fut." + k: "pot" + SUM["fut." + k] for k in PERSONS}, "inf": "posse",
+          **{"fut." + k: "pot" + SUM["fut." + k] for k in PERSONS}, "inf": "posse", **_subjunctive("possi", "posse"),
           **{k: "potu" + e for k, e in PERFECT.items()}}
 # The present participle: amans, amantis. One set of endings on the present stem (ama-, habe-, duce-, capie-, audie-).
 PPA_MF = {"nom.sg": "ns", "gen.sg": "ntis", "dat.sg": "nti", "acc.sg": "ntem", "abl.sg": "nte", "voc.sg": "ns",
@@ -318,9 +342,10 @@ PPA_N = dict(PPA_MF, **{"acc.sg": "ns", "nom.pl": "ntia", "acc.pl": "ntia", "voc
 PPA_ALSO = {"abl.sg": "nti", "acc.pl": "ntis", "gen.pl": "ntum"}     # endings also found: the form is accepted, not offered
 
 
-def _closed(pres, impf, fut, inf, imp=None, passive=None):
+def _closed(pres, impf, fut, inf, subj, imp=None, passive=None):
     """A verb written out: the present by persons ('-' where it has no one-word form), the first persons of the
-    imperfect and future (the rest follow), the infinitive, the imperatives."""
+    imperfect and future (the rest follow), the infinitive, the first persons of the present and imperfect
+    subjunctive, the imperatives."""
     t = {k: f for k, f in zip(PERSONS, pres.split()) if f != "-"}
     t.update({"impf." + k: impf[:-2] + e for k, e in zip(PERSONS, "am as at amus atis ant".split())})
     if fut.endswith("bo"):
@@ -328,6 +353,7 @@ def _closed(pres, impf, fut, inf, imp=None, passive=None):
     else:
         t.update({"fut." + k: fut[:-2] + e for k, e in zip(PERSONS, "am es et emus etis ent".split())})
     t["inf"] = inf
+    t.update(_subjunctive(*(x[:-1] for x in subj.split())))
     if imp:
         t["imp.sg"], t["imp.pl"] = imp.split()
     t.update(passive or {})
@@ -336,17 +362,25 @@ def _closed(pres, impf, fut, inf, imp=None, passive=None):
 
 # The irregular verbs of Stage 4, present system. Their perfects (volui, ii, tuli) take the common endings.
 IRREGULAR = {
-    "uolo": _closed("uolo uis uult uolumus uultis uolunt", "uolebam", "uolam", "uelle"),
-    "nolo": _closed("nolo - - nolumus - nolunt", "nolebam", "nolam", "nolle", "noli nolite"),
-    "malo": _closed("malo mauis mauult malumus mauultis malunt", "malebam", "malam", "malle"),
-    "eo": _closed("eo is it imus itis eunt", "ibam", "ibo", "ire", "i ite"),
-    "fero": _closed("fero fers fert ferimus fertis ferunt", "ferebam", "feram", "ferre", "fer ferte", {
+    "uolo": _closed("uolo uis uult uolumus uultis uolunt", "uolebam", "uolam", "uelle", "uelim uellem"),
+    "nolo": _closed("nolo - - nolumus - nolunt", "nolebam", "nolam", "nolle", "nolim nollem", "noli nolite"),
+    "malo": _closed("malo mauis mauult malumus mauultis malunt", "malebam", "malam", "malle", "malim mallem"),
+    "eo": _closed("eo is it imus itis eunt", "ibam", "ibo", "ire", "eam irem", "i ite"),
+    "fero": _closed("fero fers fert ferimus fertis ferunt", "ferebam", "feram", "ferre", "feram ferrem", "fer ferte", {
         **_persons("feror ferris fertur ferimur ferimini feruntur", "pass."),
         **_persons("ferebar ferebaris ferebatur ferebamur ferebamini ferebantur", "impf.pass."),
-        **_persons("ferar fereris feretur feremur feremini ferentur", "fut.pass."), "inf.pass": "ferri"}),
-    "fio": _closed("fio fis fit - - fiunt", "fiebam", "fiam", "fieri"),
+        **_persons("ferar fereris feretur feremur feremini ferentur", "fut.pass."), "inf.pass": "ferri",
+        **_subjunctive("fera", "ferre", passive=True)}),
+    "fio": _closed("fio fis fit - - fiunt", "fiebam", "fiam", "fieri", "fiam fierem"),
 }
-IRREGULAR_KEYS = {verb: {f: k for k, f in table.items()} for verb, table in IRREGULAR.items()}
+
+
+def key_for(table, form, t):
+    """The label of a form in a table that is written out. Where two cells are spelled the same (feram,
+    fuerit), the source's mood says which is meant."""
+    keys = [k for k, f in table.items() if f == form]
+    same_mood = [k for k in keys if (mood_of(k) == "subj") == (t["mood"] == "subj")]
+    return (same_mood or keys or [None])[0]
 
 
 def irregular_of(t):
@@ -374,8 +408,6 @@ def is_deponent(t):
     return t["pos"] == "verb" and bare(t["lemma"]).endswith("or")
 
 
-SUM_KEYS = {f: k for k, f in SUM.items()}                  # est -> 3sg: the form itself says which it is
-POSSUM_KEYS = {f: k for k, f in POSSUM.items()}
 SHORT_IMPERATIVE = ("dico", "duco", "facio")            # dic, duc, fac; so too their compounds in -dico, -duco
 
 # The pronouns of Stage 2, by gender: nom gen dat acc abl, singular then plural.
@@ -438,9 +470,15 @@ def shown_pos(t):
     return {"propn": "noun", "det": "adj"}.get(t["pos"], t["pos"])
 
 
+def mood_of(key):
+    """'subj.impf.3sg' -> 'subj'; None for every other key."""
+    return "subj" if key.startswith("subj.") else None
+
+
 def tense_of(key):
-    """'impf.3sg' -> 'impf'; None for the present, the imperative, the infinitive and noun forms."""
-    first = key.split(".")[0]
+    """'impf.3sg', 'subj.impf.3sg' -> 'impf'; None for the present, the imperative, the infinitive and noun forms."""
+    parts = key.split(".")
+    first = parts[1] if parts[0] == "subj" else parts[0]
     return first if first in PRESENT_SYSTEM + PERFECT_SYSTEM else None
 
 
@@ -451,8 +489,7 @@ def voice_of(key):
 
 def key_tense(key):
     """The tense a finite form's label names: '3sg' -> 'pres', 'impf.pass.3sg' -> 'impf'."""
-    first = key.split(".")[0]
-    return first if first in TENSE_NAME.values() else "pres"
+    return tense_of(key) or "pres"
 
 
 def form_key(t):
@@ -472,21 +509,22 @@ def form_key(t):
                 and t["number"] in ("sg", "pl"):
             return "%s.%s" % (t["gcase"], t["number"])
         return None
-    if lemma in ("sum", "possum") and t["vform"] == "fin" and t["mood"] == "ind":
+    if lemma in ("sum", "possum") and t["vform"] == "fin" and t["mood"] in ("ind", "subj"):
         # a closed table: the form says which it is, also where a source's tag for an auxiliary differs
-        known = (SUM_KEYS if lemma == "sum" else POSSUM_KEYS).get(plain(t["form"]))
-        if known:
+        known = key_for(SUM if lemma == "sum" else POSSUM, plain(t["form"]), t)
+        if known and (mood_of(known) == "subj") == (t["mood"] == "subj"):
             return known
     irregular = irregular_of(t)
     if irregular and t["vform"] in ("fin", "inf") and plain(t["form"]).startswith(irregular[1]):
         # written out: the form says which it is (fieri is called active by one source and passive by another)
-        known = IRREGULAR_KEYS[irregular[0]].get(plain(t["form"])[len(irregular[1]):])
+        known = key_for(IRREGULAR[irregular[0]], plain(t["form"])[len(irregular[1]):], t)
         if known and known.startswith("inf"):
             fits = t["vform"] == "inf"
         elif known and known.startswith("imp."):
             fits = t["mood"] == "imp"
         else:
-            fits = known and t["mood"] == "ind" and "%s%s" % (t["person"], t["number"]) == known.split(".")[-1]
+            fits = known and t["mood"] == (mood_of(known) or "ind") \
+                and "%s%s" % (t["person"], t["number"]) == known.split(".")[-1]
             if fits and t["tense"] and key_tense(known) != t["tense"]:
                 return None                 # transit: present by its spelling, perfect in the source. Not asked about.
         if fits:
@@ -505,6 +543,11 @@ def form_key(t):
                 return voice + t["person"] + t["number"]
             if t["tense"] in PRESENT_SYSTEM or (t["tense"] in PERFECT_SYSTEM and not passive):
                 return "%s.%s%s%s" % (t["tense"], voice, t["person"], t["number"])
+        if t["mood"] == "subj" and t["person"] in ("1", "2", "3"):
+            if t["tense"] == "pres":
+                return "subj.%s%s%s" % (voice, t["person"], t["number"])
+            if t["tense"] == "impf" or (t["tense"] in ("perf", "plup") and not passive):
+                return "subj.%s.%s%s%s" % (t["tense"], voice, t["person"], t["number"])
     return None
 
 
@@ -666,11 +709,16 @@ def fourth_fifth(infl, head):
 TENSE_SKILL = {"impf": "fin.ind.impf.act", "fut": "fin.ind.fut.act", "perf": "fin.ind.perf.act",
                "plup": "fin.ind.plup.act", "futp": "fin.ind.futp.act"}
 TENSE_UNIT = {}             # filled from the curriculum: the unit that teaches each tense
+SUBJUNCTIVE_SKILL = {None: "fin.subj.pres.act", "impf": "fin.subj.impf.act", "perf": "fin.subj.perf.act",
+                     "plup": "fin.subj.plup.act"}
+SUBJUNCTIVE_UNIT = {}       # the same for the tenses of the subjunctive; None is the present
 
 
 def key_unit(key, lemma=None):
     """The unit from which a learner knows this form."""
     tense = tense_of(key)
+    if mood_of(key) == "subj":
+        return SUBJUNCTIVE_UNIT[tense]
     if key == "inf.perf":
         return PERFECT_INFINITIVE_UNIT
     if voice_of(key) == "pass":
@@ -948,7 +996,7 @@ def confirmed(W, form, key, lemma):
     tense = tense_of(key)
     last = key.split(".")[-1]
     if last in PERSONS:
-        return any(r.mood == "ind" and r.voice == voice and r.tense == (tense or "pres") and r.person == last[0]
+        return any(r.mood == (mood_of(key) or "ind") and r.voice == voice and r.tense == (tense or "pres") and r.person == last[0]
                    and r.number == last[1:] for r in readings)
     case, number = key.split(".")[:2]
     return any(r.case == case and r.number == number for r in readings)
@@ -985,6 +1033,8 @@ def gap_options(t, printed, head, W, problems, u_only, dropped, in_if_clause=Fal
     for k, f in forms.items():
         # English "you" cannot tell one person from several
         same_voice = voice_of(k) == voice_of(key)
+        if mood_of(k) != mood_of(key) or mood_of(key) == "subj" and tense_of(k) != tense_of(key):
+            continue        # the moods are not mixed; and English does not keep the tenses of the subjunctive apart
         if plain(f) == plain(printed) or k.split(".")[-1] == pair.get(key.split(".")[-1]) and tense_of(k) == tense_of(key) \
                 and same_voice or k == pair.get(key):
             continue
@@ -1175,6 +1225,7 @@ LABELS = [("nominative", ("case", "nom")), ("genitive", ("case", "gen")), ("dati
           ("1st person", ("person", "1")), ("2nd person", ("person", "2")), ("3rd person", ("person", "3")),
           ("infinitive", ("vform", "inf")), ("to one person", ("number", "sg")), ("to several", ("number", "pl")),
           ("passive", ("voice", "pass")), ("locative", ("case", "loc")), ("participle", ("vform", "part")),
+          ("subjunctive", ("mood", "subj")),
           ("comparative", ("degree", "cmp")), ("superlative", ("degree", "sup"))]
 TENSE_LABEL = re.compile("future perfect|pluperfect|imperfect|perfect|future|present")
 TENSE_NAME = {"future perfect": "futp", "pluperfect": "plup", "imperfect": "impf", "perfect": "perf", "future": "fut",
@@ -1243,7 +1294,8 @@ def cell_item(table, row, col):
         key = "imp." + want["number"]
     elif "person" in want and "number" in want:
         key = ("pass." if passive else "") + want["person"] + want["number"]
-        if cls in IRREGULAR and key not in IRREGULAR[cls] and not tense:
+        subjunctive = "subj." if want.get("mood") == "subj" else ""
+        if cls in IRREGULAR and subjunctive + key not in IRREGULAR[cls] and not tense:
             return None                                  # non vis: two words
         if tense in PERFECT_SYSTEM:
             if passive:
@@ -1253,6 +1305,7 @@ def cell_item(table, row, col):
             key = "%s.%s" % (tense, key)
         elif cls == "v":
             return None
+        key = subjunctive + key
     elif "case" in want and "number" in want:
         key = "%s.%s" % (want["case"], want["number"])
         if cls in PERSONAL and want["case"] == "gen":
@@ -1610,6 +1663,8 @@ def main():
         fail("the unit files are not the first %d units of the curriculum, in order" % len(units))
     for tense, skill in TENSE_SKILL.items():
         TENSE_UNIT[tense] = next(i for i, u in enumerate(course) if skill in u["skills"])
+    for tense, skill in SUBJUNCTIVE_SKILL.items():
+        SUBJUNCTIVE_UNIT[tense] = next(i for i, u in enumerate(course) if skill in u["skills"])
     u_only = {}
 
     def prints_u(edition):
