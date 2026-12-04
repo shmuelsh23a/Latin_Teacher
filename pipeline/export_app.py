@@ -17,7 +17,7 @@ The export stops with an error if
     row and column give it, or has an ending not in the list of known endings,
   - a card quotes a sentence that is not among the chosen ones.
 """
-import argparse, difflib, glob, json, os, re, sqlite3, sys, unicodedata
+import argparse, difflib, glob, gzip, json, os, re, sqlite3, sys, unicodedata, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 
 from latin.analysis import load_dictionary, load_modules     # noqa: E402
 
-VERSION = 1
+VERSION = 2
 
 AUTHORS = {
     "Plautus, Titus Maccius": "Plautus", "Julius Caesar": "Caesar", "Catullus, C. Valerius": "Catullus",
@@ -72,8 +72,45 @@ def read_tsv(path, sep="\t", n=None):
     return rows
 
 
-def read_glossary(path):
-    return {lemma: (head, gloss) for lemma, head, gloss in read_tsv(path, "|", 3)}
+def read_glossary(*paths):
+    """{word key: (dictionary form, meaning)}. The key is the lemma, or "lemma/pos" where the
+    file gives a meaning for one part of speech only (hic/pron against the adverb hic)."""
+    out = {}
+    for path in paths:
+        for key, head, gloss in read_tsv(path, "|", 3):
+            lemma, _, poses = key.partition("/")
+            keys = [lemma + "/" + x for x in poses.split(",")] if poses else [lemma]
+            for k in keys:
+                if k in out:
+                    fail("the glossary has %s twice" % k)
+                out[k] = (head, gloss)
+                SAME_WORD[k] = keys[0]
+    return out
+
+
+def headword_gender(head):
+    """The gender a noun's dictionary form states: 'senex, senis m.' -> 'm'; None when it states none."""
+    m = re.search(r" ([mfn])\.( pl\.)?$", head.split(" (")[0].strip())
+    return m.group(1) if m else None
+
+
+SAME_WORD = {}      # "hic/det" -> "hic/pron": one dictionary entry for a word tagged in two ways
+
+
+def load_tokens(src, sentence_id, glossary):
+    """The annotated words of a bank sentence, each with the key of its glossary entry as lemma."""
+    tokens = [dict(t) for t in src.execute("select * from token where sentence=? order by n", (sentence_id,))]
+    for t in tokens:
+        k = "%s/%s" % (t["lemma"], t["pos"])
+        if k in glossary:
+            t["lemma"] = SAME_WORD[k]
+    return tokens
+
+
+def stable_id(edition, cite, text):
+    """A number for a sentence that stays the same when other sentences come and go:
+    the learner's review history is kept by it."""
+    return zlib.crc32(("%s\t%s\t%s" % (edition, cite, text)).encode("utf8")) & 0x7FFFFFFF
 
 
 def read_unit(path):
@@ -210,6 +247,19 @@ def form_key(t):
                 return "imp." + t["number"]
             if t["mood"] == "ind" and t["person"] in ("1", "2", "3"):
                 return t["person"] + t["number"]
+    return None
+
+
+def item_of(t):
+    """What the learner is practising when asked for this form: 'd1.acc.pl', 'c2.3sg', 'sum.inf'.
+    None for forms outside the classes taught so far."""
+    key = form_key(t)
+    if key is None:
+        return None
+    if t["lemma"] in ("sum", "possum"):
+        return "%s.%s" % (t["lemma"], key)
+    if t["infl"] in ("d1", "d2", "c1", "c2"):
+        return "%s.%s" % (t["infl"], key)
     return None
 
 
@@ -391,6 +441,34 @@ def expected(table, row, col):
     return want
 
 
+TABLE_CLASS = {"decl1": "d1", "decl2": "d2", "conj1": "c1", "conj2": "c2", "sum": "sum", "possum": "possum"}
+ROW_CLASS = [("first declension", "d1"), ("second declension", "d2"), ("first conjugation", "c1"),
+             ("second conjugation", "c2"), ("amo,", "c1"), ("habeo,", "c2"), ("sum", "sum"), ("possum", "possum")]
+
+
+def cell_item(table, row, col):
+    """The same label as item_of gives a word in a sentence, for a cell of a table."""
+    want = expected(table, row, col)
+    cls = TABLE_CLASS.get(table["id"].split(".")[0])
+    if table["id"].startswith("adj."):
+        cls = {"m": "d2", "f": "d1", "n": "d2"}.get(want.get("gender"))
+    if cls is None:
+        cls = next((c for label, c in ROW_CLASS if row.lower().startswith(label)), None)
+    if cls is None:
+        return None
+    if want.get("vform") == "inf":
+        key = "inf"
+    elif want.get("mood") == "imp" and "number" in want:
+        key = "imp." + want["number"]
+    elif "person" in want and "number" in want:
+        key = want["person"] + want["number"]
+    elif "case" in want and "number" in want:
+        key = "%s.%s" % (want["case"], want["number"])
+    else:
+        return None
+    return "%s.%s" % (cls, key)
+
+
 def check_paradigms(units, W, ag_words):
     problems, attested, total, missing = [], 0, 0, []
     for u in units:
@@ -445,17 +523,202 @@ def tiles(translation, proper):
 
 # ---------------------------------------------------------------- main
 
+# ---------------------------------------------------------------- reading passages
+
+def read_passage(path):
+    """A passage file: '# Title', 'key: value' lines, then '## Text' (Latin<TAB>English per sentence)
+    and '## Notes' ('3.form: note' for a word of the third sentence; '3.form#2: note' for the
+    second time that word occurs in it)."""
+    p = {"rows": [], "notes": [], "file": os.path.basename(path)}
+    part = "head"
+    for raw in open(path, encoding="utf8"):
+        line = raw.rstrip("\n")
+        if not line.strip():
+            continue
+        if line.startswith("# "):
+            p["title"] = line[2:].strip()
+        elif line.startswith("## "):
+            part = line[3:].strip().lower()
+        elif part == "head":
+            k, _, v = line.partition(":")
+            p[k.strip()] = v.strip()
+        elif part == "text":
+            latin, _, english = line.partition("\t")
+            if not english.strip():
+                fail("%s: a sentence has no translation: %s" % (p["file"], latin))
+            p["rows"].append((latin.strip(), english.strip()))
+        elif part == "notes":
+            m = re.match(r"(\d+)\.([^:#]+)(?:#(\d+))?:\s*(.+)", line)
+            if not m:
+                fail("%s: cannot read the note: %s" % (p["file"], line))
+            p["notes"].append((int(m.group(1)), m.group(2).strip(), int(m.group(3) or 0), m.group(4).strip()))
+    for k in ("title", "id", "edition", "from", "to", "cite", "after", "translation", "intro"):
+        if not p.get(k):
+            fail("%s: no %s" % (p["file"], k))
+    return p
+
+
+def squeeze(text):
+    return " ".join(strip_accents(text).split())
+
+
+def strip_accents(text):
+    """Without the acute and grave accents some editions print to mark the metre."""
+    return unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", text) if c not in "́̀"))
+
+
+def corpus_units(entry, source, first, last):
+    """The units of an edition from citation `first` to citation `last`, in the order printed."""
+    out, inside = [], False
+    with gzip.open(os.path.join(ROOT, "corpus", source, entry["file"]), "rt", encoding="utf8") as f:
+        for line in f:
+            u = json.loads(line)
+            if u["ref"] == first:
+                inside = True
+            elif inside and u["ref"] != last and out and out[-1]["ref"] == last:
+                break
+            if inside:
+                out.append(u)
+    if not out or out[-1]["ref"] != last:
+        fail("citations %s to %s not found in %s" % (first, last, entry["id"]))
+    return out
+
+
+def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules, problems, left_out):
+    """Continuous passages for the reader. Every sentence must be in the bank with a hand-made
+    analysis, and together they must be exactly what the edition prints between the two
+    citations: nothing skipped, nothing reordered."""
+    done = []
+    for n, path in enumerate(sorted(glob.glob(os.path.join(a.passages, "*.md")))):
+        p = read_passage(path)
+        source = p["edition"].split("/")[0]
+        entry = catalog.get(p["edition"])
+        if entry is None:
+            fail("%s: edition not in the corpus catalogue" % p["file"])
+        # A passage needs every one of its sentences. In a profile without the module that
+        # analysed one of them, the whole passage is left out, as single sentences are.
+        found = [src.execute("select * from sentence where edition=? and text=? and grade='A' and excerpt_of is null",
+                             (p["edition"], latin)).fetchall() for latin, _ in p["rows"]]
+        outside = source not in allowed or any(len(r) != 1 or r[0]["module"] not in allowed for r in found)
+        if outside and a.profile != "free":
+            left_out.append("not in the %s profile, left out: passage %s" % (a.profile, p["id"]))
+            continue
+        if p["after"] not in unit_n:
+            fail("%s: no unit %s" % (p["file"], p["after"]))
+        books = json.load(open(os.path.join(ROOT, "corpus", source, "catalog.json"), encoding="utf8"))
+        latin_entry = next(e for e in books if e["id"] == entry["id"] and e["lang"] == "lat")
+        units = corpus_units(latin_entry, source, p["from"], p["to"])
+        printed = squeeze(" ".join(u["text"] for u in units))
+        joined = squeeze(" ".join(latin for latin, _ in p["rows"]))
+        if p.get("omit-end"):
+            joined = squeeze(joined + " " + p["omit-end"])
+        if joined != printed:
+            k = next((i for i, (x, y) in enumerate(zip(joined, printed)) if x != y), min(len(joined), len(printed)))
+            problems.append("%s: the sentences are not the edition's text from %s to %s; they part at: ...%s | ...%s"
+                            % (p["file"], p["from"], p["to"], joined[max(0, k - 30):k + 30], printed[max(0, k - 30):k + 30]))
+            continue
+        # where each printed unit (a line of verse) begins in the running text
+        starts, at = set(), 0
+        for u in units:
+            starts.add(at)
+            at += len(squeeze(u["text"])) + 1
+
+        if p["translation"] != "own":       # a published translation: it must be the corpus's, word for word
+            english = next((e for e in books if e["id"] == entry["id"] and e["lang"] == "eng"), None)
+            if english is None:
+                fail("%s: the corpus has no translation of %s" % (p["file"], entry["id"]))
+            theirs = squeeze(" ".join(u["text"] for u in corpus_units(english, source, p["from"], p["to"])))
+            ours = squeeze(" ".join(e for _, e in p["rows"]))
+            if ours != theirs:
+                problems.append("%s: the translation is not the corpus's text: %s | %s" % (p["file"], ours, theirs))
+
+        modules, lemmas, words, offset, rows = set(), set(), 0, 0, []
+        for i, (latin, english) in enumerate(p["rows"]):
+            r = found[i]
+            if len(r) != 1:
+                fail("%s: not in the bank exactly once (%d): %s" % (p["file"], len(r), latin))
+            r = r[0]
+            if r["module"] not in allowed or source not in allowed:
+                fail("%s: uses a module outside profile %s" % (p["file"], a.profile))
+            modules.update((r["module"], source))
+            tokens = load_tokens(src, r["id"], glossary)
+            aligned = align(latin, tokens, glossary)
+            if aligned is None:
+                fail("%s: cannot line up the words of: %s" % (p["file"], latin))
+            notes = {}
+            for sentence, form, which, note in p["notes"]:
+                if sentence == i + 1:
+                    places = [k for k, (s, e, _, _) in enumerate(aligned) if latin[s:e] == form]
+                    if not places or which > len(places):
+                        fail("%s: note %d.%s: no such word" % (p["file"], sentence, form))
+                    if len(places) > 1 and not which:
+                        fail("%s: note %d.%s: the word occurs %d times; write %s#1 or %s#2"
+                             % (p["file"], sentence, form, len(places), form, form))
+                    notes[places[max(which, 1) - 1]] = note
+            sid = stable_id(p["edition"], r["cite_from"], latin)
+            squeezed_offsets = []          # the position of each word in the running text
+            for s, e, t, enc in aligned:
+                squeezed_offsets.append(offset + len(squeeze(latin[:s] + "|")) - 1)
+            out = []
+            for k, (s, e, t, enc) in enumerate(aligned):
+                for x in (t, enc):
+                    if x is not None:
+                        if x["lemma"] not in glossary:
+                            fail("%s: no glossary entry for %s (%s)" % (p["file"], x["lemma"], latin[s:e]))
+                        lemmas.add(x["lemma"])
+                prev_end = squeezed_offsets[k - 1] + (aligned[k - 1][1] - aligned[k - 1][0]) if k else offset
+                line_start = any(prev_end <= b <= squeezed_offsets[k] for b in starts) and (k > 0 or offset in starts)
+                pos = {"propn": "noun", "det": "adj"}.get(t["pos"], t["pos"])
+                gender = t["gender"] if t["gender"] in ("m", "f", "n") else None
+                if pos == "noun":
+                    # A noun's gender is a fact of the dictionary. Where the analysis says otherwise
+                    # (LASLA's file has senex as neuter), the dictionary form stands, and it is reported.
+                    stated = headword_gender(glossary[t["lemma"]][0])
+                    if stated and stated != gender:
+                        if gender:
+                            left_out.append("%s: gender of %s: the analysis has %s, the dictionary form %s; shown as %s"
+                                            % (p["id"], latin[s:e], gender, stated, stated))
+                        gender = stated
+                out.append((sid, k, s, e, latin[s:e], t["lemma"], pos, t["gcase"], t["number"],
+                            gender, t["person"], t["tense"], t["mood"],
+                            t["voice"], t["vform"], t["degree"], ("-" + enc["lemma"]) if enc is not None else None,
+                            int(line_start), notes.get(k)))
+            rows.append((sid, p["id"], i, latin, english, out))
+            words += len(aligned)
+            offset += len(squeeze(latin)) + 1
+        if len({r[0] for r in rows}) != len(rows):
+            fail("%s: two sentences have the same number" % p["file"])
+        for sid, pid, i, latin, english, out in rows:
+            db.execute("insert into reading values (?,?,?,?,?)", (sid, pid, i, latin, english))
+            db.executemany("insert into reading_token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", out)
+        author = AUTHORS.get(entry["author"], entry["author"])
+        title = TITLES.get(entry["id"], entry["title"])
+        db.execute("insert into passage values (?,?,?,?,?,?,?,?,?,?)",
+                   (p["id"], n, unit_n[p["after"]], p["title"], "%s, %s %s" % (author, title, p["cite"]), p["intro"],
+                    int(p.get("verse") == "yes"), "" if p["translation"] == "own" else p["translation"],
+                    ",".join(sorted(modules)), p["edition"]))
+        used_modules.update(modules)
+        done.append({"id": p["id"], "rows": rows, "words": words, "lemmas": lemmas})
+    return done
+
+
 SCHEMA = """
 create table meta (key text primary key, value text);
 create table unit (n int primary key, id text, stage int, title text, summary text, refs text, lessons int);
 create table card (unit int, n int, title text, body text, primary key (unit, n));
 create table paradigm (id text primary key, unit int, n int, title text, caption text, cols text, rows text);
-create table word (lemma text primary key, headword text, gloss text, unit int, pos text, proper int);
+create table word (lemma text primary key, headword text, gloss text, unit int, pos text, proper int);  -- unit -1: only in the readings
 create table sentence (id integer primary key, unit int, lesson int, text text, translation text, alternatives text,
     tiles text, citation text, module text, edition text);
 create table token (sentence int, n int, start int, end int, form text, lemma text, pos text, gcase text, number text,
     gender text, person text, mood text, vform text, form_key text, enclitic text, role text, options text,
-    primary key (sentence, n));
+    tense text, voice text, degree text, item text, primary key (sentence, n));
+create table passage (id text primary key, n int, unit int, title text, citation text, intro text, verse int,
+    translator text, module text, edition text);
+create table reading (id integer primary key, passage text, n int, text text, translation text);
+create table reading_token (reading int, n int, start int, end int, form text, lemma text, pos text, gcase text,
+    number text, gender text, person text, tense text, mood text, voice text, vform text, degree text, enclitic text,
+    line_start int, note text, primary key (reading, n));
 create table explain (key text primary key, unit int, text text);
 create table credit (n int primary key, title text, licence text, credit text, url text);
 """
@@ -467,6 +730,7 @@ def main():
     ap.add_argument("sources_dir")
     ap.add_argument("--profile", default="free")
     ap.add_argument("--content", default=os.path.join(ROOT, "content", "stage1"))
+    ap.add_argument("--passages", default=os.path.join(ROOT, "content", "passages"))
     ap.add_argument("--out", default=os.path.join(ROOT, "app", "src", "main", "assets", "content.db"))
     ap.add_argument("--report", default=None)
     a = ap.parse_args()
@@ -476,7 +740,7 @@ def main():
     src = sqlite3.connect(os.path.join(a.build_dir, "content-%s.sqlite" % a.profile))
     src.row_factory = sqlite3.Row
     W = load_dictionary(a.sources_dir)
-    glossary = read_glossary(os.path.join(a.content, "glossary.tsv"))
+    glossary = read_glossary(os.path.join(a.content, "glossary.tsv"), os.path.join(a.passages, "glossary.tsv"))
     units = [read_unit(p) for p in sorted(glob.glob(os.path.join(a.content, "[0-9]*.md")))]
     unit_n = {u["id"]: i for i, u in enumerate(units)}
     catalog = {}
@@ -505,7 +769,7 @@ def main():
             continue
         if r["unit_grammar"] >= len(units):
             fail("sentence needs grammar beyond the units written: " + text)
-        tokens = [dict(t) for t in src.execute("select * from token where sentence=? order by n", (r["id"],))]
+        tokens = load_tokens(src, r["id"], glossary)
         shown = display(text)
         aligned = align(shown, tokens, glossary)
         if aligned is None:
@@ -522,7 +786,7 @@ def main():
         author = AUTHORS.get(entry["author"], entry["author"])
         title = TITLES.get(entry["id"], entry["title"])
         used_modules.update((r["module"], edition.split("/")[0]))
-        chosen.append({"row": r, "text": shown, "english": english, "aligned": aligned,
+        chosen.append({"row": r, "text": shown, "english": english, "aligned": aligned, "id": stable_id(edition, cite, text),
                        "citation": "%s, %s %s" % (author, title, cite), "unit": r["unit_grammar"]})
     if not chosen:
         fail("no sentences left in profile " + a.profile)
@@ -536,10 +800,13 @@ def main():
             proper.update(w.strip(".,;:!?'\"") for w in e.split()[1:] if w[:1].isupper())
     proper = {re.sub(r"'s$", "", w) for w in proper} | proper
 
-    if os.path.exists(a.out):
-        os.remove(a.out)
+    # Written beside the old database and moved over it only when every check has passed:
+    # a failed export leaves the last good database in place.
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    db = sqlite3.connect(a.out)
+    unfinished = a.out + ".unfinished"
+    if os.path.exists(unfinished):
+        os.remove(unfinished)
+    db = sqlite3.connect(unfinished)
     db.executescript(SCHEMA)
 
     # lessons: each unit's sentences, shortest first, dealt out so every lesson gets short and long ones
@@ -548,7 +815,7 @@ def main():
         per_unit.setdefault(c["unit"], []).append(c)
     lessons = {}
     for n, group in per_unit.items():
-        group.sort(key=lambda c: (len(c["aligned"]), c["row"]["id"]))
+        group.sort(key=lambda c: (len(c["aligned"]), c["id"]))
         k = max(3, min(5, round(len(group) / 7)))
         lessons[n] = k
         for i, c in enumerate(group):
@@ -556,8 +823,10 @@ def main():
 
     word_unit, gaps = {}, 0
     by_key = {}
-    for sid, c in enumerate(sorted(chosen, key=lambda c: (c["unit"], c["lesson"], len(c["aligned"]), c["row"]["id"])), 1):
-        c["id"] = sid
+    if len({c["id"] for c in chosen}) != len(chosen):
+        fail("two sentences have the same number")
+    for c in sorted(chosen, key=lambda c: (c["unit"], c["lesson"], len(c["aligned"]), c["id"])):
+        sid = c["id"]
         by_key[key_of(c["text"])] = c
         db.execute("insert into sentence values (?,?,?,?,?,?,?,?,?,?)",
                    (sid, c["unit"], c["lesson"], c["text"], c["english"][0], json.dumps(c["english"][1:]),
@@ -567,14 +836,20 @@ def main():
             options = gap_options(t, w, head, W, problems) if enc is None else []
             gaps += bool(options)
             pos = {"propn": "noun", "det": "adj"}.get(t["pos"], t["pos"])
-            db.execute("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            db.execute("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (sid, i, s, e, w, t["lemma"], pos, t["gcase"], t["number"],
                         t["gender"] if t["gender"] in ("m", "f", "n") else None, t["person"], t["mood"], t["vform"],
                         form_key(t), ("-" + enc["lemma"]) if enc is not None else None,
-                        role(i, c["aligned"], c["row"]["has_syntax"], None), json.dumps(options) if options else None))
+                        role(i, c["aligned"], c["row"]["has_syntax"], None), json.dumps(options) if options else None,
+                        t["tense"], t["voice"], t["degree"], item_of(t) if enc is None else None))
             for x in (t, enc):
                 if x is not None:
                     word_unit[x["lemma"]] = min(word_unit.get(x["lemma"], 99), c["unit"])
+
+    readings = export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules, problems, notes)
+    for p in readings:
+        for lemma in p["lemmas"]:
+            word_unit.setdefault(lemma, -1)
 
     for lemma, n in word_unit.items():
         head, gloss = glossary[lemma]
@@ -593,6 +868,11 @@ def main():
         db.execute("insert into unit values (?,?,?,?,?,?,?)",
                    (n, u["id"], curriculum[u["id"]]["stage"], u["title"], u["summary"], u["refs"], lessons[n]))
         for k, card in enumerate(u["cards"]):
+            if a.profile != "free":      # an example goes when its sentence is not in the profile
+                gone = [b for b in card["blocks"] if b["t"] == "ex" and key_of(b["la"]) not in by_key]
+                for b in gone:
+                    notes.append("not in the %s profile, left out: example in %s: %s" % (a.profile, u["id"], b["la"]))
+                card["blocks"] = [b for b in card["blocks"] if b not in gone]
             for b in card["blocks"]:
                 if b["t"] == "table" and b["id"] not in tables:
                     fail("%s: no such table %s" % (u["id"], b["id"]))
@@ -605,6 +885,9 @@ def main():
                     b.update(la=c["text"], en=c["english"][0], cite=c["citation"], sentence=c["id"])
             db.execute("insert into card values (?,?,?,?)", (n, k, card["title"], json.dumps(card["blocks"], ensure_ascii=False)))
         for k, p in enumerate(u["paradigms"]):
+            for r in p["rows"]:
+                for col, cell in zip(p["cols"], r["cells"]):
+                    cell["item"] = cell_item(p, r["label"], col)
             db.execute("insert into paradigm values (?,?,?,?,?,?,?)",
                        (p["id"], n, k, p["title"], p["caption"], json.dumps(p["cols"], ensure_ascii=False),
                         json.dumps(p["rows"], ensure_ascii=False)))
@@ -624,7 +907,7 @@ def main():
         for p in problems:
             print("PROBLEM", p, file=sys.stderr)
         db.close()
-        os.remove(a.out)
+        os.remove(unfinished)
         fail("%d problems, nothing written" % len(problems))
 
     report = {
@@ -634,6 +917,7 @@ def main():
         "words": len(word_unit), "gap_words": gaps,
         "cards": sum(len(u["cards"]) for u in units), "paradigm_forms": total,
         "paradigm_forms_printed_in_grammar": attested, "paradigm_forms_not_found_in_grammar_text": missing,
+        "passages": {p["id"]: {"sentences": len(p["rows"]), "words": p["words"]} for p in readings},
         "modules": sorted(used_modules), "notes": notes,
     }
     for k, v in (("version", VERSION), ("profile", a.profile), ("report", json.dumps(report, ensure_ascii=False))):
@@ -641,6 +925,7 @@ def main():
     db.commit()
     db.execute("vacuum")
     db.close()
+    os.replace(unfinished, a.out)
     if a.report:
         json.dump(report, open(a.report, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print(json.dumps(report, ensure_ascii=False, indent=1))

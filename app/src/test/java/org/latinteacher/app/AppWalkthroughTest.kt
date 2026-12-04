@@ -1,6 +1,11 @@
 package org.latinteacher.app
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.performTextInput
+import org.junit.rules.ExternalResource
+import org.latinteacher.app.ui.Activity
+import java.time.LocalDate
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -39,7 +44,21 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-420dpi")
 class AppWalkthroughTest {
-    @get:Rule
+    /**
+     * Every test starts as a new install. Android keeps one view-model factory for the whole
+     * process, holding the first test's application and so its files; a phone has one
+     * application per process, a test run has one per test.
+     */
+    @get:Rule(order = 0)
+    val fresh = object : ExternalResource() {
+        override fun before() {
+            val field = ViewModelProvider.AndroidViewModelFactory::class.java.getDeclaredField("_instance")
+            field.isAccessible = true
+            field.set(null, null)
+        }
+    }
+
+    @get:Rule(order = 1)
     val rule = createAndroidComposeRule<MainActivity>()
 
     private val seen = HashSet<String>()
@@ -162,7 +181,7 @@ class AppWalkthroughTest {
         val vm = vm()
         val content = vm.content!!
         rule.runOnUiThread { vm.setUnlockAll(true) }
-        val before = vm.progress.lessonsCompleted      // the other test may have run first
+        val before = vm.progress.lessonsCompleted
         for (unit in content.units) {
             rule.runOnUiThread { vm.open(Screen.Cards(unit.n)) }
             for (card in content.cards.getValue(unit.n)) {
@@ -195,5 +214,164 @@ class AppWalkthroughTest {
         assertEquals(before + content.units.size, vm.progress.lessonsCompleted)
         rule.runOnUiThread { vm.open(Screen.Profile) }
         shot("11-profile")
+    }
+
+    /** Plays the session on screen to its end; returns the number of exercises answered. */
+    private fun play(vm: AppViewModel, shots: String? = null, missOnce: Boolean = false): Int {
+        var steps = 0
+        var missed = !missOnce
+        while (vm.session != null) {
+            val ex = vm.session!!.current!!
+            val kind = ex::class.simpleName!!
+            if (shots != null && seen.add("$shots-$kind")) shot("$shots-$kind")
+            val wrong = !missed && (ex is ParseExercise || ex is GapExercise)
+            if (wrong) missed = true
+            answer(ex, correctly = !wrong)
+            if (ex !is PairsExercise) {
+                rule.onNodeWithTag("check").performClick()
+                rule.onNodeWithTag(if (wrong) "feedback-wrong" else "feedback-right").assertIsDisplayed()
+            }
+            rule.onNodeWithTag("continue").performClick()
+            rule.waitForIdle()
+            steps++
+            assertTrue("the session does not end", steps < 40)
+        }
+        return steps
+    }
+
+    @Test
+    fun whatWasLearntComesBackAndPassagesCanBeRead() {
+        waitForTag("path")
+        val vm = vm()
+        val content = vm.content!!
+
+        // before the first lesson there is nothing to review
+        rule.onNodeWithTag("tab-practice").performClick()
+        rule.onNodeWithTag("review-empty").assertIsDisplayed()
+        shot("20-practise-empty")
+
+        // one lesson: its words and forms are remembered, and none is due the same day
+        rule.runOnUiThread { vm.tab(Screen.Path); vm.startLesson(0, 0) }
+        rule.waitForIdle()
+        play(vm)
+        rule.onNodeWithTag("continue").performClick()
+        val learnt = vm.progress.items
+        assertTrue("forms are remembered: ${learnt.keys}", learnt.keys.count { it.startsWith("f:") } >= 3)
+        assertTrue("words are remembered", learnt.keys.count { it.startsWith("w:") } >= 5)
+        assertTrue(learnt.values.all { it.due > LocalDate.now().toEpochDay() })
+        rule.onNodeWithTag("tab-practice").performClick()
+        rule.onNodeWithTag("review-none").assertIsDisplayed()
+        shot("21-practise-nothing-due")
+
+        // five days later they are due
+        val later = LocalDate.now().plusDays(5)
+        rule.runOnUiThread { vm.clock = { later } }
+        rule.waitForIdle()
+        rule.onNodeWithTag("review-due").assertIsDisplayed()
+        shot("22-practise-due")
+        val dueBefore = vm.progress.due(later).size
+        assertEquals(learnt.size, dueBefore)
+
+        rule.onNodeWithTag("start-review").performClick()
+        rule.waitForIdle()
+        val session = vm.session!!
+        assertEquals(Activity.REVIEW, session.activity)
+        val planned = session.total
+        assertTrue("a review has $planned exercises", planned in 5..10)
+        val steps = play(vm, shots = "23-review", missOnce = true)
+        assertEquals(planned + 1, steps)
+        val done = vm.screen as Screen.LessonDone
+        assertEquals(Activity.REVIEW, done.activity)
+        assertEquals(10, done.xp)
+        shot("24-review-done")
+        val after = vm.progress
+        assertTrue("fewer are due after the review", after.due(later).size < dueBefore)
+        assertEquals("the missed form is marked as forgotten", 1, after.items.values.count { it.lapses == 1 })
+        assertTrue("what was right moves further away",
+            after.items.values.filter { it.key in learnt && it.last == later.toEpochDay() && it.lastRight }
+                .all { it.due - it.last > 4 })
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+        shot("25-practise-after")
+
+        // a table drill
+        rule.onNodeWithTag("drill-decl1.porta").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals(Activity.DRILL, vm.session!!.activity)
+        assertEquals(5, play(vm, shots = "26-drill"))
+        assertEquals(Activity.DRILL, (vm.screen as Screen.LessonDone).activity)
+        rule.onNodeWithTag("continue").performClick()
+
+        // the passages are closed until their unit is finished
+        rule.onNodeWithTag("tab-library").performClick()
+        shot("27-library-locked")
+        rule.onNodeWithTag("passage-john-1").performClick()
+        rule.waitForIdle()
+        assertEquals(Screen.Library, vm.screen)
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        rule.waitForIdle()
+        shot("28-library")
+
+        // prose: tap a word, show the English, finish
+        rule.onNodeWithTag("passage-john-1").performClick()
+        rule.onNodeWithTag("passage-title").assertTextEquals("In the beginning")
+        rule.onNodeWithTag("word-0-1").performClick()                      // principio
+        rule.onNodeWithTag("word-parse").assertTextContains("ablative singular", substring = true)
+        rule.onAllNodesWithTag("english-toggle")[0].performClick()
+        rule.onNodeWithTag("english").assertIsDisplayed()
+        shot("29-reader-prose")
+        val xpBefore = vm.progress.totalXp
+        rule.onNodeWithTag("finish-reading").performClick()
+        rule.waitForIdle()
+        assertEquals(Activity.READING, (vm.screen as Screen.LessonDone).activity)
+        assertEquals(xpBefore + 15, vm.progress.totalXp)
+        assertEquals(1, vm.progress.passagesRead["john-1"])
+        shot("30-reader-done")
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+        assertEquals(Screen.Library, vm.screen)
+
+        // every passage opens; a word with a note shows it
+        for (p in content.passages) {
+            rule.onNodeWithTag("passage-${p.id}").performScrollTo().performClick()
+            rule.onNodeWithTag("passage-title").assertTextEquals(p.title)
+            val noted = p.sentences.withIndex().firstNotNullOfOrNull { (i, s) ->
+                s.tokens.firstOrNull { it.note != null }?.let { i to it }
+            }
+            if (noted != null) {
+                rule.onNodeWithTag("word-${noted.first}-${noted.second.n}").performScrollTo().performClick()
+                rule.onNodeWithTag("word-note").assertIsDisplayed()
+            }
+            if (p.verse) {
+                rule.onNodeWithTag("english-toggle").performScrollTo().performClick()
+                rule.onAllNodesWithTag("english")[0].performScrollTo().assertIsDisplayed()
+            }
+            shot("31-reader-${p.id}")
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+        }
+
+        // the reference: a grammar card, the tables, and a word looked up
+        rule.onNodeWithTag("tab-reference").performClick()
+        shot("32-reference-grammar")
+        rule.onNodeWithTag("ref-card-2-0").performScrollTo().performClick()
+        rule.onNodeWithTag("card-title").assertTextEquals(content.cards.getValue(2)[0].title)
+        shot("33-reference-card")
+        rule.runOnUiThread { vm.back() }
+        rule.onNodeWithTag("section-tables").performClick()
+        shot("34-reference-tables")
+        rule.onNodeWithTag("section-dictionary").performClick()
+        rule.onNodeWithTag("dictionary-count").assertTextContains(content.words.size.toString(), substring = true)
+        rule.onNodeWithTag("search").performTextInput("aqu")
+        rule.waitForIdle()
+        rule.onNodeWithTag("entry-aqua").performClick()
+        shot("35-reference-dictionary")
+        rule.onNodeWithTag("entry-detail", useUnmergedTree = true).assertIsDisplayed()
+        rule.onNodeWithTag("search").performTextInput("zzz")
+        rule.onNodeWithTag("nothing").assertIsDisplayed()
+
+        // back from a tab leads to the path
+        rule.runOnUiThread { assertTrue(vm.back()) }
+        assertEquals(Screen.Path, vm.screen)
     }
 }

@@ -86,16 +86,137 @@
     <string name="tiles_answer">A correct translation: **%1$s**</string>
     <string name="table_answer">The missing forms: **%1$s**</string>
     <string name="open_unit">Unit %1$d: %2$s ›</string>
+    <string name="unit_heading">Unit %1$d: %2$s</string>
 
     <!-- Lesson -->
-    <string name="quit_title">Leave the lesson?</string>
-    <string name="quit_text">Your progress in this lesson will be lost.</string>
+    <string name="quit_title">Leave now?</string>
+    <string name="quit_text">You will have to start this session again.</string>
     <string name="quit_confirm">Leave</string>
     <string name="quit_stay">Stay</string>
     <string name="lesson_complete">Lesson complete</string>
+    <string name="review_complete">Review complete</string>
+    <string name="drill_complete">Drill complete</string>
+    <string name="reading_complete">Passage read</string>
+    <string name="review_none_left">Nothing else is due today.</string>
+    <plurals name="review_left">
+        <item quantity="one">%1$d more is due today.</item>
+        <item quantity="other">%1$d more are due today.</item>
+    </plurals>
     <string name="xp_earned">+%1$d XP</string>
     <string name="no_mistakes">No mistakes: 5 XP bonus.</string>
     <string name="mistakes_repeated">Missed and repeated until right: %1$d</string>
+
+    <!-- Tabs -->
+    <string name="tab_learn">Learn</string>
+    <string name="tab_practise">Practise</string>
+    <string name="tab_practise_due">Practise · %1$d</string>
+    <string name="tab_read">Read</string>
+    <string name="tab_reference">Reference</string>
+
+    <!-- Practise -->
+    <string name="practise_title">Practise</string>
+    <string name="review_title">Review</string>
+    <string name="review_intro">Words and forms from your lessons come back here shortly before you would forget them. What you know well comes back less and less often.</string>
+    <string name="review_empty">Nothing to review yet. Finish a lesson, and what you met in it will come back here.</string>
+    <plurals name="review_due">
+        <item quantity="one">%1$d thing to review today</item>
+        <item quantity="other">%1$d things to review today</item>
+    </plurals>
+    <string name="review_due_detail">Words: %1$d · Forms: %2$d</string>
+    <string name="review_start">Start review</string>
+    <string name="review_nothing_due">Nothing is due today.</string>
+    <string name="review_next_tomorrow">The next review is tomorrow.</string>
+    <string name="review_next_days">The next review is in %1$d days.</string>
+    <string name="review_anyway">Practise anyway</string>
+    <string name="review_keeping">In your memory: %1$d words and %2$d forms.</string>
+    <string name="hardest_title">What you miss most</string>
+    <plurals name="missed_times">
+        <item quantity="one">missed once</item>
+        <item quantity="other">missed %1$d times</item>
+    </plurals>
+    <string name="drill_title">Drill a table</string>
+    <string name="drill_intro">Five rounds on one table.</string>
+    <string name="drill_empty">Tables appear here when you reach their unit.</string>
+    <string name="class_d1">1st declension</string>
+    <string name="class_d2">2nd declension</string>
+    <string name="class_c1">1st conjugation</string>
+    <string name="class_c2">2nd conjugation</string>
+    <string name="item_form">%1$s · %2$s</string>
+    <string name="form_name_inf">infinitive</string>
+    <string name="form_name_imp_sg">imperative singular</string>
+    <string name="form_name_imp_pl">imperative plural</string>
+    <string name="case_number">%1$s %2$s</string>
+
+    <!-- Read -->
+    <string name="read_title">Read</string>
+    <string name="read_intro">Continuous Latin, as the author wrote it. Tap any word for its meaning and its form.</string>
+    <plurals name="passage_words">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+    <string name="passage_locked">Opens when you finish unit %1$d: %2$s</string>
+    <string name="passage_read_times">Read ✓</string>
+    <string name="passage_new">New</string>
+    <string name="show_english">Show the English</string>
+    <string name="hide_english">Hide the English</string>
+    <string name="translation_by">Translation: %1$s</string>
+    <string name="translation_own">The translation was written for this course.</string>
+    <string name="reader_tap">Tap a word to see what it means and what form it is. Words with a note are marked ‹°›.</string>
+    <string name="finish_reading">I have read it</string>
+    <string name="word_with_enclitic">%1$s + %2$s (%3$s)</string>
+
+    <!-- More grammar terms, for the reader -->
+    <string name="pos_noun">noun</string>
+    <string name="pos_name">name</string>
+    <string name="pos_verb">verb</string>
+    <string name="pos_adj">adjective</string>
+    <string name="pos_pron">pronoun</string>
+    <string name="pos_adv">adverb</string>
+    <string name="pos_adp">preposition</string>
+    <string name="pos_conj">conjunction</string>
+    <string name="pos_num">numeral</string>
+    <string name="pos_part">particle</string>
+    <string name="pos_intj">interjection</string>
+    <string name="gender_m">masculine</string>
+    <string name="gender_f">feminine</string>
+    <string name="gender_n">neuter</string>
+    <string name="tense_pres">present</string>
+    <string name="tense_impf">imperfect</string>
+    <string name="tense_fut">future</string>
+    <string name="tense_perf">perfect</string>
+    <string name="tense_plup">pluperfect</string>
+    <string name="tense_futp">future perfect</string>
+    <string name="mood_ind">indicative</string>
+    <string name="mood_subj">subjunctive</string>
+    <string name="mood_imp">imperative</string>
+    <string name="voice_act">active</string>
+    <string name="voice_pass">passive</string>
+    <string name="vform_inf">infinitive</string>
+    <string name="vform_part">participle</string>
+    <string name="vform_ger">gerund</string>
+    <string name="vform_gdv">gerundive</string>
+    <string name="vform_sup">supine</string>
+    <string name="degree_cmp">comparative</string>
+    <string name="degree_sup">superlative</string>
+    <string name="number_person_1">1st person</string>
+    <string name="number_person_2">2nd person</string>
+    <string name="number_person_3">3rd person</string>
+
+    <!-- Reference -->
+    <string name="reference_title">Reference</string>
+    <string name="ref_grammar">Grammar</string>
+    <string name="ref_tables">Tables</string>
+    <string name="ref_dictionary">Dictionary</string>
+    <string name="search">Search</string>
+    <string name="search_none">Nothing found.</string>
+    <string name="word_from_unit">First met in unit %1$d: %2$s</string>
+    <string name="word_from_reading">From the reading passages</string>
+    <string name="word_no_examples">No example in the lessons yet.</string>
+    <string name="word_next_review">Next review: %1$s</string>
+    <plurals name="dictionary_count">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
 
     <!-- Profile -->
     <string name="stat_xp">XP</string>

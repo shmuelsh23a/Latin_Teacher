@@ -33,14 +33,20 @@ data class GapExercise(
 /** The learner arranges English tiles to translate the sentence. */
 data class TilesExercise(val sentence: Sentence, val bank: List<String>) : Exercise
 
-/** Latin words on one side, meanings on the other. */
-data class PairsExercise(val latin: List<String>, val english: List<String>, val pairs: Map<String, String>) : Exercise
+/** Latin words on one side, meanings on the other. [keys] gives the dictionary key of each Latin word. */
+data class PairsExercise(
+    val latin: List<String>,
+    val english: List<String>,
+    val pairs: Map<String, String>,
+    val keys: Map<String, String> = emptyMap(),
+) : Exercise
 
 data class CellRef(val row: Int, val col: Int)
 
 /** A declension or conjugation table with some cells left empty. */
 data class TableExercise(val paradigm: Paradigm, val blanks: List<CellRef>, val bank: List<String>) : Exercise {
     fun answer(ref: CellRef): String = paradigm.rows[ref.row].cells[ref.col].word
+    fun item(ref: CellRef): String? = paradigm.rows[ref.row].cells[ref.col].item
 }
 
 /** What the grammar of the course says about forms: which key explains which form. */

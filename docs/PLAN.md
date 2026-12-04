@@ -245,7 +245,7 @@ from, and the build takes a profile:
 | `lasla` | Hand-verified lemma and morphology | CC BY-NC-SA 4.0 | no |
 
 Dropping the non-commercial modules costs nearly all the hand-verified
-analysis. Milestone 1 measured it: the `free` profile has 138,879 usable
+analysis. Milestone 1 measured it: the `free` profile has 140,530 usable
 sentences and clauses, the `commercial` profile 4,664, with 19 for the whole of
 Stage 1. A commercial version is not possible unless those licences are
 negotiated or the analysis is redone. See
@@ -298,6 +298,9 @@ Three kinds of item are tracked separately, each with its own schedule:
 
 Scheduling uses FSRS, the open algorithm available in Anki. Review does not
 repeat a memorised sentence where a fresh one containing the item exists.
+
+Built in Milestone 3 for words and forms. Constructions join the review when
+Stage 2 brings the first of them and the exercise that names them.
 
 ## 7. Technical design
 
@@ -353,14 +356,14 @@ Each ends with something you can check.
 | 0 | **Corpus** | Done. Texts extracted with citations; sentence bank measured; Vulgate added. |
 | 1 | **Grounded content** | Done: [reports/milestone-1.md](reports/milestone-1.md). Treebanks, LASLA and the grammar examples are loaded as modules and matched to the corpus sentences; constructions tagged; a report shows, for each unit of Stages 1–2 and each build profile, how many sentences qualify and at which grade. |
 | 2 | **Vertical slice** | Done: [reports/milestone-2.md](reports/milestone-2.md). Installable APK with Stage 1 complete: path, grammar cards with citations, exercise types 1, 3, 5, 7 and 8, explained feedback, XP and streak. |
-| 3 | **Review and reading** | Practice tab with spaced repetition; passage reader with glosses; dictionary; reference grammar. |
+| 3 | **Review and reading** | Done: [reports/milestone-3.md](reports/milestone-3.md). Practice tab with spaced repetition of words and forms, and table drills; passage reader with glosses, parses and notes; dictionary; reference grammar. |
 | 4 | **Stages 2–4** | Remaining exercise types; placement test. |
 | 5 | **Stages 5–7** | Subjunctive and advanced syntax; verse and scansion; downloadable author packs. |
 | 6 | **Release** | Accessibility pass, attribution screen, privacy policy, Play Store listing. |
 
 Milestone 1 carried the most risk and came before any app code. Its result:
 the free version has enough authentic, hand-checked sentences for every unit
-(618 in Stage 1 and 6,602 in Stage 2 with one glossed word each); the four
+(628 in Stage 1 and 6,761 in Stage 2 with one glossed word each); the four
 case units of Stage 1 are the thinnest.
 
 ## 9. Licensing

@@ -4,6 +4,7 @@ import org.latinteacher.app.model.Content
 import org.latinteacher.app.model.Paradigm
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.Token
+import org.latinteacher.app.model.Word
 import kotlin.random.Random
 
 /**
@@ -67,12 +68,14 @@ class LessonBuilder(private val content: Content, private val random: Random = R
 
     // ---------------------------------------------------------------- parse the word
 
-    fun parse(s: Sentence, unit: Int): ParseExercise? {
+    /** [only]: ask about this word and no other. */
+    fun parse(s: Sentence, unit: Int, only: Int? = null): ParseExercise? {
         val focus = focus(unit)
         val knownCases = Forms.CASES.filter { unitOf("case.$it") <= unit }
         val formsTaught = unitOf("mood.imp") <= unit
         val candidates = ArrayList<Pair<ParseExercise, Int>>()
         for ((i, t) in s.tokens.withIndex()) {
+            if (only != null && i != only) continue
             val key = t.formKey ?: continue
             if (!known(key, unit)) continue
             if (Forms.isNominal(t)) {
@@ -104,10 +107,11 @@ class LessonBuilder(private val content: Content, private val random: Random = R
 
     // ---------------------------------------------------------------- fill the gap
 
-    fun gap(s: Sentence, unit: Int): GapExercise? {
+    fun gap(s: Sentence, unit: Int, only: Int? = null): GapExercise? {
         val focus = focus(unit)
         val candidates = ArrayList<Pair<GapExercise, Int>>()
         for ((i, t) in s.tokens.withIndex()) {
+            if (only != null && i != only) continue
             val key = t.formKey ?: continue
             if (!known(key, unit)) continue
             val wrong = t.options.filter { it.unit <= unit }.map { it.form }.distinct().filter { it != t.form }
@@ -144,7 +148,12 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             .toList()
             .shuffled(random)
             .sortedByDescending { it.unit == unit }          // this unit's new words first
-        val chosen = ArrayList<org.latinteacher.app.model.Word>()
+        return pairsOf(words)
+    }
+
+    /** A board from the first of these words that can share one. */
+    fun pairsOf(words: List<Word>): PairsExercise? {
+        val chosen = ArrayList<Word>()
         for (w in words) {
             // No two meanings on the board may share a word ("now" and "now, already"): either would fit.
             val meanings = meanings(w)
@@ -153,10 +162,11 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         }
         if (chosen.size < 4) return null
         val pairs = chosen.associate { it.simple to it.shortGloss }
-        return PairsExercise(pairs.keys.shuffled(random), pairs.values.shuffled(random), pairs)
+        return PairsExercise(pairs.keys.shuffled(random), pairs.values.shuffled(random), pairs,
+            chosen.associate { it.simple to it.lemma })
     }
 
-    private fun meanings(w: org.latinteacher.app.model.Word): Set<String> =
+    private fun meanings(w: Word): Set<String> =
         w.shortGloss.lowercase().split(",").map { it.trim().removePrefix("to ").removePrefix("a ").removePrefix("the ") }.toSet()
 
     // ---------------------------------------------------------------- paradigm table
@@ -195,8 +205,12 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             }
         val (p, cells) = weighted(candidates) ?: return null
         val focusCells = cells.filter { rowCase(p.rows[it.row].label) in focusCases }
-        val blanks = ArrayList<CellRef>()
-        focusCells.shuffled(random).firstOrNull()?.let(blanks::add)
+        return tableOf(p, cells, listOfNotNull(focusCells.shuffled(random).firstOrNull()))
+    }
+
+    /** A table exercise that blanks [must] and fills up to three blanks from [cells]. */
+    fun tableOf(p: Paradigm, cells: List<CellRef>, must: List<CellRef> = emptyList()): TableExercise {
+        val blanks = ArrayList(must.take(BLANKS))
         for (c in cells.shuffled(random)) {
             if (blanks.size == BLANKS) break
             if (c !in blanks) blanks.add(c)
@@ -206,6 +220,22 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         val others = p.rows.flatMap { it.cells }.map { it.word }.distinct().filter { it !in answers }
         val bank = (answers + others.shuffled(random).take(2)).shuffled(random)
         return TableExercise(p, blanks, bank)
+    }
+
+    /** Several rounds on one table, for the table drill. */
+    fun drill(p: Paradigm, unit: Int, rounds: Int = DRILL_ROUNDS): List<TableExercise> {
+        val cells = drillable(p, maxOf(unit, p.unit))
+        if (cells.isEmpty()) return emptyList()
+        val out = ArrayList<TableExercise>()
+        var waiting = cells.shuffled(random)
+        repeat(rounds) {
+            // every cell is asked once before any is asked twice
+            if (waiting.isEmpty()) waiting = cells.shuffled(random)
+            val must = waiting.take(BLANKS)
+            waiting = waiting.drop(BLANKS)
+            out.add(tableOf(p, cells, must))
+        }
+        return out
     }
 
     private fun <T> weighted(candidates: List<Pair<T, Int>>): T? {
@@ -223,6 +253,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         const val SENTENCE_EXERCISES = 9
         const val PAIRS = 5
         const val BLANKS = 3
+        const val DRILL_ROUNDS = 5
         private val CASE_NAMES = mapOf(
             "nominative" to "nom", "genitive" to "gen", "dative" to "dat",
             "accusative" to "acc", "ablative" to "abl", "vocative" to "voc",

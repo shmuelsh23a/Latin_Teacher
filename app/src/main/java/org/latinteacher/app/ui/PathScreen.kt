@@ -40,7 +40,7 @@ import java.time.LocalDate
 @Composable
 fun PathScreen(vm: AppViewModel, content: Content) {
     val progress = vm.progress
-    val today = LocalDate.now()
+    val today = vm.clock()
     Column(Modifier.fillMaxSize()) {
         Row(
             Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),

@@ -95,3 +95,113 @@ fun explainKey(kind: QuestionKind, answer: String, t: Token): String = when (kin
     QuestionKind.PERSON -> "person.$answer"
     QuestionKind.VERB_FORM -> Forms.explainKey(t.formKey ?: answer)
 }
+
+/** The name of a form the review remembers: "d1.acc.pl" -> "1st declension · accusative plural". */
+@Composable
+fun itemLabel(item: String): String {
+    val cls = item.substringBefore(".")
+    val form = item.substringAfter(".")
+    val clsName = when (cls) {
+        "d1" -> stringResource(R.string.class_d1)
+        "d2" -> stringResource(R.string.class_d2)
+        "c1" -> stringResource(R.string.class_c1)
+        "c2" -> stringResource(R.string.class_c2)
+        else -> cls                                   // sum, possum: the Latin word itself
+    }
+    val formName = when {
+        form == "inf" -> stringResource(R.string.form_name_inf)
+        form == "imp.sg" -> stringResource(R.string.form_name_imp_sg)
+        form == "imp.pl" -> stringResource(R.string.form_name_imp_pl)
+        "." in form -> stringResource(R.string.case_number, caseName(form.substringBefore(".")),
+            numberName(form.substringAfter(".")))
+        else -> personName(form)
+    }
+    return stringResource(R.string.item_form, clsName, formName)
+}
+
+@Composable
+private fun posName(pos: String): String = stringResource(
+    when (pos) {
+        "noun" -> R.string.pos_noun
+        "propn" -> R.string.pos_name
+        "verb" -> R.string.pos_verb
+        "adj" -> R.string.pos_adj
+        "pron", "det" -> R.string.pos_pron
+        "adv" -> R.string.pos_adv
+        "adp" -> R.string.pos_adp
+        "cconj", "sconj" -> R.string.pos_conj
+        "num" -> R.string.pos_num
+        "intj" -> R.string.pos_intj
+        else -> R.string.pos_part
+    }
+)
+
+@Composable
+private fun term(value: String?): String? = when (value) {
+    null -> null
+    "m" -> stringResource(R.string.gender_m)
+    "f" -> stringResource(R.string.gender_f)
+    "n" -> stringResource(R.string.gender_n)
+    "pres" -> stringResource(R.string.tense_pres)
+    "impf" -> stringResource(R.string.tense_impf)
+    "fut" -> stringResource(R.string.tense_fut)
+    "perf" -> stringResource(R.string.tense_perf)
+    "plup" -> stringResource(R.string.tense_plup)
+    "futp" -> stringResource(R.string.tense_futp)
+    "ind" -> stringResource(R.string.mood_ind)
+    "subj" -> stringResource(R.string.mood_subj)
+    "imp" -> stringResource(R.string.mood_imp)
+    "act" -> stringResource(R.string.voice_act)
+    "pass" -> stringResource(R.string.voice_pass)
+    "inf" -> stringResource(R.string.vform_inf)
+    "part" -> stringResource(R.string.vform_part)
+    "ger" -> stringResource(R.string.vform_ger)
+    "gdv" -> stringResource(R.string.vform_gdv)
+    "sup" -> stringResource(R.string.vform_sup)
+    else -> null                                      // a combined gender such as "mf": better unsaid than wrong
+}
+
+/**
+ * The scholar's analysis of a word in words: "noun · ablative singular neuter",
+ * "verb · 3rd person plural · perfect indicative active".
+ */
+@Composable
+fun parseText(t: Token): String {
+    val parts = ArrayList<String>()
+    parts += posName(t.pos)
+    val nominal = listOfNotNull(
+        t.case?.let { caseName(it) },
+        t.number?.takeIf { t.case != null }?.let { numberName(it) },
+        term(t.gender),
+    ).joinToString(" ")
+    val degree = when (t.degree) {
+        "cmp" -> stringResource(R.string.degree_cmp)
+        "sup" -> stringResource(R.string.degree_sup)
+        else -> null
+    }
+    if (t.pos == "verb") {
+        when (t.vform) {
+            "fin" -> {
+                val person = when (t.person) {
+                    "1" -> stringResource(R.string.number_person_1)
+                    "2" -> stringResource(R.string.number_person_2)
+                    "3" -> stringResource(R.string.number_person_3)
+                    else -> null
+                }
+                parts += listOfNotNull(person, t.number?.let { numberName(it) }).joinToString(" ")
+                parts += listOfNotNull(term(t.tense), term(t.mood), term(t.voice)).joinToString(" ")
+            }
+            null -> Unit
+            else -> {
+                // "gerundive" says passive already; "sup" as a verb form is the supine, not the superlative
+                val voice = term(t.voice).takeIf { t.vform != "gdv" }
+                parts += listOfNotNull(term(t.tense), voice, term(t.vform)).joinToString(" ")
+                parts += nominal
+            }
+        }
+    } else {
+        if (degree != null) parts += degree
+        parts += nominal
+    }
+    return parts.filter { it.isNotEmpty() }.joinToString(" · ")
+}

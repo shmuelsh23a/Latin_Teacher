@@ -1,0 +1,43 @@
+package org.latinteacher.app.exercise
+
+import org.latinteacher.app.model.Content
+import org.latinteacher.app.model.Token
+
+/** What one answer shows about one thing the learner should remember. */
+data class Grade(val key: String, val right: Boolean)
+
+/**
+ * Works out, from an answer, which words and forms the learner knew.
+ * Keys are those of the review: "w:" and a word, "f:" and a form.
+ */
+object Grader {
+
+    /** Parse and gap: the form of the word asked about. */
+    fun choice(token: Token, right: Boolean): List<Grade> =
+        listOfNotNull(token.item?.let { Grade("f:$it", right) })
+
+    /** A table: each blank on its own, so two right cells count even when the third is wrong. */
+    fun table(ex: TableExercise, filled: List<String?>): List<Grade> = merge(
+        ex.blanks.mapIndexedNotNull { i, ref ->
+            ex.item(ref)?.let { Grade("f:$it", filled.getOrNull(i) == ex.answer(ref)) }
+        }
+    )
+
+    /** Pairs: a word is known when it was matched without being part of a wrong try. */
+    fun pairs(ex: PairsExercise, mistaken: Set<String>): List<Grade> =
+        ex.latin.mapNotNull { la -> ex.keys[la]?.let { Grade("w:$it", la !in mistaken) } }
+
+    /**
+     * A translation: when it is right, every word of the sentence was understood.
+     * A wrong one says nothing about any single word.
+     */
+    fun tiles(content: Content, ex: TilesExercise, right: Boolean): List<Grade> =
+        if (!right) emptyList()
+        else ex.sentence.tokens.map { it.lemma }.distinct()
+            .filter { content.words[it]?.proper == false }
+            .map { Grade("w:$it", true) }
+
+    /** One grade for each key; wrong if any answer about it was wrong. */
+    fun merge(grades: List<Grade>): List<Grade> =
+        grades.groupBy { it.key }.map { (key, all) -> Grade(key, all.all { it.right }) }
+}

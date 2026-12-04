@@ -1,5 +1,5 @@
 """PROIEL treebank, Universal Dependencies release: lemma, morphology and syntax, hand-annotated."""
-import os
+import os, re
 from ..model import Sentence
 from .. import ud
 
@@ -7,6 +7,44 @@ MODULE = "proiel"
 
 
 def read(root):
+    """The release splits the treebank into three files by chapter: Matthew 5 is in the
+    second (dev) and Matthew 6 in the third (test). The first file is in reading order,
+    so the sentences of the other two are put back into it where their citation belongs.
+    The matching against the printed text needs each book in reading order."""
+    parts = {"train": [], "dev": [], "test": []}
+    for part, sent in _read_files(root):
+        parts[part].append(sent)
+    out = parts["train"]
+    for sent in parts["dev"] + parts["test"]:
+        book, place = _place(sent)
+        at = last = None
+        for i, other in enumerate(out):
+            if other.work != sent.work:
+                continue
+            other_book, other_place = _place(other)
+            if other_book != book:
+                continue
+            last = i
+            if other_place > place:
+                at = i
+                break
+        if at is None:
+            at = len(out) if last is None else last + 1
+        out.insert(at, sent)
+    return out
+
+
+def _place(sent):
+    """("MATT", ((5, ""), (3, ""))) for the citation "MATT 5.3"; "16a" becomes (16, "a")."""
+    book, _, rest = sent.ref.rpartition(" ")
+    place = []
+    for piece in re.split(r"[.\s]+", rest):
+        m = re.match(r"(\d*)(.*)", piece)
+        place.append((int(m.group(1)) if m.group(1) else -1, m.group(2)))
+    return book, tuple(place)
+
+
+def _read_files(root):
     for part in ("train", "dev", "test"):
         path = os.path.join(root, "la_proiel-ud-%s.conllu" % part)
         sent, source, attached = None, "", set()
@@ -21,7 +59,7 @@ def read(root):
                     attached = set()
                 elif not line:
                     if sent and sent.tokens:
-                        yield sent
+                        yield part, sent
                     sent = None
                 elif line.startswith("#") or sent is None:
                     continue
@@ -42,4 +80,4 @@ def read(root):
                         sent.ref = c[9].split("Ref=", 1)[1].split("|")[0].replace("_", " ")
                     sent.tokens.append(t)
         if sent and sent.tokens:
-            yield sent
+            yield part, sent

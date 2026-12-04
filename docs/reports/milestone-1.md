@@ -3,11 +3,19 @@
 Built 2026-12-04. Full per-unit tables for both profiles:
 [milestone-1-tables.md](milestone-1-tables.md).
 
+> **Corrected on 2026-12-04, after Milestone 2.** The first build read the three files of
+> the PROIEL treebank one after another, so the chapters held in its second and third
+> files (Matthew 5 and 6, Luke 5, 6, 15 and 16, part of Caesar's first book and others)
+> arrived out of order and were not matched to the printed text. They are now merged in
+> reading order. The figures below are from the corrected build: 1,651 more usable
+> sentences and clauses (140,530, up from 138,879), and one to two percent more in most
+> rows. No conclusion changes. The commercial profile is unaffected.
+
 ## Outcome
 
 **The free version can be built from authentic Latin alone.** With every
-source allowed, 138,879 real sentences and clauses have an analysis checked by
-a scholar, their printed text and their citation. 90,011 of them are 2–15
+source allowed, 140,530 real sentences and clauses have an analysis checked by
+a scholar, their printed text and their citation. 91,357 of them are 2–15
 words long and fit somewhere on the 48-unit path. Every unit of Stages 1 and 2
 has material.
 
@@ -38,23 +46,23 @@ built from.
 | | |
 |---|---:|
 | Hand-annotated sentences loaded | 114,478 |
-| Found in the corpus, so shown with punctuation and citation | 92,161 (81%) |
-| Usable whole sentences | 87,930 |
-| Usable clauses cut from longer sentences | 50,949 |
-| Of 2–15 words and within the path, grammar only | 90,011 |
-| … with 1 new word glossed | 40,155 |
-| … with 2 new words glossed | 60,100 |
+| Found in the corpus, so shown with punctuation and citation | 93,829 (82%) |
+| Usable whole sentences | 89,457 |
+| Usable clauses cut from longer sentences | 51,073 |
+| Of 2–15 words and within the path, grammar only | 91,357 |
+| … with 1 new word glossed | 40,981 |
+| … with 2 new words glossed | 61,218 |
 
 Sentences of 2–15 words by stage:
 
 | Stage | Grammar only | 1 word glossed | 2 words glossed | With a published translation of the passage (1 glossed) |
 |---|---:|---:|---:|---:|
-| 1 Foundations | 1,161 | 618 | 968 | 278 |
-| 2 The verb | 14,775 | 6,602 | 10,101 | 3,049 |
-| 3 Building sentences | 24,601 | 10,522 | 15,767 | 4,735 |
-| 4 Verbal nouns and adjectives | 24,460 | 9,440 | 14,773 | 4,222 |
-| 5 The subjunctive | 16,889 | 8,409 | 12,257 | 3,390 |
-| 6 Advanced syntax | 8,125 | 4,564 | 6,234 | 1,816 |
+| 1 Foundations | 1,184 | 628 | 986 | 282 |
+| 2 The verb | 15,040 | 6,761 | 10,318 | 3,169 |
+| 3 Building sentences | 25,034 | 10,789 | 16,132 | 4,918 |
+| 4 Verbal nouns and adjectives | 24,799 | 9,651 | 15,050 | 4,381 |
+| 5 The subjunctive | 17,106 | 8,541 | 12,431 | 3,470 |
+| 6 Advanced syntax | 8,194 | 4,611 | 6,301 | 1,851 |
 
 Stages 1 and 2, unit by unit. "New" counts sentences that first become
 readable at the unit; "A&G" is the number of Allen & Greenough's worked
@@ -62,30 +70,30 @@ examples in the grammar sections the unit rests on (grade B).
 
 | Unit | Title | Grammar only | New, 1 glossed | on topic | New, 2 glossed | on topic | Running total (1 glossed) | A&G |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1.01 | First declension; the verb sum | 62 | 36 | 36 | 56 | 56 | 36 | 3 |
-| 1.02 | First and second conjugation: present | 164 | 53 | 52 | 129 | 129 | 89 | 27 |
-| 1.03 | The accusative: direct objects | 27 | 30 | 12 | 36 | 25 | 119 | 37 |
-| 1.04 | Second declension: masculine | 72 | 47 | 40 | 68 | 65 | 166 | 0 |
-| 1.05 | Second declension: neuter | 84 | 43 | 32 | 68 | 61 | 209 | 0 |
-| 1.06 | Adjectives of the first and second declension | 255 | 109 | 103 | 192 | 190 | 318 | 35 |
-| 1.07 | The genitive | 68 | 46 | 22 | 58 | 45 | 364 | 97 |
-| 1.08 | The dative | 49 | 28 | 12 | 34 | 27 | 392 | 57 |
-| 1.09 | The ablative; prepositions | 105 | 58 | 26 | 75 | 59 | 450 | 211 |
-| 1.10 | Vocative and imperative | 197 | 106 | 89 | 175 | 164 | 556 | 52 |
-| 1.11 | Present infinitive; possum | 78 | 62 | 51 | 77 | 69 | 618 | 57 |
-| 2.01 | Third conjugation | 619 | 263 | 258 | 455 | 450 | 881 | 0 |
-| 2.02 | Fourth conjugation and -io verbs | 292 | 162 | 133 | 243 | 224 | 1,043 | 0 |
-| 2.03 | Imperfect | 203 | 139 | 105 | 181 | 164 | 1,182 | 24 |
-| 2.04 | Future | 331 | 227 | 193 | 305 | 285 | 1,409 | 2 |
-| 2.05 | Third declension | 1,695 | 412 | 407 | 905 | 902 | 1,821 | 0 |
-| 2.06 | Third declension: i-stems | 967 | 240 | 204 | 453 | 422 | 2,061 | 0 |
-| 2.07 | Third-declension adjectives | 1,142 | 339 | 226 | 561 | 472 | 2,400 | 0 |
-| 2.08 | Personal and reflexive pronouns | 1,606 | 882 | 794 | 1,259 | 1,161 | 3,282 | 44 |
-| 2.09 | is, ea, id | 386 | 301 | 212 | 368 | 291 | 3,583 | 30 |
-| 2.10 | hic, ille, iste | 1,963 | 1,003 | 920 | 1,465 | 1,387 | 4,586 | 30 |
-| 2.11 | Perfect | 3,273 | 1,546 | 1,426 | 2,294 | 2,202 | 6,132 | 16 |
-| 2.12 | Pluperfect and future perfect | 528 | 311 | 201 | 423 | 328 | 6,443 | 10 |
-| 2.13 | ipse, idem; unus, solus, totus and the like | 1,770 | 777 | 684 | 1,189 | 1,106 | 7,220 | 13 |
+| 1.01 | First declension; the verb sum | 63 | 36 | 36 | 57 | 57 | 36 | 3 |
+| 1.02 | First and second conjugation: present | 169 | 53 | 52 | 132 | 132 | 89 | 27 |
+| 1.03 | The accusative: direct objects | 27 | 30 | 12 | 37 | 25 | 119 | 37 |
+| 1.04 | Second declension: masculine | 74 | 49 | 41 | 69 | 66 | 168 | 0 |
+| 1.05 | Second declension: neuter | 86 | 44 | 33 | 69 | 62 | 212 | 0 |
+| 1.06 | Adjectives of the first and second declension | 257 | 110 | 104 | 194 | 192 | 322 | 35 |
+| 1.07 | The genitive | 70 | 49 | 24 | 60 | 47 | 371 | 97 |
+| 1.08 | The dative | 50 | 29 | 13 | 35 | 28 | 400 | 57 |
+| 1.09 | The ablative; prepositions | 109 | 59 | 26 | 77 | 60 | 459 | 211 |
+| 1.10 | Vocative and imperative | 199 | 107 | 90 | 177 | 166 | 566 | 52 |
+| 1.11 | Present infinitive; possum | 80 | 62 | 51 | 79 | 71 | 628 | 57 |
+| 2.01 | Third conjugation | 644 | 273 | 266 | 473 | 467 | 901 | 0 |
+| 2.02 | Fourth conjugation and -io verbs | 295 | 165 | 135 | 247 | 226 | 1,066 | 0 |
+| 2.03 | Imperfect | 210 | 144 | 110 | 189 | 171 | 1,210 | 24 |
+| 2.04 | Future | 341 | 233 | 198 | 315 | 294 | 1,443 | 2 |
+| 2.05 | Third declension | 1,716 | 423 | 418 | 920 | 917 | 1,866 | 0 |
+| 2.06 | Third declension: i-stems | 976 | 240 | 204 | 457 | 425 | 2,106 | 0 |
+| 2.07 | Third-declension adjectives | 1,149 | 343 | 227 | 564 | 474 | 2,449 | 0 |
+| 2.08 | Personal and reflexive pronouns | 1,644 | 902 | 814 | 1,289 | 1,190 | 3,351 | 44 |
+| 2.09 | is, ea, id | 396 | 310 | 219 | 375 | 298 | 3,661 | 30 |
+| 2.10 | hic, ille, iste | 1,997 | 1,026 | 943 | 1,499 | 1,420 | 4,687 | 30 |
+| 2.11 | Perfect | 3,345 | 1,596 | 1,474 | 2,360 | 2,266 | 6,283 | 16 |
+| 2.12 | Pluperfect and future perfect | 538 | 316 | 202 | 427 | 331 | 6,599 | 10 |
+| 2.13 | ipse, idem; unus, solus, totus and the like | 1,789 | 790 | 695 | 1,203 | 1,119 | 7,389 | 13 |
 
 What the learner would see in the first units (drawn at random from the build):
 
@@ -100,15 +108,15 @@ Stage 1 sentences are short: almost all are 2–5 words. That suits beginners,
 but paragraph reading cannot start before Stage 2.
 
 The four case units are the thinnest. With one glossed word, the accusative
-and the dative each have 12 sentences on their topic when introduced, the
-genitive 22, the ablative 26. This is less of a problem than it looks:
+has 12 sentences on its topic when introduced, the dative 13, the genitive 24,
+the ablative 26. This is less of a problem than it looks:
 
-- Allowing two glossed words about doubles them (25, 27, 45, 59).
+- Allowing two glossed words about doubles them (25, 28, 47, 60).
 - Allen & Greenough's own examples for those rules add 37, 57, 97 and 211.
   Most use later forms or words, so they suit the grammar card more than the
   exercises.
 - The cases stay in use in every later unit, so practice continues as the
-  pool grows. By the end of Stage 2 it holds 7,220 sentences.
+  pool grows. By the end of Stage 2 it holds 7,389 sentences.
 
 ## Commercial profile
 
@@ -158,7 +166,7 @@ comes from and accepted only if its words are found as an unbroken run, equal
 up to spelling (*adfero/affero*, *omnis/omnes*). 81% are found: 83% of LASLA,
 82% of the Perseus treebank, 66% of PROIEL. The rest come from editions that
 read differently from ours. LASLA and PROIEL carry no punctuation, so their
-unmatched sentences (19,480) are left out; the Perseus treebank has its own.
+unmatched sentences (17,953) are left out; the Perseus treebank has its own.
 
 **Against the dictionary.** Whitaker's dictionary gives every reading a word
 form can have, independently of the annotators. Compared word by word over
@@ -180,7 +188,7 @@ The two sources also agree on declension and conjugation classes. The only
 real fuzziness is between consonant-stem and i-stem third-declension nouns
 (about 9,000 of 170,000 third-declension words differ).
 
-**Translations.** 61,641 of the usable items come from a passage that has an
+**Translations.** 62,805 of the usable items come from a passage that has an
 English translation in the corpus with the same citation, which the generated
 translation can be checked against.
 
@@ -198,7 +206,7 @@ are tagged on every sentence.
   of the latest-taught kind. A sentence can be held back too long this way,
   never shown too early.
 
-Only sentences with a tree (6,970 with one glossed word) can be used for
+Only sentences with a tree (7,797 with one glossed word) can be used for
 "name the construction" exercises.
 
 ## Grades B and C
@@ -212,7 +220,7 @@ their rule. The rest stay as illustrations on the grammar card.
 
 **C, forms with one possible reading.** This did not work as planned. Only
 about a third of Latin word forms have a single reading, so a whole sentence
-of them is rare: 1,200 in the entire corpus beyond grade A (1,676 in the
+of them is rare: 1,199 in the entire corpus beyond grade A (1,676 in the
 commercial profile). Grade C adds almost nothing.
 
 ## Limits to know about
@@ -242,9 +250,9 @@ commercial profile). Grade C adds almost nothing.
    not hand analysis. My recommendation: stay free for now and keep the
    modules separate, as you asked. Nothing needs to change today.
 2. **Glossed words per sentence.** One or two. Two gives 60% more Stage 1
-   material (968 against 618). My recommendation: two in Stage 1, one after.
-3. **Grade C.** Drop it from lessons, since it adds 1,200 sentences to
-   138,879. The reader would still use machine analysis (grade D), labelled as
+   material (986 against 628). My recommendation: two in Stage 1, one after.
+3. **Grade C.** Drop it from lessons, since it adds 1,199 sentences to
+   140,530. The reader would still use machine analysis (grade D), labelled as
    such.
 
 Unless you say otherwise I will go on with these three recommendations.

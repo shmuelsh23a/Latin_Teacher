@@ -1,6 +1,8 @@
 package org.latinteacher.app.progress
 
 import org.latinteacher.app.model.CourseUnit
+import org.latinteacher.app.model.Passage
+import org.latinteacher.app.srs.ReviewItem
 import java.time.LocalDate
 
 /** The learner's progress at one moment, as the screens need it. */
@@ -10,6 +12,8 @@ data class ProgressSnapshot(
     val days: Map<LocalDate, Int> = emptyMap(),
     val dailyGoal: Int = 20,
     val unlockAll: Boolean = false,
+    val items: Map<String, ReviewItem> = emptyMap(),
+    val passagesRead: Map<String, Int> = emptyMap(),
 ) {
     val totalXp: Int get() = days.values.sum()
     val lessonsCompleted: Int get() = lessonsDone.values.sum()
@@ -24,6 +28,21 @@ data class ProgressSnapshot(
     /** A unit opens when the one before it is finished. */
     fun unlocked(unit: CourseUnit, units: List<CourseUnit>): Boolean =
         unlockAll || unit.n == 0 || units.getOrNull(unit.n - 1)?.let(::complete) == true
+
+    /** The furthest unit in which a lesson has been done; -1 before the first lesson. */
+    val reached: Int get() = lessonsDone.keys.maxOfOrNull { it.first } ?: -1
+
+    /** A passage opens when the unit it follows is finished. */
+    fun unlocked(passage: Passage, units: List<CourseUnit>): Boolean =
+        unlockAll || units.getOrNull(passage.unit)?.let(::complete) == true
+
+    fun timesRead(passage: Passage): Int = passagesRead[passage.id] ?: 0
+
+    /** What the review would ask today. */
+    fun due(today: LocalDate): List<ReviewItem> = items.values.filter { it.due <= today.toEpochDay() }
+
+    /** The first day on which something comes up for review, or null when nothing is waiting. */
+    fun nextDue(): LocalDate? = items.values.minOfOrNull { it.due }?.let(LocalDate::ofEpochDay)
 
     /** The first lesson of the unit not yet done, or null when all are. */
     fun nextLesson(unit: CourseUnit): Int? = (0 until unit.lessons).firstOrNull { times(unit.n, it) == 0 }

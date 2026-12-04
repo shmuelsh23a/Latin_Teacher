@@ -17,13 +17,16 @@ authors.
 - **app/** — the Android app (Kotlin, Jetpack Compose).
 - **docs/reports/** — what each milestone produced:
   [1, the sentence bank](docs/reports/milestone-1.md);
-  [2, the first installable app](docs/reports/milestone-2.md).
+  [2, the first installable app](docs/reports/milestone-2.md);
+  [3, review and reading](docs/reports/milestone-3.md).
 
 ## Status
 
 Stage 1 of the course (11 units, 44 lessons, 294 real sentences) works end to
-end in the app. Stages 2 to 7, the review tab and the reader are still to come;
-see the milestones in the plan.
+end in the app, with four tabs: the path of units, a review of what is due
+(spaced repetition), five passages of continuous Latin to read, and a
+reference with every grammar card, every table and a dictionary. Stages 2 to 7
+are still to come; see the milestones in the plan.
 
 ## Install the app on a phone
 
@@ -45,8 +48,9 @@ later and the Android SDK (platform 35).
 ./gradlew :app:testDebugUnitTest
 ```
 
-runs the tests, including one that plays a lesson in every unit and saves a
-picture of each screen to `app/build/outputs/screens/`.
+runs the tests, including three that play the app like a learner (a lesson in
+every unit, a review five days later, every passage, the dictionary) and save
+a picture of each screen to `app/build/outputs/screens/`.
 
 ## Change the course content
 

@@ -29,7 +29,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -37,6 +39,8 @@ import androidx.compose.ui.window.DialogProperties
 import org.latinteacher.app.R
 import org.latinteacher.app.exercise.Exercise
 import org.latinteacher.app.exercise.GapExercise
+import org.latinteacher.app.exercise.Grade
+import org.latinteacher.app.exercise.Grader
 import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.TableExercise
@@ -94,7 +98,7 @@ fun LessonScreen(vm: AppViewModel, content: Content, session: LessonSession) {
 private fun ExerciseHost(
     content: Content,
     ex: Exercise,
-    onAnswered: (Boolean) -> Unit,
+    onAnswered: (Boolean, List<Grade>) -> Unit,
     onContinue: () -> Unit,
     onOpenCards: (Int) -> Unit,
 ) {
@@ -115,7 +119,7 @@ private fun ExerciseHost(
             if (r == null) {
                 if (ex is PairsExercise) {
                     Button(
-                        onClick = { onAnswered(true); onContinue() },
+                        onClick = { onAnswered(true, Grader.pairs(ex, answer.mistaken)); onContinue() },
                         enabled = answer.matched.size == ex.pairs.size,
                         modifier = Modifier.fillMaxWidth().testTag("continue"),
                     ) { Text(stringResource(R.string.continue_)) }
@@ -124,7 +128,13 @@ private fun ExerciseHost(
                         onClick = {
                             val ok = answer.check(ex)
                             result = ok
-                            onAnswered(ok)
+                            onAnswered(ok, when (ex) {
+                                is ParseExercise -> Grader.choice(ex.token, ok)
+                                is GapExercise -> Grader.choice(ex.token, ok)
+                                is TilesExercise -> Grader.tiles(content, ex, ok)
+                                is TableExercise -> Grader.table(ex, answer.filled.map { i -> i?.let { ex.bank[it] } })
+                                is PairsExercise -> emptyList()
+                            })
                         },
                         enabled = answer.ready(ex),
                         modifier = Modifier.fillMaxWidth().testTag("check"),
@@ -211,24 +221,42 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
 @Composable
 fun LessonDoneScreen(vm: AppViewModel, content: Content, done: Screen.LessonDone) {
     val progress: ProgressSnapshot = vm.progress
-    val today = LocalDate.now()
+    val today = vm.clock()
     Column(
         Modifier.fillMaxSize().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.weight(1f))
-        Text(stringResource(R.string.lesson_complete), style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-        Text(content.units[done.unit].title, style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        val headline = when (done.activity) {
+            Activity.LESSON -> R.string.lesson_complete
+            Activity.REVIEW -> R.string.review_complete
+            Activity.DRILL -> R.string.drill_complete
+            Activity.READING -> R.string.reading_complete
+        }
+        Text(stringResource(headline), style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("done-title"))
+        if (done.label.isNotEmpty()) {
+            Text(done.label, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        }
         Spacer(Modifier.height(28.dp))
         Text(stringResource(R.string.xp_earned, done.xp), style = MaterialTheme.typography.displaySmall,
             fontWeight = FontWeight.Bold, modifier = Modifier.testTag("xp-earned"))
-        Text(
-            text = if (done.mistakes == 0) stringResource(R.string.no_mistakes)
-            else stringResource(R.string.mistakes_repeated, done.mistakes),
-            style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp),
-        )
+        if (done.activity != Activity.READING) {
+            Text(
+                text = if (done.mistakes == 0) stringResource(R.string.no_mistakes)
+                else stringResource(R.string.mistakes_repeated, done.mistakes),
+                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp),
+            )
+        }
+        if (done.activity == Activity.REVIEW) {
+            val left = progress.due(today).size
+            Text(
+                text = if (left == 0) stringResource(R.string.review_none_left)
+                else pluralStringResource(R.plurals.review_left, left, left),
+                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp).testTag("review-left"),
+            )
+        }
         Spacer(Modifier.height(24.dp))
         DayBar(progress, today)
         Spacer(Modifier.weight(1f))

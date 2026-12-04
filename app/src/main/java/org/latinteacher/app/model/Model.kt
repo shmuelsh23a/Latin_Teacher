@@ -21,7 +21,7 @@ sealed interface Block {
 data class Card(val unit: Int, val n: Int, val title: String, val blocks: List<Block>)
 
 /** A table cell: [form] has a middle dot between stem and ending (port·am). */
-data class Cell(val form: String, val meaning: String) {
+data class Cell(val form: String, val meaning: String, val item: String? = null) {
     val word: String get() = form.replace("·", "")
 }
 
@@ -40,6 +40,7 @@ data class Word(
     val lemma: String,
     val headword: String,
     val gloss: String,
+    /** The unit that introduces the word; -1 for a word met only in the reading passages. */
     val unit: Int,
     val proper: Boolean,
 ) {
@@ -71,6 +72,15 @@ data class Token(
     val enclitic: String?,
     val role: String,
     val options: List<GapOption>,
+    val tense: String? = null,
+    val voice: String? = null,
+    val degree: String? = null,
+    /** What the review remembers this form as: "d1.acc.pl", "c2.3sg", "sum.inf"; null when it is not drilled. */
+    val item: String? = null,
+    /** In verse: whether a new line starts at this word. */
+    val lineStart: Boolean = false,
+    /** A reader's note on this word in a passage. */
+    val note: String? = null,
 )
 
 data class Sentence(
@@ -85,6 +95,24 @@ data class Sentence(
     val tokens: List<Token>,
 )
 
+/** A sentence of a reading passage. Its words carry the scholar's full analysis, and no exercise data. */
+data class ReadingSentence(val id: Int, val text: String, val translation: String, val tokens: List<Token>)
+
+/** A continuous passage to read: it opens when [unit] is finished. */
+data class Passage(
+    val id: String,
+    val n: Int,
+    val unit: Int,
+    val title: String,
+    val citation: String,
+    val intro: String,
+    val verse: Boolean,
+    val translator: String,
+    val sentences: List<ReadingSentence>,
+) {
+    val words: Int get() = sentences.sumOf { it.tokens.size }
+}
+
 data class Explanation(val key: String, val unit: Int, val text: String)
 
 data class Credit(val title: String, val licence: String, val credit: String, val url: String)
@@ -97,6 +125,7 @@ class Content(
     val sentences: List<Sentence>,
     val explanations: Map<String, Explanation>,
     val credits: List<Credit>,
+    val passages: List<Passage> = emptyList(),
 ) {
     val sentencesById: Map<Int, Sentence> = sentences.associateBy { it.id }
 

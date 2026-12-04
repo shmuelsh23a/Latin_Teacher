@@ -10,6 +10,8 @@ import org.latinteacher.app.model.Explanation
 import org.latinteacher.app.model.GapOption
 import org.latinteacher.app.model.Paradigm
 import org.latinteacher.app.model.ParadigmRow
+import org.latinteacher.app.model.Passage
+import org.latinteacher.app.model.ReadingSentence
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.Token
 import org.latinteacher.app.model.Word
@@ -36,7 +38,7 @@ object ContentLoader {
                 row as Map<*, *>
                 ParadigmRow(row["label"] as String, (row["cells"] as List<*>).map { c ->
                     c as Map<*, *>
-                    Cell(c["form"] as String, c["meaning"] as String)
+                    Cell(c["form"] as String, c["meaning"] as String, c["item"] as String?)
                 })
             }
             Paradigm(r.str("id"), r.int("unit"), r.str("title"), r.str("caption"), cols, rows)
@@ -53,7 +55,8 @@ object ContentLoader {
             } ?: emptyList()
             Token(t.int("n"), t.int("start"), t.int("end"), t.str("form"), t.str("lemma"), t.str("pos"),
                 t.opt("gcase"), t.opt("number"), t.opt("gender"), t.opt("person"), t.opt("mood"), t.opt("vform"),
-                t.opt("form_key"), t.opt("enclitic"), t.opt("role") ?: "", options)
+                t.opt("form_key"), t.opt("enclitic"), t.opt("role") ?: "", options,
+                t.opt("tense"), t.opt("voice"), t.opt("degree"), t.opt("item"))
         }
         val sentences = db.query("select * from sentence order by id").map { s ->
             Sentence(s.int("id"), s.int("unit"), s.int("lesson"), s.str("text"), s.str("translation"),
@@ -67,7 +70,20 @@ object ContentLoader {
         val credits = db.query("select * from credit order by n").map {
             Credit(it.str("title"), it.str("licence"), it.str("credit"), it.str("url"))
         }
-        return Content(units, cards, paradigms, words, sentences, explanations, credits)
+        val readingTokens = db.query("select * from reading_token order by reading, n").groupBy({ it.int("reading") }) { t ->
+            Token(t.int("n"), t.int("start"), t.int("end"), t.str("form"), t.str("lemma"), t.str("pos"),
+                t.opt("gcase"), t.opt("number"), t.opt("gender"), t.opt("person"), t.opt("mood"), t.opt("vform"),
+                null, t.opt("enclitic"), "", emptyList(), t.opt("tense"), t.opt("voice"), t.opt("degree"), null,
+                t.int("line_start") != 0, t.opt("note"))
+        }
+        val readings = db.query("select * from reading order by passage, n").groupBy({ it.str("passage") }) { r ->
+            ReadingSentence(r.int("id"), r.str("text"), r.str("translation"), readingTokens[r.int("id")] ?: emptyList())
+        }
+        val passages = db.query("select * from passage order by n").map {
+            Passage(it.str("id"), it.int("n"), it.int("unit"), it.str("title"), it.str("citation"), it.str("intro"),
+                it.int("verse") != 0, it.str("translator"), readings[it.str("id")] ?: emptyList())
+        }
+        return Content(units, cards, paradigms, words, sentences, explanations, credits, passages)
     }
 
     private fun blocks(json: String): List<Block> = (Json.parse(json) as List<*>).map { b ->

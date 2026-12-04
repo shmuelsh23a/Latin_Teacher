@@ -14,26 +14,52 @@ import kotlinx.coroutines.withContext
 import org.latinteacher.app.content.ContentStore
 import org.latinteacher.app.exercise.Exercise
 import org.latinteacher.app.exercise.GapExercise
+import org.latinteacher.app.exercise.Grade
 import org.latinteacher.app.exercise.LessonBuilder
 import org.latinteacher.app.exercise.ParseExercise
+import org.latinteacher.app.exercise.ReviewBuilder
 import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.progress.ProgressSnapshot
 import org.latinteacher.app.progress.ProgressStore
 import org.latinteacher.app.progress.Streak
+import org.latinteacher.app.srs.Scheduler
 import java.time.LocalDate
 
 sealed interface Screen {
+    /** The four tabs. */
     data object Path : Screen
+    data object Practice : Screen
+    data object Library : Screen
+    data object Reference : Screen
+
     data class UnitDetail(val unit: Int) : Screen
     data class Cards(val unit: Int) : Screen
     data object Lesson : Screen
-    data class LessonDone(val unit: Int, val xp: Int, val mistakes: Int, val exercises: Int) : Screen
+    /** [label]: the unit, table or passage that was finished; empty for a review. */
+    data class LessonDone(val activity: Activity, val label: String, val xp: Int, val mistakes: Int) : Screen
     data object Profile : Screen
+    data class Reader(val passage: String) : Screen
+    /** One grammar card, opened from the reference. */
+    data class RefCard(val unit: Int, val card: Int) : Screen
+
+    val isTab: Boolean get() = this == Path || this == Practice || this == Library || this == Reference
 }
 
-/** A lesson in progress. A missed exercise goes to the back of the queue and returns until it is right. */
-class LessonSession(val unit: Int, val lesson: Int, exercises: List<Exercise>, val firstTime: Boolean) {
+enum class Activity { LESSON, REVIEW, DRILL, READING }
+
+/**
+ * A lesson, review or drill in progress. A missed exercise goes to the back of the queue
+ * and returns until it is right.
+ */
+class LessonSession(
+    val activity: Activity,
+    val unit: Int,
+    val lesson: Int,
+    exercises: List<Exercise>,
+    val firstTime: Boolean,
+    val label: String,
+) {
     val queue = mutableStateListOf<Exercise>().apply { addAll(exercises) }
     val total = exercises.size
     var position by mutableIntStateOf(0)
@@ -47,6 +73,10 @@ class LessonSession(val unit: Int, val lesson: Int, exercises: List<Exercise>, v
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val store = ProgressStore(app)
+    private val scheduler = Scheduler()
+
+    /** Today's date. The tests move it forward to see what comes up for review. */
+    var clock by mutableStateOf<() -> LocalDate>({ LocalDate.now() })
 
     var content by mutableStateOf<Content?>(null)
         private set
@@ -78,15 +108,28 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         days = store.days(),
         dailyGoal = store.setting("daily_goal", "20").toIntOrNull() ?: 20,
         unlockAll = store.setting("unlock_all", "0") == "1",
+        items = store.items(),
+        passagesRead = store.passagesRead(),
     )
 
     fun open(screen: Screen) {
         stack.add(screen)
     }
 
-    /** Goes back one screen. Returns false at the first screen, where back should leave the app. */
+    /** Shows one of the four tabs. */
+    fun tab(root: Screen) {
+        session = null
+        stack.clear()
+        stack.add(root)
+    }
+
+    /** Goes back one screen. Returns false at the path, where back should leave the app. */
     fun back(): Boolean {
-        if (stack.size <= 1) return false
+        if (stack.size <= 1) {
+            if (screen == Screen.Path) return false
+            tab(Screen.Path)
+            return true
+        }
         if (screen == Screen.Lesson) session = null
         stack.removeAt(stack.size - 1)
         return true
@@ -102,14 +145,50 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val c = content ?: return
         val exercises = LessonBuilder(c).build(unit, lesson)
         if (exercises.isEmpty()) return
-        session = LessonSession(unit, lesson, exercises, firstTime = progress.times(unit, lesson) == 0)
+        session = LessonSession(Activity.LESSON, unit, lesson, exercises,
+            firstTime = progress.times(unit, lesson) == 0, label = c.units[unit].title)
         open(Screen.Lesson)
     }
 
-    /** Records the answer to the current exercise. */
-    fun answered(correct: Boolean) {
+    /**
+     * Starts a review of what is due today. With [anyway], when nothing is due,
+     * it takes what the learner is closest to forgetting.
+     */
+    fun startReview(anyway: Boolean = false) {
+        val c = content ?: return
+        val today = clock().toEpochDay()
+        var items = progress.items.values.filter { it.due <= today }.sortedBy { scheduler.strength(it, today) }
+        if (items.isEmpty() && anyway) items = progress.items.values.sortedBy { scheduler.strength(it, today) }
+        val unit = maxOf(progress.reached, 0)
+        val exercises = ReviewBuilder(c).build(items, unit, store.sentencesSeen())
+        if (exercises.isEmpty()) return
+        session = LessonSession(Activity.REVIEW, unit, 0, exercises, firstTime = true, label = "")
+        open(Screen.Lesson)
+    }
+
+    /** Starts a drill on one table. */
+    fun startDrill(table: String) {
+        val c = content ?: return
+        val paradigm = c.paradigms[table] ?: return
+        val exercises = LessonBuilder(c).drill(paradigm, progress.reached)
+        if (exercises.isEmpty()) return
+        session = LessonSession(Activity.DRILL, paradigm.unit, 0, exercises, firstTime = false, label = paradigm.title)
+        open(Screen.Lesson)
+    }
+
+    /**
+     * Records the answer to the current exercise, and what it shows about
+     * the words and forms in it.
+     */
+    fun answered(correct: Boolean, grades: List<Grade> = emptyList()) {
         val s = session ?: return
         val ex = s.current ?: return
+        if (grades.isNotEmpty()) {
+            val today = clock().toEpochDay()
+            val changed = grades.map { g -> scheduler.answer(progress.items[g.key], g.key, g.right, today) }
+            store.saveItems(changed)
+            progress = progress.copy(items = progress.items + changed.associateBy { it.key })
+        }
         val sentence = when (ex) {
             is ParseExercise -> ex.sentence.id
             is GapExercise -> ex.sentence.id
@@ -130,13 +209,28 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val s = session ?: return
         s.position++
         if (s.finished) {
-            val xp = Streak.lessonXp(s.firstTime, s.mistakes)
-            store.finishLesson(s.unit, s.lesson, xp, LocalDate.now())
+            val today = clock()
+            val xp = when (s.activity) {
+                Activity.REVIEW -> Streak.reviewXp(s.mistakes)
+                Activity.DRILL -> Streak.drillXp(s.mistakes)
+                else -> Streak.lessonXp(s.firstTime, s.mistakes)
+            }
+            if (s.activity == Activity.LESSON) store.finishLesson(s.unit, s.lesson, xp, today) else store.addXp(xp, today)
             progress = readProgress()
             session = null
             stack.removeAt(stack.size - 1)
-            open(Screen.LessonDone(s.unit, xp, s.mistakes, s.total))
+            open(Screen.LessonDone(s.activity, s.label, xp, s.mistakes))
         }
+    }
+
+    /** The learner has read a passage to the end. */
+    fun finishPassage(id: String) {
+        val passage = content?.passages?.firstOrNull { it.id == id } ?: return
+        val xp = Streak.readingXp(firstTime = progress.timesRead(passage) == 0)
+        store.finishPassage(id, xp, clock())
+        progress = readProgress()
+        stack.removeAt(stack.size - 1)
+        open(Screen.LessonDone(Activity.READING, passage.title, xp, 0))
     }
 
     fun setDailyGoal(goal: Int) {

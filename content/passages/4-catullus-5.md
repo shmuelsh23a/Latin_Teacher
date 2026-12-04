@@ -1,0 +1,23 @@
+# Let us live
+id: catullus-5
+edition: perseus-dl/phi0472.phi001.perseus-lat2
+from: lyrics.5.1
+to: lyrics.5.13
+cite: 5
+after: 1.11
+verse: yes
+translation: own
+intro: Catullus to Lesbia, in the 50s BC. *Vivamus*, *amemus* and *aestimemus* are subjunctives: "let us live", "let us love", "let us value". You will recognise *da*, the imperative of *do*, and *possunt* with two infinitives.
+
+## Text
+Vivamus, mea Lesbia, atque amemus, rumoresque senum severiorum omnes unius aestimemus assis.	Let us live, my Lesbia, and let us love, and let us value all the mutterings of over-strict old men at a single penny.
+soles occidere et redire possunt: nobis, cum semel occidit brevis lux, nox est perpetua una dormienda.	Suns can set and return: for us, once our brief light has set, there is one unending night to be slept through.
+da mi basia mille, deinde centum, dein mille altera, dein secunda centum, deinde usque altera mille, deinde centum, dein, cum milia multa fecerimus, conturbabimus illa, ne sciamus, aut ne quis malus invidere possit, cum tantum sciat esse basiorum.	Give me a thousand kisses, then a hundred, then another thousand, then a second hundred, then yet another thousand, then a hundred; then, when we have made many thousands, we will muddle them up, so that we may not know it, or so that no evil person can cast the evil eye when he knows there are so many kisses.
+
+## Notes
+1.severiorum: "rather strict, too strict": a comparative.
+1.unius: *unius assis*: "at one as": the genitive gives the price or value.
+2.dormienda: "that must be slept through".
+3.mi: a short form of *mihi*, "to me".
+3.conturbabimus: a bookkeeper's word: to throw the accounts into disorder, so that the total cannot be known.
+3.invidere: to look at with the evil eye. It was thought that an ill-wisher who knew the exact number of your good things could put a spell on them.

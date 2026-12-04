@@ -61,6 +61,9 @@ class AnswerState(ex: Exercise) {
     var pickedEnglish by mutableStateOf<String?>(null)
     var wrongPair by mutableStateOf<Pair<String, String>?>(null)
 
+    /** Pairs: the Latin words that were part of a wrong try. */
+    val mistaken = HashSet<String>()
+
     fun ready(ex: Exercise): Boolean = when (ex) {
         is ParseExercise, is GapExercise -> selected != null
         is TilesExercise -> chosen.isNotEmpty()
@@ -246,7 +249,13 @@ fun PairsView(ex: PairsExercise, state: AnswerState) {
         val la = state.pickedLatin
         val en = state.pickedEnglish
         if (la != null && en != null) {
-            if (Checker.pair(ex, la, en)) state.matched.add(la) else state.wrongPair = la to en
+            if (Checker.pair(ex, la, en)) {
+                state.matched.add(la)
+            } else {
+                state.wrongPair = la to en
+                state.mistaken.add(la)
+                ex.pairs.entries.firstOrNull { it.value == en }?.let { state.mistaken.add(it.key) }
+            }
             state.pickedLatin = null
             state.pickedEnglish = null
         }

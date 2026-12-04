@@ -68,3 +68,17 @@ class GrammarTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(SOURCES and os.path.isdir(os.path.join(SOURCES, "UD_Latin-PROIEL")), "PROIEL not downloaded")
+class ProielOrderTest(unittest.TestCase):
+    def test_books_come_in_reading_order_across_the_three_files(self):
+        from latin.sources import proiel
+        chapters = []
+        for s in proiel.read(os.path.join(SOURCES, "UD_Latin-PROIEL")):
+            if s.ref.startswith("MATT "):
+                ch = int(s.ref.split(" ")[1].split(".")[0])
+                if not chapters or chapters[-1] != ch:
+                    chapters.append(ch)
+        # chapters 5 and 6 are in the dev and test files; they must sit between 4 and 7
+        self.assertEqual(chapters[:28], list(range(1, 29)))
