@@ -37,6 +37,21 @@ object Grader {
             .filter { content.words[it]?.proper == false }
             .map { Grade("w:$it", true) }
 
+    /**
+     * A built sentence: the words that had a wrong form among the tiles. Right when the sentence was right;
+     * wrong for each wrong form that was used.
+     */
+    fun build(ex: BuildExercise, chosen: List<String>, right: Boolean): List<Grade> = merge(
+        ex.traps.entries.mapNotNull { (wrong, n) ->
+            val item = ex.sentence.tokens[n].item ?: return@mapNotNull null
+            when {
+                right -> Grade("f:$item", true)
+                wrong in chosen -> Grade("f:$item", false)
+                else -> null
+            }
+        }
+    )
+
     /** One grade for each key; wrong if any answer about it was wrong. */
     fun merge(grades: List<Grade>): List<Grade> =
         grades.groupBy { it.key }.map { (key, all) -> Grade(key, all.all { it.right }) }

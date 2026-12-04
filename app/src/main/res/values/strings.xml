@@ -74,6 +74,12 @@
     <string name="gap_word">The missing word: %1$s · %2$s</string>
     <string name="q_tiles">Translate this sentence</string>
     <string name="q_table">Complete the table</string>
+    <string name="q_build">Build the Latin sentence</string>
+    <string name="q_find_agrees">Tap the noun that **%1$s** agrees with</string>
+    <string name="q_find_object">Tap the direct object of **%1$s**</string>
+    <string name="q_find_subject">Tap the subject of **%1$s**</string>
+    <string name="q_find_case">Tap a word in the %1$s</string>
+    <string name="q_find_tense">Tap the verb in the %1$s</string>
     <string name="q_pairs">Match each word with its meaning</string>
     <string name="check">Check</string>
     <string name="continue_">Continue</string>
@@ -89,6 +95,13 @@
     <string name="desc_inf">*%1$s* is the present infinitive of *%2$s* (%3$s).</string>
     <string name="gap_answer">The author wrote **%1$s**.</string>
     <string name="tiles_answer">A correct translation: **%1$s**</string>
+    <string name="find_answer">The answer: **%1$s**.</string>
+    <string name="find_agrees">An adjective has the case, number and gender of its noun.</string>
+    <string name="find_object">It is the direct object of *%1$s*.</string>
+    <string name="find_subject">It is the subject of *%1$s*.</string>
+    <string name="build_right">You chose the right forms. The author wrote: **%1$s**</string>
+    <string name="build_answer">The author wrote: **%1$s**</string>
+    <string name="build_trap">*%1$s* is not the form needed here; it is *%2$s*.</string>
     <string name="table_answer">The missing forms: **%1$s**</string>
     <string name="open_unit">Unit %1$d: %2$s ›</string>
     <string name="unit_heading">Unit %1$d: %2$s</string>

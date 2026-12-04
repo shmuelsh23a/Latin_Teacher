@@ -12,6 +12,15 @@ object Checker {
         return given == normalise(ex.sentence.translation) || ex.sentence.alternatives.any { normalise(it) == given }
     }
 
+    /**
+     * Latin word order is free, so a built sentence is right when it uses exactly the author's words,
+     * in whatever order.
+     */
+    fun build(ex: BuildExercise, chosen: List<String>): Boolean =
+        chosen.map { it.lowercase() }.sorted() == ex.words.map { it.lowercase() }.sorted()
+
+    fun find(ex: FindExercise, tapped: Int?): Boolean = tapped != null && tapped in ex.answers
+
     /** Cells are compared by spelling, so either of two identical forms fits either place. */
     fun table(ex: TableExercise, filled: List<String?>): Boolean =
         ex.blanks.indices.all { filled.getOrNull(it) == ex.answer(ex.blanks[it]) }

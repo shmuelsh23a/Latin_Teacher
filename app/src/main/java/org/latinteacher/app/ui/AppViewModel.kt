@@ -193,6 +193,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             is ParseExercise -> ex.sentence.id
             is GapExercise -> ex.sentence.id
             is TilesExercise -> ex.sentence.id
+            is org.latinteacher.app.exercise.FindExercise -> ex.sentence.id
+            is org.latinteacher.app.exercise.BuildExercise -> ex.sentence.id
             else -> null
         }
         if (sentence != null) store.recordSentence(sentence, correct)

@@ -1,0 +1,535 @@
+# Stage 2 practice sentences. Each line: edition in corpus/ | citation | text as in that edition | English (alternatives after ||)
+# The translations were written for this course; they are literal on purpose. See docs/reports/milestone-4a.md.
+perseus-dl/phi1017.phi015.perseus-lat2	15.93.9	Et tamen quo usque vivimus?	And yet how long do we live?||And yet how long are we alive?
+vulgate/vulgate.ROM	14.6	gratias enim agit Deo.	For he gives thanks to God.||For he thanks God.
+perseus-dl/phi0474.phi028.perseus-lat2	49.20	sed cur sic ago?	But why do I act so?||But why am I acting like this?||But why do I act thus?
+vulgate/vulgate.JHN	4.50	filius tuus vivit.	Your son lives.||Your son is alive.
+perseus-dl/phi1017.phi013.perseus-lat2	3.31.4	At bene vivo.	But I live well.||But I am living well.
+vulgate/vulgate.2TH	3.17	ita scribo.	So I write.||Thus I write.||This is how I write.
+perseus-dl/phi0474.phi057.perseus-lat2	1.12.1	libertum mitto,	I am sending a freedman.||I send a freedman.
+perseus-dl/phi0893.phi005.perseus-lat2	1.6.67	Vive, vale!	Live, farewell!||Live, and farewell!
+perseus-dl/phi0119.phi004.perseus-lat2	2.3.246b	Vivit, valet.	He lives, he is well.||He is alive, he is well.
+perseus-dl/phi1017.phi015.perseus-lat2	8.70.4	Non enim vivere bonum est, sed bene vivere.	For it is not living that is good, but living well.||For to live is not good, but to live well.
+perseus-dl/phi0119.phi006.perseus-lat2	3.6.751	nugas agunt:	They are talking nonsense.||They are playing the fool.||They are trifling.
+perseus-dl/phi1318.phi001.perseus-lat1	6.16.1	Gratias ago;	I give thanks.||Thank you.
+perseus-dl/phi1017.phi015.perseus-lat2	3.27.8	Vix vivo.	I am barely alive.||I am scarcely alive.||I barely live.
+perseus-dl/phi0972.phi001.perseus-lat2	120.30	En etiam mea regna petunt.	Look, they even attack my realms.||See, they are even making for my kingdom.
+perseus-dl/phi1017.phi015.perseus-lat2	1.12.10	Sed iam debeo epistulam includere.	But now I ought to close the letter.||But now I must close the letter.
+perseus-dl/phi0959.phi007.perseus-lat2	4.889	vestrum est dare, vincere nostrum.	It is yours to give, ours to conquer.||Giving is yours, conquering ours.
+vulgate/vulgate.JHN	7.12	Non, sed seducit turbas.	No, but he leads the crowds astray.||No, but he misleads the crowds.
+perseus-dl/phi0474.phi007.perseus-lat2	21.10	dicunt enim Galli; negare non possumus.	For the Gauls say so; we cannot deny it.
+perseus-dl/phi0959.phi006.perseus-lat2	8.ATALANTA AND MELEAGER.279	Tangit et ira deos.	Anger touches the gods too.||Anger touches even the gods.
+perseus-dl/phi1017.phi015.perseus-lat2	9.75.14	iam non concupiscit, sed adhuc timet.	He no longer desires, but he still fears.
+perseus-dl/phi1017.phi011.perseus-lat2	10	semper meum negotium ago.	I always mind my own business.||I always do my own business.
+perseus-dl/phi1017.phi015.perseus-lat2	15.94.38	non disco, sed pareo.	I am not learning, but obeying.||I do not learn, but obey.
+perseus-dl/phi1017.phi007.perseus-lat2	870	bene est, resurgit Troia;	It is well: Troy rises again.||All is well, Troy is rising again.
+perseus-dl/phi1017.phi001.perseus-lat2	74	quaerit ad superos viam.	He seeks a way to the gods above.||He is looking for a way to the gods above.
+vulgate/vulgate.MRK	5.36	tantummodo crede.	Only believe.
+vulgate/vulgate.LUK	11.2	Cum oratis, dicite:	When you pray, say:
+vulgate/vulgate.JHN	13.36	Domine, quo vadis?	Lord, where are you going?
+vulgate/vulgate.1CO	15.35	Quomodo resurgunt mortui?	How do the dead rise?||How do the dead rise again?
+vulgate/vulgate.2CO	3.6	littera enim occidit,	For the letter kills.
+vulgate/vulgate.JHN	13.13	et bene dicitis:	And you say well.||And you speak well.
+perseus-dl/phi0474.phi001.perseus-lat2	43	non peto.	I do not ask.||I am not asking.
+perseus-dl/phi0474.phi022.perseus-lat2	80	quia vivit.	Because he lives.||Because he is alive.
+vulgate/vulgate.JHN	19.14	et dicit Judaeis:	And he says to the Jews:
+vulgate/vulgate.JHN	14.5	et quomodo possumus viam scire?	And how can we know the way?
+perseus-dl/phi1017.phi015.perseus-lat2	2.19.1	Ita fac, oro atque obsecro.	Do so, I beg and beseech you.||Do so, I pray and beseech you.
+perseus-dl/phi0893.phi004.perseus-lat2	1.9.40	et propero quo scis.’	And I am hurrying where you know.||And I am hurrying to the place you know.
+perseus-dl/phi0119.phi004.perseus-lat2	2.2.190	Qui scire possum?	How can I know?
+perseus-dl/phi0972.phi001.perseus-lat2	87	“quare non facimus?”	Why do we not do it?||Why are we not doing it?
+perseus-dl/phi1017.phi015.perseus-lat2	2.13.16	semper incipit vivere.	It is always beginning to live.||He is always beginning to live.||It always begins to live.
+vulgate/vulgate.ROM	13.3	Bonum fac:	Do good.||Do what is good.
+vulgate/vulgate.2CO	11.11	Deus scit.	God knows.
+perseus-dl/phi0474.phi057.perseus-lat2	6.1.16	scis reliqua.	You know the rest.
+perseus-dl/phi0119.phi001.perseus-lat2	3.2.937c	Bene facis.	You do well.||You are doing well.
+vulgate/vulgate.MAT	23.3	dicunt enim, et non faciunt.	For they say, and do not do.||For they speak, and do not act.
+perseus-dl/phi1017.phi013.perseus-lat2	3.22.3	Beneficium dominus a servo accipit?	Does a master receive a benefit from a slave?||Does a master receive a kindness from a slave?
+perseus-dl/phi1017.phi015.perseus-lat2	3.27.2	etiam si non nocent, fugiunt.	Even if they do no harm, they flee.||Even if they do not harm, they run away.
+vulgate/vulgate.MAT	26.45	Dormite jam, et requiescite:	Sleep now, and rest.
+vulgate/vulgate.JHN	10.20	Daemonium habet, et insanit:	He has a demon, and is mad.||He has a demon, and is raving.
+vulgate/vulgate.JHN	11.34	Domine, veni, et vide.	Lord, come and see.
+vulgate/vulgate.JHN	14.5	Domine, nescimus quo vadis:	Lord, we do not know where you are going.
+vulgate/vulgate.GAL	2.21	Non abjicio gratiam Dei.	I do not cast away the grace of God.||I do not reject the grace of God.
+vulgate/vulgate.REV	22.20	Etiam venio cito:	Surely I am coming quickly.||Yes, I am coming soon.||Yes, I am coming quickly.
+vulgate/vulgate.MAT	22.4	venite ad nuptias.	Come to the wedding.
+vulgate/vulgate.JHN	1.39	Venite et videte.	Come and see.
+perseus-dl/phi0474.phi030.perseus-lat2	12	at nunc audio.	But now I hear.||But now I am listening.
+perseus-dl/phi0119.phi002.perseus-lat2	1.3.229	Mane, mane, audi.	Wait, wait, listen.||Stay, stay, listen.
+perseus-dl/phi0119.phi003.perseus-lat2	3.2.415	quo fugis nunc?	Where are you fleeing to now?||Where are you running to now?
+perseus-dl/phi0474.phi006.perseus-lat2	34	arma capiunt;	They take up arms.||They are taking up arms.
+perseus-dl/phi0893.phi004.perseus-lat2	1.9.62	‘unde venis et quo tendis?’	Where do you come from and where are you heading?||Where are you coming from and where are you going?
+perseus-dl/phi1318.phi001.perseus-lat1	3.14.4	Diffugiunt servi;	The slaves scatter.||The slaves flee in all directions.
+perseus-dl/phi1017.phi005.perseus-lat2	1241	casti venimus;	We come pure.||We come chaste.
+perseus-dl/phi0631.phi001.perseus-lat3	46.4	ceteri sine mora veniunt;	The rest come without delay.||The others come without delay.
+perseus-dl/stoa0255.stoa012.perseus-lat2	1.2.1	Quare multa bonis viris adversa eveniunt?	Why do many misfortunes happen to good men?||Why do many adversities befall good men?
+vulgate/vulgate.MAT	15.10	Audite, et intelligite.	Hear, and understand.||Listen, and understand.
+vulgate/vulgate.JHN	5.30	Sicut audio, judico:	As I hear, I judge.||As I hear, so I judge.
+perseus-dl/phi0474.phi026.perseus-lat2	29.12	equidem longe secus sentio.	I for my part think far otherwise.||For my part I feel quite differently.
+perseus-dl/phi0474.phi035.perseus-lat2	2.106	sed tamen in via habitabant.	But still, they lived on the road.||But yet they were living on the road.
+perseus-dl/phi1017.phi011.perseus-lat2	12	populus Romanus ambulabat tanquam liber.	The Roman people walked about as if free.||The Roman people were walking about like a free people.
+perseus-dl/phi1017.phi009.perseus-lat2	1841	regno carebam, regna sed poteram dare.	I lacked a kingdom, but I could give kingdoms.||I was without a kingdom, but I was able to give kingdoms.
+perseus-dl/phi0959.phi007.perseus-lat2	1.481	sic erat in fatis;	So it was fated.||So it was in the fates.
+vulgate/vulgate.ACT	18.18	habebat enim votum.	For he had a vow.
+perseus-dl/phi0474.phi057.perseus-lat2	1.14.3	proximus Pompeium sedebam.	I was sitting next to Pompey.||I sat next to Pompey.
+perseus-dl/phi0959.phi006.perseus-lat2	10.ATALANTA.633	Vivere dignus eras.	You were worthy to live.||You deserved to live.
+perseus-dl/phi0959.phi006.perseus-lat2	6.Niobe..152	Multa dabant animos:	Many things gave her pride.||Many things gave her confidence.||Many things were giving her courage.
+vulgate/vulgate.MRK	16.8	timebant enim.	For they were afraid.
+perseus-dl/phi1017.phi015.perseus-lat2	3.22.4	Necesse erat.	It was necessary.
+perseus-dl/phi0474.phi003.perseus-lat2	9	cur scribebas?	Why were you writing?
+perseus-dl/phi0860.phi001.perseus-lat2	9.1.20	bellum parabant.	They were preparing war.||They were preparing for war.
+perseus-dl/phi0959.phi002.perseus-lat2	5.12	Servus eras;	You were a slave.
+perseus-dl/phi1017.phi003.perseus-lat2	240	lacrimae supererant:	Tears were left.||Tears remained.
+perseus-dl/phi0972.phi001.perseus-lat1	65	oculi enim mei hic erant.	For my eyes were here.
+vulgate/vulgate.LUK	12.54	Dicebat autem et ad turbas:	And he was also saying to the crowds:||And he also said to the crowds:
+perseus-dl/phi1017.phi015.perseus-lat2	14.90.5	Officium erat imperare, non regnum.	To rule was a duty, not a kingship.||Ruling was a service, not a kingdom.
+perseus-dl/phi0972.phi001.perseus-lat2	77	Ut scitis, casula erat; nunc templum est.	As you know, it was a hut; now it is a temple.||As you know, it was a cottage; now it is a temple.
+vulgate/vulgate.MRK	15.25	Erat autem hora tertia:	And it was the third hour.
+vulgate/vulgate.ACT	4.3	erat enim jam vespera.	For it was already evening.
+vulgate/vulgate.1CO	10.4	petra autem erat Christus):	And the rock was Christ.
+perseus-dl/phi0474.phi020.perseus-lat2	57	an quia causam probare non poteram?	Or because I could not prove the case?||Or because I was not able to prove the case?
+perseus-dl/phi0474.phi005.perseus-lat2	2.4.25	Amicum enim nostrum in iudicium vocabas.	For you were summoning our friend to court.||For you were calling our friend to trial.
+perseus-dl/phi0474.phi034.perseus-lat2	21	ibi enim erant insidiae.	For the ambush was there.||For there was the ambush.
+perseus-dl/phi1017.phi015.perseus-lat2	3.22.13	Iam inprimebam epistulae signum;	I was already pressing the seal on the letter.||I was just putting the seal on the letter.
+perseus-dl/phi0620.phi001.perseus-lat3	1.12.7	olim gratus eram:	Once I was welcome.||Once I was pleasing.
+vulgate/vulgate.1CO	3.2	nondum enim poteratis:	For you were not yet able.||For you could not yet.
+vulgate/vulgate.1CO	13.11	cogitabam ut parvulus.	I thought as a child.||I used to think like a child.
+perseus-dl/phi0660.phi001.perseus-lat2	1.9.37	Quin etiam flebas:	Why, you were even weeping.||Indeed you were even weeping.
+vulgate/vulgate.MRK	14.55	nec inveniebant.	And they found none.||And they did not find any.||Nor were they finding any.
+vulgate/vulgate.GAL	5.7	Currebatis bene:	You were running well.
+perseus-dl/phi1318.phi001.perseus-lat1	1.12.9	abstinebat cibo.	He abstained from food.||He was abstaining from food.
+perseus-dl/phi1017.phi015.perseus-lat2	7.66.18	Poteram respondere:	I could answer:||I was able to answer:||I could reply:
+perseus-dl/phi0972.phi001.perseus-lat1	38	Modo solebat collo suo ligna portare.	Not long ago he used to carry wood on his own neck.||Just now he used to carry wood on his neck.
+vulgate/vulgate.MAT	14.24	erat enim contrarius ventus.	For the wind was contrary.||For the wind was against them.
+vulgate/vulgate.JHN	11.20	Maria autem domi sedebat.	But Mary was sitting at home.||But Mary sat at home.
+vulgate/vulgate.EPH	5.8	Eratis enim aliquando tenebrae:	For you were once darkness.
+perseus-dl/phi1017.phi015.perseus-lat2	2.13.11	Fortasse erit, fortasse non erit;	Perhaps it will be, perhaps it will not be.||Perhaps it will happen, perhaps it will not.
+perseus-dl/phi0660.phi001.perseus-lat2	1.4.27	At si tardus eris, errabis:	But if you are slow, you will go wrong.||But if you are slow, you will make a mistake.
+perseus-dl/phi1318.phi001.perseus-lat1	6.23.1	Faciam, sed non gratis.	I will do it, but not for nothing.||I will do it, but not for free.
+vulgate/vulgate.JHN	16.20	mundus autem gaudebit;	But the world will rejoice.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.39	non audebit negare.	He will not dare to deny it.
+perseus-dl/phi0474.phi005.perseus-lat2	2.4.150.67	negare non poterunt.	They will not be able to deny it.
+perseus-dl/phi0119.phi006.perseus-lat2	2.3.274	Iam hic erit.	He will be here presently.||Soon he will be here.||He will be here in a moment.
+perseus-dl/phi0620.phi001.perseus-lat3	2.28b.8	vivam, si vivet;	I shall live, if she lives.||I will live, if she lives.
+perseus-dl/phi0959.phi004.perseus-lat2	1.179	Parthe, dabis poenas:	Parthian, you will pay the penalty.||Parthian, you will be punished.
+vulgate/vulgate.MAT	5.21	Non occides:	You shall not kill.||You will not kill.
+perseus-dl/phi0119.phi001.perseus-lat2	1.1.381b	Iam tacebo.	Now I will be silent.||I will be quiet now.
+perseus-dl/phi0119.phi008.perseus-lat2	1.1.75c	Iam scies.	You will know presently.||Soon you will know.||You will know in a moment.
+perseus-dl/phi1017.phi003.perseus-lat2	337	facietis, scio:	You will do it, I know.
+vulgate/vulgate.MAT	4.7	Non tentabis Dominum Deum tuum.	You shall not tempt the Lord your God.||You will not tempt the Lord your God.
+vulgate/vulgate.JHN	11.12	Domine, si dormit, salvus erit.	Lord, if he sleeps, he will be well.||Lord, if he is sleeping, he will be safe.
+perseus-dl/phi1017.phi015.perseus-lat2	8.71.36	ita demum vita beneficium erit.	Only so will life be a benefit.||Only then will life be a blessing.
+perseus-dl/stoa0255.stoa008.perseus-lat2	11.9.5	non accipiet beneficia, non dabit.	He will not receive benefits, he will not give them.||He will not accept kindnesses, he will not give them.
+perseus-dl/phi0119.phi003.perseus-lat2	2.4.288	sed erus nuptias meus hodie faciet.	But my master will hold a wedding today.||But my master will marry today.
+perseus-dl/phi1017.phi014.perseus-lat2	2.7.1	At quare non ignoscet?	But why will he not forgive?
+perseus-dl/phi0959.phi001.perseus-lat2	3.11b.35	si non, invitus amabo.	If not, I will love unwillingly.||If not, I shall love against my will.
+perseus-dl/phi1017.phi015.perseus-lat2	10.83.9	ergo vir bonus ebrius non erit.	Therefore the good man will not be drunk.
+perseus-dl/phi1017.phi013.perseus-lat2	4.20.1	ero tamen gratus, etiam si nocet.	Yet I will be grateful, even if he does harm.||I shall still be grateful, even if it does harm.
+perseus-dl/phi1017.phi001.perseus-lat2	276	inveniet viam aut faciet,	He will find a way or make one.||He will find a way or he will make one.
+perseus-dl/phi1017.phi002.perseus-lat2	352	fata si poscent, dabo.	If the fates demand it, I will give it.||If the fates demand, I will give.
+perseus-dl/phi0474.phi013.perseus-lat2	1.8.4	convincam, si negas.	I will prove it, if you deny it.||I shall prove it, if you deny it.
+vulgate/vulgate.MAT	1.21	Pariet autem filium:	And she will bear a son.||And she will give birth to a son.
+vulgate/vulgate.MAT	24.5	et multos seducent.	And they will lead many astray.
+vulgate/vulgate.LUK	18.20	non furtum facies;	You shall not steal.||You shall not commit theft.
+vulgate/vulgate.JHN	13.7	scies autem postea.	But you will know afterwards.||But you will understand later.
+perseus-dl/phi0893.phi004.perseus-lat2	2.2.8	dicam, si potero.	I will say, if I can.||I will tell you, if I can.
+perseus-dl/phi0119.phi002.perseus-lat2	2.2.369b	Faciam ut iubes.	I will do as you order.||I will do as you tell me.
+perseus-dl/phi0690.phi003.perseus-lat2	10.113	Fata viam invenient.	The fates will find a way.
+perseus-dl/phi0690.phi003.perseus-lat2	4.386	Dabis, improbe, poenas.	You will pay the penalty, wicked man.||Wretch, you will pay for it.
+perseus-dl/phi0620.phi001.perseus-lat3	2.8.25	sed non effugies:	But you will not escape.
+perseus-dl/phi0959.phi004.perseus-lat2	1.503	Cum surgit, surges;	When she rises, you will rise.||When she gets up, you will get up.
+perseus-dl/phi1017.phi015.perseus-lat2	2.13.14	Fortasse non veniet.	Perhaps it will not come.
+perseus-dl/phi1017.phi015.perseus-lat2	19.116.7	Dolebimus, sed parum;	We shall grieve, but only a little.||We will feel pain, but too little.
+perseus-dl/stoa0255.stoa010.perseus-lat2	3.27.3	Iterum non faciam."	I will not do it again.
+perseus-dl/phi1017.phi015.perseus-lat2	15.94.39	Philosophia non vitae lex est?	Is philosophy not the law of life?
+perseus-dl/phi0972.phi001.perseus-lat1	75	Homines sumus, non dei.	We are men, not gods.||We are human beings, not gods.
+perseus-dl/phi0474.phi035.perseus-lat2	11.25	at hominem dignum mittent.	But they will send a worthy man.
+perseus-dl/phi1017.phi015.perseus-lat2	7.66.15	Virtutem materia non mutat;	The material does not change virtue.||Circumstance does not change virtue.
+vulgate/vulgate.ROM	7.7	lex peccatum est?	Is the law sin?
+perseus-dl/phi0959.phi002.perseus-lat2	8.49	Nec virtute cares.	Nor do you lack courage.||And you do not lack courage.
+perseus-dl/phi0119.phi001.perseus-lat2	1.1.295	Timet homo:	The man is afraid.
+perseus-dl/phi0972.phi001.perseus-lat1	38	Solebat sic cenare, quomodo rex:	He used to dine like a king.||He used to dine just as a king does.
+perseus-dl/phi0975.phi001.perseus-lat2	3.15.2	non est hic mater tua;	Your mother is not here.
+perseus-dl/phi1017.phi015.perseus-lat2	2.13.11	Habet etiam mala fortuna levitatem.	Even bad fortune has fickleness.||Bad fortune too has its fickleness.
+perseus-dl/phi1017.phi013.perseus-lat2	1.1.11	Quam multi indigni luce sunt!	How many are unworthy of the light!
+perseus-dl/phi1017.phi013.perseus-lat2	7.4.4	Dat tamen domino suo munus.	Yet he gives a gift to his master.
+perseus-dl/phi1017.phi014.perseus-lat2	1.12.1	Non reges quoque occidere solent?	Are kings too not accustomed to kill?||Do not kings also kill?
+perseus-dl/phi1017.phi008.perseus-lat2	969	an habet lacrimas magna voluptas?	Or does great pleasure have tears?
+perseus-dl/phi0860.phi001.perseus-lat2	4.14.13	Cetera in vestra potestate sunt:	The rest is in your power.||Everything else is in your power.
+perseus-dl/phi1017.phi015.perseus-lat2	1.12.10	Malum est in necessitate vivere;	It is bad to live in necessity.||It is an evil to live under constraint.
+perseus-dl/phi1017.phi015.perseus-lat2	14.90.44	Non enim dat natura virtutem;	For nature does not give virtue.
+perseus-dl/phi1017.phi015.perseus-lat2	19.117.24	Deos vitam et salutem roga;	Ask the gods for life and health.||Ask the gods for life and safety.
+perseus-dl/stoa0255.stoa008.perseus-lat2	11.6.4	Magna servitus est magna fortuna;	A great fortune is a great slavery.
+perseus-dl/stoa0255.stoa012.perseus-lat2	1.5.9	Non potest artifex mutare materiam;	The craftsman cannot change the material.
+vulgate/vulgate.LUK	8.11	Semen est verbum Dei.	The seed is the word of God.
+vulgate/vulgate.JHN	8.19	Ubi est Pater tuus?	Where is your father?
+vulgate/vulgate.JHN	9.25	Si peccator est, nescio;	Whether he is a sinner, I do not know.||If he is a sinner, I do not know.
+vulgate/vulgate.JHN	15.9	Manete in dilectione mea.	Remain in my love.||Abide in my love.
+vulgate/vulgate.1CO	6.6	Sed frater cum fratre judicio contendit:	But brother goes to law with brother.||But brother contends with brother in court.
+perseus-dl/phi0474.phi057.perseus-lat2	3.7.1	lucem aspicere vix possum,	I can scarcely look at the light.||I can hardly look at the light.
+perseus-dl/phi0474.phi005.perseus-lat2	2.5.110	at remiges non erant.	But there were no rowers.||But the rowers were not there.
+perseus-dl/phi0474.phi002.perseus-lat2	58.21	habebat pater in animo.	The father had it in mind.||His father had it in mind.
+perseus-dl/phi0474.phi002.perseus-lat2	131	non placet, iudices, sed necesse est.	It is not pleasing, judges, but it is necessary.||I do not like it, judges, but it is necessary.
+perseus-dl/phi1017.phi015.perseus-lat2	4.31.4	Labor bonum non est.	Toil is not a good.||Work is not a good.
+perseus-dl/phi1017.phi015.perseus-lat2	19.114.23.2	Rex noster est animus.	Our king is the mind.||The mind is our king.
+perseus-dl/phi0474.phi005.perseus-lat2	2.1.114	pater dat filiae, prohibes;	A father gives to his daughter, you forbid it.
+perseus-dl/phi0893.phi003.perseus-lat2	17.69	sed vetant leges Iovis.	But the laws of Jupiter forbid.||But the laws of Jupiter forbid it.
+perseus-dl/phi0959.phi002.perseus-lat2	16.239	sentis mea vulnera, sentis!	You feel my wounds, you feel them!
+perseus-dl/phi0959.phi005.perseus-lat2	389	magnum iam nomen habemus;	We already have a great name.||Now we have a great name.
+perseus-dl/phi0959.phi005.perseus-lat2	592	Certa necis causa est:	The cause of death is certain.
+perseus-dl/phi0959.phi006.perseus-lat2	8.Nisus et Scylla..73	ignavis precibus Fortuna repugnat.	Fortune resists cowardly prayers.||Fortune fights against cowardly prayers.
+perseus-dl/phi0690.phi003.perseus-lat2	12.676	Iam iam fata, soror, superant;	Now, now, sister, the fates prevail.||Now, sister, now the fates are winning.
+perseus-dl/phi1017.phi004.perseus-lat2	161	Numquam potest non esse virtuti locus.	There can never fail to be a place for virtue.||There can never not be room for virtue.
+perseus-dl/phi0550.phi001.perseus-lat1	3.307	sic hominum genus est:	Such is the race of men.||So it is with the human race.
+vulgate/vulgate.1TH	5.5	non sumus noctis, neque tenebrarum.	We are not of the night, nor of darkness.
+perseus-dl/phi1017.phi015.perseus-lat2	7.65.13	pars causae est, non causa.	It is part of the cause, not the cause.||It is a part of a cause, not a cause.
+perseus-dl/phi0893.phi005.perseus-lat2	1.2.56	semper avarus eget; certum voto pete finem.	The greedy man is always in want; set a fixed limit to your desire.||The miser is always in need; seek a definite end for your wish.
+perseus-dl/phi0975.phi001.perseus-lat2	3.epilogus.24	Tuae sunt partes;	The part is yours.||The role is yours.||It is your turn.
+vulgate/vulgate.JHN	13.30	Erat autem nox.	And it was night.
+perseus-dl/phi1318.phi001.perseus-lat1	6.16.21	Finem ergo faciam.	So I will make an end.||Therefore I will make an end.
+perseus-dl/phi1017.phi015.perseus-lat2	20.122.13.3	Iam nox est?	Is it night already?||Is it already night?
+perseus-dl/phi1017.phi005.perseus-lat2	1261	quam magna lacrimis pars adhuc nostris abest!	How great a part is still missing from our tears!
+perseus-dl/phi0959.phi001.perseus-lat2	1.8.73	Saepe nega noctes.	Often refuse your nights.||Often say no to nights.
+perseus-dl/phi1017.phi015.perseus-lat2	16.96.1	Male valeo; pars fati est.	I am unwell; it is part of fate.||I am ill: it is part of my lot.
+perseus-dl/phi0972.phi001.perseus-lat1	69	Sed tace, lingua, dabo panem.	But be quiet, tongue, I will give you bread.||But hush, tongue, I will give you bread.
+vulgate/vulgate.1CO	15.55	Ubi est mors victoria tua?	Death, where is your victory?||Where, death, is your victory?
+vulgate/vulgate.REV	22.5	Et nox ultra non erit:	And there will be no more night.||And night will be no more.
+perseus-dl/phi1017.phi015.perseus-lat2	11_13.87.18	Quare ergo sapiens magnus est?	Why then is the wise man great?
+perseus-dl/phi1017.phi015.perseus-lat2	19.113.9	partes autem non sunt animalia.	But parts are not living things.||But the parts are not animals.
+perseus-dl/phi0690.phi003.perseus-lat2	3.469	sunt et sua dona parenti.	There are gifts for his father too.||His father too has his own gifts.
+perseus-dl/phi0474.phi002.perseus-lat2	63	Magna est enim vis humanitatis;	For great is the power of human feeling.||For the force of humanity is great.
+perseus-dl/phi1017.phi015.perseus-lat2	10.82.9	mors ergo non est malum.	Therefore death is not an evil.
+perseus-dl/phi1017.phi015.perseus-lat2	19.113.15	Iustitia autem pars est animi;	But justice is a part of the mind.||Now justice is part of the soul.
+vulgate/vulgate.JHN	6.56	Caro enim mea vere est cibus:	For my flesh is truly food.||For my flesh is food indeed.
+perseus-dl/phi1017.phi015.perseus-lat2	1.8.1	Partem noctium studiis vindico.	I claim a part of my nights for study.||I reserve part of the nights for my studies.
+perseus-dl/phi1351.phi004.perseus-lat2	2.78	ita vocant montem deumque.	So they call the mountain and the god.||That is what they call both the mountain and the god.
+perseus-dl/phi0959.phi001.perseus-lat2	2.16.11	At meus ignis abest.	But my flame is absent.||But my love is far away.
+perseus-dl/phi0959.phi005.perseus-lat2	539	faciunt et taedia finem.	Weariness too makes an end.||Boredom too brings an end.
+perseus-dl/stoa0255.stoa007.perseus-lat2	6.9.2	de morte non cogitamus;	We do not think about death.
+perseus-dl/stoa0255.stoa007.perseus-lat2	6.19.5	Mors nec bonum nec malum est;	Death is neither a good nor an evil.||Death is neither good nor bad.
+perseus-dl/phi1017.phi011.perseus-lat2	12	non semper Saturnalia erunt.	It will not always be the Saturnalia.
+perseus-dl/phi1017.phi013.perseus-lat2	6.38.2	Magnam partem hominum damnabis;	You will condemn a great part of mankind.||You will condemn a large part of mankind.
+perseus-dl/phi0474.phi013.perseus-lat2	1.9	ubinam gentium sumus?	Where in the world are we?||Where on earth are we?
+vulgate/vulgate.MAT	26.66	Reus est mortis.	He is guilty of death.||He deserves death.
+vulgate/vulgate.MRK	8.16	panes non habemus.	We have no loaves.||We have no bread.
+vulgate/vulgate.1TH	2.5	Deus testis est:	God is witness.||God is my witness.
+perseus-dl/phi1017.phi001.perseus-lat2	1149	ubi es, parens?	Where are you, father?||Where are you, parent?
+perseus-dl/phi0474.phi035.perseus-lat2	14.6.3	hostem non appellatis.	You do not call him an enemy.
+perseus-dl/phi0914.phi001.perseus-lat3	8.38.3	nox iam appetebat;	Night was already approaching.||Night was already coming on.
+perseus-dl/phi1318.phi001.perseus-lat1	1.6.1	Ad retia sedebam;	I was sitting by the nets.
+perseus-dl/phi1017.phi008.perseus-lat2	990	vix lucet ignis;	The fire scarcely shines.||The fire barely gives light.
+perseus-dl/phi0474.phi013.perseus-lat2	1.10.5	purga urbem.	Cleanse the city.||Clean out the city.
+vulgate/vulgate.1CO	15.56	Stimulus autem mortis peccatum est:	Now the sting of death is sin.||But the sting of death is sin.
+perseus-dl/phi0474.phi011.perseus-lat2	2.68.26	sed videte vim legis agrariae.	But see the force of the agrarian law.||But look at the force of the agrarian law.
+vulgate/vulgate.JHN	13.11	Non estis mundi omnes.	You are not all clean.||Not all of you are clean.
+vulgate/vulgate.1CO	8.7	Sed non in omnibus est scientia.	But knowledge is not in everyone.||But not all have knowledge.
+vulgate/vulgate.1TH	5.18	In omnibus gratias agite:	In all things give thanks.||Give thanks in everything.
+perseus-dl/phi0474.phi035.perseus-lat2	12.13	armis nunc omnia tenemus;	We now hold everything by arms.||Now we hold all things by force of arms.
+perseus-dl/phi0690.phi001.perseus-lat2	8.63	non omnia possumus omnes.	We cannot all do everything.||Not all of us can do everything.
+perseus-dl/phi0472.phi001.perseus-lat2	elegies.73.3	omnia sunt ingrata,	Everything is thankless.||All things are thankless.
+perseus-dl/phi0959.phi005.perseus-lat2	321	'Quam brevis est!'	How short it is!
+perseus-dl/phi0972.phi001.perseus-lat2	100	Sol omnibus lucet.	The sun shines for everyone.||The sun shines on all.
+perseus-dl/phi0690.phi003.perseus-lat2	7.625	omnes arma requirunt.	All demand arms.||All call for arms.
+perseus-dl/stoa0255.stoa010.perseus-lat2	3.26.4	omnes mali sumus.	We are all bad.
+perseus-dl/phi1017.phi013.perseus-lat2	5.12.4	si omnia recte facit, ingratus esse non potest.	If he does everything rightly, he cannot be ungrateful.
+perseus-dl/phi0474.phi057.perseus-lat2	7.1.6	quam non est facilis virtus:	How far from easy virtue is!||How difficult virtue is!
+perseus-dl/phi1017.phi015.perseus-lat2	7.65.12	nam et materia simplex est.	For the material too is simple.||For matter is also simple.
+perseus-dl/phi1017.phi015.perseus-lat2	17_18.109.5	non enim omnia sapiens scit.	For the wise man does not know everything.
+perseus-dl/phi1017.phi007.perseus-lat2	518	ignava fortes fata consument viros?	Will cowardly fates destroy brave men?||Shall a coward's fate consume brave men?
+perseus-dl/stoa0255.stoa004.perseus-lat2	10.2.4	Quam multis divitiae graves sunt!	To how many are riches a burden!||For how many people riches are heavy!
+perseus-dl/phi1017.phi009.perseus-lat2	1810	omne iam ingratum est genus.	The whole race is now ungrateful.||Now the whole race is thankless.
+perseus-dl/phi0474.phi015.perseus-lat2	23.8	non possunt omnes esse patricii;	Not all can be patricians.||They cannot all be patricians.
+perseus-dl/phi1017.phi015.perseus-lat2	16.98.9	mortale est omne mortalium bonum.	Every good of mortals is mortal.
+perseus-dl/stoa0255.stoa010.perseus-lat2	1.6.5	ergo non est naturalis ira.	Therefore anger is not natural.
+perseus-dl/phi1017.phi005.perseus-lat2	139	fortem facit vicina libertas senem.	Freedom close at hand makes an old man brave.||Nearby freedom makes the old man brave.
+perseus-dl/phi1017.phi002.perseus-lat2	43	Troia iam vetus est malum,	Troy is now an old evil.||Troy is already an old trouble.
+vulgate/vulgate.MAT	19.26	apud Deum autem omnia possibilia sunt.	But with God all things are possible.
+vulgate/vulgate.ROM	15.11	Laudate omnes gentes Dominum:	Praise the Lord, all nations.||Praise the Lord, all you nations.
+perseus-dl/phi0474.phi008.perseus-lat2	8	est enim turpe iudicium.	For it is a shameful judgment.||For the verdict is disgraceful.
+perseus-dl/phi0474.phi014.perseus-lat2	62.30	omnia peccata sunt paria.	All sins are equal.
+perseus-dl/phi1017.phi015.perseus-lat2	7.66.16	Omne honestum voluntarium est.	Everything honourable is voluntary.
+perseus-dl/phi0474.phi005.perseus-lat2	2.5.126.48	facilis est populi causa;	The people's case is easy.||The cause of the people is easy.
+perseus-dl/phi0893.phi005.perseus-lat2	1.2.62	ira furor brevis est:	Anger is a brief madness.||Anger is a short madness.
+perseus-dl/phi1276.phi001.perseus-lat2	1.3.104	non sumus ergo pares:	So we are not equals.||Therefore we are not equal.
+perseus-dl/phi0959.phi007.perseus-lat2	2.395	‘at quam sunt similes!	But how alike they are!
+perseus-dl/phi0959.phi002.perseus-lat2	13.75	Causa tua est dispar;	Your case is different.||Your case is unlike mine.
+perseus-dl/stoa0255.stoa013.perseus-lat2	9.10.4	Omnis vita servitium est.	All life is slavery.||Every life is a servitude.
+perseus-dl/phi1017.phi003.perseus-lat2	354	non satis est adhuc civile bellum:	Civil war is not yet enough.
+vulgate/vulgate.LUK	17.10	Servi inutiles sumus:	We are useless servants.||We are unprofitable servants.
+vulgate/vulgate.1CO	7.29	tempus breve est:	The time is short.
+perseus-dl/phi0893.phi004.perseus-lat2	2.5.19	‘ergo pauper eris.’	Then you will be poor.
+perseus-dl/phi0474.phi035.perseus-lat2	2.8	stultitiam incredibilem videte.	See the unbelievable stupidity.||Look at this incredible folly.
+perseus-dl/phi0972.phi001.perseus-lat2	130	nam et homo sum et adhuc iuvenis.	For I am both a man and still young.||For I am a human being and still a young man.
+perseus-dl/phi0474.phi005.perseus-lat2	2.1.94	recita omnium testimonia.	Read out the testimonies of all.||Read out the evidence of them all.
+perseus-dl/phi1017.phi015.perseus-lat2	7.66.6	talis animus virtus est.	Such a mind is virtue.
+perseus-dl/phi1017.phi015.perseus-lat2	9.76.9	Velox est; et equi.	It is swift; so are horses.||He is swift; horses are too.
+vulgate/vulgate.MAT	26.11	me autem non semper habetis.	But me you do not always have.||But you do not always have me.
+vulgate/vulgate.GAL	2.20	Vivo autem, jam non ego:	And I live, yet no longer I.||I live, but now not I.
+vulgate/vulgate.GAL	2.20	vivit vero in me Christus.	But Christ lives in me.||But truly Christ lives in me.
+perseus-dl/phi1017.phi015.perseus-lat2	19.113.5	Quia animus mei pars est.	Because the mind is a part of me.||Because the soul is part of me.
+vulgate/vulgate.JHN	8.12	Ego sum lux mundi:	I am the light of the world.
+perseus-dl/phi1017.phi015.perseus-lat2	7.64.1	Mecum enim semper es.	For you are always with me.
+perseus-dl/phi1017.phi015.perseus-lat2	20.121.17	Ergo mei curam ago.	Therefore I take care of myself.||So I look after myself.
+vulgate/vulgate.1CO	6.14	et nos suscitabit per virtutem suam.	And he will raise us up by his power.||And he will raise us by his own power.
+perseus-dl/phi0959.phi007.perseus-lat2	6.5	est deus in nobis;	There is a god in us.||There is a god within us.
+perseus-dl/stoa0255.stoa004.perseus-lat2	10.7.6	Vivere mihi non licet."	I am not allowed to live.||It is not permitted to me to live.
+perseus-dl/phi0119.phi001.perseus-lat2	5.1.1089c	Di me servant.	The gods preserve me.||The gods are keeping me safe.
+perseus-dl/phi0119.phi004.perseus-lat2	1.2.136b	Odiosus mihi es.	You are hateful to me.||You are tiresome to me.
+perseus-dl/phi0474.phi002.perseus-lat2	111	non enim possumus omnia per nos agere;	For we cannot do everything by ourselves.||For we cannot do everything through ourselves.
+perseus-dl/phi0119.phi006.perseus-lat2	5.4.978	Non amas me?	Do you not love me?
+perseus-dl/phi0119.phi006.perseus-lat2	2.3.231b	Mitte me.	Let me go.||Let go of me.
+vulgate/vulgate.LUK	22.70	Tu ergo es Filius Dei?	Are you then the Son of God?||So you are the Son of God?
+perseus-dl/phi0474.phi057.perseus-lat2	2.20.1	Pompeius amat nos carosque habet.	Pompey loves us and holds us dear.
+perseus-dl/phi0474.phi057.perseus-lat2	3.9.3	Terentia tibi saepe agit gratias.	Terentia often gives you thanks.||Terentia often thanks you.
+perseus-dl/phi0474.phi057.perseus-lat2	6.1.12	Cicerones pueri amant inter se,	The Cicero boys love each other.||The young Ciceros are fond of each other.
+perseus-dl/phi0119.phi009.perseus-lat2	5.1.648	Nunc enim tu mea es.	For now you are mine.
+perseus-dl/phi0474.phi035.perseus-lat2	12.21	sed vincam animum mihique imperabo:	But I will conquer my feelings and command myself.||But I will master my spirit and rule myself.
+perseus-dl/phi1017.phi005.perseus-lat2	699	sed mei non sum potens.	But I am not master of myself.||But I have no power over myself.
+vulgate/vulgate.MAT	5.14	Vos estis lux mundi.	You are the light of the world.
+vulgate/vulgate.MAT	14.30	Domine, salvum me fac.	Lord, save me.||Lord, make me safe.
+vulgate/vulgate.MAT	26.38	sustinete hic, et vigilate mecum.	Stay here, and watch with me.||Wait here, and keep watch with me.
+vulgate/vulgate.2CO	12.9	Sufficit tibi gratia mea:	My grace is enough for you.||My grace is sufficient for you.
+perseus-dl/phi0448.phi001.perseus-lat2	1.20.5	Dumnorigem ad se vocat,	He calls Dumnorix to him.||He summons Dumnorix to himself.
+perseus-dl/phi0119.phi009.perseus-lat2	1.2.150	Nunc places, nunc ego te laudo.	Now you please me, now I praise you.||Now I like you, now I praise you.
+perseus-dl/phi1017.phi015.perseus-lat2	17_18.109.1	Prosunt inter se boni;	The good are useful to one another.||Good men help each other.
+perseus-dl/phi1017.phi002.perseus-lat2	790	Troia te expectat tua:	Your Troy awaits you.||Your own Troy is waiting for you.
+vulgate/vulgate.JHN	15.4	Manete in me, et ego in vobis.	Remain in me, and I in you.||Abide in me, and I in you.
+perseus-dl/phi0474.phi057.perseus-lat2	1.1.5	multum te amamus.	We love you very much.||We love you much.
+perseus-dl/phi0119.phi009.perseus-lat2	5.1.619	Ego te servabo.	I will save you.
+perseus-dl/phi1318.phi001.perseus-lat1	5.18.1	Bene est mihi quia tibi bene est.	It is well with me because it is well with you.
+perseus-dl/phi0474.phi057.perseus-lat2	4.2.7	te exspectamus.	We are waiting for you.||We await you.
+vulgate/vulgate.2CO	12.14	et non ero gravis vobis.	And I will not be a burden to you.||And I shall not be burdensome to you.
+vulgate/vulgate.JHN	14.27	pacem meam do vobis:	I give you my peace.||My peace I give to you.
+perseus-dl/phi0474.phi057.perseus-lat2	6.1.13	valde honeste se gerunt.	They conduct themselves very honourably.||They behave very honourably.
+perseus-dl/phi1017.phi015.perseus-lat2	1.9.13	Se contentus est sapiens.	The wise man is content with himself.
+vulgate/vulgate.MAT	9.21	Dicebat enim intra se:	For she said within herself:||For she was saying to herself:
+perseus-dl/phi0119.phi002.perseus-lat2	2.2.329b	Iam satis est mihi.	Now it is enough for me.||That is enough for me now.
+perseus-dl/phi1017.phi015.perseus-lat2	1.9.19	Omnia mea mecum sunt;	All my things are with me.||All that is mine is with me.
+perseus-dl/phi1017.phi009.perseus-lat2	217	mea me lacrimas fortuna rogat.	My fortune asks tears of me.||My own fortune demands tears from me.
+perseus-dl/phi1017.phi015.perseus-lat2	5.51.8	Fortuna mecum bellum gerit;	Fortune wages war with me.||Fortune is waging war with me.
+vulgate/vulgate.LUK	20.44	et quomodo filius ejus est?	And how is he his son?
+perseus-dl/phi0119.phi005.perseus-lat2	3.4.640	sed ubi is nunc est?	But where is he now?
+perseus-dl/phi0448.phi002.perseus-lat2	2.11.2	id ubi vident, mutant consilium;	When they see this, they change their plan.||When they see that, they change their plan.
+vulgate/vulgate.LUK	20.38	omnes enim vivunt ei.	For all live to him.||For all are alive to him.
+vulgate/vulgate.JHN	1.33	Et ego nesciebam eum:	And I did not know him.
+vulgate/vulgate.JHN	17.9	Ego pro eis rogo;	I pray for them.||I ask on their behalf.
+perseus-dl/phi0474.phi057.perseus-lat2	2.7.1	sed id quoque videbimus.	But we shall see about that too.||But we will see to that as well.
+perseus-dl/phi0474.phi002.perseus-lat2	77	ei servi ubi sunt?	Where are those slaves?
+perseus-dl/phi0474.phi035.perseus-lat2	1.17	sed ea non muto, non moveo:	But I do not change those things, I do not disturb them.||But those things I do not change, I do not move.
+perseus-dl/phi0474.phi010.perseus-lat2	64.24	multa sunt eius modi;	There are many things of that kind.||Many things are of that sort.
+perseus-dl/phi0474.phi014.perseus-lat2	33.16	sed non id agimus.	But that is not what we are doing.||But we are not doing that.
+perseus-dl/phi0119.phi003.perseus-lat2	2.1.136	Vbi ea est?	Where is she?
+vulgate/vulgate.JHN	7.29	Ego scio eum:	I know him.
+perseus-dl/phi0474.phi005.perseus-lat2	2.4.49	cenabat apud eum;	He used to dine at his house.||He was dining with him.
+perseus-dl/phi0119.phi005.perseus-lat2	5.4.1025	Is ego sum.	I am he.||I am that man.
+vulgate/vulgate.MAT	26.48	tenete eum.	Hold him.||Seize him.
+perseus-dl/phi0448.phi001.perseus-lat2	2.5.6	In eo flumine pons erat.	On that river there was a bridge.||There was a bridge on that river.
+vulgate/vulgate.MAT	8.7	Ego veniam, et curabo eum.	I will come and heal him.
+vulgate/vulgate.MAT	12.26	quomodo ergo stabit regnum ejus?	How then will his kingdom stand?
+vulgate/vulgate.MAT	14.4	Non licet tibi habere eam.	It is not lawful for you to have her.||You are not allowed to have her.
+vulgate/vulgate.JHN	3.19	erant enim eorum mala opera.	For their works were evil.||For their deeds were evil.
+perseus-dl/phi0474.phi007.perseus-lat2	11.5	cur eorum verba non audimus?	Why do we not hear their words?||Why are we not listening to their words?
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.126	ne id quidem satis est.	Not even that is enough.
+perseus-dl/phi0474.phi035.perseus-lat2	10.15	neque enim id occulte faciunt.	For they do not do it secretly either.||Nor indeed do they do it in secret.
+perseus-dl/phi0959.phi007.perseus-lat2	5.150	pars bona montis ea est.	That is a good part of the hill.||It is a good part of the mountain.
+perseus-dl/phi0631.phi002.perseus-lat3	20.1	sed is rumor clemens erat.	But that rumour was mild.||But that report was a gentle one.
+vulgate/vulgate.MRK	12.12	Et quaerebant eum tenere:	And they were seeking to seize him.||And they sought to lay hold of him.
+vulgate/vulgate.MRK	14.5	Et fremebant in eam.	And they murmured against her.||And they were grumbling at her.
+vulgate/vulgate.JHN	11.36	Ecce quomodo amabat eum.	See how he loved him.||Behold how he loved him.
+vulgate/vulgate.ACT	5.13	sed magnificabat eos populus.	But the people magnified them.||But the people held them in high honour.
+vulgate/vulgate.1TH	5.13	pacem habete cum eis.	Have peace with them.||Be at peace with them.
+perseus-dl/phi0448.phi002.perseus-lat2	3.48.2	eius erat magna copia.	There was a great supply of it.||Of it there was a great abundance.
+perseus-dl/phi0474.phi003.perseus-lat2	33.12	neque id est mirum.	Nor is that surprising.||And that is no wonder.
+perseus-dl/phi0119.phi004.perseus-lat2	3.3.472	Vbi ea mulier habitat?	Where does that woman live?
+perseus-dl/phi0119.phi005.perseus-lat2	1.1.108	nunc ad eum pergam.	Now I will go on to him.||Now I will make my way to him.
+vulgate/vulgate.JHN	8.44	quia non est veritas in eo:	Because there is no truth in him.
+perseus-dl/phi1017.phi015.perseus-lat2	14.92.30	et socii sumus eius et membra.	We are both his allies and his limbs.||We are his companions and his members.
+perseus-dl/phi1017.phi013.perseus-lat2	7.20.1	Servabo filium eius infantem;	I will save his infant son.
+vulgate/vulgate.MAT	15.8	cor autem eorum longe est a me.	But their heart is far from me.
+vulgate/vulgate.MRK	5.9	Et interrogabat eum:	And he asked him:||And he was asking him:
+vulgate/vulgate.JHN	8.55	Sed scio eum, et sermonem ejus servo.	But I know him, and I keep his word.
+vulgate/vulgate.JHN	19.6	ego enim non invenio in eo causam.	For I find no case against him.||For I find no cause in him.
+perseus-dl/phi0474.phi057.perseus-lat2	6.1.5	eos mihi commendat;	He commends them to me.||He recommends them to me.
+vulgate/vulgate.MRK	12.38	Et dicebat eis in doctrina sua:	And he said to them in his teaching:||And he was saying to them in his teaching:
+vulgate/vulgate.LUK	22.56	Et hic cum illo erat.	This man too was with him.||And this man was with him.
+vulgate/vulgate.LUK	23.47	Vere hic homo justus erat.	Truly this man was just.||Indeed this was a just man.
+perseus-dl/phi1017.phi015.perseus-lat2	7.65.2	Hoc causa est, illud materia.	This is the cause, that the material.||The one is the cause, the other the matter.
+perseus-dl/phi0474.phi021.perseus-lat2	52	nunc enim iam laudat illum:	For now he is praising that man.||For now he already praises him.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.110	neque enim hoc possum negare.	For I cannot deny this.
+perseus-dl/phi1017.phi013.perseus-lat2	4.27.4	Huic ergo beneficium non dabo.	Therefore I will not give a benefit to this man.||So I will not do this man a kindness.
+vulgate/vulgate.MAT	7.12	Haec est enim lex, et prophetae.	For this is the law and the prophets.
+vulgate/vulgate.LUK	2.40	et gratia Dei erat in illo.	And the grace of God was in him.
+vulgate/vulgate.LUK	10.28	hoc fac, et vives.	Do this, and you will live.
+vulgate/vulgate.JHN	7.40	Hic est vere propheta.	This is truly the prophet.||This man is truly the prophet.
+vulgate/vulgate.JHN	8.23	ego non sum de hoc mundo.	I am not of this world.
+perseus-dl/phi0448.phi002.perseus-lat2	1.30.4	haec magno studio agebat.	He was doing these things with great zeal.||He was pursuing this with great energy.
+perseus-dl/phi0474.phi007.perseus-lat2	21.10	at hoc Galli negant.	But the Gauls deny this.
+perseus-dl/phi0119.phi009.perseus-lat2	3.4.482b	Haec non est ea.	This is not she.||This woman is not her.
+perseus-dl/phi0620.phi001.perseus-lat3	2.15.36	huius ero vivus, mortuus huius ero.	Alive I will be hers, dead I will be hers.||I will be hers in life, hers in death.
+perseus-dl/phi0893.phi004.perseus-lat2	2.6.1	Hoc erat in votis:	This was in my prayers.||This is what I prayed for.
+perseus-dl/phi1017.phi015.perseus-lat2	1.9.3	Hoc inter nos et illos interest:	This is the difference between us and them.
+perseus-dl/phi1017.phi015.perseus-lat2	15.95.50	Hi nec dant malum nec habent;	These neither give evil nor have it.
+perseus-dl/phi1017.phi015.perseus-lat2	19.113.9	hae partes erant eius;	These were its parts.
+perseus-dl/phi1017.phi015.perseus-lat2	19.117.14	Illa terra est, hic homo est.	That is earth, this is a man.
+perseus-dl/stoa0255.stoa007.perseus-lat2	6.24.1	Incipe virtutibus illum, non annis aestimare;	Begin to value him by his virtues, not his years.||Begin to judge him by his virtues, not by his years.
+perseus-dl/phi1017.phi013.perseus-lat2	7.3.3	Haec omnia mea sunt!	All these things are mine!
+perseus-dl/phi0972.phi001.perseus-lat1	44	Illud erat vivere.	That was living!||That was life!
+vulgate/vulgate.MRK	3.4	At illi tacebant.	But they were silent.||But they kept silent.
+vulgate/vulgate.LUK	10.35	Curam illius habe:	Take care of him.||Have a care for him.
+vulgate/vulgate.ACT	4.33	et gratia magna erat in omnibus illis.	And great grace was in them all.||And great grace was upon them all.
+perseus-dl/phi0119.phi009.perseus-lat2	3.4.492	ego illam requiram iam ubi ubi est.	I will look for her now, wherever she is.
+perseus-dl/stoa0255.stoa006.perseus-lat2	12.9.8	Aget illum per omnes terras victoria sua.	His own victory will drive him through all lands.
+perseus-dl/phi1017.phi015.perseus-lat2	5.47.17	Hoc illi nocebit?	Will this harm him?
+perseus-dl/phi0620.phi001.perseus-lat3	4.9.38	ille ego sum:	I am that man.||That man am I.
+vulgate/vulgate.LUK	12.5	hunc timete.	Fear him.||Fear this one.
+perseus-dl/phi0119.phi001.perseus-lat2	2.2.749	Hanc roga.	Ask her.||Ask this woman.
+perseus-dl/phi1017.phi015.perseus-lat2	5.51.13	Nam illis quoque nec finis est nec modus.	For they too have neither end nor limit.||For those too have no end and no limit.
+vulgate/vulgate.REV	21.7	et ero illi Deus, et ille erit mihi filius.	And I will be his God, and he will be my son.
+perseus-dl/phi1017.phi013.perseus-lat2	6.5.1	nec ego illi gratiam debeo nec ille mihi poenam:	Neither do I owe him thanks nor he me a penalty.
+vulgate/vulgate.ROM	6.21	nam finis illorum mors est.	For the end of those things is death.
+perseus-dl/phi1017.phi015.perseus-lat2	19.116.7	Scis, quare non possumus ista?	Do you know why we cannot do those things?||Do you know why we are not able to do that?
+perseus-dl/stoa0255.stoa010.perseus-lat2	3.40.1	serva istud in animo tuo;	Keep that in your mind.
+perseus-dl/phi0119.phi006.perseus-lat2	2.5.333	Nugae sunt istae magnae.	Those are great trifles.||That is great nonsense.
+perseus-dl/phi1017.phi015.perseus-lat2	5.47.5	Non habemus illos hostes, sed facimus.	We do not have them as enemies, but make them so.||We do not have them as enemies; we make them enemies.
+perseus-dl/phi1017.phi015.perseus-lat2	20.123.8	Horum sermo multum nocet;	The talk of these men does much harm.||Their talk does much harm.
+vulgate/vulgate.ACT	16.35	Dimitte homines illos.	Let those men go.||Release those men.
+perseus-dl/phi1017.phi013.perseus-lat2	5.20.7	Verba sunt ista.	Those are words.||That is mere words.
+perseus-dl/phi1017.phi015.perseus-lat2	5.49.11	Has tenebras discute;	Scatter this darkness.||Dispel these shadows.
+perseus-dl/phi1017.phi015.perseus-lat2	9.77.18	Ista vita non mors est?	Is that life not death?||Is such a life not death?
+perseus-dl/phi1017.phi015.perseus-lat2	16.97.1	hominum sunt ista, non temporum.	Those are faults of men, not of the times.||Those things belong to men, not to the times.
+vulgate/vulgate.JHN	5.46	de me enim ille scripsit.	For he wrote about me.
+vulgate/vulgate.ROM	15.3	Etenim Christus non sibi placuit,	For Christ did not please himself.
+perseus-dl/phi0474.phi057.perseus-lat2	4.9.1	nos hic cum Pompeio fuimus.	We were here with Pompey.
+perseus-dl/phi0448.phi001.perseus-lat2	3.7.2	Eius belli haec fuit causa.	This was the cause of that war.
+perseus-dl/phi0474.phi005.perseus-lat2	2.5.77	apud me habitavit, mecum fuit;	He lived at my house, he was with me.
+perseus-dl/phi0972.phi001.perseus-lat1	42	Modo, modo me appellavit.	Just now, just now he spoke to me.||Only a moment ago he called to me.
+vulgate/vulgate.JHN	17.6	tui erant, et mihi eos dedisti:	They were yours, and you gave them to me.
+vulgate/vulgate.ROM	11.3	Domine, prophetas tuos occiderunt,	Lord, they have killed your prophets.
+perseus-dl/phi0474.phi057.perseus-lat2	1.3.2	nos ea non vidimus;	We have not seen those things.||We did not see those things.
+perseus-dl/phi0119.phi009.perseus-lat2	5.1.647b	Bene fecisti, bene vale.	You have done well; farewell.||You did well; farewell.
+perseus-dl/phi0690.phi003.perseus-lat2	1.279	imperium sine fine dedi.	I have given empire without end.||I have given them empire without end.
+perseus-dl/phi0474.phi035.perseus-lat2	2.99	contentus eo non fuisti:	You were not content with that.
+perseus-dl/phi0474.phi033.perseus-lat2	30	non fecit, non cogitavit;	He did not do it, he did not think of it.
+perseus-dl/phi1318.phi001.perseus-lat1	4.9.20	Fuit et tertia sententia:	There was also a third opinion.
+perseus-dl/phi1017.phi015.perseus-lat2	9.77.11	non eris nec fuisti.	You will not be, and you were not.||You will not exist, nor did you exist.
+perseus-dl/phi1017.phi015.perseus-lat2	19.110.7	omnia nobis fecimus tenebras.	We have made everything darkness for ourselves.
+perseus-dl/phi1017.phi015.perseus-lat2	20.120.11	Hanc in partes divisimus;	We have divided this into parts.||We divided this into parts.
+perseus-dl/phi1017.phi013.perseus-lat2	5.11.5	illi beneficium dedit, dabit et mihi.	He gave a benefit to him; he will give one to me too.
+perseus-dl/phi1017.phi004.perseus-lat2	1022	patuit in caelum via:	The way to heaven lay open.||A way lay open to heaven.
+perseus-dl/phi1351.phi005.perseus-lat2	1.58	Verba eius in hunc modum fuere:	His words were to this effect:||His words were of this kind:
+vulgate/vulgate.REV	21.1	Et vidi caelum novum et terram novam.	And I saw a new heaven and a new earth.
+vulgate/vulgate.MRK	7.37	Bene omnia fecit:	He has done all things well.
+vulgate/vulgate.LUK	14.4	At illi tacuerunt.	But they were silent.||But they held their peace.
+perseus-dl/phi0474.phi035.perseus-lat2	6.13	agrum eis divisit.	He divided the land among them.||He divided the field for them.
+perseus-dl/phi0893.phi005.perseus-lat2	1.16.48	non hominem occidi:	I have not killed a man.||I did not kill a man.
+perseus-dl/phi0959.phi006.perseus-lat2	9.BYBLIS AND CAUNUS.613	Haec nocuere mihi.	These things harmed me.||These things have harmed me.
+perseus-dl/phi0972.phi001.perseus-lat2	126	Placuit puellae consilium.	The plan pleased the girl.||The girl liked the plan.
+perseus-dl/phi1017.phi015.perseus-lat2	15.93.11	Non tam multis vixit annis quam potuit.	He did not live as many years as he could.||He did not live for so many years as he was able.
+perseus-dl/phi0959.phi006.perseus-lat2	7.Aeson..169	Nec tenuit lacrimas.	Nor did he hold back his tears.||And he did not hold back his tears.
+perseus-dl/phi0959.phi002.perseus-lat2	16.41	Sic placuit fatis;	So it pleased the fates.||Such was the will of the fates.
+perseus-dl/phi0975.phi001.perseus-lat2	1.15.9	Senex negavit.	The old man said no.||The old man refused.
+perseus-dl/phi0975.phi001.perseus-lat2	1.24.6	Illi negarunt.	They said no.||They refused.
+vulgate/vulgate.LUK	7.43	Recte judicasti.	You have judged rightly.
+vulgate/vulgate.JHN	20.25	Vidimus Dominum.	We have seen the Lord.
+vulgate/vulgate.ROM	13.12	Nox praecessit,	The night has passed.||The night is far gone.
+perseus-dl/phi0119.phi006.perseus-lat2	2.3.245	ubi fuisti?	Where have you been?||Where were you?
+perseus-dl/phi1017.phi015.perseus-lat2	11_13.86.11	Nesciit vivere.	He did not know how to live.
+perseus-dl/phi0472.phi001.perseus-lat2	long_poems.61.232	lusimus satis.	We have played enough.
+perseus-dl/phi1348.abo012.perseus-lat2	33.1	'certe patrem tuum non occidisti?'	Surely you did not kill your father?
+vulgate/vulgate.MAT	21.26	Quare ergo non credidistis illi?	Why then did you not believe him?
+vulgate/vulgate.LUK	3.13	At ille dixit ad eos:	But he said to them:
+vulgate/vulgate.LUK	24.6	non est hic, sed surrexit:	He is not here, but has risen.
+vulgate/vulgate.JHN	10.42	Et multi crediderunt in eum.	And many believed in him.
+perseus-dl/phi0474.phi057.perseus-lat2	2.1.12	sed scripsi, ut debui, diligenter.	But I wrote carefully, as I ought.||But I have written with care, as I should.
+perseus-dl/phi0474.phi035.perseus-lat2	2.72	an sine me ille vicit?	Or did he conquer without me?
+perseus-dl/phi0474.phi024.perseus-lat2	52	si non dixit, cur dedit?	If he did not say so, why did he give?
+perseus-dl/phi1017.phi015.perseus-lat2	14.90.39	Cum omnia fecerimus, multum habebimus;	When we have done everything, we shall have much.||When we have done everything, we will have a great deal.
+perseus-dl/stoa0255.stoa014.perseus-lat2	7.18.2	Cum potuero, vivam quomodo oportet.	When I am able, I shall live as I ought.||When I can, I will live as one should.
+perseus-dl/phi0959.phi006.perseus-lat2	9.Achelous et Hercules..85	Nec satis hoc fuerat:	Nor had this been enough.||And this had not been enough.
+perseus-dl/phi1017.phi013.perseus-lat2	1.14.3	ego non rogaram.	I had not asked.
+perseus-dl/phi0474.phi055.perseus-lat2	1.81	Non putaram.	I had not thought so.||I had not thought it.
+perseus-dl/phi0474.phi005.perseus-lat2	2.5.110	ignavus fuerat.	He had been a coward.||He had been cowardly.
+perseus-dl/phi0119.phi002.perseus-lat2	3.3.705b	Ego fecero.	I shall have done it.||I will have done it.||I will do it.
+perseus-dl/phi0959.phi007.perseus-lat2	3.213	consilium dederat:	He had given advice.||She had given advice.
+perseus-dl/phi1017.phi013.perseus-lat2	5.18.2	si filium tuum servavero, non habebis beneficium meum?	If I save your son, will you not have a benefit from me?||If I have saved your son, will you not have my benefit?
+perseus-dl/phi1348.abo012.perseus-lat2	26.1	'hic faciet, si uos non feceritis.'	This man will do it, if you do not.||He will do it, if you have not done it.
+perseus-dl/phi1017.phi015.perseus-lat2	1.3.3	Fidelem si putaveris, facies.	If you think him faithful, you will make him so.||If you consider him loyal, you will make him loyal.
+perseus-dl/phi1017.phi015.perseus-lat2	20.119.5	Ego iam paraveram fiscos.	I had already got the money-chests ready.||I had already prepared the purses.
+perseus-dl/stoa0079.stoa001.perseus-lat1	98.2	si ita feceris, tiniae non nocebunt.	If you do so, the moths will not harm them.||If you do this, moths will do no harm.
+perseus-dl/phi1017.phi013.perseus-lat2	6.21.2	non enim erit bonus, nisi fecerit;	For he will not be good, unless he has done it.||For he will not be a good man unless he does it.
+perseus-dl/phi0631.phi001.perseus-lat3	7.5	virtus omnia domuerat.	Valour had overcome everything.||Courage had mastered all things.
+perseus-dl/phi0474.phi057.perseus-lat2	2.24.4	modo caedem timueramus	Just now we had feared a massacre.||Not long ago we had been afraid of a massacre.
+perseus-dl/phi0474.phi002.perseus-lat2	138.48	laudabunt omnes, si recte et ordine iudicaris.	All will praise you, if you judge rightly and in due order.
+perseus-dl/phi0959.phi006.perseus-lat2	9.DRYOPE.349	Nescierat soror hoc.	His sister had not known this.||The sister had not known this.
+perseus-dl/phi0620.phi001.perseus-lat3	2.29a.7	sed nudi fuerant.	But they had been naked.
+perseus-dl/phi0474.phi035.perseus-lat2	5.20	sic enim statuerat;	For so he had decided.
+perseus-dl/phi0959.phi002.perseus-lat2	9.119	Haec tamen audieram;	Yet I had heard these things.||Yet I had heard this.
+perseus-dl/phi1017.phi011.perseus-lat2	10.1	Occiderat ille socerum: hic et generum.	That man had killed his father-in-law; this one his son-in-law too.
+vulgate/vulgate.JHN	13.17	Si haec scitis, beati eritis si feceritis ea.	If you know these things, you will be blessed if you do them.
+perseus-dl/phi0959.phi007.perseus-lat2	5.531	annuerant omnes:	All had nodded assent.||All had agreed.
+perseus-dl/phi0959.phi007.perseus-lat2	5.375	omnia finierat:	He had finished everything.||She had finished everything.
+perseus-dl/phi1017.phi015.perseus-lat2	2.13.10	Satis cito dolebis, cum venerit;	You will grieve soon enough, when it comes.||You will suffer soon enough when it has come.
+perseus-dl/phi1017.phi015.perseus-lat2	11_13.87.7	Cum omnia dixeris, pauper est.	When you have said everything, he is poor.||When all is said, he is a poor man.
+perseus-dl/stoa0255.stoa004.perseus-lat2	10.9.2	Et cum occupaveris, tamen fugiet;	And when you have seized it, it will still flee.||Even when you have caught it, it will still escape.
+perseus-dl/phi0972.phi001.perseus-lat1	46	si vixerit, habebis ad latus servulum.	If he lives, you will have a little slave at your side.
+vulgate/vulgate.1CO	16.12	veniet autem, cum ei vacuum fuerit.	But he will come, when he has leisure.||But he will come when he has the time.
+perseus-dl/phi0474.phi057.perseus-lat2	2.24.5	respiraro si te videro.	I shall breathe again if I see you.||I will breathe again when I have seen you.
+perseus-dl/phi0474.phi057.perseus-lat2	4.4a.1	perbelle feceris si ad nos veneris.	You will do very nicely if you come to us.||It will be very good of you if you come to us.
+perseus-dl/phi0474.phi057.perseus-lat2	5.19.3	nam mihi in mentem non venerat.	For it had not come into my mind.||For it had not occurred to me.
+perseus-dl/phi0620.phi001.perseus-lat3	2.15.50	omnia si dederis oscula, pauca dabis.	If you give all your kisses, you will give few.||Though you give every kiss, you will give too few.
+perseus-dl/phi1017.phi015.perseus-lat2	9.80.8.1	Contemnes illos, si despoliaveris.	You will despise them, if you strip them.||You will scorn them once you have stripped them.
+perseus-dl/phi1017.phi004.perseus-lat2	168b	Rex meus fuerat pater.	My father had been king.||A king had been my father.
+perseus-dl/phi0959.phi006.perseus-lat2	8.Philemon et Baucis..611	Factum mirabile cunctos moverat:	The wonderful deed had moved them all.||The marvel had moved everyone.
+perseus-dl/phi0959.phi006.perseus-lat2	11.Peleus apud Ceycem..309	Nox caelum sparserat astris:	Night had sprinkled the sky with stars.
+perseus-dl/phi0474.phi035.perseus-lat2	11.20	ille enim mihi praesidium extraordinarium dederat:	For he had given me a special guard.
+perseus-dl/phi1017.phi015.perseus-lat2	2.13.14	magnam partem detraxeris gloriae.	You will have taken away a great part of his glory.||You will take away a great part of the glory.
+perseus-dl/phi1017.phi013.perseus-lat2	5.24.3	Nec galeam illam, si videris, adgnosces;	Nor will you recognise that helmet, if you see it.
+perseus-dl/stoa0255.stoa004.perseus-lat2	10.4.5	Nondum horum effugerat insidias:	He had not yet escaped the snares of these men.
+perseus-dl/phi1351.phi005.perseus-lat2	1.72	nam legem maiestatis reduxerat,	For he had brought back the law of treason.
+perseus-dl/phi0690.phi001.perseus-lat2	9.11	Audieras, et fama fuit;	You had heard, and so the story went.||You had heard it, and that was the rumour.
+perseus-dl/phi0860.phi001.perseus-lat2	9.8.17	detrectabant imperium et clauserant portas.	They were refusing his authority and had closed the gates.||They rejected his command and had shut the gates.
+vulgate/vulgate.ACT	10.26	et ego ipse homo sum.	I myself am also a man.||I too am a man myself.
+vulgate/vulgate.1CO	12.24	Honesta autem nostra nullius egent:	But our honourable parts need nothing.||But our comely parts have need of nothing.
+perseus-dl/phi0119.phi004.perseus-lat2	4.2.593	alium illa amat, non illum.	She loves another, not him.||It is another man she loves, not him.
+perseus-dl/phi0620.phi001.perseus-lat3	2.1.4	ingenium nobis ipsa puella facit.	The girl herself creates my talent.||My girl herself makes my genius.
+perseus-dl/phi1017.phi015.perseus-lat2	9.77.20	Nulla vita est non brevis.	No life is not short.||There is no life that is not short.
+perseus-dl/phi1017.phi015.perseus-lat2	17_18.102.13	Non est unius una sententia.	One man does not have just one opinion.||A single person does not hold a single opinion.
+perseus-dl/phi1318.phi001.perseus-lat1	4.1.3	Erit una sed brevis mora:	There will be one delay, but a short one.
+perseus-dl/phi1017.phi015.perseus-lat2	19.114.12	nullum sine venia placuit ingenium.	No talent has pleased without indulgence.||No genius has ever found favour without pardon.
+perseus-dl/phi0474.phi057.perseus-lat2	6.1.26	ergo id ipsum scribes ad me.	So you will write that very thing to me.
+perseus-dl/phi0119.phi003.perseus-lat2	prologue.pr.23	huic filia una est.	He has one daughter.||This man has a single daughter.
+perseus-dl/phi1017.phi007.perseus-lat2	663	nostris ipsa sufficiam malis.	I myself shall be enough for our troubles.||I myself will suffice for our woes.
+perseus-dl/phi0448.phi002.perseus-lat2	3.91.2	unum hoc proelium superest;	This one battle remains.||This one battle is left.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.224.97	nullo modo negare potest;	He can in no way deny it.||In no way can he deny it.
+perseus-dl/phi0959.phi002.perseus-lat2	17.197	Nec tamen ipse negas;	Nor do you yourself deny it.||And yet you yourself do not deny it.
+perseus-dl/phi0119.phi004.perseus-lat2	4.6.785	ego verbum faciam nullum.	I will not say a word.||I will say no word.
+perseus-dl/phi1318.phi001.perseus-lat1	3.11.7	Sunt haec magna, sed in alio;	These things are great, but in another.||These are great qualities, but in someone else.
+perseus-dl/phi1017.phi015.perseus-lat2	2.17.10	Haec ad alios pertinent;	These things concern others.||These things belong to others.
+perseus-dl/phi1017.phi015.perseus-lat2	15.93.4	in nulla parte cessavit.	He was idle in no part.||In no respect did he fall short.
+perseus-dl/phi1017.phi013.perseus-lat2	4.26.2	Alter est ingratus, quia stultus est;	The one is ungrateful because he is foolish.
+perseus-dl/phi1017.phi001.perseus-lat2	1268	hoc unum meum est.	This one thing is mine.
+perseus-dl/phi0119.phi009.perseus-lat2	1.1.81	solus nunc es.	You are alone now.||Now you are alone.
+perseus-dl/phi0690.phi003.perseus-lat2	2.391	Arma dabunt ipsi.	They themselves will give us arms.||They will give us arms themselves.
+perseus-dl/phi0620.phi001.perseus-lat3	2.22a.36	sic etiam nobis una puella parum est.	So for me too one girl is too little.||So one girl is not enough for me either.
+vulgate/vulgate.MRK	12.5	Et rursum alium misit, et illum occiderunt:	And again he sent another, and him they killed.||And again he sent another, and they killed him.
+perseus-dl/phi0474.phi006.perseus-lat2	19	multa alia fecerunt;	They did many other things.
+perseus-dl/phi0860.phi001.perseus-lat2	7.8.28	Inter dominum et servum nulla amicitia est:	Between master and slave there is no friendship.
+perseus-dl/phi0119.phi001.perseus-lat2	2.2.736b	de aliis nescio.	About the others I do not know.||I do not know about the others.
+perseus-dl/stoa0255.stoa006.perseus-lat2	12.6.7	nullum eorum perstat.	None of them lasts.||Not one of them endures.
+perseus-dl/phi1017.phi015.perseus-lat2	1.6.7	numquam erit solus.	He will never be alone.
+perseus-dl/phi1017.phi015.perseus-lat2	14.91.12	Hoc unum scio:	This one thing I know:||I know this one thing:
+vulgate/vulgate.ACT	17.28	Ipsius enim et genus sumus.	For we are also his offspring.||For we too are his offspring.
+perseus-dl/phi0959.phi006.perseus-lat2	14.Sibylla..113	Invia virtuti nulla est via!”	No way is impassable to virtue!||To courage no road is closed!
+perseus-dl/phi1017.phi015.perseus-lat2	5.42.3	Idem faciet, cum idem potuerit.	He will do the same, when he is able to do the same.||He will do the same, when he has the same power.
+perseus-dl/phi1017.phi015.perseus-lat2	6.53.9	Non et nunc idem facies?	Will you not do the same now too?
+perseus-dl/phi1017.phi002.perseus-lat2	572	unum quaeris: ego quaero omnia.	You seek one thing: I seek everything.||You ask for one thing: I ask for all.
+perseus-dl/phi0690.phi003.perseus-lat2	5.308	omnibus hic erit unus honos.	For all there will be this one honour.||All will have one and the same honour.
+vulgate/vulgate.MAT	5.3	quoniam ipsorum est regnum caelorum.	For theirs is the kingdom of heaven.
+perseus-dl/phi0474.phi035.perseus-lat2	12.17	eadem ad populum semper egi;	I have always said the same things to the people.||I always put the same case before the people.
+perseus-dl/phi0959.phi001.perseus-lat2	1.8.25	nulli tua forma secunda est;	Your beauty is second to none.
+perseus-dl/phi1017.phi013.perseus-lat2	6.13.4	hoc totum mea causa facis.	You do all this for my sake.||You do this entirely for my sake.
+perseus-dl/phi0660.phi001.perseus-lat2	1.2.90	non uni saeviet usque deus.	The god will not rage at one man for ever.||The god will not always be cruel to one man alone.
+vulgate/vulgate.MRK	4.36	et aliae naves erant cum illo.	And other ships were with him.
+vulgate/vulgate.ACT	19.32	alii autem aliud clamabant.	And some were shouting one thing, others another.||Some were crying out one thing, some another.
+perseus-dl/phi0474.phi057.perseus-lat2	3.5	ego enim idem sum.	For I am the same.||For I am the same man.
+perseus-dl/phi0474.phi055.perseus-lat2	1.30	Aequitas enim lucet ipsa per se,	For fairness shines by itself.||For equity shines of itself.

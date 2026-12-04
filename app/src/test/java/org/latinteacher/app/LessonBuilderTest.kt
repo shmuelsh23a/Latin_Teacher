@@ -4,7 +4,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.latinteacher.app.exercise.BuildExercise
 import org.latinteacher.app.exercise.Checker
+import org.latinteacher.app.exercise.FindExercise
+import org.latinteacher.app.exercise.FindKind
 import org.latinteacher.app.exercise.Exercise
 import org.latinteacher.app.exercise.Forms
 import org.latinteacher.app.exercise.GapExercise
@@ -40,7 +43,8 @@ class LessonBuilderTest {
             assertTrue("unit $unit has a tile exercise", exercises.any { it is TilesExercise })
             assertTrue("unit $unit has a table", exercises.any { it is TableExercise })
         }
-        assertEquals(setOf("ParseExercise", "GapExercise", "TilesExercise", "PairsExercise", "TableExercise"), kinds)
+        assertEquals(setOf("ParseExercise", "GapExercise", "TilesExercise", "PairsExercise", "TableExercise",
+            "FindExercise", "BuildExercise"), kinds)
     }
 
     @Test
@@ -51,6 +55,8 @@ class LessonBuilderTest {
                     is ParseExercise -> ex.sentence
                     is GapExercise -> ex.sentence
                     is TilesExercise -> ex.sentence
+                    is FindExercise -> ex.sentence
+                    is BuildExercise -> ex.sentence
                     else -> null
                 }
                 if (sentence != null) assertTrue("${sentence.text} in unit $unit", sentence.unit <= unit)
@@ -113,6 +119,69 @@ class LessonBuilderTest {
                 assertTrue(ex.sentence.text, Checker.tiles(ex, ex.sentence.tiles))
                 assertFalse(ex.sentence.text, Checker.tiles(ex, ex.sentence.tiles.reversed()) && ex.sentence.tiles.size > 3
                     && ex.sentence.tiles != ex.sentence.tiles.reversed())
+            }
+        }
+    }
+
+    @Test
+    fun findQuestionsHaveOneKindOfRightAnswer() {
+        val kinds = HashSet<FindKind>()
+        everyLesson { unit, exercises ->
+            for (ex in exercises.filterIsInstance<FindExercise>()) {
+                kinds += ex.kind
+                val tokens = ex.sentence.tokens
+                val text = ex.sentence.text
+                assertTrue(text, ex.answers.isNotEmpty() && ex.answers.all { it in tokens.indices })
+                assertTrue(text, ex.answers.size < tokens.size)
+                assertFalse(text, ex.about != null && ex.about in ex.answers)
+                for (n in ex.answers) assertEquals(text, n, tokens[n].n)
+                assertTrue(text, Checker.find(ex, ex.answers.first()))
+                assertFalse(text, Checker.find(ex, null))
+                assertFalse(text, Checker.find(ex, tokens.indices.first { it !in ex.answers }))
+                for (n in ex.answers) assertTrue(text, unitOf(Forms.explainKey(tokens[n].formKey!!)) <= unit)
+                when (ex.kind) {
+                    FindKind.AGREES -> {
+                        val adjective = tokens[ex.about!!]
+                        val noun = tokens[ex.answers.single()]
+                        assertEquals(text, adjective.case, noun.case)
+                        assertEquals(text, adjective.number, noun.number)
+                        assertTrue(text, noun.pos == "noun")
+                    }
+                    // no other accusative, or nominative, that the learner might fairly tap
+                    FindKind.OBJECT -> assertTrue(text, tokens.all { (it.case == "acc") == (it.n in ex.answers) })
+                    FindKind.SUBJECT -> assertTrue(text, tokens.all { (it.case == "nom") == (it.n in ex.answers) })
+                    FindKind.CASE -> assertTrue(text, tokens.all { (it.case == ex.key) == (it.n in ex.answers) })
+                    FindKind.TENSE -> {
+                        assertTrue(text, unitOf("tense." + ex.key!!) <= unit || ex.key == "pres")
+                        assertTrue(text, tokens.all { (it.vform == "fin" && it.tense == ex.key) == (it.n in ex.answers) })
+                    }
+                }
+            }
+        }
+        assertEquals(FindKind.entries.toSet(), kinds)
+    }
+
+    @Test
+    fun latinCanBeBuiltFromTheTilesAndTheWrongFormsAreWrong() {
+        everyLesson { unit, exercises ->
+            for (ex in exercises.filterIsInstance<BuildExercise>()) {
+                val text = ex.sentence.text
+                assertEquals(text, ex.sentence.tokens.size, ex.words.size)
+                val bank = ex.bank.toMutableList()
+                for (word in ex.words) assertTrue("$word for $text", bank.remove(word))
+                assertEquals(text, ex.traps.keys.toList().sorted(), bank.sorted())
+                assertTrue(text, ex.traps.isNotEmpty())
+                assertTrue(text, Checker.build(ex, ex.words))
+                assertTrue(text, Checker.build(ex, ex.words.reversed()))          // the order is free
+                assertFalse(text, Checker.build(ex, ex.words.drop(1)))
+                for ((wrong, n) in ex.traps) {
+                    val token = ex.sentence.tokens[n]
+                    assertTrue(text, ex.words.none { it.equals(wrong, ignoreCase = true) })
+                    val option = token.options.first { it.form.equals(wrong, ignoreCase = true) }
+                    assertTrue("$wrong offered in unit $unit", option.unit <= unit)
+                    val swapped = ex.words.toMutableList().also { it[n] = wrong }
+                    assertFalse(text, Checker.build(ex, swapped))
+                }
             }
         }
     }

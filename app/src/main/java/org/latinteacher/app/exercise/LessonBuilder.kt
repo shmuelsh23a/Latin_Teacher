@@ -15,7 +15,7 @@ import kotlin.random.Random
  */
 class LessonBuilder(private val content: Content, private val random: Random = Random.Default) {
 
-    private enum class Kind { TILES, PARSE, GAP }
+    private enum class Kind { TILES, PARSE, FIND, GAP, BUILD }
 
     /** The unit from which a kind of form may be asked. Persons are met at once, with sum. */
     private fun unitOf(explainKey: String): Int =
@@ -28,27 +28,39 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         val review = content.sentences.filter { it.unit < unit && it.unit >= unit - 3 }.shuffled(random).take(2)
         val out = ArrayList<Exercise>()
         val done = HashMap<Int, MutableSet<Kind>>()
-        var turn = random.nextInt(3)
+        val kinds = Kind.entries.size
+        var turn = random.nextInt(kinds)
 
         fun add(s: Sentence): Boolean {
             val had = done.getOrPut(s.id) { HashSet() }
-            for (step in 0 until 3) {
-                val kind = Kind.entries[(turn + step) % 3]
+            for (step in 0 until kinds) {
+                val kind = Kind.entries[(turn + step) % kinds]
                 if (kind in had || (kind == Kind.TILES && had.isNotEmpty())) continue   // tiles only before the translation is shown
                 val ex = when (kind) {
                     Kind.TILES -> tiles(s, unit)
                     Kind.PARSE -> parse(s, unit)
                     Kind.GAP -> gap(s, unit)
+                    Kind.FIND -> find(s, unit)
+                    Kind.BUILD -> buildLatin(s, unit)
                 } ?: continue
                 out.add(ex)
                 had.add(kind)
-                turn = (turn + step + 1) % 3
+                turn = (turn + step + 1) % kinds
                 return true
             }
             return false
         }
 
         own.forEach { add(it) }
+        if (out.none { it is TilesExercise }) {
+            // every lesson has one translation: it takes the place of a sentence's first exercise
+            for ((i, s) in out.mapIndexedNotNull { i, ex -> sentenceOf(ex)?.let { i to it } }) {
+                val ex = tiles(s, unit) ?: continue
+                out[i] = ex
+                done[s.id] = hashSetOf(Kind.TILES)
+                break
+            }
+        }
         review.forEach { add(it) }
         var again = own.iterator()
         var idle = 0
@@ -64,6 +76,15 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         tables.getOrNull(1)?.let { out.add(minOf(7, out.size), it) }
         pairs(own, unit)?.let { out.add(0, it) }
         return out
+    }
+
+    private fun sentenceOf(ex: Exercise): Sentence? = when (ex) {
+        is ParseExercise -> ex.sentence
+        is GapExercise -> ex.sentence
+        is TilesExercise -> ex.sentence
+        is FindExercise -> ex.sentence
+        is BuildExercise -> ex.sentence
+        else -> null
     }
 
     // ---------------------------------------------------------------- parse the word
@@ -130,6 +151,90 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             candidates += GapExercise(s, i, options, t.form) to (1 + if (Forms.explainKey(key) in focus) 4 else 0)
         }
         return weighted(candidates)
+    }
+
+    // ---------------------------------------------------------------- find the word
+
+    /**
+     * A question answered by tapping a word. Only asked where no other word of the sentence could be
+     * meant: every accusative is an object, every word in the case asked for is one the course drills.
+     */
+    fun find(s: Sentence, unit: Int): FindExercise? {
+        val tokens = s.tokens
+        if (tokens.size < 3) return null
+        val focus = focus(unit)
+        fun usable(t: Token): Boolean = t.formKey?.let { known(it, unit) } == true
+        val candidates = ArrayList<Pair<FindExercise, Int>>()
+
+        for (t in tokens) {
+            val noun = t.linkTo?.let(tokens::getOrNull) ?: continue
+            if (t.link == "agr" && usable(t) && usable(noun)) {
+                candidates += FindExercise(s, FindKind.AGREES, t.n, null, setOf(noun.n)) to
+                    (3 + if (Forms.explainKey(t.formKey!!) in focus) 2 else 0)
+            }
+        }
+        for ((link, kind, case) in listOf(Triple("obj", FindKind.OBJECT, "acc"), Triple("subj", FindKind.SUBJECT, "nom"))) {
+            val byVerb = tokens.filter { it.link == link && it.linkTo != null && usable(it) }.groupBy { it.linkTo!! }
+            if (byVerb.size != 1) continue
+            val (verb, heads) = byVerb.entries.first()
+            val answers = heads.map { it.n }.toMutableSet()
+            answers += tokens.filter { it.link == "agr" && it.linkTo in answers }.map { it.n }   // its adjective is part of it
+            if (tokens.any { it.case == case && it.n !in answers }) continue
+            candidates += FindExercise(s, kind, verb, null, answers) to (3 + if ("case.$case" in focus) 3 else 0)
+        }
+
+        val nominal = tokens.filter { Forms.isNominal(it) && usable(it) }
+        val byCase = nominal.groupBy { it.formKey!!.substringBefore(".") }
+        if (byCase.size >= 2) {
+            for ((case, words) in byCase) {
+                if (tokens.any { it.case == case && it !in words }) continue
+                candidates += FindExercise(s, FindKind.CASE, null, case, words.map { it.n }.toSet()) to
+                    (1 + if ("case.$case" in focus) 4 else 0)
+            }
+        }
+
+        val finite = tokens.filter { it.pos == "verb" && it.vform == "fin" }
+        val verbs = finite.filter { t -> usable(t) && Forms.person(t.formKey!!) != null }
+        val byTense = verbs.groupBy { Forms.tense(it.formKey!!)!! }
+        if (byTense.size >= 2 && verbs.size == finite.size) {
+            for ((tense, words) in byTense) {
+                candidates += FindExercise(s, FindKind.TENSE, null, tense, words.map { it.n }.toSet()) to
+                    (2 + if ("tense.$tense" in focus) 5 else 0)
+            }
+        }
+        return weighted(candidates)
+    }
+
+    // ---------------------------------------------------------------- build the Latin
+
+    /**
+     * The sentence as tiles, with a wrong form of one or two of its words among them.
+     * None is made when no wrong form can be offered: putting the right words in order proves little,
+     * since Latin order is free.
+     */
+    fun buildLatin(s: Sentence, unit: Int): BuildExercise? {
+        val tokens = s.tokens
+        if (tokens.size !in 3..7) return null
+        fun tile(form: String, t: Token): String =
+            if (t.n == 0 && content.words[t.lemma]?.proper != true) form.lowercase() else form
+        val words = tokens.map { tile(it.form, it) }
+        val taken = words.map { it.lowercase() }.toMutableSet()
+        val focus = focus(unit)
+        val traps = LinkedHashMap<String, Int>()
+        val order = tokens.filter { t -> t.formKey?.let { known(it, unit) } == true }
+            .shuffled(random)
+            .sortedByDescending { Forms.explainKey(it.formKey!!) in focus }
+        for (t in order) {
+            if (traps.size == TRAPS) break
+            val wrong = t.options.filter { it.unit <= unit && it.form.lowercase() !in taken }
+            if (wrong.isEmpty()) continue
+            val near = wrong.filter { Forms.isNominal(t) || Forms.near(it.key, t.formKey!!) }
+            val pick = tile(near.ifEmpty { wrong }.random(random).form, t)
+            traps[pick] = t.n
+            taken += pick.lowercase()
+        }
+        if (traps.isEmpty()) return null
+        return BuildExercise(s, words, (words + traps.keys).shuffled(random), traps)
     }
 
     // ---------------------------------------------------------------- build the translation
@@ -263,6 +368,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         const val SENTENCE_EXERCISES = 9
         const val PAIRS = 5
         const val BLANKS = 3
+        const val TRAPS = 2
         const val DRILL_ROUNDS = 5
         private val CASE_NAMES = mapOf(
             "nominative" to "nom", "genitive" to "gen", "dative" to "dat",

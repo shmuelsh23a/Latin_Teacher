@@ -311,8 +311,13 @@ IUS = ("unus", "solus", "totus", "nullus", "ullus", "alter")    # genitive in -i
 SAME_FOR_ALL_GENDERS = ("gen.sg", "dat.sg", "dat.pl", "abl.pl")
 
 
+def bare(lemma):
+    """The word itself, where the dictionary key says which of two words is meant: 'hic/pron' -> 'hic'."""
+    return lemma.split("/")[0]
+
+
 def is_pronoun(lemma):
-    return lemma in PRONOUNS or lemma in PERSONAL
+    return bare(lemma) in PRONOUNS or bare(lemma) in PERSONAL
 
 
 def shown_pos(t):
@@ -332,7 +337,7 @@ def form_key(t):
     """The label of the form a token has: 'acc.pl', '3sg', 'impf.3sg', 'imp.sg', 'inf'; None if it is not one
     the course drills."""
     if t["pos"] in ("noun", "propn", "adj", "det") or (t["pos"] == "pron" and is_pronoun(t["lemma"])):
-        if t["lemma"] in PERSONAL and t["gcase"] == "gen":
+        if bare(t["lemma"]) in PERSONAL and t["gcase"] == "gen":
             return None
         if t["gcase"] in CASES and t["number"] in ("sg", "pl"):
             return "%s.%s" % (t["gcase"], t["number"])
@@ -401,7 +406,7 @@ def pronoun_gender(t):
     """The gender whose table has this form in this case: eo tagged "masculine or neuter" counts as masculine."""
     key = form_key(t)
     return next((g for g in ("m", "f", "n") if g in (t["gender"] or "mfn")
-                 and PRONOUNS[t["lemma"]][g].get(key) == plain(t["form"])), None)
+                 and PRONOUNS[bare(t["lemma"])][g].get(key) == plain(t["form"])), None)
 
 
 def item_of(t, head=""):
@@ -410,7 +415,7 @@ def item_of(t, head=""):
     key = form_key(t)
     if key is None:
         return None
-    lemma, infl = t["lemma"], t["infl"]
+    lemma, infl = bare(t["lemma"]), t["infl"]
     if t["pos"] == "verb":
         if tense_of(key) in PERFECT_SYSTEM:
             return "v." + key if plain(t["form"]).endswith(PERFECT[key]) else None
@@ -473,7 +478,7 @@ def respell(form, u_only):
 
 
 def verb_forms(t, printed, head, u_only):
-    key, lemma, low = form_key(t), t["lemma"], printed.lower()
+    key, lemma, low = form_key(t), bare(t["lemma"]), printed.lower()
     if lemma in ("sum", "possum"):
         table = SUM if lemma == "sum" else POSSUM
         if plain(printed) != table.get(key):
@@ -559,7 +564,7 @@ def third_declension(t, printed, head, u_only, W):
 
 
 def pronoun_forms(t, printed):
-    lemma, key = t["lemma"], form_key(t)
+    lemma, key = bare(t["lemma"]), form_key(t)
     if lemma in PERSONAL:
         table = PERSONAL[lemma]
     else:
@@ -576,7 +581,7 @@ def pronoun_forms(t, printed):
 def other_forms(t, printed, head, W=None, u_only=False):
     """Every drilled form of the word, spelled the way the edition spells this one: {key: form}.
     Empty when the word is not regular enough to be sure."""
-    key, lemma, infl = form_key(t), t["lemma"], t["infl"] or ""
+    key, lemma, infl = form_key(t), bare(t["lemma"]), t["infl"] or ""
     if key is None:
         return {}
     low = printed.lower()
@@ -665,12 +670,32 @@ def confirmed(W, form, key, lemma):
     return any(r.case == case and r.number == number for r in readings)
 
 
-def gap_options(t, printed, head, W, problems, u_only, dropped):
+# Tenses that an English translation does not keep apart for the same person: "they were silent" is tacebant
+# and tacuerunt; "if you do so" is si feceris. The second of each pair is never offered as a wrong answer
+# for the first.
+SAME_IN_ENGLISH = {("impf", "perf"), ("perf", "impf"), ("futp", None), ("futp", "fut"), ("futp", "perf")}
+AFTER_IF = {("fut", None), ("fut", "futp"), (None, "fut"), (None, "futp")}    # si potero: "if I can"
+IF_WORDS = {"si", "nisi", "cum", "ubi", "dum", "quando", "ut"}
+
+
+def after_if(i, aligned, text):
+    """Is word i in a clause that si, cum or the like begins? (From the last comma or colon to the word.)"""
+    for j in range(i - 1, -1, -1):
+        if re.search(r"[,;:.?!]", text[aligned[j][1]:aligned[j + 1][0]]):
+            return False
+        if aligned[j][2]["lemma"] in IF_WORDS and aligned[j][2]["pos"] in ("sconj", "adv", "cconj"):
+            return True
+    return False
+
+
+def gap_options(t, printed, head, W, problems, u_only, dropped, in_if_clause=False):
     """The wrong answers offered when this word is the gap: [[form, key, unit], ...]."""
     key = form_key(t)
     forms = other_forms(t, printed, head, W, u_only)
     if not forms or plain(forms.get(key, "")) != plain(printed):
         return []
+    if t["lemma"] == "deus" and plain(printed).lower() in ("di", "dii", "dis", "diis"):
+        return []                                             # the stem of these forms is not de-
     pair = {"2sg": "2pl", "2pl": "2sg", "imp.sg": "imp.pl", "imp.pl": "imp.sg"}
     found = {}
     for k, f in forms.items():
@@ -678,9 +703,13 @@ def gap_options(t, printed, head, W, problems, u_only, dropped):
         if plain(f) == plain(printed) or k.split(".")[-1] == pair.get(key.split(".")[-1]) and tense_of(k) == tense_of(key) \
                 or k == pair.get(key):
             continue
-        if not head[:1].isupper():                                # names are not in the dictionary
+        if k.split(".")[-1] == key.split(".")[-1] and k.split(".")[-1] in PERSONS:
+            tenses = (tense_of(key), tense_of(k))
+            if tenses in SAME_IN_ENGLISH or in_if_clause and tenses in AFTER_IF:
+                continue
+        if not head[:1].isupper() and not is_pronoun(t["lemma"]):  # names are not in the dictionary; pronouns are written out above
             if not W.analyse(f):
-                if tense_of(k) or t["infl"] in ("d3", "d3i"):
+                if tense_of(k) or t["infl"] in ("d3", "d3i") or not W.analyse(printed):   # inprimo, tinia: the edition's spelling
                     dropped.add("%s (%s of %s): not in the dictionary" % (f, k, t["lemma"]))
                 else:
                     problems.append("gap form not in dictionary: %s (%s of %s)" % (f, k, t["lemma"]))
@@ -731,6 +760,68 @@ def role(i, aligned, has_syntax, tokens):
         if head is not None and head[2]["pos"] in ("noun", "propn"):
             return "it goes with *%s*" % text(head)
     return ""
+
+
+# ---------------------------------------------------------------- which word goes with which
+
+SUBJECT_RELS = {"nsubj", "SBJ"}
+OBJECT_RELS = {"obj", "OBJ"}
+
+
+def find_link(i, aligned, has_syntax):
+    """(kind, position of the other word) where it is sure enough to ask the learner for it:
+    'agr': the noun an adjective agrees with; 'obj': the verb a word is the direct object of;
+    'subj': the verb a noun is the subject of. Without annotated syntax only the plainest cases count:
+    one noun that fits the adjective, one verb in the sentence."""
+    t = aligned[i][2]
+    place = {a[2]["n"]: j for j, a in enumerate(aligned)}
+    head = lambda x: place.get(x["head"] - 1) if has_syntax and x["head"] else None
+    finite = [j for j, a in enumerate(aligned) if a[2]["pos"] == "verb" and a[2]["vform"] == "fin"]
+    verbs = [j for j, a in enumerate(aligned) if a[2]["pos"] == "verb"]
+    if t["pos"] in ("adj", "det") and t["gcase"]:
+        fits = [j for j, a in enumerate(aligned) if j != i and a[2]["pos"] in ("noun", "propn")
+                and a[2]["gcase"] == t["gcase"] and a[2]["number"] == t["number"]
+                and (not a[2]["gender"] or not t["gender"] or set(a[2]["gender"]) & set(t["gender"]))]
+        if len(fits) == 1:
+            j = fits[0]
+            n = aligned[j][2]
+            if has_syntax:
+                sure = head(t) == j or head(n) == i or (head(t) is not None and head(t) == head(n))
+            else:
+                sure = not is_pronoun(t["lemma"]) and t["lemma"] not in ("qui", "quis")
+            if sure:
+                return "agr", j
+        if fits:
+            return None, None                                 # an adjective with its noun is not asked about alone
+    if t["pos"] in ("noun", "propn", "adj", "det") and t["gcase"] in ("acc", "abl"):
+        for back in (1, 2):                                   # after a preposition, as in role()
+            if i - back >= 0:
+                before = aligned[i - back][2]
+                if before["pos"] == "adp":
+                    return None, None
+                if before["pos"] in ("noun", "propn", "verb"):
+                    break
+    if t["pos"] in ("noun", "propn") and t["gcase"] == "acc":
+        if has_syntax:
+            if t["rel"] in OBJECT_RELS and head(t) is not None and aligned[head(t)][2]["pos"] == "verb":
+                return "obj", head(t)
+        elif len(verbs) == 1 and not aligned[verbs[0]][2]["lemma"].endswith("sum"):
+            return "obj", verbs[0]
+    if t["pos"] in ("noun", "propn") and t["gcase"] == "nom":
+        if has_syntax:
+            if t["rel"] in SUBJECT_RELS and head(t) is not None:
+                h = head(t)
+                if aligned[h][2]["pos"] != "verb":            # a noun or adjective with est: the verb is est
+                    h = next((j for j, a in enumerate(aligned) if a[2]["rel"] == "cop" and head(a[2]) == h), None)
+                if h is not None and aligned[h][2]["vform"] == "fin":
+                    return "subj", h
+        elif len(finite) == 1 and len(verbs) <= 2 and not any(a[2]["lemma"] == "sum" for a in aligned):
+            v = aligned[finite[0]][2]
+            others = [a for a in aligned if a[2]["pos"] in ("noun", "propn", "pron") and a[2]["gcase"] == "nom"]
+            if v["person"] == "3" and v["number"] == t["number"] and len(others) == 1 \
+                    and (v["lemma"] == "possum" or not v["lemma"].endswith("sum")):
+                return "subj", finite[0]
+    return None, None
 
 
 # ---------------------------------------------------------------- paradigms
@@ -837,6 +928,17 @@ def reading_fits(r, want):
     return r.enclitic is None
 
 
+DEM = {"i": ("is", "id"), "eun": ("eum",), "ean": ("eam",), "eorun": ("eorum",), "earun": ("earum",)}
+
+
+def dem_readings(W, word):
+    """idem is 'is' with -dem: the dictionary's readings of the first part (eundem: eum)."""
+    if not word.lower().endswith("dem"):
+        return []
+    first = word.lower()[:-3]
+    return [r for x in DEM.get(first, (first,)) for r in W.analyse(x) if r.lemma == "is"]
+
+
 def check_paradigms(units, W, ag_words):
     problems, attested, total, missing = [], 0, 0, []
     for u in units:
@@ -853,7 +955,7 @@ def check_paradigms(units, W, ag_words):
                         problems.append("%s: %s has an ending not in the list (%s)" % (p["id"], form, ending))
                     word = form.replace("·", "")
                     want = expected(p, r["label"], col)
-                    readings = W.analyse(strip_macrons(word))
+                    readings = W.analyse(strip_macrons(word)) + dem_readings(W, strip_macrons(word))
                     if not any(reading_fits(x, want) for x in readings):
                         problems.append("%s: %s is not %s according to the dictionary" % (p["id"], word, want))
                     total += 1
@@ -1079,7 +1181,7 @@ create table sentence (id integer primary key, unit int, lesson int, text text, 
     tiles text, citation text, module text, edition text);
 create table token (sentence int, n int, start int, end int, form text, lemma text, pos text, gcase text, number text,
     gender text, person text, mood text, vform text, form_key text, enclitic text, role text, options text,
-    tense text, voice text, degree text, item text, primary key (sentence, n));
+    tense text, voice text, degree text, item text, link text, link_to int, primary key (sentence, n));
 create table passage (id text primary key, n int, unit int, title text, citation text, intro text, verse int,
     translator text, module text, edition text);
 create table reading (id integer primary key, passage text, n int, text text, translation text);
@@ -1207,6 +1309,7 @@ def main():
             c["lesson"] = i % k
 
     word_unit, gaps = {}, 0
+    links_by_rule = []
     by_key = {}
     if len({c["id"] for c in chosen}) != len(chosen):
         fail("two sentences have the same number")
@@ -1218,16 +1321,19 @@ def main():
                     json.dumps(tiles(c["english"][0], proper)), c["citation"], c["row"]["module"], c["row"]["edition"]))
         for i, (s, e, t, enc, w) in enumerate(c["aligned"]):
             head = glossary[t["lemma"]][0]
-            options = gap_options(t, w, head, W, problems, prints_u(c["row"]["edition"]), forms_dropped) \
-                if enc is None else []
+            options = gap_options(t, w, head, W, problems, prints_u(c["row"]["edition"]), forms_dropped,
+                                  after_if(i, c["aligned"], c["text"])) if enc is None else []
             gaps += bool(options)
             pos = shown_pos(t)
-            db.execute("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            link, link_to = find_link(i, c["aligned"], c["row"]["has_syntax"])
+            if link and not c["row"]["has_syntax"]:
+                links_by_rule.append("%s: %s %s %s" % (c["text"], w, link, c["aligned"][link_to][4]))
+            db.execute("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (sid, i, s, e, w, t["lemma"], pos, t["gcase"], t["number"],
                         t["gender"] if t["gender"] in ("m", "f", "n") else None, t["person"], t["mood"], t["vform"],
                         form_key(t), ("-" + enc["lemma"]) if enc is not None else None,
                         role(i, c["aligned"], c["row"]["has_syntax"], None), json.dumps(options) if options else None,
-                        t["tense"], t["voice"], t["degree"], item_of(t, head) if enc is None else None))
+                        t["tense"], t["voice"], t["degree"], item_of(t, head) if enc is None else None, link, link_to))
             for x in (t, enc):
                 if x is not None:
                     word_unit[x["lemma"]] = min(word_unit.get(x["lemma"], 99), c["unit"])
@@ -1306,6 +1412,7 @@ def main():
         "paradigm_forms_printed_in_grammar": attested, "paradigm_forms_not_found_in_grammar_text": missing,
         "passages": {p["id"]: {"sentences": len(p["rows"]), "words": p["words"]} for p in readings},
         "modules": sorted(used_modules), "notes": notes, "gap_forms_left_out": sorted(forms_dropped),
+        "links_by_rule": sorted(links_by_rule),
     }
     for k, v in (("version", VERSION), ("profile", a.profile), ("report", json.dumps(report, ensure_ascii=False))):
         db.execute("insert into meta values (?,?)", (k, str(v)))

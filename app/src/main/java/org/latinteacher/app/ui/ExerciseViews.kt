@@ -34,7 +34,9 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.latinteacher.app.R
 import org.latinteacher.app.exercise.Checker
+import org.latinteacher.app.exercise.BuildExercise
 import org.latinteacher.app.exercise.Exercise
+import org.latinteacher.app.exercise.FindExercise
 import org.latinteacher.app.exercise.GapExercise
 import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
@@ -45,10 +47,10 @@ import org.latinteacher.app.model.Sentence
 
 /** What the learner has entered for the exercise on screen. */
 class AnswerState(ex: Exercise) {
-    /** Parse and gap: the option picked. */
+    /** Parse and gap: the option picked. Find: the number of the word tapped. */
     var selected by mutableStateOf<String?>(null)
 
-    /** Tiles: positions in the bank, in the order chosen. */
+    /** Tiles and build: positions in the bank, in the order chosen. */
     val chosen = mutableStateListOf<Int>()
 
     /** Table: for each blank, the position in the bank of the tile put there. */
@@ -65,8 +67,8 @@ class AnswerState(ex: Exercise) {
     val mistaken = HashSet<String>()
 
     fun ready(ex: Exercise): Boolean = when (ex) {
-        is ParseExercise, is GapExercise -> selected != null
-        is TilesExercise -> chosen.isNotEmpty()
+        is ParseExercise, is GapExercise, is FindExercise -> selected != null
+        is TilesExercise, is BuildExercise -> chosen.isNotEmpty()
         is TableExercise -> filled.all { it != null }
         is PairsExercise -> matched.size == ex.pairs.size
     }
@@ -75,6 +77,8 @@ class AnswerState(ex: Exercise) {
         is ParseExercise -> selected == ex.answer
         is GapExercise -> selected == ex.answer
         is TilesExercise -> Checker.tiles(ex, chosen.map { ex.bank[it] })
+        is BuildExercise -> Checker.build(ex, chosen.map { ex.bank[it] })
+        is FindExercise -> Checker.find(ex, selected?.toIntOrNull())
         is TableExercise -> Checker.table(ex, filled.map { i -> i?.let { ex.bank[it] } })
         is PairsExercise -> true
     }
@@ -186,6 +190,69 @@ fun GapView(content: Content, ex: GapExercise, state: AnswerState, result: Boole
 fun TilesView(content: Content, ex: TilesExercise, state: AnswerState, result: Boolean?) {
     Prompt(stringResource(R.string.q_tiles))
     LatinSentence(content, ex.sentence)
+    Source(ex.sentence, translation = false)
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 52.dp).testTag("answer-line"),
+    ) {
+        for (i in state.chosen) {
+            Choice(ex.bank[i], selected = true, right = null, enabled = result == null,
+                modifier = Modifier.testTag("chosen")) { state.chosen.remove(i) }
+        }
+    }
+    HorizontalDivider(Modifier.padding(vertical = 10.dp))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((i, tile) in ex.bank.withIndex()) {
+            val used = i in state.chosen
+            Choice(tile, selected = false, right = null, enabled = !used && result == null,
+                modifier = Modifier.alpha(if (used) 0.25f else 1f).testTag("tile-$tile")) { state.chosen.add(i) }
+        }
+    }
+}
+
+/** The sentence as words to tap. The word the question is about is marked and cannot be tapped. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun FindView(ex: FindExercise, state: AnswerState, result: Boolean?) {
+    Prompt(findQuestion(ex))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        var offset = 0
+        for (piece in ex.sentence.text.split(" ")) {
+            val start = offset
+            val end = offset + piece.length
+            offset = end + 1
+            val token = ex.sentence.tokens.firstOrNull { it.start >= start && it.start < end }
+            if (token == null) {
+                Text(piece, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 10.dp))
+            } else if (token.n == ex.about) {
+                Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.testTag("about")) {
+                    Text(piece, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
+                }
+            } else {
+                val picked = state.selected == token.n.toString()
+                val right = when {
+                    result == null -> null
+                    token.n in ex.answers -> true
+                    picked -> false
+                    else -> null
+                }
+                Choice(piece, selected = picked, right = right, enabled = result == null,
+                    modifier = Modifier.testTag("word-${token.n}")) { state.selected = token.n.toString() }
+            }
+        }
+    }
+    Source(ex.sentence, translation = true)
+}
+
+/** The translation is given; the learner puts the Latin together. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun BuildView(ex: BuildExercise, state: AnswerState, result: Boolean?) {
+    Prompt(stringResource(R.string.q_build))
+    Text(ex.sentence.translation, style = MaterialTheme.typography.titleLarge, modifier = Modifier.testTag("to-build"))
     Source(ex.sentence, translation = false)
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),

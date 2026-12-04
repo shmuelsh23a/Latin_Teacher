@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import org.latinteacher.app.R
 import org.latinteacher.app.exercise.Forms
+import org.latinteacher.app.exercise.FindExercise
+import org.latinteacher.app.exercise.FindKind
 import org.latinteacher.app.exercise.QuestionKind
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.model.Token
@@ -93,6 +95,16 @@ fun question(kind: QuestionKind, form: String): String = stringResource(
     },
     form,
 )
+
+/** The question of a find-the-word exercise. */
+@Composable
+fun findQuestion(ex: FindExercise): String = when (ex.kind) {
+    FindKind.AGREES -> stringResource(R.string.q_find_agrees, ex.sentence.tokens[ex.about!!].form)
+    FindKind.OBJECT -> stringResource(R.string.q_find_object, ex.sentence.tokens[ex.about!!].form)
+    FindKind.SUBJECT -> stringResource(R.string.q_find_subject, ex.sentence.tokens[ex.about!!].form)
+    FindKind.CASE -> stringResource(R.string.q_find_case, caseName(ex.key!!))
+    FindKind.TENSE -> stringResource(R.string.q_find_tense, tenseName(ex.key!!))
+}
 
 /** A sentence saying what form a word is: "*aquilas* is the accusative plural of *aquila* (eagle)." */
 @Composable

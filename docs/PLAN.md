@@ -357,9 +357,15 @@ Each ends with something you can check.
 | 1 | **Grounded content** | Done: [reports/milestone-1.md](reports/milestone-1.md). Treebanks, LASLA and the grammar examples are loaded as modules and matched to the corpus sentences; constructions tagged; a report shows, for each unit of Stages 1–2 and each build profile, how many sentences qualify and at which grade. |
 | 2 | **Vertical slice** | Done: [reports/milestone-2.md](reports/milestone-2.md). Installable APK with Stage 1 complete: path, grammar cards with citations, exercise types 1, 3, 5, 7 and 8, explained feedback, XP and streak. |
 | 3 | **Review and reading** | Done: [reports/milestone-3.md](reports/milestone-3.md). Practice tab with spaced repetition of words and forms, and table drills; passage reader with glosses, parses and notes; dictionary; reference grammar. |
-| 4 | **Stages 2–4** | Remaining exercise types; placement test. |
+| 4a | **Stage 2** | Done: [reports/milestone-4a.md](reports/milestone-4a.md). The 13 units of Stage 2 (109 lessons in all); exercise types 2 (find the word) and 6 (build the Latin). |
+| 4b | **Stage 3** | Passive, 4th and 5th declension, relative clauses, questions, numerals, comparison; exercise type 4 (name the construction). |
+| 4c | **Stage 4** | Participles, infinitives and indirect statement, deponents, irregular verbs; exercise types 9 and 10; placement test. |
 | 5 | **Stages 5–7** | Subjunctive and advanced syntax; verse and scansion; downloadable author packs. |
 | 6 | **Release** | Accessibility pass, attribution screen, privacy policy, Play Store listing. |
+
+Milestone 4 was "Stages 2–4, remaining exercise types, placement test" in the
+first plan. It is split in three so that each stage is delivered, checked and
+usable on its own.
 
 Milestone 1 carried the most risk and came before any app code. Its result:
 the free version has enough authentic, hand-checked sentences for every unit

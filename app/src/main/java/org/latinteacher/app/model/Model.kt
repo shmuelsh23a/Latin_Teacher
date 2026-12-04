@@ -81,6 +81,12 @@ data class Token(
     val lineStart: Boolean = false,
     /** A reader's note on this word in a passage. */
     val note: String? = null,
+    /**
+     * How this word hangs on another word of its sentence, where that is certain: "agr" (an adjective and
+     * its noun), "obj" (a direct object and its verb), "subj" (a subject and its verb). [linkTo] is the other word.
+     */
+    val link: String? = null,
+    val linkTo: Int? = null,
 )
 
 data class Sentence(

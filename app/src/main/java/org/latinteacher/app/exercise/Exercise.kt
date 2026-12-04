@@ -41,6 +41,38 @@ data class PairsExercise(
     val keys: Map<String, String> = emptyMap(),
 ) : Exercise
 
+enum class FindKind { AGREES, OBJECT, SUBJECT, CASE, TENSE }
+
+/**
+ * The learner taps the word of the sentence that is asked for: the noun an adjective agrees with,
+ * the object or subject of a verb, a word in a given case, the verb in a given tense.
+ */
+data class FindExercise(
+    val sentence: Sentence,
+    val kind: FindKind,
+    /** The word the question names (the adjective, the verb); it cannot be tapped. Null for CASE and TENSE. */
+    val about: Int?,
+    /** The case or tense asked for; null for the other kinds. */
+    val key: String?,
+    /** Every word that is a right answer. */
+    val answers: Set<Int>,
+) : Exercise {
+    /** The word whose form the question turns on: the adjective for AGREES, otherwise the first right answer. */
+    val token: Token get() = sentence.tokens[if (kind == FindKind.AGREES) about!! else answers.min()]
+}
+
+/**
+ * The learner sees the translation and puts the Latin sentence together from tiles.
+ * Among the tiles are wrong forms of some of its words: [traps] maps each to the word it is a wrong form of.
+ */
+data class BuildExercise(
+    val sentence: Sentence,
+    /** The author's words in order, as shown on the tiles. */
+    val words: List<String>,
+    val bank: List<String>,
+    val traps: Map<String, Int>,
+) : Exercise
+
 data class CellRef(val row: Int, val col: Int)
 
 /** A declension or conjugation table with some cells left empty. */

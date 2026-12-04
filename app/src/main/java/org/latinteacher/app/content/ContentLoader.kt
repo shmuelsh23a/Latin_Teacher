@@ -56,7 +56,8 @@ object ContentLoader {
             Token(t.int("n"), t.int("start"), t.int("end"), t.str("form"), t.str("lemma"), t.str("pos"),
                 t.opt("gcase"), t.opt("number"), t.opt("gender"), t.opt("person"), t.opt("mood"), t.opt("vform"),
                 t.opt("form_key"), t.opt("enclitic"), t.opt("role") ?: "", options,
-                t.opt("tense"), t.opt("voice"), t.opt("degree"), t.opt("item"))
+                t.opt("tense"), t.opt("voice"), t.opt("degree"), t.opt("item"),
+                link = t.opt("link"), linkTo = (t["link_to"] as Number?)?.toInt())
         }
         val sentences = db.query("select * from sentence order by id").map { s ->
             Sentence(s.int("id"), s.int("unit"), s.int("lesson"), s.str("text"), s.str("translation"),

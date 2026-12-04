@@ -18,15 +18,19 @@ authors.
 - **docs/reports/** — what each milestone produced:
   [1, the sentence bank](docs/reports/milestone-1.md);
   [2, the first installable app](docs/reports/milestone-2.md);
-  [3, review and reading](docs/reports/milestone-3.md).
+  [3, review and reading](docs/reports/milestone-3.md);
+  [4a, Stage 2 and two more exercise types](docs/reports/milestone-4a.md).
 
 ## Status
 
-Stage 1 of the course (11 units, 44 lessons, 294 real sentences) works end to
-end in the app, with four tabs: the path of units, a review of what is due
-(spaced repetition), five passages of continuous Latin to read, and a
-reference with every grammar card, every table and a dictionary. Stages 2 to 7
-are still to come; see the milestones in the plan.
+Stages 1 and 2 of the course (24 units, 109 lessons, 827 real sentences) work
+end to end in the app, with four tabs: the path of units, a review of what is
+due (spaced repetition), five passages of continuous Latin to read, and a
+reference with every grammar card, every table and a dictionary. Stage 1
+covers the first two declensions, the cases and the present tense; Stage 2 the
+third and fourth conjugations, the third declension, the pronouns and the
+other five tenses of the indicative active. Lessons use seven kinds of
+exercise. Stages 3 to 7 are still to come; see the milestones in the plan.
 
 ## Install the app on a phone
 

@@ -65,6 +65,50 @@ class AppContentTest(unittest.TestCase):
             self.assertNotIn(form.lower(), [f.lower() for f in forms])
             self.assertEqual(len(forms), len(set(forms)))
 
+    def test_gap_options_do_not_read_the_same_in_english(self):
+        # "he was silent" is tacebat and tacuit alike, and "will have done" is not how English says the
+        # future perfect: a wrong form that the translation cannot tell from the right one is never offered
+        same = {("impf", "perf"), ("perf", "impf"), ("futp", None), ("futp", "fut"), ("futp", "perf")}
+        def split(key):
+            tense, _, rest = key.rpartition(".")
+            return (tense or None), rest
+        rows = self.db.execute("select form_key, options from token where pos = 'verb' and vform = 'fin' and options != '[]'")
+        checked = 0
+        for key, options in rows:
+            tense, who = split(key)
+            for form, other, unit in json.loads(options):
+                o_tense, o_who = split(other)
+                if o_who == who and o_tense in ("impf", "fut", "perf", "plup", "futp", None):
+                    checked += 1
+                    self.assertNotIn((tense, o_tense), same, (key, form, other))
+        self.assertGreater(checked, 1000)
+
+    def test_links_join_words_that_go_together(self):
+        tokens = {}
+        columns = "sentence, n, pos, gcase, number, vform, link, link_to"
+        for row in self.db.execute(f"select {columns} from token"):
+            tokens[(row[0], row[1])] = dict(zip(columns.split(", "), row))
+        seen = set()
+        for t in tokens.values():
+            if t["link"] is None:
+                self.assertIsNone(t["link_to"])
+                continue
+            seen.add(t["link"])
+            to = tokens[(t["sentence"], t["link_to"])]
+            self.assertNotEqual(t["n"], to["n"])
+            if t["link"] == "agr":            # an adjective and its noun: same case and number
+                self.assertEqual(to["pos"], "noun")
+                self.assertEqual((t["gcase"], t["number"]), (to["gcase"], to["number"]))
+            elif t["link"] == "obj":          # a direct object and its verb
+                self.assertEqual(t["gcase"], "acc")
+                self.assertEqual(to["pos"], "verb")
+            else:                             # a subject and its verb: same number
+                self.assertEqual(t["link"], "subj")
+                self.assertEqual(t["gcase"], "nom")
+                self.assertEqual((to["pos"], to["vform"]), ("verb", "fin"))
+                self.assertEqual(t["number"], to["number"])
+        self.assertEqual(seen, {"agr", "obj", "subj"})
+
 
     # ---------------------------------------------------------------- reading passages
 

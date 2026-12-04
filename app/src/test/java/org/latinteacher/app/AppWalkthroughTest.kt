@@ -13,7 +13,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.lifecycle.ViewModelProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertEquals
@@ -63,6 +65,9 @@ class AppWalkthroughTest {
 
     private val seen = HashSet<String>()
 
+    /** Units of Stage 2 whose cards and exercises are pictured: 2.03, 2.07, 2.10 and 2.12. */
+    private val STAGE_TWO_SHOTS = setOf(13, 17, 20, 22)
+
     private fun shot(name: String) {
         rule.waitForIdle()
         rule.onRoot().captureRoboImage("build/outputs/screens/$name.png")
@@ -99,6 +104,15 @@ class AppWalkthroughTest {
                 rule.onNodeWithTag("option-$pick").performScrollTo().performClick()
             }
             is TilesExercise -> tapTiles(if (correctly) ex.sentence.tiles else ex.sentence.tiles.reversed())
+            is org.latinteacher.app.exercise.FindExercise -> {
+                val pick = if (correctly) ex.answers.first()
+                else ex.sentence.tokens.indices.first { it !in ex.answers && it != ex.about }
+                rule.onNodeWithTag("word-$pick").performScrollTo().performClick()
+            }
+            is org.latinteacher.app.exercise.BuildExercise -> {
+                val (wrong, n) = ex.traps.entries.first()
+                tapTiles(if (correctly) ex.words else ex.words.toMutableList().also { it[n] = wrong })
+            }
             is TableExercise -> {
                 val answers = ex.blanks.map { ex.answer(it) }
                 tapTiles(if (correctly) answers else answers.reversed())
@@ -184,8 +198,9 @@ class AppWalkthroughTest {
         val before = vm.progress.lessonsCompleted
         for (unit in content.units) {
             rule.runOnUiThread { vm.open(Screen.Cards(unit.n)) }
-            for (card in content.cards.getValue(unit.n)) {
+            for ((i, card) in content.cards.getValue(unit.n).withIndex()) {
                 rule.onNodeWithTag("card-title").assertTextEquals(card.title)
+                if (unit.n in STAGE_TWO_SHOTS) shot("12-unit${unit.n + 1}-card-${i + 1}")
                 rule.onNodeWithTag("card-next").performClick()
             }
             rule.waitForIdle()
@@ -194,13 +209,13 @@ class AppWalkthroughTest {
             var steps = 0
             while (vm.session != null) {
                 val ex = vm.session!!.current!!
-                if (unit.n in setOf(5, 8, 10) && seen.add("${unit.n}-${ex::class.simpleName}")) {
-                    shot("10-unit${unit.n + 1}-${ex::class.simpleName}")
-                }
+                val pictured = unit.n in setOf(5, 8, 10) + STAGE_TWO_SHOTS && seen.add("${unit.n}-${ex::class.simpleName}")
+                if (pictured) shot("10-unit${unit.n + 1}-${ex::class.simpleName}")
                 answer(ex, correctly = true)
                 if (ex !is PairsExercise) {
                     rule.onNodeWithTag("check").performClick()
                     rule.onNodeWithTag("feedback-right").assertIsDisplayed()
+                    if (pictured && unit.n in STAGE_TWO_SHOTS) shot("10-unit${unit.n + 1}-${ex::class.simpleName}-checked")
                 }
                 rule.onNodeWithTag("continue").performClick()
                 rule.waitForIdle()
@@ -212,6 +227,11 @@ class AppWalkthroughTest {
             rule.waitForIdle()
         }
         assertEquals(before + content.units.size, vm.progress.lessonsCompleted)
+        rule.runOnUiThread { vm.tab(Screen.Path) }
+        waitForTag("path")
+        rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-2"))
+        rule.onNodeWithTag("stage-2").assertIsDisplayed()
+        shot("13-path-stage2")
         rule.runOnUiThread { vm.open(Screen.Profile) }
         shot("11-profile")
     }

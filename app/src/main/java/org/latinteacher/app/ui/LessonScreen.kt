@@ -37,7 +37,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.latinteacher.app.R
+import org.latinteacher.app.exercise.BuildExercise
 import org.latinteacher.app.exercise.Exercise
+import org.latinteacher.app.exercise.FindExercise
+import org.latinteacher.app.exercise.FindKind
 import org.latinteacher.app.exercise.GapExercise
 import org.latinteacher.app.exercise.Grade
 import org.latinteacher.app.exercise.Grader
@@ -110,6 +113,8 @@ private fun ExerciseHost(
                 is ParseExercise -> ParseView(content, ex, answer, result)
                 is GapExercise -> GapView(content, ex, answer, result)
                 is TilesExercise -> TilesView(content, ex, answer, result)
+                is FindExercise -> FindView(ex, answer, result)
+                is BuildExercise -> BuildView(ex, answer, result)
                 is PairsExercise -> PairsView(ex, answer)
                 is TableExercise -> TableView(ex, answer, result)
             }
@@ -132,6 +137,8 @@ private fun ExerciseHost(
                                 is ParseExercise -> Grader.choice(ex.token, ok)
                                 is GapExercise -> Grader.choice(ex.token, ok)
                                 is TilesExercise -> Grader.tiles(content, ex, ok)
+                                is FindExercise -> Grader.choice(ex.token, ok)
+                                is BuildExercise -> Grader.build(ex, answer.chosen.map { ex.bank[it] }, ok)
                                 is TableExercise -> Grader.table(ex, answer.filled.map { i -> i?.let { ex.bank[it] } })
                                 is PairsExercise -> emptyList()
                             })
@@ -182,6 +189,49 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
         }
         is TilesExercise -> {
             if (!correct) lines += stringResource(R.string.tiles_answer, ex.sentence.translation)
+            lines += ex.sentence.citation
+        }
+        is FindExercise -> {
+            val tokens = ex.sentence.tokens
+            val first = tokens[ex.answers.min()]
+            if (!correct) lines += stringResource(R.string.find_answer, ex.answers.sorted().joinToString(", ") { tokens[it].form })
+            when (ex.kind) {
+                FindKind.AGREES -> {
+                    val adjective = tokens[ex.about!!]
+                    lines += describe(content, adjective)
+                    lines += describe(content, first)
+                    lines += stringResource(R.string.find_agrees)
+                }
+                FindKind.OBJECT -> {
+                    lines += describe(content, first)
+                    lines += stringResource(R.string.find_object, tokens[ex.about!!].form)
+                }
+                FindKind.SUBJECT -> {
+                    lines += describe(content, first)
+                    lines += stringResource(R.string.find_subject, tokens[ex.about!!].form)
+                }
+                FindKind.CASE, FindKind.TENSE -> lines += describe(content, first)
+            }
+            if (!correct) {
+                val key = when (ex.kind) {
+                    FindKind.OBJECT -> "case.acc"
+                    FindKind.SUBJECT -> "case.nom"
+                    else -> ex.token.formKey?.let { org.latinteacher.app.exercise.Forms.explainKey(it) }
+                }
+                content.explanations[key]?.let {
+                    lines += it.text
+                    linkUnit = minOf(it.unit, ex.sentence.unit)
+                }
+            }
+        }
+        is BuildExercise -> {
+            lines += stringResource(if (correct) R.string.build_right else R.string.build_answer, ex.sentence.text)
+            if (!correct) {
+                for ((wrong, n) in ex.traps) {
+                    val t = ex.sentence.tokens[n]
+                    lines += stringResource(R.string.build_trap, wrong, t.form) + " " + describe(content, t)
+                }
+            }
             lines += ex.sentence.citation
         }
         is TableExercise -> {
