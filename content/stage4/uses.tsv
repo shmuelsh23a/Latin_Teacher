@@ -11,7 +11,6 @@ nullum erit tempus hoc amisso.	hoc	abl.absolute
 Qua re impetrata arma tradere iussi faciunt.	re	abl.absolute
 Signa deus bis sex acto lustraverat anno.	anno	abl.absolute
 et salutatis fratribus, mansimus die una apud illos.	fratribus	abl.absolute
-et salutatis fratribus, mansimus die una apud illos.	die	abl.time
 quem absentem reum fecerat, eum absente accusatore condemnat.	accusatore	abl.absolute
 contempsit omnia et damnatis humanae vitae furoribus fugit.	furoribus	abl.absolute
 ambulantibus illis in via, dixit quidam ad illum:	illis	abl.absolute
@@ -69,11 +68,9 @@ hac lege sublata videnturne vobis posse Caesaris acta servari?	lege	abl.absolute
 facta potestate discedit.	potestate	abl.absolute
 Nam plerisque mutatis ea quoque mutata videntur, quae manent.	plerisque	abl.absolute
 Munitis castris duas ibi legiones reliquit et partem auxiliorum,	castris	abl.absolute
-Exitus hic fractis puppibus esse solet.	puppibus	abl.absolute
 Sic demum socios consumpta nocte reviso.	nocte	abl.absolute
 at me composita pace fefellit Amor.	pace	abl.absolute
 et amoto illo, suscitavit illis David regem:	illo	abl.absolute
-Sic quoque mutatis requiescunt fetibus arva;	fetibus	abl.absolute
 haec populos, haec magnos formula reges, excepto sapiente, tenet.	sapiente	abl.absolute
 hoc probato consilio ex castris proficiscuntur.	consilio	abl.absolute
 Gavisi sunt ergo discipuli, viso Domino.	Domino	abl.absolute
@@ -147,7 +144,6 @@ urbem se divisurum esse promisit.	urbem	acc.object
 consul se cum praesidio descensurum esse dixit.	se	acc.subject
 iudica hoc factum esse aut numquam esse factum;	hoc	acc.subject
 menses iam tibi esse actos vides.	menses	acc.subject
-Si iniuriam accepi, necesse est factam esse;	iniuriam	acc.object
 factum esse ambitum scitis, et hoc vos scire omnes sciunt.	ambitum	acc.subject
 factum esse ambitum scitis, et hoc vos scire omnes sciunt.	vos	acc.subject
 factum esse ambitum scitis, et hoc vos scire omnes sciunt.	hoc	acc.object
@@ -178,7 +174,6 @@ scio quid dictura es: hanc esse pauperem.	hanc	acc.subject
 Scis tu me non mentiri.	me	acc.subject
 nam illum agrum publicum esse fatentur;	agrum	acc.subject
 rursus iam me irasci fortasse dices.	me	acc.subject
-nemo enim unquam illum natum putavit.	illum	acc.subject
 Fratres, ego me non arbitror comprehendisse.	me	acc.subject
 nam illis quinque iudicibus uti se negat;	se	acc.subject
 Caesar me sibi vult esse legatum.	me	acc.subject
