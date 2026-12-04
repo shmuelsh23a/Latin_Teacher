@@ -30,7 +30,7 @@ the placement test. The plan is updated.
 | Kinds of exercise | 5 | 7 |
 | App tests | 38 | 40 |
 | Pipeline tests | 33 | 35 |
-| APK size (debug build) | 11 MB | 12 MB |
+| APK download from GitHub (zipped) | 10.3 MB | 10.6 MB |
 
 <p>
 <img src="img/4a-path.png" width="200" alt="The path of units, with the heading of Stage 2">
