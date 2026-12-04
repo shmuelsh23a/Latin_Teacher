@@ -1,15 +1,15 @@
 # key | unit that teaches it | what is shown when the learner gets it wrong. A use has a name to choose, before " :: ".
 voice.pass	3.01	The passive has the endings -r, -ris, -tur, -mur, -mini, -ntur (infinitive -ri or -i): the subject has the thing done to it: "is loved".
-voice.act	3.01	The active has the endings -o or -m, -s, -t, -mus, -tis, -nt (infinitive -re): the subject does the thing: "loves".
+voice.act	3.01	The active has the endings -o or -m, -s, -t, -mus, -tis, -nt (infinitive -re), and in the perfect -i, -isti, -it, -imus, -istis, -erunt: the subject does the thing: "loves".
 compound.perf	3.02	A perfect participle with the present of sum (sum, es, est) makes the perfect passive: "was loved", "has been loved".
 compound.plup	3.02	A perfect participle with the imperfect of sum (eram, eras, erat) makes the pluperfect passive: "had been loved".
 compound.futp	3.02	A perfect participle with the future of sum (ero, eris, erit) makes the future perfect passive: "will have been loved".
 rel.antecedent	3.05	The relative takes its gender and number from the word it refers to, which usually stands just before its clause. Its case comes from its own clause.
 degree.pos	3.08	The positive is the plain adjective or adverb, with no ending of comparison: "brave", "bravely".
-degree.cmp	3.08	The comparative has -ior, and -ius in the neuter and the adverb: "braver", "more bravely".
-degree.sup	3.08	The superlative has -issimus (-errimus, -illimus), and -issime in the adverb: "bravest", "very brave".
-case.loc	3.10	The locative tells where, with the names of towns and with domus, rus and humus: Romae, "at Rome"; domi, "at home". In the singular of the first and second declensions it looks like the genitive.
-use.abl.agent	3.01	By whom (agent) :: The person by whom a thing is done stands in the ablative with a or ab, after a passive verb.
+degree.cmp	3.08	The comparative has -ior, and -ius in the neuter and the adverb: "braver", "more bravely". A few are irregular: melior, peior, maior, minor, plus, prior; magis.
+degree.sup	3.08	The superlative has -issimus (-errimus, -illimus), and -issime in the adverb: "bravest", "very brave". A few are irregular: optimus, pessimus, maximus, minimus, plurimus, summus, primus; maxime, minime.
+case.loc	3.10	The locative tells where, with the names of towns and with domus, rus and humus: Romae, "at Rome"; domi, "at home". In the singular of the first and second declensions it looks like the genitive; elsewhere it looks like the ablative (Athenis) or ends in -i (ruri).
+use.abl.agent	3.01	By whom (agent) :: The person (or a living thing, or a thing spoken of as a person) by whom a thing is done stands in the ablative with a or ab, after a passive verb.
 use.abl.means	3.01	By what (means) :: The thing by or with which something is done stands in the ablative with no preposition.
 use.abl.time	3.04	When (time) :: The ablative with no preposition, in the Vulgate often with in, tells when a thing happens: tertia die, "on the third day".
 use.abl.comparison	3.08	Than (comparison) :: After a comparative the ablative means "than": maior me, "greater than I".
@@ -21,4 +21,4 @@ use.gen.poss	3.06	Whose (possession) :: The genitive of the owner, or of the per
 use.gen.whole	3.06	Of what whole (partitive) :: The genitive of the whole from which a part is taken: quid mali, "what (of) evil"; plus negotii, "more business".
 use.q.yes	3.06	Yes :: nonne expects the answer yes: "is it not?", "did he not?"
 use.q.no	3.06	No :: num expects the answer no: "surely not?", "he did not, did he?"
-use.q.open	3.06	Either: it is left open :: -ne, or a question with no mark at all, asks without expecting one answer or the other.
+use.q.open	3.06	Either: it is left open :: -ne, or no question word at all, gives no sign of the answer expected; only the sense can tell.

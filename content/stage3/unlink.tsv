@@ -1,0 +1,10 @@
+# Links between words that the rules of the export, or a source, get wrong: taken back by hand.
+# Columns: sentence as shown | word (word#2 for a second occurrence) | why
+Dignus amari ille, sed ut pater, est.	Dignus	it agrees with ille; pater stands in the comparison
+tempus autem vestrum semper est paratum.	paratum	"is ready": an adjective with est, not a perfect passive
+Nihil deo clusum est.	clusum	"is closed": a state, not a past tense
+mea domus tibi patet, mihi clausa est	clausa	"is closed", beside patet: a state, not a past tense
+Facies enim, quod multa milia servorum, multa milia pauperum faciunt	pauperum	a noun here, depending on the second milia
+Nihil est bonum, nisi quod honestum est.	honestum	it goes with quod
+Servum vocas quemquam tu?	Servum	what he is called, not the object: the object is quemquam
+quid patrem appello Iovem?	patrem	what he is called, not the object: the object is Iovem

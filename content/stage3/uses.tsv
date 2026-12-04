@@ -18,7 +18,6 @@ Amatur a me plurimum nec tamen vincitur.	me	abl.agent
 Pugnatum est ab utrisque acriter.	utrisque	abl.agent
 et tentabatur a Satana	Satana	abl.agent
 Corde enim creditur ad justitiam	Corde	abl.means
-tempore vincor ego.	tempore	abl.means
 Verbis non moveor tuis	Verbis	abl.means
 at iste ordo lege ea non tenetur.	lege	abl.means
 tacere multis discitur vitae malis.	malis	abl.means
@@ -50,7 +49,6 @@ Licet sabbatis benefacere, an male?	sabbatis	abl.time
 Non sum materia fortior ipsa mea.	materia	abl.comparison
 quia Pater major me est.	me	abl.comparison
 quia prior me erat.	me	abl.comparison
-Maius hoc ira est malum.	ira	abl.comparison
 turpis autem fuga mortis omni est morte peior.	morte	abl.comparison
 non est servus major domino suo	domino	abl.comparison
 peior est bello timor ipse belli.	bello	abl.comparison
@@ -143,8 +141,13 @@ Nonne decem mundati sunt?	Nonne	q.yes
 Iam pax est inter vos duos?	est	q.open
 dixit adhuc aliquid?	dixit	q.open
 nemo te condemnavit?	condemnavit	q.open
-Achilles timidus est?	est	q.open
 Mortem aliquid ultra est?	est	q.open
-de mea domo dicere audes?	audes	q.open
-haec me domo mea pellet?	pellet	q.open
 estne adhuc aliquid mali in orbe mecum?	estne	q.open
+itaque illa nocte Syracusis profugit.	Syracusis	abl.from
+itaque illa nocte Syracusis profugit.	nocte	abl.time
+reddit argentum domo.	domo	abl.from
+venit Romam Ligus	Romam	acc.to
+veniunt Syracusas	Syracusas	acc.to
+Tychicum autem misi Ephesum.	Ephesum	acc.to
+Tychicum autem misi Ephesum.	Tychicum	acc.object
+populus Tusculanus cum coniugibus ac liberis Romam venit.	Romam	acc.to

@@ -111,6 +111,8 @@ def load_tokens(src, sentence_id, glossary):
         if t["lemma"] in PLURAL_OF and t["number"] == "pl":
             t["lemma"] = PLURAL_OF[t["lemma"]]
         t["lemma"] = ALIAS.get(t["lemma"], t["lemma"])
+        if t["lemma"] == "dies" and t["number"] == "pl" and t["gender"] == "f":
+            t["gender"] = "m"                                 # one source calls every dies feminine; in the plural it never is
         k = "%s/%s" % (t["lemma"], t["pos"])
         if k in glossary:
             t["lemma"] = SAME_WORD[k]
@@ -538,9 +540,9 @@ def item_of(t, head=""):
 
 def fourth_fifth(infl, head):
     """The endings of a noun of the fourth or fifth declension, from its dictionary form; None for domus
-    (which mixes two declensions) and anything else that is not regular."""
+    (which mixes two declensions), Jesus (dative Jesu) and anything else that is not regular."""
     nominative = head.split(",")[0].strip()
-    if infl == "d4" and nominative.endswith("us") and plain(nominative) != "domus":
+    if infl == "d4" and nominative.endswith("us") and plain(nominative) not in ("domus", "jesus", "iesus"):
         return D4M
     if infl == "d4" and nominative.endswith("u"):
         return D4N
@@ -857,18 +859,28 @@ def gap_options(t, printed, head, W, problems, u_only, dropped, in_if_clause=Fal
 
 # ---------------------------------------------------------------- why a word has its form
 
+def governed_by(i, aligned):
+    """The place of the preposition this word follows, looking back over at most two words; a genitive may stand
+    between them (ad rerum ordinem), another noun or a verb may not."""
+    for back in (1, 2):
+        if i - back < 0:
+            break
+        before = aligned[i - back][2]
+        if before["pos"] == "adp":
+            return i - back
+        if before["pos"] == "verb" or before["pos"] in ("noun", "propn") and before["gcase"] != "gen":
+            break
+    return None
+
+
 def role(i, aligned, has_syntax, tokens):
     """A phrase saying what the word is doing, where that is certain; else ''."""
     t = aligned[i][2]
     text = lambda a: a[4][:len(a[4]) - len(a[3]["lemma"])] if a[3] is not None else a[4]     # without -que
     if t["pos"] in ("noun", "propn", "adj", "det") and t["gcase"] in ("acc", "abl"):
-        for back in (1, 2):
-            if i - back >= 0:
-                p = aligned[i - back][2]
-                if p["pos"] == "adp":
-                    return "it follows the preposition *%s*" % text(aligned[i - back])
-                if p["pos"] in ("noun", "propn", "verb"):
-                    break
+        j = governed_by(i, aligned)
+        if j is not None:
+            return "it follows the preposition *%s*" % text(aligned[j])
     if t["pos"] in ("adj", "det") and t["gcase"]:
         best = None
         for j, a in enumerate(aligned):
@@ -896,6 +908,8 @@ def role(i, aligned, has_syntax, tokens):
 
 # ---------------------------------------------------------------- which word goes with which
 
+INDEFINITE = ("quisquis", "quicumque", "aliquis", "quidam", "quisque", "quisquam", "uterque", "neuter", "nemo")
+IMPERSONAL = ("oportet", "licet", "decet", "libet", "pudet", "piget", "paenitet", "taedet", "miseret")
 SUBJECT_RELS = {"nsubj", "SBJ"}
 OBJECT_RELS = {"obj", "OBJ"}
 AUXILIARY_RELS = {"aux", "aux:pass", "AuxV", "cop"}
@@ -955,19 +969,14 @@ def find_link(i, aligned, has_syntax):
             if has_syntax:
                 sure = head(t) == j or head(n) == i or (head(t) is not None and head(t) == head(n))
             else:
-                sure = not is_pronoun(t["lemma"]) and t["lemma"] not in ("qui", "quis")
+                sure = not is_pronoun(t["lemma"]) and bare(t["lemma"]) not in ("qui", "quis") + INDEFINITE
             if sure:
                 return "agr", j
         if fits:
             return None, None                                 # an adjective with its noun is not asked about alone
     if t["pos"] in ("noun", "propn", "adj", "det") and t["gcase"] in ("acc", "abl"):
-        for back in (1, 2):                                   # after a preposition, as in role()
-            if i - back >= 0:
-                before = aligned[i - back][2]
-                if before["pos"] == "adp":
-                    return None, None
-                if before["pos"] in ("noun", "propn", "verb"):
-                    break
+        if governed_by(i, aligned) is not None:               # after a preposition, as in role()
+            return None, None
     if t["pos"] in ("noun", "propn") and t["gcase"] == "acc":
         if has_syntax:
             if t["rel"] in OBJECT_RELS and head(t) is not None and aligned[head(t)][2]["pos"] == "verb":
@@ -986,7 +995,7 @@ def find_link(i, aligned, has_syntax):
             v = aligned[finite[0]][2]
             others = [a for a in aligned if a[2]["pos"] in ("noun", "propn", "pron") and a[2]["gcase"] == "nom"]
             if v["person"] == "3" and v["number"] == t["number"] and len(others) == 1 \
-                    and (v["lemma"] == "possum" or not v["lemma"].endswith("sum")):
+                    and (v["lemma"] == "possum" or not v["lemma"].endswith("sum")) and bare(v["lemma"]) not in IMPERSONAL:
                 return "subj", finite[0]
     return None, None
 
@@ -1512,6 +1521,13 @@ def main():
                 problems.append("uses.tsv: no explanation for use.%s" % use)
             uses.setdefault(key_of(text), []).append((word, use, text))
     use_count = 0
+    # links the rules or a source get wrong, taken back by hand: unlink.tsv (sentence, word, why)
+    unlink = {}
+    for d in stages:
+        path = os.path.join(d, "unlink.tsv")
+        for text, word, _ in (read_tsv(path, "\t", 3) if os.path.exists(path) else []):
+            unlink.setdefault(key_of(text), []).append((word, text))
+    unlinked = 0
 
     word_unit, gaps = {}, 0
     links_by_rule = []
@@ -1536,6 +1552,14 @@ def main():
                 problems.append("uses.tsv: use.%s is taught after the unit of: %s" % (use, text))
             use_of[i] = use
             use_count += 1
+        no_link = set()
+        for word, text in unlink.pop(key_of(c["text"]), []):
+            word, _, nth = word.partition("#")
+            places = [i for i, a in enumerate(c["aligned"]) if plain(a[4]) == plain(word)]
+            if len(places) < int(nth or 1) or (len(places) > 1 and not nth):
+                problems.append("unlink.tsv: %s is not once in: %s (write word#2 for the second)" % (word, text))
+                continue
+            no_link.add(places[int(nth or 1) - 1])
         db.execute("insert into sentence values (?,?,?,?,?,?,?,?,?,?)",
                    (sid, c["unit"], c["lesson"], c["text"], c["english"][0], json.dumps(c["english"][1:]),
                     json.dumps(tiles(c["english"][0], proper)), c["citation"], c["row"]["module"], c["row"]["edition"]))
@@ -1546,13 +1570,21 @@ def main():
             gaps += bool(options)
             pos = shown_pos(t)
             link, link_to = find_link(i, c["aligned"], c["row"]["has_syntax"])
+            why = role(i, c["aligned"], c["row"]["has_syntax"], None)
+            if i in no_link:
+                if not link and not why:
+                    problems.append("unlink.tsv: nothing to take back for %s in: %s" % (w, c["text"]))
+                link, link_to, why = None, None, ""
+                unlinked += 1
+            if use_of.get(i, "acc.object") != "acc.object" and (link == "obj" or "direct object" in why):
+                link, link_to, why = None, None, ""           # an accusative of time or place is not an object
             if link and not c["row"]["has_syntax"]:
                 links_by_rule.append("%s: %s %s %s" % (c["text"], w, link, c["aligned"][link_to][4]))
             db.execute("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (sid, i, s, e, w, t["lemma"], pos, t["gcase"], t["number"],
                         t["gender"] if t["gender"] in ("m", "f", "n") else None, t["person"], t["mood"], t["vform"],
                         form_key(t), ("-" + enc["lemma"]) if enc is not None else None,
-                        role(i, c["aligned"], c["row"]["has_syntax"], None), json.dumps(options) if options else None,
+                        why, json.dumps(options) if options else None,
                         t["tense"], t["voice"], t["degree"], item_of(t, head) if enc is None else None, link, link_to,
                         use_of.get(i)))
             for x in (t, enc):
@@ -1563,6 +1595,10 @@ def main():
         for word, use, text in rest:
             if a.profile == "free":
                 problems.append("uses.tsv: not one of the chosen sentences: %s" % text)
+    for rest in unlink.values():
+        for word, text in rest:
+            if a.profile == "free":
+                problems.append("unlink.tsv: not one of the chosen sentences: %s" % text)
     readings = export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules, problems, notes)
     for p in readings:
         for lemma in p["lemmas"]:
@@ -1638,7 +1674,7 @@ def main():
         "paradigm_forms_printed_in_grammar": attested, "paradigm_forms_not_found_in_grammar_text": missing,
         "passages": {p["id"]: {"sentences": len(p["rows"]), "words": p["words"]} for p in readings},
         "modules": sorted(used_modules), "notes": notes, "gap_forms_left_out": sorted(forms_dropped),
-        "links_by_rule": sorted(links_by_rule), "uses_marked": use_count,
+        "links_by_rule": sorted(links_by_rule), "uses_marked": use_count, "links_taken_back": unlinked,
     }
     for k, v in (("version", VERSION), ("profile", a.profile), ("report", json.dumps(report, ensure_ascii=False))):
         db.execute("insert into meta values (?,?)", (k, str(v)))

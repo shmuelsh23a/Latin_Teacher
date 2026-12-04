@@ -147,6 +147,22 @@ class AppContentTest(unittest.TestCase):
                                    (edition, english.split("||")[0])).fetchall()
             self.assertEqual(set(rows), {(units[unit],)}, text)
 
+    def test_links_taken_back_by_hand_are_gone_and_objects_follow_no_preposition(self):
+        path = os.path.join(ROOT, "content", "stage3", "unlink.tsv")
+        rows = [l.rstrip("\n").split("\t") for l in open(path, encoding="utf8") if l.strip() and not l.startswith("#")]
+        self.assertGreater(len(rows), 5)
+        for text, word, why in rows:
+            found = self.db.execute("select t.link, t.role from token t join sentence s on s.id = t.sentence "
+                                    "where s.text = ? and t.form = ?", (text, word.split("#")[0])).fetchall()
+            self.assertEqual(found, [(None, "")], text)
+        # a word that follows a preposition is never called an object, and a marked use of time or place is not one
+        wrong = self.db.execute(
+            "select s.text, t.form from token t join sentence s on s.id = t.sentence "
+            "where t.link = 'obj' and (t.role like '%preposition%' or (t.use is not null and t.use != 'acc.object'))").fetchall()
+        self.assertEqual(wrong, [])
+        # dies is never feminine in the plural
+        self.assertEqual(self.one("select count(*) from token where lemma = 'dies' and number = 'pl' and gender = 'f'"), 0)
+
 
     # ---------------------------------------------------------------- reading passages
 
