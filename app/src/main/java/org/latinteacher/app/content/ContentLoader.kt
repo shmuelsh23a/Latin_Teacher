@@ -1,0 +1,87 @@
+package org.latinteacher.app.content
+
+import org.latinteacher.app.model.Block
+import org.latinteacher.app.model.Card
+import org.latinteacher.app.model.Cell
+import org.latinteacher.app.model.Content
+import org.latinteacher.app.model.CourseUnit
+import org.latinteacher.app.model.Credit
+import org.latinteacher.app.model.Explanation
+import org.latinteacher.app.model.GapOption
+import org.latinteacher.app.model.Paradigm
+import org.latinteacher.app.model.ParadigmRow
+import org.latinteacher.app.model.Sentence
+import org.latinteacher.app.model.Token
+import org.latinteacher.app.model.Word
+
+/** A database that can run a query: Android's SQLite in the app, JDBC in the tests. */
+fun interface Rows {
+    fun query(sql: String): List<Map<String, Any?>>
+}
+
+/** Reads the whole content database into memory. It is small: a few hundred sentences. */
+object ContentLoader {
+
+    fun load(db: Rows): Content {
+        val units = db.query("select * from unit order by n").map {
+            CourseUnit(it.int("n"), it.str("id"), it.int("stage"), it.str("title"), it.str("summary"),
+                it.str("refs"), it.int("lessons"))
+        }
+        val cards = db.query("select * from card order by unit, n").map {
+            Card(it.int("unit"), it.int("n"), it.str("title"), blocks(it.str("body")))
+        }.groupBy { it.unit }
+        val paradigms = db.query("select * from paradigm order by unit, n").map { r ->
+            val cols = (Json.parse(r.str("cols")) as List<*>).map { it as String }
+            val rows = (Json.parse(r.str("rows")) as List<*>).map { row ->
+                row as Map<*, *>
+                ParadigmRow(row["label"] as String, (row["cells"] as List<*>).map { c ->
+                    c as Map<*, *>
+                    Cell(c["form"] as String, c["meaning"] as String)
+                })
+            }
+            Paradigm(r.str("id"), r.int("unit"), r.str("title"), r.str("caption"), cols, rows)
+        }.associateBy { it.id }
+        val words = db.query("select * from word").map {
+            Word(it.str("lemma"), it.str("headword"), it.str("gloss"), it.int("unit"), it.int("proper") != 0)
+        }.associateBy { it.lemma }
+        val tokens = db.query("select * from token order by sentence, n").groupBy({ it.int("sentence") }) { t ->
+            val options = t["options"]?.let { json ->
+                (Json.parse(json as String) as List<*>).map { o ->
+                    o as List<*>
+                    GapOption(o[0] as String, o[1] as String, (o[2] as Number).toInt())
+                }
+            } ?: emptyList()
+            Token(t.int("n"), t.int("start"), t.int("end"), t.str("form"), t.str("lemma"), t.str("pos"),
+                t.opt("gcase"), t.opt("number"), t.opt("gender"), t.opt("person"), t.opt("mood"), t.opt("vform"),
+                t.opt("form_key"), t.opt("enclitic"), t.opt("role") ?: "", options)
+        }
+        val sentences = db.query("select * from sentence order by id").map { s ->
+            Sentence(s.int("id"), s.int("unit"), s.int("lesson"), s.str("text"), s.str("translation"),
+                (Json.parse(s.str("alternatives")) as List<*>).map { it as String },
+                (Json.parse(s.str("tiles")) as List<*>).map { it as String },
+                s.str("citation"), tokens[s.int("id")] ?: emptyList())
+        }
+        val explanations = db.query("select * from explain").map {
+            Explanation(it.str("key"), it.int("unit"), it.str("text"))
+        }.associateBy { it.key }
+        val credits = db.query("select * from credit order by n").map {
+            Credit(it.str("title"), it.str("licence"), it.str("credit"), it.str("url"))
+        }
+        return Content(units, cards, paradigms, words, sentences, explanations, credits)
+    }
+
+    private fun blocks(json: String): List<Block> = (Json.parse(json) as List<*>).map { b ->
+        b as Map<*, *>
+        when (b["t"]) {
+            "p" -> Block.Para(b["text"] as String)
+            "li" -> Block.Item(b["text"] as String)
+            "table" -> Block.Table(b["id"] as String)
+            "ex" -> Block.Example(b["la"] as String, b["en"] as String, b["cite"] as String, b["note"] as String)
+            else -> error("unknown card block: ${b["t"]}")
+        }
+    }
+
+    private fun Map<String, Any?>.str(k: String): String = this[k] as String
+    private fun Map<String, Any?>.opt(k: String): String? = this[k] as String?
+    private fun Map<String, Any?>.int(k: String): Int = (this[k] as Number).toInt()
+}

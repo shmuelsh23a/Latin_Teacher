@@ -1,0 +1,231 @@
+package org.latinteacher.app.exercise
+
+import org.latinteacher.app.model.Content
+import org.latinteacher.app.model.Paradigm
+import org.latinteacher.app.model.Sentence
+import org.latinteacher.app.model.Token
+import kotlin.random.Random
+
+/**
+ * Makes the exercises of a lesson from the unit's sentences, words and tables.
+ *
+ * Only forms the learner has met by this unit are asked about or offered as
+ * answers; which unit teaches what comes from the content database.
+ */
+class LessonBuilder(private val content: Content, private val random: Random = Random.Default) {
+
+    private enum class Kind { TILES, PARSE, GAP }
+
+    /** The unit from which a kind of form may be asked. Persons are met at once, with sum. */
+    private fun unitOf(explainKey: String): Int =
+        if (explainKey.startsWith("person.")) 0 else content.explanations[explainKey]?.unit ?: Int.MAX_VALUE
+    private fun known(formKey: String, unit: Int): Boolean = unitOf(Forms.explainKey(formKey)) <= unit
+    private fun focus(unit: Int): Set<String> = content.explanations.values.filter { it.unit == unit }.map { it.key }.toSet()
+
+    fun build(unit: Int, lesson: Int): List<Exercise> {
+        val own = content.lessonSentences(unit, lesson).shuffled(random)
+        val review = content.sentences.filter { it.unit < unit && it.unit >= unit - 3 }.shuffled(random).take(2)
+        val out = ArrayList<Exercise>()
+        val done = HashMap<Int, MutableSet<Kind>>()
+        var turn = random.nextInt(3)
+
+        fun add(s: Sentence): Boolean {
+            val had = done.getOrPut(s.id) { HashSet() }
+            for (step in 0 until 3) {
+                val kind = Kind.entries[(turn + step) % 3]
+                if (kind in had || (kind == Kind.TILES && had.isNotEmpty())) continue   // tiles only before the translation is shown
+                val ex = when (kind) {
+                    Kind.TILES -> tiles(s, unit)
+                    Kind.PARSE -> parse(s, unit)
+                    Kind.GAP -> gap(s, unit)
+                } ?: continue
+                out.add(ex)
+                had.add(kind)
+                turn = (turn + step + 1) % 3
+                return true
+            }
+            return false
+        }
+
+        own.forEach { add(it) }
+        review.forEach { add(it) }
+        var again = own.iterator()
+        var idle = 0
+        while (out.size < SENTENCE_EXERCISES && own.isNotEmpty() && idle < own.size) {
+            if (!again.hasNext()) again = own.iterator()
+            if (add(again.next())) idle = 0 else idle++
+        }
+        while (out.size > SENTENCE_EXERCISES) out.removeAt(out.size - 1)
+
+        val tables = ArrayList<TableExercise>()
+        repeat(2) { table(unit, tables.map { it.paradigm.id }.toSet())?.let(tables::add) }
+        tables.getOrNull(0)?.let { out.add(minOf(1, out.size), it) }
+        tables.getOrNull(1)?.let { out.add(minOf(7, out.size), it) }
+        pairs(own, unit)?.let { out.add(0, it) }
+        return out
+    }
+
+    // ---------------------------------------------------------------- parse the word
+
+    fun parse(s: Sentence, unit: Int): ParseExercise? {
+        val focus = focus(unit)
+        val knownCases = Forms.CASES.filter { unitOf("case.$it") <= unit }
+        val formsTaught = unitOf("mood.imp") <= unit
+        val candidates = ArrayList<Pair<ParseExercise, Int>>()
+        for ((i, t) in s.tokens.withIndex()) {
+            val key = t.formKey ?: continue
+            if (!known(key, unit)) continue
+            if (Forms.isNominal(t)) {
+                val case = key.substringBefore(".")
+                val number = key.substringAfter(".")
+                if (knownCases.size >= 2 && case in knownCases) {
+                    val others = knownCases.filter { it != case }.shuffled(random).take(3)
+                    val options = Forms.CASES.filter { it == case || it in others }
+                    candidates += ParseExercise(s, i, QuestionKind.CASE, options, case) to
+                        (2 + if ("case.$case" in focus) 4 else 0)
+                }
+                candidates += ParseExercise(s, i, QuestionKind.NUMBER, listOf("sg", "pl"), number) to
+                    (1 + if ("number.$number" in focus) 2 else 0)
+            } else {
+                val form = Forms.verbForm(key)
+                if (form == "ind") {
+                    candidates += ParseExercise(s, i, QuestionKind.PERSON, Forms.PERSONS, key) to
+                        (2 + if ("person.$key" in focus) 3 else 0)
+                }
+                if (formsTaught) {
+                    val options = listOf("ind", "imp", "inf").filter { it != "inf" || unitOf("vform.inf") <= unit }
+                    candidates += ParseExercise(s, i, QuestionKind.VERB_FORM, options, form) to
+                        (1 + if (Forms.explainKey(key) in focus) 5 else 0)
+                }
+            }
+        }
+        return weighted(candidates)
+    }
+
+    // ---------------------------------------------------------------- fill the gap
+
+    fun gap(s: Sentence, unit: Int): GapExercise? {
+        val focus = focus(unit)
+        val candidates = ArrayList<Pair<GapExercise, Int>>()
+        for ((i, t) in s.tokens.withIndex()) {
+            val key = t.formKey ?: continue
+            if (!known(key, unit)) continue
+            val wrong = t.options.filter { it.unit <= unit }.map { it.form }.distinct().filter { it != t.form }
+            if (wrong.size < 2) continue
+            val options = (wrong.shuffled(random).take(3) + t.form).shuffled(random)
+            candidates += GapExercise(s, i, options, t.form) to (1 + if (Forms.explainKey(key) in focus) 4 else 0)
+        }
+        return weighted(candidates)
+    }
+
+    // ---------------------------------------------------------------- build the translation
+
+    fun tiles(s: Sentence, unit: Int): TilesExercise? {
+        if (s.tiles.size < 3) return null
+        val have = s.tiles.map { it.lowercase() }.toSet()
+        val pool = content.sentences.asSequence()
+            .filter { it.unit <= unit && it.id != s.id }
+            .flatMap { it.tiles }
+            .filter { it.lowercase() !in have }
+            .distinctBy { it.lowercase() }
+            .toList()
+        val extra = pool.shuffled(random).take(if (s.tiles.size <= 4) 4 else 3)
+        return TilesExercise(s, (s.tiles + extra).shuffled(random))
+    }
+
+    // ---------------------------------------------------------------- match pairs
+
+    fun pairs(sentences: List<Sentence>, unit: Int): PairsExercise? {
+        val words = sentences.asSequence()
+            .flatMap { it.tokens }
+            .mapNotNull { content.words[it.lemma] }
+            .filter { !it.proper && !it.simple.startsWith("-") }
+            .distinctBy { it.lemma }
+            .toList()
+            .shuffled(random)
+            .sortedByDescending { it.unit == unit }          // this unit's new words first
+        val chosen = ArrayList<org.latinteacher.app.model.Word>()
+        for (w in words) {
+            // No two meanings on the board may share a word ("now" and "now, already"): either would fit.
+            val meanings = meanings(w)
+            if (chosen.none { it.simple == w.simple || meanings(it).any { m -> m in meanings } }) chosen.add(w)
+            if (chosen.size == PAIRS) break
+        }
+        if (chosen.size < 4) return null
+        val pairs = chosen.associate { it.simple to it.shortGloss }
+        return PairsExercise(pairs.keys.shuffled(random), pairs.values.shuffled(random), pairs)
+    }
+
+    private fun meanings(w: org.latinteacher.app.model.Word): Set<String> =
+        w.shortGloss.lowercase().split(",").map { it.trim().removePrefix("to ").removePrefix("a ").removePrefix("the ") }.toSet()
+
+    // ---------------------------------------------------------------- paradigm table
+
+    /** The cells of a table the learner can be asked for at this unit. */
+    fun drillable(p: Paradigm, unit: Int): List<CellRef> {
+        if (p.unit > unit) return emptyList()
+        val out = ArrayList<CellRef>()
+        for ((r, row) in p.rows.withIndex()) {
+            val case = rowCase(row.label)
+            if (case != null && unitOf("case.$case") > unit) continue
+            for (c in row.cells.indices) out.add(CellRef(r, c))
+        }
+        return out
+    }
+
+    private fun rowCase(label: String): String? {
+        val low = label.lowercase()
+        return CASE_NAMES.entries.firstOrNull { low.startsWith(it.key) }?.value
+    }
+
+    fun table(unit: Int, exclude: Set<String> = emptySet()): TableExercise? {
+        val focusCases = focus(unit).filter { it.startsWith("case.") }.map { it.substringAfter(".") }
+        val candidates = content.paradigms.values
+            .filter { it.id !in exclude }
+            .map { it to drillable(it, unit) }
+            .filter { (p, cells) -> cells.map { p.rows[it.row].cells[it.col].word }.distinct().size >= 2 }
+            .map { (p, cells) ->
+                val hasFocus = cells.any { rowCase(p.rows[it.row].label) in focusCases }
+                (p to cells) to when {
+                    p.unit == unit -> 5
+                    hasFocus -> 4
+                    p.unit >= unit - 2 -> 2
+                    else -> 1
+                }
+            }
+        val (p, cells) = weighted(candidates) ?: return null
+        val focusCells = cells.filter { rowCase(p.rows[it.row].label) in focusCases }
+        val blanks = ArrayList<CellRef>()
+        focusCells.shuffled(random).firstOrNull()?.let(blanks::add)
+        for (c in cells.shuffled(random)) {
+            if (blanks.size == BLANKS) break
+            if (c !in blanks) blanks.add(c)
+        }
+        blanks.sortWith(compareBy({ it.col }, { it.row }))
+        val answers = blanks.map { p.rows[it.row].cells[it.col].word }
+        val others = p.rows.flatMap { it.cells }.map { it.word }.distinct().filter { it !in answers }
+        val bank = (answers + others.shuffled(random).take(2)).shuffled(random)
+        return TableExercise(p, blanks, bank)
+    }
+
+    private fun <T> weighted(candidates: List<Pair<T, Int>>): T? {
+        val total = candidates.sumOf { it.second }
+        if (total <= 0) return null
+        var roll = random.nextInt(total)
+        for ((value, weight) in candidates) {
+            roll -= weight
+            if (roll < 0) return value
+        }
+        return candidates.last().first
+    }
+
+    companion object {
+        const val SENTENCE_EXERCISES = 9
+        const val PAIRS = 5
+        const val BLANKS = 3
+        private val CASE_NAMES = mapOf(
+            "nominative" to "nom", "genitive" to "gen", "dative" to "dat",
+            "accusative" to "acc", "ablative" to "abl", "vocative" to "voc",
+        )
+    }
+}

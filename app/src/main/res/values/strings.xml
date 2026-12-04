@@ -1,3 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Latin Teacher</string>
+    <string name="load_error">The lessons could not be loaded: %1$s</string>
+
+    <!-- Path -->
+    <string name="profile">Profile</string>
+    <string name="stage_title">Stage %1$d · %2$s</string>
+    <string name="stage_1_name">Foundations</string>
+    <string name="more_to_come">More units are on the way.</string>
+    <string name="streak_days">🔥 %1$d</string>
+    <string name="streak_label">day streak</string>
+    <string name="xp_today">Today: %1$d of %2$d XP</string>
+    <string name="locked_hint">Finish the unit before this one to open it.</string>
+
+    <!-- Unit -->
+    <string name="back">‹ Back</string>
+    <string name="unit_number">Unit %1$d</string>
+    <string name="learn_title">Learn the grammar</string>
+    <string name="learn_cards">%1$d cards: the rule, the table, real examples</string>
+    <string name="read_done">Read ✓</string>
+    <string name="start_here">Start here ›</string>
+    <string name="lessons_title">Practise in real Latin</string>
+    <string name="lesson_number">Lesson %1$d</string>
+    <string name="lesson_done_times">Done ×%1$d</string>
+    <string name="lesson_sentences">%1$d new sentences</string>
+    <string name="start">Start</string>
+    <string name="practise_again">Practise again</string>
+    <string name="grammar_reference">Grammar reference: %1$s</string>
+
+    <!-- Cards -->
+    <string name="close">✕ Close</string>
+    <string name="card_of">%1$d / %2$d</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="done">Done</string>
+    <string name="tap_hint">Tap a word to see its meaning.</string>
+
+    <!-- Grammar terms -->
+    <string name="case_nom">nominative</string>
+    <string name="case_gen">genitive</string>
+    <string name="case_dat">dative</string>
+    <string name="case_acc">accusative</string>
+    <string name="case_abl">ablative</string>
+    <string name="case_voc">vocative</string>
+    <string name="number_sg">singular</string>
+    <string name="number_pl">plural</string>
+    <string name="person_1sg">1st person singular</string>
+    <string name="person_2sg">2nd person singular</string>
+    <string name="person_3sg">3rd person singular</string>
+    <string name="person_1pl">1st person plural</string>
+    <string name="person_2pl">2nd person plural</string>
+    <string name="person_3pl">3rd person plural</string>
+    <string name="subject_1sg">I</string>
+    <string name="subject_2sg">you (one person)</string>
+    <string name="subject_3sg">he, she or it</string>
+    <string name="subject_1pl">we</string>
+    <string name="subject_2pl">you (several people)</string>
+    <string name="subject_3pl">they</string>
+    <string name="form_ind">a statement or question (indicative)</string>
+    <string name="form_imp">an order (imperative)</string>
+    <string name="form_inf">the infinitive: “to …”</string>
+
+    <!-- Exercises -->
+    <string name="q_case">What case is **%1$s**?</string>
+    <string name="q_number">Is **%1$s** singular or plural?</string>
+    <string name="q_person">Who is the subject of **%1$s**?</string>
+    <string name="q_verb_form">What kind of verb form is **%1$s**?</string>
+    <string name="q_gap">Fill the gap with the word the author wrote</string>
+    <string name="gap_word">The missing word: %1$s · %2$s</string>
+    <string name="q_tiles">Translate this sentence</string>
+    <string name="q_table">Complete the table</string>
+    <string name="q_pairs">Match each word with its meaning</string>
+    <string name="check">Check</string>
+    <string name="continue_">Continue</string>
+
+    <!-- Feedback -->
+    <string name="correct">Correct</string>
+    <string name="not_quite">Not quite</string>
+    <string name="desc_nominal">*%1$s* is the %2$s %3$s of *%4$s* (%5$s).</string>
+    <string name="desc_person">*%1$s* is the %2$s of *%3$s* (%4$s).</string>
+    <string name="desc_imp_sg">*%1$s* is the imperative, to one person, of *%2$s* (%3$s).</string>
+    <string name="desc_imp_pl">*%1$s* is the imperative, to several people, of *%2$s* (%3$s).</string>
+    <string name="desc_inf">*%1$s* is the present infinitive of *%2$s* (%3$s).</string>
+    <string name="gap_answer">The author wrote **%1$s**.</string>
+    <string name="tiles_answer">A correct translation: **%1$s**</string>
+    <string name="table_answer">The missing forms: **%1$s**</string>
+    <string name="open_unit">Unit %1$d: %2$s ›</string>
+
+    <!-- Lesson -->
+    <string name="quit_title">Leave the lesson?</string>
+    <string name="quit_text">Your progress in this lesson will be lost.</string>
+    <string name="quit_confirm">Leave</string>
+    <string name="quit_stay">Stay</string>
+    <string name="lesson_complete">Lesson complete</string>
+    <string name="xp_earned">+%1$d XP</string>
+    <string name="no_mistakes">No mistakes: 5 XP bonus.</string>
+    <string name="mistakes_repeated">Missed and repeated until right: %1$d</string>
+
+    <!-- Profile -->
+    <string name="stat_xp">XP</string>
+    <string name="stat_streak">day streak</string>
+    <string name="stat_lessons">lessons</string>
+    <string name="daily_goal">Daily goal</string>
+    <string name="goal_xp">%1$d XP</string>
+    <string name="settings">Settings</string>
+    <string name="unlock_all">Open all units</string>
+    <string name="unlock_all_hint">For learners who already know some Latin.</string>
+    <string name="about">About</string>
+    <string name="about_text">Every practice sentence was written by a Roman author or comes from the Latin Bible, and is printed as in the edition named under it. The translations and the grammar explanations were written for this course; the explanations follow Allen and Greenough\'s New Latin Grammar (1903). This version is free and for non-commercial use, because some of the linguistic analyses it relies on are licensed that way.</string>
+    <string name="credits">Sources and licences</string>
+    <string name="licence">Licence: %1$s</string>
 </resources>

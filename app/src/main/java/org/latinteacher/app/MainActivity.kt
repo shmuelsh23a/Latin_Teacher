@@ -3,12 +3,17 @@ package org.latinteacher.app
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import org.latinteacher.app.ui.AppViewModel
+import org.latinteacher.app.ui.LatinApp
 
 class MainActivity : ComponentActivity() {
+    private val vm: AppViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { MaterialTheme { Text("Salve!") } }
+        setContent { LatinApp(vm) }
     }
 }

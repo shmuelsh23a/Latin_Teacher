@@ -1,0 +1,30 @@
+package org.latinteacher.app.progress
+
+import org.latinteacher.app.model.CourseUnit
+import java.time.LocalDate
+
+/** The learner's progress at one moment, as the screens need it. */
+data class ProgressSnapshot(
+    val lessonsDone: Map<Pair<Int, Int>, Int> = emptyMap(),
+    val cardsRead: Set<Int> = emptySet(),
+    val days: Map<LocalDate, Int> = emptyMap(),
+    val dailyGoal: Int = 20,
+    val unlockAll: Boolean = false,
+) {
+    val totalXp: Int get() = days.values.sum()
+    val lessonsCompleted: Int get() = lessonsDone.values.sum()
+
+    fun xpOn(day: LocalDate): Int = days[day] ?: 0
+    fun streak(today: LocalDate): Int = Streak.length(days.filterValues { it > 0 }.keys, today)
+
+    fun times(unit: Int, lesson: Int): Int = lessonsDone[unit to lesson] ?: 0
+    fun lessonsDoneIn(unit: CourseUnit): Int = (0 until unit.lessons).count { times(unit.n, it) > 0 }
+    fun complete(unit: CourseUnit): Boolean = lessonsDoneIn(unit) == unit.lessons
+
+    /** A unit opens when the one before it is finished. */
+    fun unlocked(unit: CourseUnit, units: List<CourseUnit>): Boolean =
+        unlockAll || unit.n == 0 || units.getOrNull(unit.n - 1)?.let(::complete) == true
+
+    /** The first lesson of the unit not yet done, or null when all are. */
+    fun nextLesson(unit: CourseUnit): Int? = (0 until unit.lessons).firstOrNull { times(unit.n, it) == 0 }
+}

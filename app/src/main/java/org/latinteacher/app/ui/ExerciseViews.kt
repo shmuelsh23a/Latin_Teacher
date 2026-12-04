@@ -1,0 +1,284 @@
+package org.latinteacher.app.ui
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import org.latinteacher.app.R
+import org.latinteacher.app.exercise.Checker
+import org.latinteacher.app.exercise.Exercise
+import org.latinteacher.app.exercise.GapExercise
+import org.latinteacher.app.exercise.PairsExercise
+import org.latinteacher.app.exercise.ParseExercise
+import org.latinteacher.app.exercise.TableExercise
+import org.latinteacher.app.exercise.TilesExercise
+import org.latinteacher.app.model.Content
+import org.latinteacher.app.model.Sentence
+
+/** What the learner has entered for the exercise on screen. */
+class AnswerState(ex: Exercise) {
+    /** Parse and gap: the option picked. */
+    var selected by mutableStateOf<String?>(null)
+
+    /** Tiles: positions in the bank, in the order chosen. */
+    val chosen = mutableStateListOf<Int>()
+
+    /** Table: for each blank, the position in the bank of the tile put there. */
+    val filled = mutableStateListOf<Int?>().apply { if (ex is TableExercise) repeat(ex.blanks.size) { add(null) } }
+    var activeBlank by mutableIntStateOf(0)
+
+    /** Pairs: the Latin words already matched, and the two sides being tried. */
+    val matched = mutableStateListOf<String>()
+    var pickedLatin by mutableStateOf<String?>(null)
+    var pickedEnglish by mutableStateOf<String?>(null)
+    var wrongPair by mutableStateOf<Pair<String, String>?>(null)
+
+    fun ready(ex: Exercise): Boolean = when (ex) {
+        is ParseExercise, is GapExercise -> selected != null
+        is TilesExercise -> chosen.isNotEmpty()
+        is TableExercise -> filled.all { it != null }
+        is PairsExercise -> matched.size == ex.pairs.size
+    }
+
+    fun check(ex: Exercise): Boolean = when (ex) {
+        is ParseExercise -> selected == ex.answer
+        is GapExercise -> selected == ex.answer
+        is TilesExercise -> Checker.tiles(ex, chosen.map { ex.bank[it] })
+        is TableExercise -> Checker.table(ex, filled.map { i -> i?.let { ex.bank[it] } })
+        is PairsExercise -> true
+    }
+}
+
+@Composable
+private fun Prompt(text: String) {
+    Text(markup(text), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.padding(top = 4.dp, bottom = 16.dp).testTag("prompt"))
+}
+
+@Composable
+private fun Source(sentence: Sentence, translation: Boolean) {
+    Column(Modifier.padding(top = 10.dp, bottom = 14.dp)) {
+        if (translation) {
+            Text(sentence.translation, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text(sentence.citation, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+    }
+}
+
+/** A button for one answer. After the check, the right one turns green and a wrong pick red. */
+@Composable
+private fun Choice(
+    label: String,
+    selected: Boolean,
+    right: Boolean?,
+    enabled: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val border = when {
+        right == true -> AnswerColors.right()
+        right == false -> scheme.error
+        selected -> scheme.primary
+        else -> scheme.outline
+    }
+    val fill = when {
+        right == true -> AnswerColors.rightContainer()
+        right == false -> scheme.errorContainer
+        selected -> scheme.primaryContainer
+        else -> Color.Transparent
+    }
+    Surface(
+        onClick = onClick,
+        enabled = enabled,
+        shape = RoundedCornerShape(12.dp),
+        color = fill,
+        border = BorderStroke(if (selected || right != null) 2.dp else 1.dp, border),
+        modifier = modifier,
+    ) {
+        Text(label, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
+    }
+}
+
+private fun mark(option: String, answer: String, selected: String?, result: Boolean?): Boolean? = when {
+    result == null -> null
+    option == answer -> true
+    option == selected -> false
+    else -> null
+}
+
+@Composable
+fun ParseView(content: Content, ex: ParseExercise, state: AnswerState, result: Boolean?) {
+    Prompt(question(ex.kind, ex.token.form))
+    LatinSentence(content, ex.sentence, highlight = ex.token.n)
+    Source(ex.sentence, translation = true)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (option in ex.options) {
+            Choice(
+                label = optionLabel(ex.kind, option),
+                selected = state.selected == option,
+                right = mark(option, ex.answer, state.selected, result),
+                enabled = result == null,
+                modifier = Modifier.fillMaxWidth().testTag("option-$option"),
+            ) { state.selected = option }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun GapView(content: Content, ex: GapExercise, state: AnswerState, result: Boolean?) {
+    Prompt(stringResource(R.string.q_gap))
+    LatinSentence(content, ex.sentence, gap = ex.token.n, filled = if (result == null) state.selected else ex.answer)
+    Source(ex.sentence, translation = true)
+    content.words[ex.token.lemma]?.let { word ->
+        Text(stringResource(R.string.gap_word, word.headword, word.gloss), style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 12.dp))
+    }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        for (option in ex.options) {
+            Choice(
+                label = option,
+                selected = state.selected == option,
+                right = mark(option, ex.answer, state.selected, result),
+                enabled = result == null,
+                modifier = Modifier.testTag("option-$option"),
+            ) { state.selected = option }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun TilesView(content: Content, ex: TilesExercise, state: AnswerState, result: Boolean?) {
+    Prompt(stringResource(R.string.q_tiles))
+    LatinSentence(content, ex.sentence)
+    Source(ex.sentence, translation = false)
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 52.dp).testTag("answer-line"),
+    ) {
+        for (i in state.chosen) {
+            Choice(ex.bank[i], selected = true, right = null, enabled = result == null,
+                modifier = Modifier.testTag("chosen")) { state.chosen.remove(i) }
+        }
+    }
+    HorizontalDivider(Modifier.padding(vertical = 10.dp))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((i, tile) in ex.bank.withIndex()) {
+            val used = i in state.chosen
+            Choice(tile, selected = false, right = null, enabled = !used && result == null,
+                modifier = Modifier.alpha(if (used) 0.25f else 1f).testTag("tile-$tile")) { state.chosen.add(i) }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun TableView(ex: TableExercise, state: AnswerState, result: Boolean?) {
+    Prompt(stringResource(R.string.q_table))
+    val blank = HashMap<Pair<Int, Int>, String?>()
+    for ((i, ref) in ex.blanks.withIndex()) {
+        blank[ref.row to ref.col] = if (result == null) state.filled[i]?.let { ex.bank[it] } else ex.answer(ref)
+    }
+    val active = ex.blanks.getOrNull(state.activeBlank)?.takeIf { result == null }?.let { it.row to it.col }
+    ParadigmTable(ex.paradigm, blank = blank, active = active, onCell = { r, c ->
+        if (result == null) {
+            val i = ex.blanks.indexOfFirst { it.row == r && it.col == c }
+            if (i >= 0) {
+                state.filled[i] = null
+                state.activeBlank = i
+            }
+        }
+    })
+    Spacer(Modifier.height(16.dp))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((i, tile) in ex.bank.withIndex()) {
+            val used = i in state.filled
+            Choice(tile, selected = false, right = null, enabled = !used && result == null,
+                modifier = Modifier.alpha(if (used) 0.25f else 1f).testTag("tile-$tile")) {
+                if (state.filled.getOrNull(state.activeBlank) == null && state.activeBlank < state.filled.size) {
+                    state.filled[state.activeBlank] = i
+                    val next = state.filled.indexOfFirst { it == null }
+                    if (next >= 0) state.activeBlank = next
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun PairsView(ex: PairsExercise, state: AnswerState) {
+    Prompt(stringResource(R.string.q_pairs))
+
+    fun tryPair() {
+        val la = state.pickedLatin
+        val en = state.pickedEnglish
+        if (la != null && en != null) {
+            if (Checker.pair(ex, la, en)) state.matched.add(la) else state.wrongPair = la to en
+            state.pickedLatin = null
+            state.pickedEnglish = null
+        }
+    }
+
+    val wrong = state.wrongPair
+    LaunchedEffect(wrong) {
+        if (wrong != null) {
+            delay(700)
+            state.wrongPair = null
+        }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            for (la in ex.latin) {
+                val done = la in state.matched
+                Choice(la, selected = state.pickedLatin == la, right = if (done) true else if (wrong?.first == la) false else null,
+                    enabled = !done, modifier = Modifier.fillMaxWidth().alpha(if (done) 0.5f else 1f).testTag("latin-$la")) {
+                    state.pickedLatin = la
+                    tryPair()
+                }
+            }
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            for (en in ex.english) {
+                val done = state.matched.any { ex.pairs[it] == en }
+                Choice(en, selected = state.pickedEnglish == en, right = if (done) true else if (wrong?.second == en) false else null,
+                    enabled = !done, modifier = Modifier.fillMaxWidth().alpha(if (done) 0.5f else 1f).testTag("english-$en")) {
+                    state.pickedEnglish = en
+                    tryPair()
+                }
+            }
+        }
+    }
+}

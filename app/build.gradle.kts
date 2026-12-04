@@ -4,6 +4,14 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// The Android runtime that the screen tests run on. Gradle fetches it, so the tests need no network of their own.
+val robolectricSdk: Configuration by configurations.creating
+val robolectricSdkDir = layout.buildDirectory.dir("robolectric-sdk")
+val copyRobolectricSdk by tasks.registering(Copy::class) {
+    from(robolectricSdk)
+    into(robolectricSdkDir)
+}
+
 android {
     namespace = "org.latinteacher.app"
     compileSdk = 35
@@ -33,6 +41,18 @@ android {
     androidResources {
         noCompress += "db"
     }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true          // the screen tests run the real app on the JVM
+            all {
+                it.dependsOn(copyRobolectricSdk)
+                it.systemProperty("robolectric.offline", "true")
+                it.systemProperty("robolectric.dependency.dir", robolectricSdkDir.get().asFile.path)
+                it.systemProperty("roborazzi.test.record", "true")
+                it.maxHeapSize = "2g"
+            }
+        }
+    }
 }
 
 dependencies {
@@ -46,4 +66,13 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.xerial:sqlite-jdbc:3.46.1.3")
+    testImplementation(composeBom)
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    testImplementation("androidx.test.ext:junit:1.2.1")
+    testImplementation("org.robolectric:robolectric:4.15.1")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.46.1")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.46.1")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    robolectricSdk("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
 }

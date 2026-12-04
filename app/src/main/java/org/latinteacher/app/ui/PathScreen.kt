@@ -1,0 +1,147 @@
+package org.latinteacher.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import org.latinteacher.app.R
+import org.latinteacher.app.model.Content
+import org.latinteacher.app.model.CourseUnit
+import org.latinteacher.app.progress.ProgressSnapshot
+import java.time.LocalDate
+
+/** The path: every unit in order, with what is done and what is open. */
+@Composable
+fun PathScreen(vm: AppViewModel, content: Content) {
+    val progress = vm.progress
+    val today = LocalDate.now()
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            TextButton(onClick = { vm.open(Screen.Profile) }, modifier = Modifier.testTag("profile")) {
+                Text(stringResource(R.string.profile))
+            }
+        }
+        DayBar(progress, today)
+        LazyColumn(Modifier.fillMaxSize().testTag("path")) {
+            item {
+                Text(stringResource(R.string.stage_title, 1, stringResource(R.string.stage_1_name)),
+                    style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 4.dp))
+            }
+            items(content.units) { unit ->
+                UnitRow(unit, progress, progress.unlocked(unit, content.units)) { vm.open(Screen.UnitDetail(unit.n)) }
+            }
+            item {
+                Text(stringResource(R.string.more_to_come), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(20.dp))
+            }
+        }
+    }
+}
+
+@Composable
+fun DayBar(progress: ProgressSnapshot, today: LocalDate) {
+    val xp = progress.xpOn(today)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.width(92.dp)) {
+            Text(stringResource(R.string.streak_days, progress.streak(today)), fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.testTag("streak"))
+            Text(stringResource(R.string.streak_label), style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer)
+        }
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.xp_today, xp, progress.dailyGoal), style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.testTag("xp-today"))
+            Spacer(Modifier.height(4.dp))
+            LinearProgressIndicator(
+                progress = { (xp.toFloat() / progress.dailyGoal).coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
+                trackColor = MaterialTheme.colorScheme.surface,
+                drawStopIndicator = {},
+            )
+        }
+    }
+}
+
+@Composable
+private fun UnitRow(unit: CourseUnit, progress: ProgressSnapshot, unlocked: Boolean, onOpen: () -> Unit) {
+    val done = progress.lessonsDoneIn(unit)
+    val complete = done == unit.lessons
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .alpha(if (unlocked) 1f else 0.45f)
+            .clickable(enabled = unlocked, onClick = onOpen)
+            .padding(horizontal = 20.dp, vertical = 10.dp)
+            .testTag("unit-${unit.n}"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Box(
+            Modifier
+                .size(52.dp)
+                .clip(CircleShape)
+                .background(if (complete) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = if (complete) "✓" else (unit.n + 1).toString(),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = if (complete) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+        }
+        Column(Modifier.weight(1f)) {
+            Text(unit.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(if (unlocked) unit.summary else stringResource(R.string.locked_hint),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (unlocked) {
+                Spacer(Modifier.height(6.dp))
+                LinearProgressIndicator(
+                    progress = { done.toFloat() / unit.lessons },
+                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+                    drawStopIndicator = {},
+                )
+            }
+        }
+    }
+}

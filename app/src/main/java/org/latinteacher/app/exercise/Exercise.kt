@@ -1,0 +1,67 @@
+package org.latinteacher.app.exercise
+
+import org.latinteacher.app.model.Paradigm
+import org.latinteacher.app.model.Sentence
+import org.latinteacher.app.model.Token
+
+enum class QuestionKind { CASE, NUMBER, PERSON, VERB_FORM }
+
+sealed interface Exercise
+
+/** A word is marked in a real sentence; the learner says what form it is. */
+data class ParseExercise(
+    val sentence: Sentence,
+    val tokenIndex: Int,
+    val kind: QuestionKind,
+    /** Answer keys in display order: "nom", "acc"; "sg", "pl"; "1sg".."3pl"; "ind", "imp", "inf". */
+    val options: List<String>,
+    val answer: String,
+) : Exercise {
+    val token: Token get() = sentence.tokens[tokenIndex]
+}
+
+/** One word is taken out; the learner picks the form the author wrote. */
+data class GapExercise(
+    val sentence: Sentence,
+    val tokenIndex: Int,
+    val options: List<String>,
+    val answer: String,
+) : Exercise {
+    val token: Token get() = sentence.tokens[tokenIndex]
+}
+
+/** The learner arranges English tiles to translate the sentence. */
+data class TilesExercise(val sentence: Sentence, val bank: List<String>) : Exercise
+
+/** Latin words on one side, meanings on the other. */
+data class PairsExercise(val latin: List<String>, val english: List<String>, val pairs: Map<String, String>) : Exercise
+
+data class CellRef(val row: Int, val col: Int)
+
+/** A declension or conjugation table with some cells left empty. */
+data class TableExercise(val paradigm: Paradigm, val blanks: List<CellRef>, val bank: List<String>) : Exercise {
+    fun answer(ref: CellRef): String = paradigm.rows[ref.row].cells[ref.col].word
+}
+
+/** What the grammar of the course says about forms: which key explains which form. */
+object Forms {
+    val CASES = listOf("nom", "gen", "dat", "acc", "abl", "voc")
+    val PERSONS = listOf("1sg", "2sg", "3sg", "1pl", "2pl", "3pl")
+
+    /** The key of the explanation for a form: "acc.pl" -> "case.acc", "3sg" -> "person.3sg". */
+    fun explainKey(formKey: String): String = when {
+        formKey == "inf" -> "vform.inf"
+        formKey.startsWith("imp.") -> "mood.imp"
+        "." in formKey -> "case." + formKey.substringBefore(".")
+        else -> "person.$formKey"
+    }
+
+    fun verbForm(formKey: String): String = when {
+        formKey == "inf" -> "inf"
+        formKey.startsWith("imp.") -> "imp"
+        else -> "ind"
+    }
+
+    fun isNominal(t: Token): Boolean = t.formKey != null && "." in t.formKey && !t.formKey.startsWith("imp.")
+    fun isVerb(t: Token): Boolean = t.formKey != null && !isNominal(t)
+}

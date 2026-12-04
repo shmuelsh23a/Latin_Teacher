@@ -1,0 +1,239 @@
+package org.latinteacher.app.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import org.latinteacher.app.R
+import org.latinteacher.app.exercise.Exercise
+import org.latinteacher.app.exercise.GapExercise
+import org.latinteacher.app.exercise.PairsExercise
+import org.latinteacher.app.exercise.ParseExercise
+import org.latinteacher.app.exercise.TableExercise
+import org.latinteacher.app.exercise.TilesExercise
+import org.latinteacher.app.model.Content
+import org.latinteacher.app.progress.ProgressSnapshot
+import java.time.LocalDate
+
+/** The lesson player: one exercise at a time, a check, an explanation, and on to the next. */
+@Composable
+fun LessonScreen(vm: AppViewModel, content: Content, session: LessonSession) {
+    var quitting by remember { mutableStateOf(false) }
+    var cardsFor by remember { mutableStateOf<Int?>(null) }
+    BackHandler { quitting = true }
+
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 20.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = { quitting = true }, modifier = Modifier.testTag("quit")) {
+                Text("✕", style = MaterialTheme.typography.titleLarge)
+            }
+            LinearProgressIndicator(
+                progress = { session.fraction },
+                modifier = Modifier.weight(1f).height(10.dp).clip(RoundedCornerShape(5.dp)),
+            )
+        }
+        val ex = session.current
+        if (ex != null) {
+            key(session.position) {
+                ExerciseHost(content, ex, onAnswered = vm::answered, onContinue = vm::next, onOpenCards = { cardsFor = it })
+            }
+        }
+    }
+
+    if (quitting) {
+        AlertDialog(
+            onDismissRequest = { quitting = false },
+            title = { Text(stringResource(R.string.quit_title)) },
+            text = { Text(stringResource(R.string.quit_text)) },
+            confirmButton = {
+                TextButton(onClick = { quitting = false; vm.back() }) { Text(stringResource(R.string.quit_confirm)) }
+            },
+            dismissButton = { TextButton(onClick = { quitting = false }) { Text(stringResource(R.string.quit_stay)) } },
+        )
+    }
+    cardsFor?.let { unit ->
+        Dialog(onDismissRequest = { cardsFor = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            Surface(Modifier.fillMaxSize().padding(vertical = 24.dp), shape = RoundedCornerShape(16.dp)) {
+                CardsScreen(content, content.units[unit], onDone = { cardsFor = null }, onClose = { cardsFor = null })
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExerciseHost(
+    content: Content,
+    ex: Exercise,
+    onAnswered: (Boolean) -> Unit,
+    onContinue: () -> Unit,
+    onOpenCards: (Int) -> Unit,
+) {
+    var result by remember { mutableStateOf<Boolean?>(null) }
+    val answer = remember { AnswerState(ex) }
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
+            when (ex) {
+                is ParseExercise -> ParseView(content, ex, answer, result)
+                is GapExercise -> GapView(content, ex, answer, result)
+                is TilesExercise -> TilesView(content, ex, answer, result)
+                is PairsExercise -> PairsView(ex, answer)
+                is TableExercise -> TableView(ex, answer, result)
+            }
+        }
+        val r = result
+        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
+            if (r == null) {
+                if (ex is PairsExercise) {
+                    Button(
+                        onClick = { onAnswered(true); onContinue() },
+                        enabled = answer.matched.size == ex.pairs.size,
+                        modifier = Modifier.fillMaxWidth().testTag("continue"),
+                    ) { Text(stringResource(R.string.continue_)) }
+                } else {
+                    Button(
+                        onClick = {
+                            val ok = answer.check(ex)
+                            result = ok
+                            onAnswered(ok)
+                        },
+                        enabled = answer.ready(ex),
+                        modifier = Modifier.fillMaxWidth().testTag("check"),
+                    ) { Text(stringResource(R.string.check)) }
+                }
+            } else {
+                Feedback(content, ex, r, onOpenCards)
+                Spacer(Modifier.height(10.dp))
+                Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().testTag("continue")) {
+                    Text(stringResource(R.string.continue_))
+                }
+            }
+        }
+    }
+}
+
+/** What is shown after an answer: right or wrong, and why. */
+@Composable
+private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCards: (Int) -> Unit) {
+    val lines = ArrayList<String>()
+    var linkUnit: Int? = null
+    when (ex) {
+        is ParseExercise -> {
+            val t = ex.token
+            lines += describe(content, t)
+            if (t.role.isNotEmpty()) lines += t.role.replaceFirstChar { it.uppercase() } + "."
+            if (!correct) {
+                content.explanations[explainKey(ex.kind, ex.answer, t)]?.let {
+                    lines += it.text
+                    linkUnit = minOf(it.unit, ex.sentence.unit)   // never a unit the learner has not reached
+                }
+            }
+        }
+        is GapExercise -> {
+            val t = ex.token
+            if (!correct) lines += stringResource(R.string.gap_answer, ex.answer)
+            lines += describe(content, t)
+            if (t.role.isNotEmpty()) lines += t.role.replaceFirstChar { it.uppercase() } + "."
+            if (!correct) {
+                t.formKey?.let { key -> content.explanations[org.latinteacher.app.exercise.Forms.explainKey(key)] }?.let {
+                    lines += it.text
+                    linkUnit = minOf(it.unit, ex.sentence.unit)   // never a unit the learner has not reached
+                }
+            }
+        }
+        is TilesExercise -> {
+            if (!correct) lines += stringResource(R.string.tiles_answer, ex.sentence.translation)
+            lines += ex.sentence.citation
+        }
+        is TableExercise -> {
+            if (!correct) {
+                lines += stringResource(R.string.table_answer, ex.blanks.joinToString(", ") { ex.answer(it) })
+                linkUnit = ex.paradigm.unit
+            }
+        }
+        is PairsExercise -> Unit
+    }
+    val container = if (correct) AnswerColors.rightContainer() else MaterialTheme.colorScheme.errorContainer
+    val ink = if (correct) AnswerColors.right() else MaterialTheme.colorScheme.onErrorContainer
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(container)
+            .padding(14.dp)
+            .testTag(if (correct) "feedback-right" else "feedback-wrong")
+    ) {
+        Text(stringResource(if (correct) R.string.correct else R.string.not_quite), fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.titleMedium, color = ink)
+        for (line in lines) {
+            if (line.isNotEmpty()) {
+                Text(markup(line), style = MaterialTheme.typography.bodyMedium, color = ink, modifier = Modifier.padding(top = 4.dp))
+            }
+        }
+        linkUnit?.let { unit ->
+            TextButton(onClick = { onOpenCards(unit) }, modifier = Modifier.testTag("open-cards")) {
+                Text(stringResource(R.string.open_unit, unit + 1, content.units[unit].title), color = ink,
+                    fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }
+}
+
+@Composable
+fun LessonDoneScreen(vm: AppViewModel, content: Content, done: Screen.LessonDone) {
+    val progress: ProgressSnapshot = vm.progress
+    val today = LocalDate.now()
+    Column(
+        Modifier.fillMaxSize().padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Spacer(Modifier.weight(1f))
+        Text(stringResource(R.string.lesson_complete), style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+        Text(content.units[done.unit].title, style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        Spacer(Modifier.height(28.dp))
+        Text(stringResource(R.string.xp_earned, done.xp), style = MaterialTheme.typography.displaySmall,
+            fontWeight = FontWeight.Bold, modifier = Modifier.testTag("xp-earned"))
+        Text(
+            text = if (done.mistakes == 0) stringResource(R.string.no_mistakes)
+            else stringResource(R.string.mistakes_repeated, done.mistakes),
+            style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp),
+        )
+        Spacer(Modifier.height(24.dp))
+        DayBar(progress, today)
+        Spacer(Modifier.weight(1f))
+        Button(onClick = { vm.back() }, modifier = Modifier.fillMaxWidth().testTag("continue")) {
+            Text(stringResource(R.string.continue_))
+        }
+    }
+}
