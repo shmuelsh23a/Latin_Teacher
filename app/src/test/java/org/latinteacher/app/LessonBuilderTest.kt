@@ -121,6 +121,22 @@ class LessonBuilderTest {
     }
 
     @Test
+    fun everyKindOfQuestionIsAskedSomewhere() {
+        val kinds = HashMap<QuestionKind, Int>()
+        val uses = HashSet<String>()
+        everyLesson { _, exercises ->
+            for (ex in exercises.filterIsInstance<ParseExercise>()) {
+                kinds.merge(ex.kind, 1, Int::plus)
+                if (ex.kind == QuestionKind.USE) uses += ex.answer
+            }
+        }
+        for (kind in QuestionKind.entries) assertTrue("$kind asked ${kinds[kind]} times", (kinds[kind] ?: 0) >= 20)
+        // every use that has an explanation is asked about, so none is only ever a wrong answer
+        val named = content.explanations.keys.filter { it.startsWith("use.") }.map { it.removePrefix("use.") }.toSet()
+        assertEquals(named, uses)
+    }
+
+    @Test
     fun gapsOfferOnlyKnownFormsAndOneRightAnswer() {
         everyLesson { unit, exercises ->
             for (ex in exercises.filterIsInstance<GapExercise>()) {

@@ -25,7 +25,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.latinteacher.app.exercise.Exercise
+import org.latinteacher.app.exercise.FindExercise
+import org.latinteacher.app.exercise.FindKind
 import org.latinteacher.app.exercise.GapExercise
+import org.latinteacher.app.exercise.QuestionKind
 import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.TableExercise
@@ -65,8 +68,8 @@ class AppWalkthroughTest {
 
     private val seen = HashSet<String>()
 
-    /** Units of Stage 2 whose cards and exercises are pictured: 2.03, 2.07, 2.10 and 2.12. */
-    private val STAGE_TWO_SHOTS = setOf(13, 17, 20, 22)
+    /** Units whose cards and exercises are pictured: 2.03, 2.07, 2.10, 2.12, and 3.01, 3.05, 3.08. */
+    private val STAGE_TWO_SHOTS = setOf(13, 17, 20, 22, 24, 28, 31)
 
     private fun shot(name: String) {
         rule.waitForIdle()
@@ -234,6 +237,66 @@ class AppWalkthroughTest {
         shot("13-path-stage2")
         rule.runOnUiThread { vm.open(Screen.Profile) }
         shot("11-profile")
+    }
+
+    /**
+     * The questions that are new in Stage 3: active or passive, the tense a participle makes with sum,
+     * the degree of an adjective, what a case is doing, what answer a question expects, and the word a
+     * relative refers to. Each is found in a lesson, pictured, answered and pictured again.
+     */
+    @Test
+    fun theNewQuestionsOfStageThreeAreShown() {
+        waitForTag("path")
+        val vm = vm()
+        val content = vm.content!!
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        fun parse(kind: QuestionKind, answer: String = ""): (Exercise) -> Boolean =
+            { it is ParseExercise && it.kind == kind && it.answer.startsWith(answer) }
+        val wanted = listOf(
+            Triple("voice", "3.01", parse(QuestionKind.VOICE)),
+            Triple("compound", "3.02", parse(QuestionKind.COMPOUND)),
+            Triple("antecedent", "3.05", { ex: Exercise -> ex is FindExercise && ex.kind == FindKind.ANTECEDENT }),
+            Triple("use-question", "3.06", parse(QuestionKind.USE, "q.")),
+            Triple("use-ablative", "3.08", parse(QuestionKind.USE, "abl.")),
+            Triple("degree", "3.08", parse(QuestionKind.DEGREE)),
+        )
+        for ((name, id, isWanted) in wanted) {
+            val unit = content.units.first { it.id == id }
+            var found = false
+            var tries = 0
+            while (!found) {
+                assertTrue("no lesson of $id asks about $name", tries < 60)
+                rule.runOnUiThread { vm.startLesson(unit.n, tries % unit.lessons) }
+                rule.waitForIdle()
+                tries++
+                val at = vm.session!!.queue.indexOfFirst(isWanted)
+                if (at >= 0) {
+                    repeat(at) {
+                        val ex = vm.session!!.current!!
+                        answer(ex, correctly = true)
+                        if (ex !is PairsExercise) rule.onNodeWithTag("check").performClick()
+                        rule.onNodeWithTag("continue").performClick()
+                        rule.waitForIdle()
+                    }
+                    val ex = vm.session!!.current!!
+                    assertTrue(isWanted(ex))
+                    shot("14-stage3-$name")
+                    val wrong = name == "voice" || name == "use-ablative"      // these two show what a miss looks like
+                    answer(ex, correctly = !wrong)
+                    rule.onNodeWithTag("check").performClick()
+                    rule.onNodeWithTag(if (wrong) "feedback-wrong" else "feedback-right").assertIsDisplayed()
+                    shot("14-stage3-$name-checked")
+                    found = true
+                }
+                rule.runOnUiThread { vm.back() }
+                rule.waitForIdle()
+            }
+        }
+        rule.runOnUiThread { vm.tab(Screen.Path) }
+        waitForTag("path")
+        rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-3"))
+        rule.onNodeWithTag("stage-3").assertIsDisplayed()
+        shot("13-path-stage3")
     }
 
     /** Plays the session on screen to its end; returns the number of exercises answered. */
