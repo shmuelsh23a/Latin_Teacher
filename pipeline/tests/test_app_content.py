@@ -1,6 +1,5 @@
 """Checks on the database that ships inside the app (app/src/main/assets/content.db).
 It is built by export_app.py and committed, so these run without any download."""
-import json
 import csv, json, os, sqlite3, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
