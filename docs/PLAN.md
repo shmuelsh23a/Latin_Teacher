@@ -359,7 +359,7 @@ Each ends with something you can check.
 | 3 | **Review and reading** | Done: [reports/milestone-3.md](reports/milestone-3.md). Practice tab with spaced repetition of words and forms, and table drills; passage reader with glosses, parses and notes; dictionary; reference grammar. |
 | 4a | **Stage 2** | Done: [reports/milestone-4a.md](reports/milestone-4a.md). The 13 units of Stage 2 (109 lessons in all); exercise types 2 (find the word) and 6 (build the Latin). |
 | 4b | **Stage 3** | Done: [reports/milestone-4b.md](reports/milestone-4b.md). The 10 units of Stage 3 (159 lessons in all): passive, 4th and 5th declension, relative clauses, questions, numerals, comparison, indefinite pronouns, locative; exercise type 4 as "what is this case doing here?", with the uses marked by hand. |
-| 4c | **Stage 4** | Participles, infinitives and indirect statement, deponents, irregular verbs; exercise types 9 and 10; placement test. |
+| 4c | **Stage 4** | Done: [reports/milestone-4c.md](reports/milestone-4c.md). The 7 units of Stage 4 (194 lessons in all): participles, ablative absolute, infinitives and indirect statement, deponents, irregular verbs; exercise types 9 (translate freely) and 10 (questions on a passage); placement test. |
 | 5 | **Stages 5–7** | Subjunctive and advanced syntax; verse and scansion; downloadable author packs. |
 | 6 | **Release** | Accessibility pass, attribution screen, privacy policy, Play Store listing. |
 

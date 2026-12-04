@@ -20,21 +20,25 @@ authors.
   [2, the first installable app](docs/reports/milestone-2.md);
   [3, review and reading](docs/reports/milestone-3.md);
   [4a, Stage 2 and two more exercise types](docs/reports/milestone-4a.md);
-  [4b, Stage 3 and "what is this case doing here?"](docs/reports/milestone-4b.md).
+  [4b, Stage 3 and "what is this case doing here?"](docs/reports/milestone-4b.md);
+  [4c, Stage 4, free translation, passage questions and the placement test](docs/reports/milestone-4c.md).
 
 ## Status
 
-Stages 1 to 3 of the course (34 units, 159 lessons, 1,651 real sentences) work
+Stages 1 to 4 of the course (41 units, 194 lessons, 2,108 real sentences) work
 end to end in the app, with four tabs: the path of units, a review of what is
-due (spaced repetition), five passages of continuous Latin to read, and a
-reference with every grammar card, every table and a dictionary. Stage 1
-covers the first two declensions, the cases and the present tense; Stage 2 the
-third and fourth conjugations, the third declension, the pronouns and the
-other five tenses of the indicative active; Stage 3 the passive, the fourth
-and fifth declensions, relative clauses, questions, numerals, comparison and
-the locative. Lessons use seven kinds of exercise, and from Stage 3 they also
-ask what a case is doing in its sentence. Stages 4 to 7 are still to come; see
-the milestones in the plan.
+due (spaced repetition), five passages of continuous Latin to read, each with
+questions, and a reference with every grammar card, every table and a
+dictionary. Stage 1 covers the first two declensions, the cases and the
+present tense; Stage 2 the third and fourth conjugations, the third
+declension, the pronouns and the other five tenses of the indicative active;
+Stage 3 the passive, the fourth and fifth declensions, relative clauses,
+questions, numerals, comparison and the locative; Stage 4 the participles, the
+ablative absolute, the infinitives and indirect statement, deponent verbs and
+the irregular verbs. Lessons use eight kinds of exercise, among them writing a
+translation of your own; a placement test lets a learner who has some Latin
+start further on. Stages 5 to 7 (the subjunctive, advanced syntax, verse) are
+still to come; see the milestones in the plan.
 
 ## Install the app on a phone
 
@@ -56,9 +60,10 @@ later and the Android SDK (platform 35).
 ./gradlew :app:testDebugUnitTest
 ```
 
-runs the tests, including three that play the app like a learner (a lesson in
-every unit, a review five days later, every passage, the dictionary) and save
-a picture of each screen to `app/build/outputs/screens/`.
+runs the tests, including seven that play the app like a learner (a lesson in
+every unit, a review five days later, every passage and its questions, the
+placement test, the dictionary) and save a picture of each screen to
+`app/build/outputs/screens/`.
 
 ## Change the course content
 

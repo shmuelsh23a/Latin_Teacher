@@ -51,7 +51,7 @@ Fac sciam quid agas, quod sine sollicitudine summa nescire non possum.	Let me kn
 ! *hoc ipsum scribe, nihil esse quod scribas*: "write just that, that there is nothing to write"; *vel solum illud*: "or only that" with which letters used to begin.
 
 ? Why does Pliny want to hear from him?
-@ 7
+@ 5-7
 + Not knowing how his friend is makes him very anxious
 - He needs his friend's advice
 - He wants to joke with him
