@@ -1,0 +1,19 @@
+#!/bin/sh
+# Fetch the annotated datasets the pipeline reads, at the commits recorded in modules.json.
+# usage: fetch_sources.sh DIR
+set -e
+dir=${1:?usage: fetch_sources.sh DIR}
+mkdir -p "$dir"
+get() {  # repo commit folder [sparse path]
+    if [ ! -d "$dir/$3/.git" ]; then
+        git clone --filter=blob:none --no-checkout "https://github.com/$1" "$dir/$3"
+    fi
+    if [ -n "$4" ]; then
+        git -C "$dir/$3" sparse-checkout init --cone
+        git -C "$dir/$3" sparse-checkout set "$4"
+    fi
+    git -C "$dir/$3" checkout -q "$2"
+}
+get PerseusDL/treebank_data bf4334f treebank_data v2.1/Latin
+get UniversalDependencies/UD_Latin-PROIEL 56e6e8c UD_Latin-PROIEL
+get CIRCSE/LASLA c2e2bb6 LASLA conllup

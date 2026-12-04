@@ -1,0 +1,66 @@
+{
+  "note": "Order of teaching. 'skills' are introduced by the unit (names from latin/skills.py); 'constructions' are syntactic patterns taught in the unit, which only syntactically annotated sentences can be checked for.",
+  "stages": [
+    {"id": 1, "title": "Foundations"},
+    {"id": 2, "title": "The verb"},
+    {"id": 3, "title": "Building sentences"},
+    {"id": 4, "title": "Verbal nouns and adjectives"},
+    {"id": 5, "title": "The subjunctive"},
+    {"id": 6, "title": "Advanced syntax"}
+  ],
+  "units": [
+    {"id": "1.01", "stage": 1, "title": "First declension; the verb sum", "skills": ["decl.1", "case.nom", "v.sum", "fin.ind.pres.act"]},
+    {"id": "1.02", "stage": 1, "title": "First and second conjugation: present", "skills": ["conj.1", "conj.2"]},
+    {"id": "1.03", "stage": 1, "title": "The accusative: direct objects", "skills": ["case.acc"]},
+    {"id": "1.04", "stage": 1, "title": "Second declension: masculine", "skills": ["decl.2"]},
+    {"id": "1.05", "stage": 1, "title": "Second declension: neuter", "skills": ["decl.2n"]},
+    {"id": "1.06", "stage": 1, "title": "Adjectives of the first and second declension", "skills": ["adj.212"]},
+    {"id": "1.07", "stage": 1, "title": "The genitive", "skills": ["case.gen"]},
+    {"id": "1.08", "stage": 1, "title": "The dative", "skills": ["case.dat"]},
+    {"id": "1.09", "stage": 1, "title": "The ablative; prepositions", "skills": ["case.abl"]},
+    {"id": "1.10", "stage": 1, "title": "Vocative and imperative", "skills": ["case.voc", "imp.act"]},
+    {"id": "1.11", "stage": 1, "title": "Present infinitive; possum", "skills": ["inf.pres.act", "v.possum"]},
+
+    {"id": "2.01", "stage": 2, "title": "Third conjugation", "skills": ["conj.3"]},
+    {"id": "2.02", "stage": 2, "title": "Fourth conjugation and -io verbs", "skills": ["conj.4", "conj.3io"]},
+    {"id": "2.03", "stage": 2, "title": "Imperfect", "skills": ["fin.ind.impf.act"]},
+    {"id": "2.04", "stage": 2, "title": "Future", "skills": ["fin.ind.fut.act"]},
+    {"id": "2.05", "stage": 2, "title": "Third declension", "skills": ["decl.3"]},
+    {"id": "2.06", "stage": 2, "title": "Third declension: i-stems", "skills": ["decl.3i"]},
+    {"id": "2.07", "stage": 2, "title": "Third-declension adjectives", "skills": ["adj.3"]},
+    {"id": "2.08", "stage": 2, "title": "Personal and reflexive pronouns", "skills": ["pron.pers", "pron.refl"]},
+    {"id": "2.09", "stage": 2, "title": "is, ea, id", "skills": ["pron.is"]},
+    {"id": "2.10", "stage": 2, "title": "hic, ille, iste", "skills": ["pron.hic", "pron.ille", "pron.iste"]},
+    {"id": "2.11", "stage": 2, "title": "Perfect", "skills": ["fin.ind.perf.act"]},
+    {"id": "2.12", "stage": 2, "title": "Pluperfect and future perfect", "skills": ["fin.ind.plup.act", "fin.ind.futp.act"]},
+    {"id": "2.13", "stage": 2, "title": "ipse, idem; unus, solus, totus and the like", "skills": ["pron.ipse", "pron.idem", "pron.adj"]},
+
+    {"id": "3.01", "stage": 3, "title": "Passive voice: present, imperfect, future", "skills": ["fin.ind.pres.pass", "fin.ind.impf.pass", "fin.ind.fut.pass", "inf.pres.pass"]},
+    {"id": "3.02", "stage": 3, "title": "Perfect passive participle; perfect passive tenses", "skills": ["part.perf", "fin.ind.perf.pass", "fin.ind.plup.pass", "fin.ind.futp.pass"]},
+    {"id": "3.03", "stage": 3, "title": "Fourth declension", "skills": ["decl.4"]},
+    {"id": "3.04", "stage": 3, "title": "Fifth declension", "skills": ["decl.5"]},
+    {"id": "3.05", "stage": 3, "title": "Relative clauses", "skills": ["pron.rel"], "constructions": ["relative-clause"]},
+    {"id": "3.06", "stage": 3, "title": "Questions", "skills": ["pron.int"]},
+    {"id": "3.07", "stage": 3, "title": "Numerals", "skills": ["num.card", "num.ord", "num.other"]},
+    {"id": "3.08", "stage": 3, "title": "Comparison of adjectives and adverbs", "skills": ["deg.cmp", "deg.sup"]},
+    {"id": "3.09", "stage": 3, "title": "Indefinite pronouns", "skills": ["pron.indef", "pron.other"]},
+    {"id": "3.10", "stage": 3, "title": "Locative; Greek and irregular nouns", "skills": ["case.loc", "decl.greek", "decl.indecl", "decl.unknown", "adj.unknown"]},
+
+    {"id": "4.01", "stage": 4, "title": "Present and future participles", "skills": ["part.pres", "part.fut"]},
+    {"id": "4.02", "stage": 4, "title": "Ablative absolute", "skills": [], "constructions": ["ablative-absolute"]},
+    {"id": "4.03", "stage": 4, "title": "Perfect and future infinitives", "skills": ["inf.perf.act", "inf.perf.pass", "inf.fut.act", "inf.fut.pass"]},
+    {"id": "4.04", "stage": 4, "title": "Indirect statement", "skills": [], "constructions": ["indirect-statement"]},
+    {"id": "4.05", "stage": 4, "title": "Deponent verbs", "skills": ["v.dep"]},
+    {"id": "4.06", "stage": 4, "title": "volo, nolo, malo", "skills": ["v.uolo"]},
+    {"id": "4.07", "stage": 4, "title": "eo, fero, fio and other irregular verbs", "skills": ["v.eo", "v.fero", "v.fio", "v.irreg", "v.defective", "conj.unknown", "fin.unknown"]},
+
+    {"id": "5.01", "stage": 5, "title": "Present subjunctive", "skills": ["fin.subj.pres.act", "fin.subj.pres.pass"]},
+    {"id": "5.02", "stage": 5, "title": "Imperfect subjunctive; purpose and result", "skills": ["fin.subj.impf.act", "fin.subj.impf.pass"], "constructions": ["purpose-clause", "result-clause"]},
+    {"id": "5.03", "stage": 5, "title": "Perfect and pluperfect subjunctive; cum clauses", "skills": ["fin.subj.perf.act", "fin.subj.perf.pass", "fin.subj.plup.act", "fin.subj.plup.pass", "fin.subj.fut.act", "fin.subj.futp.act"], "constructions": ["cum-clause"]},
+    {"id": "5.04", "stage": 5, "title": "Indirect commands and questions; fear clauses", "skills": [], "constructions": ["indirect-command", "indirect-question", "fear-clause"]},
+
+    {"id": "6.01", "stage": 6, "title": "Conditional sentences", "skills": [], "constructions": ["conditional"]},
+    {"id": "6.02", "stage": 6, "title": "Gerund and gerundive", "skills": ["gerund", "gerundive"]},
+    {"id": "6.03", "stage": 6, "title": "Supine; passive and future imperatives", "skills": ["supine", "imp.pass", "imp.fut"]}
+  ]
+}

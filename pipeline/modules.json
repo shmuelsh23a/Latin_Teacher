@@ -1,0 +1,63 @@
+{
+  "modules": [
+    {
+      "id": "perseus-dl",
+      "provides": ["text", "translation"],
+      "title": "Perseus Digital Library, canonical-latinLit",
+      "url": "https://github.com/PerseusDL/canonical-latinLit",
+      "commit": "73723c2",
+      "licence": "CC BY-SA 4.0",
+      "commercial": true,
+      "credit": "Text provided by the Perseus Digital Library, Tufts University."
+    },
+    {
+      "id": "vulgate",
+      "provides": ["text", "translation"],
+      "title": "Clementine Vulgate and Douay-Rheims Bible (open-bibles)",
+      "url": "https://github.com/seven1m/open-bibles",
+      "commit": "3c3298f",
+      "licence": "Public domain",
+      "commercial": true,
+      "credit": "Clementine Vulgate; Douay-Rheims Bible, 1899 American Edition."
+    },
+    {
+      "id": "hopper-only",
+      "provides": ["text"],
+      "title": "Perseus Hopper downloads not in the data release",
+      "url": "https://www.perseus.tufts.edu/hopper/",
+      "licence": "Free for non-commercial use (statement in each file)",
+      "commercial": false,
+      "credit": "Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/."
+    },
+    {
+      "id": "perseus-treebank",
+      "provides": ["analysis"],
+      "title": "Ancient Greek and Latin Dependency Treebank 2.1, Latin",
+      "url": "https://github.com/PerseusDL/treebank_data",
+      "commit": "bf4334f",
+      "licence": "CC BY-SA 3.0 US",
+      "commercial": true,
+      "credit": "Syntactic annotation from the Perseus Latin Dependency Treebank."
+    },
+    {
+      "id": "proiel",
+      "provides": ["analysis"],
+      "title": "PROIEL treebank, Latin (Universal Dependencies release)",
+      "url": "https://github.com/UniversalDependencies/UD_Latin-PROIEL",
+      "commit": "56e6e8c",
+      "licence": "CC BY-NC-SA 3.0",
+      "commercial": false,
+      "credit": "Syntactic annotation from the PROIEL treebank, University of Oslo."
+    },
+    {
+      "id": "lasla",
+      "provides": ["analysis"],
+      "title": "LASLA corpus, LiLa-linked release",
+      "url": "https://github.com/CIRCSE/LASLA",
+      "commit": "c2e2bb6",
+      "licence": "CC BY-NC-SA 4.0",
+      "commercial": false,
+      "credit": "Lemmatisation and morphological analysis from the LASLA corpus, Université de Liège, linked by the LiLa project."
+    }
+  ]
+}
