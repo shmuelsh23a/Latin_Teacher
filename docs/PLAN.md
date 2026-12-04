@@ -304,8 +304,9 @@ repeat a memorised sentence where a fresh one containing the item exists.
 - **Platform:** native Android, Kotlin, Jetpack Compose. Minimum Android 8.0
   (API 26). The app is Android-only, so a cross-platform framework buys nothing.
 - **Offline only:** no server, no account. Content is a read-only SQLite
-  database inside the app; progress is a second local database (Room),
-  included in Android's automatic backup.
+  database inside the app; progress is a second local database (plain SQLite;
+  Room was planned but is not needed for five small tables), included in
+  Android's automatic backup.
 - **Size:** the app ships the lesson path and its sentences; complete works for
   the reader are optional downloads per author. Sizes to be measured in
   milestone 1.
@@ -351,7 +352,7 @@ Each ends with something you can check.
 |---|---|---|
 | 0 | **Corpus** | Done. Texts extracted with citations; sentence bank measured; Vulgate added. |
 | 1 | **Grounded content** | Done: [reports/milestone-1.md](reports/milestone-1.md). Treebanks, LASLA and the grammar examples are loaded as modules and matched to the corpus sentences; constructions tagged; a report shows, for each unit of Stages 1–2 and each build profile, how many sentences qualify and at which grade. |
-| 2 | **Vertical slice** | Installable APK with Stage 1 complete: path, grammar cards with citations, exercise types 1, 3, 5, 7 and 8, explained feedback, XP and streak. |
+| 2 | **Vertical slice** | Done: [reports/milestone-2.md](reports/milestone-2.md). Installable APK with Stage 1 complete: path, grammar cards with citations, exercise types 1, 3, 5, 7 and 8, explained feedback, XP and streak. |
 | 3 | **Review and reading** | Practice tab with spaced repetition; passage reader with glosses; dictionary; reference grammar. |
 | 4 | **Stages 2–4** | Remaining exercise types; placement test. |
 | 5 | **Stages 5–7** | Subjunctive and advanced syntax; verse and scansion; downloadable author packs. |

@@ -10,11 +10,65 @@ authors.
   English translations.
 - **tools/** — the scripts that collected and converted the texts.
 - **pipeline/** — builds the graded sentence bank from the corpus and the
-  hand-annotated datasets: `fetch_sources.sh`, then `build.py`.
-- **[docs/reports/milestone-1.md](docs/reports/milestone-1.md)** — what the
-  sentence bank holds: how many real sentences each unit of the course has.
+  hand-annotated datasets (`fetch_sources.sh`, then `build.py`), and the
+  database that ships inside the app (`export_app.py`).
+- **content/** — the course itself, written by hand: grammar cards, paradigm
+  tables, the chosen sentences with their translations, the glossary.
+- **app/** — the Android app (Kotlin, Jetpack Compose).
+- **docs/reports/** — what each milestone produced:
+  [1, the sentence bank](docs/reports/milestone-1.md);
+  [2, the first installable app](docs/reports/milestone-2.md).
 
-The app itself is not built yet.
+## Status
+
+Stage 1 of the course (11 units, 44 lessons, 294 real sentences) works end to
+end in the app. Stages 2 to 7, the review tab and the reader are still to come;
+see the milestones in the plan.
+
+## Install the app on a phone
+
+Every push builds a debug APK. On GitHub open **Actions**, pick the latest
+**Build** run, and download `latin-teacher-debug-apk`. Unzip it, open
+`app-debug.apk` on the phone, and allow installing from that source when
+Android asks. It needs Android 8.0 or later and works offline.
+
+## Build it yourself
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/`. This needs JDK 17 or
+later and the Android SDK (platform 35).
+
+```bash
+./gradlew :app:testDebugUnitTest
+```
+
+runs the tests, including one that plays a lesson in every unit and saves a
+picture of each screen to `app/build/outputs/screens/`.
+
+## Change the course content
+
+The app reads `app/src/main/assets/content.db`, which is built from the files
+in `content/` and the analysed sentence bank. After editing a card, a table or
+a sentence:
+
+```bash
+bash pipeline/fetch_sources.sh ~/latin-sources
+```
+
+```bash
+python3 pipeline/build.py ~/latin-sources corpus --out build
+```
+
+```bash
+python3 pipeline/export_app.py build ~/latin-sources
+```
+
+The first two are only needed once. The export stops with a list of problems
+if a table form is not accepted by the dictionary, a sentence is not in the
+bank, or a word has no glossary entry.
 
 Texts are provided by the [Perseus Digital Library](https://www.perseus.tufts.edu/hopper/),
 Tufts University. See [corpus/README.md](corpus/README.md) for licences.
