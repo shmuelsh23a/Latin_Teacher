@@ -32,6 +32,24 @@ class SmallTests {
         assertTrue(Checker.tiles(ex, listOf("I", "have", "no", "husband")))
         assertFalse(Checker.tiles(ex, listOf("I", "have", "a", "husband")))
         assertEquals("catullus's purse", Checker.normalise("Catullus's  purse."))
+        // a written translation: only the course's own words are marked by machine
+        assertTrue(Checker.translation(s, "  i HAVE no husband "))
+        assertFalse(Checker.translation(s, "I haven't got a husband"))
+        assertFalse(Checker.translation(s, " . "))
+    }
+
+    @Test
+    fun aPlacementTestOpensTheUnitsItPassed() {
+        val units = (0..5).map { CourseUnit(it, "u$it", 1 + it / 2, "t", "s", "r", lessons = 2) }
+        val p = ProgressSnapshot(placed = 4)
+        assertEquals(3, p.reached)
+        for (u in units) {
+            assertEquals(u.n < 4, p.placedOut(u))
+            assertEquals(u.n <= 4, p.unlocked(u, units))
+            assertFalse(p.complete(u))                                  // passed over, not done
+        }
+        assertEquals(-1, ProgressSnapshot().reached)
+        assertEquals(5, p.copy(lessonsDone = mapOf((5 to 0) to 1)).reached)
     }
 
     @Test

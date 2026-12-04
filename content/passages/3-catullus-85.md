@@ -18,3 +18,25 @@ nescio, sed fieri sentio et excrucior.	I do not know, but I feel it happening an
 1.Odi: this verb has only past-tense forms, but its meaning is present: "I hate".
 3.fieri: "to be happening": the infinitive of *fio*.
 3.excrucior: the ending *-or* makes the verb passive: "I am tortured".
+
+## Questions
+? What two things does the poet do at once?
+@ 1
++ He hates and he loves
+- He asks and he answers
+- He knows and he feels
+! *Odi et amo*: "I hate and I love".
+
+? What does he expect to be asked?
+@ 2
++ Why he does this
+- Whom he loves
+- When it began
+! *quare id faciam fortasse requiris*: *quare* is "why", and *requiris* "you ask".
+
+? What is his answer?
+@ 3
++ He does not know, but he feels it happening
+- He knows, but he will not say
+- He feels nothing any longer
+! *nescio, sed fieri sentio*: "I do not know, but I feel it happening"; and *excrucior*, "I am tortured".

@@ -66,6 +66,8 @@ fun LatinApp(vm: AppViewModel) {
                                     ReaderScreen(vm, content, it)
                                 }
                                 is Screen.RefCard -> RefCardScreen(vm, content, screen)
+                                Screen.Placement -> PlacementScreen(vm, content)
+                                is Screen.PlacementDone -> PlacementDoneScreen(vm, content, screen)
                             }
                         }
                         if (screen.isTab) TabBar(screen, vm.progress.due(vm.clock()).size, vm::tab)

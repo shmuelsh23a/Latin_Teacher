@@ -1,5 +1,6 @@
 """Checks on the database that ships inside the app (app/src/main/assets/content.db).
 It is built by export_app.py and committed, so these run without any download."""
+import json
 import csv, json, os, sqlite3, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -202,6 +203,22 @@ class AppContentTest(unittest.TestCase):
                 f"select count(*) from reading_token t join reading r on r.id = t.reading "
                 f"where r.passage = '{pid}' and t.line_start = 1")
             self.assertGreaterEqual(lines, 2 if verse else 1, pid)
+
+    def test_every_passage_has_questions(self):
+        for (pid,) in self.db.execute("select id from passage").fetchall():
+            sentences = self.db.execute("select count(*) from reading where passage = ?", (pid,)).fetchone()[0]
+            questions = self.db.execute(
+                "select n, text, options, why, sentences from question where passage = ? order by n", (pid,)).fetchall()
+            self.assertGreaterEqual(len(questions), 3, pid)
+            self.assertEqual([q[0] for q in questions], list(range(len(questions))), pid)
+            for _, text, options, why, about in questions:
+                options, about = json.loads(options), json.loads(about)
+                self.assertTrue(text.endswith("?") and why.strip(), (pid, text))
+                self.assertGreaterEqual(len(options), 3, (pid, text))
+                self.assertEqual(len(set(options)), len(options), (pid, text))
+                self.assertTrue(about and all(0 <= k < sentences for k in about), (pid, text))
+                # the reason quotes the Latin it rests on
+                self.assertIn("*", why, (pid, text))
 
     def test_every_word_of_a_passage_is_in_the_dictionary(self):
         self.assertEqual(self.one(

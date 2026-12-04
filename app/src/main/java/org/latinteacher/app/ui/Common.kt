@@ -54,6 +54,8 @@ fun LatinSentence(
     also: Int? = null,
     gap: Int? = null,
     filled: String? = null,
+    /** In a smaller hand, for a long sentence of a passage. */
+    small: Boolean = false,
 ) {
     var hint by remember(sentence.id) { mutableStateOf<Token?>(null) }
     Column(modifier) {
@@ -69,7 +71,7 @@ fun LatinSentence(
                 val marked = token != null && (token.n == highlight || token.n == also)
                 Text(
                     text = shown,
-                    fontSize = 24.sp,
+                    fontSize = if (small) 20.sp else 24.sp,
                     fontWeight = if (marked || (isGap && filled != null)) FontWeight.Bold else FontWeight.Normal,
                     color = if (marked || isGap) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground,
                     textDecoration = if (token != null && !isGap) TextDecoration.Underline else null,

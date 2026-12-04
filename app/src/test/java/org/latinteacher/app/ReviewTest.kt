@@ -34,6 +34,7 @@ class ReviewTest {
         is TilesExercise -> ex.sentence.tokens.map { "w:" + it.lemma }.toSet()
         is org.latinteacher.app.exercise.FindExercise -> setOfNotNull(ex.token.item?.let { "f:$it" })
         is org.latinteacher.app.exercise.BuildExercise -> ex.traps.values.mapNotNull { ex.sentence.tokens[it].item }.map { "f:$it" }.toSet()
+        else -> emptySet()                                      // not made for a review
     }
 
     private val sentenceForms = content.sentences.flatMap { it.tokens }.mapNotNull { it.item }.toSet()

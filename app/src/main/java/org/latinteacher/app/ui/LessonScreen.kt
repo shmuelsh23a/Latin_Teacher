@@ -2,12 +2,14 @@ package org.latinteacher.app.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +18,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -46,9 +49,11 @@ import org.latinteacher.app.exercise.Grade
 import org.latinteacher.app.exercise.Grader
 import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
+import org.latinteacher.app.exercise.PassageExercise
 import org.latinteacher.app.exercise.QuestionKind
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
+import org.latinteacher.app.exercise.TranslateExercise
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.progress.ProgressSnapshot
 import java.time.LocalDate
@@ -60,7 +65,7 @@ fun LessonScreen(vm: AppViewModel, content: Content, session: LessonSession) {
     var cardsFor by remember { mutableStateOf<Int?>(null) }
     BackHandler { quitting = true }
 
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().imePadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 20.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = { quitting = true }, modifier = Modifier.testTag("quit")) {
                 Text("✕", style = MaterialTheme.typography.titleLarge)
@@ -118,6 +123,8 @@ private fun ExerciseHost(
                 is BuildExercise -> BuildView(ex, answer, result)
                 is PairsExercise -> PairsView(ex, answer)
                 is TableExercise -> TableView(ex, answer, result)
+                is TranslateExercise -> TranslateView(content, ex, answer, result)
+                is PassageExercise -> PassageView(content, ex, answer, result)
             }
         }
         val r = result
@@ -129,6 +136,34 @@ private fun ExerciseHost(
                         enabled = answer.matched.size == ex.pairs.size,
                         modifier = Modifier.fillMaxWidth().testTag("continue"),
                     ) { Text(stringResource(R.string.continue_)) }
+                } else if (ex is TranslateExercise && answer.comparing) {
+                    // the course's translation is on screen: the learner says whether theirs had the sense
+                    Text(stringResource(R.string.translate_rate), style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(bottom = 8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedButton(
+                            onClick = { onAnswered(false, emptyList()); onContinue() },
+                            modifier = Modifier.weight(1f).testTag("rate-wrong"),
+                        ) { Text(stringResource(R.string.translate_missed)) }
+                        Button(
+                            onClick = { onAnswered(true, Grader.translation(content, ex.sentence, true)); onContinue() },
+                            modifier = Modifier.weight(1f).testTag("rate-right"),
+                        ) { Text(stringResource(R.string.translate_had_it)) }
+                    }
+                } else if (ex is TranslateExercise) {
+                    Button(
+                        onClick = {
+                            // the course's own words need no judging; anything else the learner compares
+                            if (answer.check(ex)) {
+                                result = true
+                                onAnswered(true, Grader.translation(content, ex.sentence, true))
+                            } else {
+                                answer.comparing = true
+                            }
+                        },
+                        enabled = answer.ready(ex),
+                        modifier = Modifier.fillMaxWidth().testTag("check"),
+                    ) { Text(stringResource(R.string.translate_compare)) }
                 } else {
                     Button(
                         onClick = {
@@ -141,7 +176,7 @@ private fun ExerciseHost(
                                 is FindExercise -> Grader.choice(ex.token, ok)
                                 is BuildExercise -> Grader.build(ex, answer.chosen.map { ex.bank[it] }, ok)
                                 is TableExercise -> Grader.table(ex, answer.filled.map { i -> i?.let { ex.bank[it] } })
-                                is PairsExercise -> emptyList()
+                                is PairsExercise, is TranslateExercise, is PassageExercise -> emptyList()
                             })
                         },
                         enabled = answer.ready(ex),
@@ -265,6 +300,11 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
             }
         }
         is PairsExercise -> Unit
+        is TranslateExercise -> lines += ex.sentence.citation
+        is PassageExercise -> {
+            if (!correct) lines += stringResource(R.string.passage_answer, ex.answer)
+            lines += ex.question.why
+        }
     }
     val container = if (correct) AnswerColors.rightContainer() else MaterialTheme.colorScheme.errorContainer
     val ink = if (correct) AnswerColors.right() else MaterialTheme.colorScheme.onErrorContainer
@@ -306,6 +346,7 @@ fun LessonDoneScreen(vm: AppViewModel, content: Content, done: Screen.LessonDone
             Activity.REVIEW -> R.string.review_complete
             Activity.DRILL -> R.string.drill_complete
             Activity.READING -> R.string.reading_complete
+            Activity.PLACEMENT -> R.string.placement_title
         }
         Text(stringResource(headline), style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("done-title"))

@@ -2,6 +2,7 @@ package org.latinteacher.app.exercise
 
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.model.Paradigm
+import org.latinteacher.app.model.Passage
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.Token
 import org.latinteacher.app.model.Word
@@ -15,7 +16,7 @@ import kotlin.random.Random
  */
 class LessonBuilder(private val content: Content, private val random: Random = Random.Default) {
 
-    private enum class Kind { TILES, PARSE, FIND, GAP, BUILD, NAME }
+    private enum class Kind { TILES, PARSE, FIND, GAP, BUILD, NAME, TRANSLATE }
 
     /** The unit from which a kind of form may be asked. Persons are met at once, with sum. */
     private fun unitOf(explainKey: String): Int =
@@ -35,7 +36,9 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             val had = done.getOrPut(s.id) { HashSet() }
             for (step in 0 until kinds) {
                 val kind = Kind.entries[(turn + step) % kinds]
-                if (kind in had || (kind == Kind.TILES && had.isNotEmpty())) continue   // tiles only before the translation is shown
+                // a translation is asked for only before the course's own has been shown
+                if (kind in had || ((kind == Kind.TILES || kind == Kind.TRANSLATE) && had.isNotEmpty())) continue
+                if (kind == Kind.TRANSLATE && out.any { it is TranslateExercise }) continue      // one to a lesson: typing is slow
                 val ex = when (kind) {
                     Kind.TILES -> tiles(s, unit)
                     Kind.PARSE -> parse(s, unit)
@@ -43,6 +46,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                     Kind.FIND -> find(s, unit)
                     Kind.BUILD -> buildLatin(s, unit)
                     Kind.NAME -> name(s, unit)
+                    Kind.TRANSLATE -> translate(s, unit)
                 } ?: continue
                 out.add(ex)
                 had.add(kind)
@@ -85,7 +89,53 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         is TilesExercise -> ex.sentence
         is FindExercise -> ex.sentence
         is BuildExercise -> ex.sentence
+        is TranslateExercise -> ex.sentence
         else -> null
+    }
+
+    // ---------------------------------------------------------------- translate freely
+
+    /**
+     * The learner writes the English. Not in Stage 1, where the tiles still carry the words, and not
+     * for a sentence too long to type on a phone.
+     */
+    fun translate(s: Sentence, unit: Int): TranslateExercise? {
+        val stage = content.units.getOrNull(unit)?.stage ?: return null
+        if (stage < TRANSLATE_FROM_STAGE || s.tokens.size !in 3..TRANSLATE_WORDS) return null
+        return TranslateExercise(s)
+    }
+
+    // ---------------------------------------------------------------- questions on a passage
+
+    /** The questions on a passage, each with its answers in a fresh order. */
+    fun passageQuestions(passage: Passage): List<PassageExercise> =
+        passage.questions.map { PassageExercise(passage, it, it.options.shuffled(random)) }
+
+    // ---------------------------------------------------------------- placement test
+
+    /**
+     * Questions on what one stage teaches, each from a different unit of it as far as they go round,
+     * and each asking what that unit taught where its sentence allows. All are answered with one tap.
+     */
+    fun placement(stage: Int, count: Int = PLACEMENT_QUESTIONS): List<Exercise> {
+        val units = content.units.filter { it.stage == stage }.shuffled(random)
+        if (units.isEmpty()) return emptyList()
+        val out = ArrayList<Exercise>()
+        val used = HashSet<Int>()
+        var tries = 0
+        while (out.size < count && tries < count * 25) {
+            val unit = units[tries % units.size].n
+            tries++
+            val s = content.sentences.filter { it.unit == unit && it.id !in used }.randomOrNull(random) ?: continue
+            val ex = when (out.size % 3) {
+                0 -> parse(s, unit)
+                1 -> gap(s, unit) ?: parse(s, unit)
+                else -> name(s, unit) ?: find(s, unit) ?: parse(s, unit)
+            } ?: continue
+            used += s.id
+            out += ex
+        }
+        return out
     }
 
     // ---------------------------------------------------------------- parse the word
@@ -446,6 +496,11 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         const val BLANKS = 3
         const val TRAPS = 2
         const val DRILL_ROUNDS = 5
+        const val TRANSLATE_FROM_STAGE = 2
+        const val TRANSLATE_WORDS = 9
+        /** The placement test: this many questions on a stage, and this many right to pass it. */
+        const val PLACEMENT_QUESTIONS = 8
+        const val PLACEMENT_PASS = 6
         val DEGREES = listOf("pos", "cmp", "sup")
         private val PLAIN_ADJECTIVES = setOf("d1", "d2", "a3")
         /** The tenses offered for a participle with a form of sum; "pres" is the tempting wrong answer for missus est. */

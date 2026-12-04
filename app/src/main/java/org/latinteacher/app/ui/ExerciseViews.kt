@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,8 +41,10 @@ import org.latinteacher.app.exercise.FindExercise
 import org.latinteacher.app.exercise.GapExercise
 import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
+import org.latinteacher.app.exercise.PassageExercise
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
+import org.latinteacher.app.exercise.TranslateExercise
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.model.Sentence
 
@@ -66,8 +69,13 @@ class AnswerState(ex: Exercise) {
     /** Pairs: the Latin words that were part of a wrong try. */
     val mistaken = HashSet<String>()
 
+    /** Translate: what the learner wrote, and whether the course's translation is now shown beside it. */
+    var typed by mutableStateOf("")
+    var comparing by mutableStateOf(false)
+
     fun ready(ex: Exercise): Boolean = when (ex) {
-        is ParseExercise, is GapExercise, is FindExercise -> selected != null
+        is ParseExercise, is GapExercise, is FindExercise, is PassageExercise -> selected != null
+        is TranslateExercise -> typed.isNotBlank()
         is TilesExercise, is BuildExercise -> chosen.isNotEmpty()
         is TableExercise -> filled.all { it != null }
         is PairsExercise -> matched.size == ex.pairs.size
@@ -81,6 +89,8 @@ class AnswerState(ex: Exercise) {
         is FindExercise -> Checker.find(ex, selected?.toIntOrNull())
         is TableExercise -> Checker.table(ex, filled.map { i -> i?.let { ex.bank[it] } })
         is PairsExercise -> true
+        is TranslateExercise -> Checker.translation(ex.sentence, typed)
+        is PassageExercise -> selected == ex.answer
     }
 }
 
@@ -207,6 +217,63 @@ fun TilesView(content: Content, ex: TilesExercise, state: AnswerState, result: B
             val used = i in state.chosen
             Choice(tile, selected = false, right = null, enabled = !used && result == null,
                 modifier = Modifier.alpha(if (used) 0.25f else 1f).testTag("tile-$tile")) { state.chosen.add(i) }
+        }
+    }
+}
+
+/**
+ * The learner writes a translation. Once they ask to compare, the course's translation appears under
+ * theirs and what they wrote can no longer be changed.
+ */
+@Composable
+fun TranslateView(content: Content, ex: TranslateExercise, state: AnswerState, result: Boolean?) {
+    Prompt(stringResource(R.string.q_translate))
+    LatinSentence(content, ex.sentence)
+    Source(ex.sentence, translation = false)
+    val open = result == null && !state.comparing
+    OutlinedTextField(
+        value = state.typed,
+        onValueChange = { state.typed = it },
+        readOnly = !open,                 // kept as written, and still easy to read, beside the course's
+        placeholder = { Text(stringResource(R.string.translate_hint)) },
+        minLines = 2,
+        modifier = Modifier.fillMaxWidth().testTag("translation-input"),
+    )
+    if (!open) {
+        Text(stringResource(R.string.translate_reference), style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 16.dp))
+        Text(ex.sentence.translation, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic,
+            modifier = Modifier.padding(top = 2.dp).testTag("reference"))
+        ex.sentence.alternatives.firstOrNull()?.let {
+            Text(stringResource(R.string.translate_or, it), style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
+        }
+    }
+}
+
+/** A question on a passage, under the sentences of the passage that answer it. */
+@Composable
+fun PassageView(content: Content, ex: PassageExercise, state: AnswerState, result: Boolean?) {
+    Text(ex.passage.title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(top = 4.dp))
+    Prompt(ex.question.text)
+    for (i in ex.question.sentences) {
+        val s = ex.passage.sentences.getOrNull(i) ?: continue
+        // the reader's sentence, as the exercises know sentences: so its words can be tapped here too
+        val sentence = Sentence(-s.id, ex.passage.unit, 0, s.text, s.translation, emptyList(), emptyList(), ex.passage.citation, s.tokens)
+        LatinSentence(content, sentence, small = true, modifier = Modifier.padding(bottom = 10.dp))
+    }
+    Text(ex.passage.citation, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline,
+        modifier = Modifier.padding(bottom = 14.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((n, option) in ex.options.withIndex()) {
+            Choice(
+                label = option,
+                selected = state.selected == option,
+                right = mark(option, ex.answer, state.selected, result),
+                enabled = result == null,
+                modifier = Modifier.fillMaxWidth().testTag("answer-$n"),
+            ) { state.selected = option }
         }
     }
 }

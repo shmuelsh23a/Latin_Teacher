@@ -10,7 +10,7 @@
     <string name="stage_2_name">More verbs, nouns and pronouns</string>
     <string name="stage_3_name">Building sentences</string>
     <string name="stage_4_name">Verbal nouns and adjectives</string>
-    <string name="more_to_come">More units are on the way.</string>
+    <string name="more_to_come">More stages are on the way: the subjunctive comes next.</string>
     <string name="streak_days">🔥 %1$d</string>
     <string name="streak_label">day streak</string>
     <string name="xp_today">Today: %1$d of %2$d XP</string>
@@ -292,4 +292,41 @@
     <string name="about_text">Every practice sentence was written by a Roman author or comes from the Latin Bible, and is printed as in the edition named under it. The translations and the grammar explanations were written for this course; the explanations follow Allen and Greenough\'s New Latin Grammar (1903). This version is free and for non-commercial use, because some of the linguistic analyses it relies on are licensed that way.</string>
     <string name="credits">Sources and licences</string>
     <string name="licence">Licence: %1$s</string>
+
+    <!-- Translate freely -->
+    <string name="q_translate">Write this in English</string>
+    <string name="translate_hint">Your translation</string>
+    <string name="translate_compare">Compare</string>
+    <string name="translate_reference">The course\'s translation</string>
+    <string name="translate_or">or: %1$s</string>
+    <string name="translate_rate">Many wordings are right. Did yours have the sense?</string>
+    <string name="translate_had_it">I had it</string>
+    <string name="translate_missed">I missed it</string>
+
+    <!-- Questions on a passage -->
+    <string name="passage_answer">The answer is **%1$s**.</string>
+
+    <!-- Placement test -->
+    <string name="placement_title">Placement test</string>
+    <string name="placement_offer">Know some Latin already?</string>
+    <string name="placement_offer_text">A short test finds the stage where you should start, and opens the units before it.</string>
+    <string name="placement_take">Take the placement test</string>
+    <string name="placement_how_1">The test asks up to %1$d questions on each stage of the course, beginning with Stage %2$d.</string>
+    <string name="placement_how_2">Get %1$d of them right and the stage is opened for you; the test then goes on to the next stage.</string>
+    <string name="placement_how_3">It stops at the first stage you do not pass. That is where you start.</string>
+    <string name="placement_how_4">Each answer is explained as you go. Nothing you miss is held against you, and you can take the test again.</string>
+    <string name="placement_all_open">Every stage of the course is open to you already.</string>
+    <string name="placement_begin">Start the test</string>
+    <string name="placement_done">Test finished</string>
+    <string name="placement_score">%1$d right out of %2$d</string>
+    <string name="placement_result_all">The whole course is open</string>
+    <string name="placement_result_start">Start at Unit 1</string>
+    <string name="placement_result_unit">Start at Unit %1$d</string>
+    <string name="placement_note_all">You passed every stage. Use the lessons, the review and the reading passages as you like.</string>
+    <string name="placement_note_start">The first stage is the place to begin. You can take the test again whenever you like.</string>
+    <plurals name="placement_note_unit_plural">
+        <item quantity="one">You passed %1$d stage. Its units are open, in case you want to go back to one.</item>
+        <item quantity="other">You passed %1$d stages. Their units are open, in case you want to go back to one.</item>
+    </plurals>
+    <string name="placed_out">Passed in the placement test</string>
 </resources>

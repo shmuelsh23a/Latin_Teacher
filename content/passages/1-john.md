@@ -20,3 +20,32 @@ et lux in tenebris lucet, et tenebrae eam non comprehenderunt.	And the light shi
 3.facta: *facta sunt* is one verb in two words: "were made" (the perfect passive of *facio*).
 4.factum#1: *factum est*: "was made".
 4.quod: here "that, which": it refers back to *nihil*.
+
+## Questions
+? Where was the Word in the beginning?
+@ 1
++ With God
+- In the darkness
+- Among men
+! *apud Deum*: *apud* takes the accusative and means "with, in the presence of".
+
+? What was made without him?
+@ 3-4
++ Nothing
+- All things
+- The light
+! *sine ipso factum est nihil*: "without him nothing was made". *Omnia*, all things, were made *per ipsum*, through him.
+
+? What was the life?
+@ 5
++ The light of men
+- The darkness
+- The beginning
+! *vita erat lux hominum*: *hominum* is a genitive plural, "of men".
+
+? What did the darkness fail to do?
+@ 6
++ Take hold of the light
+- Shine in the light
+- Make the light
+! *tenebrae eam non comprehenderunt*: *eam* stands for *lucem*, the light, and *comprehendo* is "seize, grasp".

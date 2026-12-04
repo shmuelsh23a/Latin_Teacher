@@ -1,6 +1,7 @@
 package org.latinteacher.app.exercise
 
 import org.latinteacher.app.model.Content
+import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.Token
 
 /** What one answer shows about one thing the learner should remember. */
@@ -34,9 +35,11 @@ object Grader {
      * A translation: when it is right, every word of the sentence was understood.
      * A wrong one says nothing about any single word.
      */
-    fun tiles(content: Content, ex: TilesExercise, right: Boolean): List<Grade> =
+    fun tiles(content: Content, ex: TilesExercise, right: Boolean): List<Grade> = translation(content, ex.sentence, right)
+
+    fun translation(content: Content, sentence: Sentence, right: Boolean): List<Grade> =
         if (!right) emptyList()
-        else ex.sentence.tokens.map { it.lemma }.distinct()
+        else sentence.tokens.map { it.lemma }.distinct()
             .filter { content.words[it]?.proper == false }
             .map { Grade("w:$it", true) }
 

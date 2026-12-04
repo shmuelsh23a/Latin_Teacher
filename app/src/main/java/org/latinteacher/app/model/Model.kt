@@ -106,6 +106,12 @@ data class Sentence(
 /** A sentence of a reading passage. Its words carry the scholar's full analysis, and no exercise data. */
 data class ReadingSentence(val id: Int, val text: String, val translation: String, val tokens: List<Token>)
 
+/**
+ * A question on a passage, answered by picking one of [options]; the first is the right one.
+ * [sentences] are the sentences of the passage it is about, counted from 0.
+ */
+data class PassageQuestion(val n: Int, val text: String, val options: List<String>, val why: String, val sentences: List<Int>)
+
 /** A continuous passage to read: it opens when [unit] is finished. */
 data class Passage(
     val id: String,
@@ -117,6 +123,7 @@ data class Passage(
     val verse: Boolean,
     val translator: String,
     val sentences: List<ReadingSentence>,
+    val questions: List<PassageQuestion> = emptyList(),
 ) {
     val words: Int get() = sentences.sumOf { it.tokens.size }
 }

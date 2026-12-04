@@ -1,6 +1,8 @@
 package org.latinteacher.app
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performTextInput
 import org.junit.rules.ExternalResource
@@ -19,6 +21,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.lifecycle.ViewModelProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -28,6 +31,9 @@ import org.latinteacher.app.exercise.Exercise
 import org.latinteacher.app.exercise.FindExercise
 import org.latinteacher.app.exercise.FindKind
 import org.latinteacher.app.exercise.GapExercise
+import org.latinteacher.app.exercise.LessonBuilder
+import org.latinteacher.app.exercise.PassageExercise
+import org.latinteacher.app.exercise.TranslateExercise
 import org.latinteacher.app.exercise.QuestionKind
 import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
@@ -123,6 +129,13 @@ class AppWalkthroughTest {
             is PairsExercise -> for (la in ex.latin) {
                 rule.onNodeWithTag("latin-$la").performScrollTo().performClick()
                 rule.onNodeWithTag("english-${ex.pairs.getValue(la)}").performScrollTo().performClick()
+            }
+            // the course's own words are marked right without asking; anything else goes to the learner
+            is TranslateExercise -> rule.onNodeWithTag("translation-input").performScrollTo()
+                .performTextInput(if (correctly) ex.sentence.translation else "I do not know")
+            is PassageExercise -> {
+                val pick = if (correctly) ex.answer else ex.options.first { it != ex.answer }
+                rule.onNodeWithTag("answer-${ex.options.indexOf(pick)}").performScrollTo().performClick()
             }
         }
     }
@@ -338,6 +351,161 @@ class AppWalkthroughTest {
         }
     }
 
+    /**
+     * Writing a translation: the learner's own words are set beside the course's and the learner says
+     * whether they had the sense; the course's own words are marked right at once.
+     */
+    @Test
+    fun aTranslationIsWrittenAndCompared() {
+        waitForTag("path")
+        val vm = vm()
+        val content = vm.content!!
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        val unit = content.units.first { it.id == "2.05" }
+        fun open(): TranslateExercise {
+            repeat(60) { tries ->
+                rule.runOnUiThread { vm.startLesson(unit.n, tries % unit.lessons) }
+                rule.waitForIdle()
+                val at = vm.session!!.queue.indexOfFirst { it is TranslateExercise }
+                if (at >= 0) {
+                    repeat(at) {
+                        val ex = vm.session!!.current!!
+                        answer(ex, correctly = true)
+                        if (ex !is PairsExercise) rule.onNodeWithTag("check").performClick()
+                        rule.onNodeWithTag("continue").performClick()
+                        rule.waitForIdle()
+                    }
+                    return vm.session!!.current as TranslateExercise
+                }
+                rule.runOnUiThread { vm.back() }
+                rule.waitForIdle()
+            }
+            throw AssertionError("no lesson of ${unit.id} asks for a translation")
+        }
+
+        // other words than the course's: compare, and judge
+        var ex = open()
+        shot("16-translate")
+        rule.onNodeWithTag("check").assertIsNotEnabled()
+        rule.onNodeWithTag("translation-input").performTextInput("Something of my own")
+        rule.onNodeWithTag("check").performClick()
+        rule.onNodeWithTag("reference").assertTextEquals(ex.sentence.translation)
+        shot("16-translate-compared")
+        val before = vm.session!!.completed
+        rule.onNodeWithTag("rate-right").performClick()
+        rule.waitForIdle()
+        assertEquals(before + 1, vm.session!!.completed)
+        assertEquals(0, vm.session!!.mistakes)
+        rule.runOnUiThread { vm.back() }
+        rule.waitForIdle()
+
+        // "I missed it": the sentence comes back at the end, like any missed exercise
+        ex = open()
+        rule.onNodeWithTag("translation-input").performTextInput("No idea")
+        rule.onNodeWithTag("check").performClick()
+        val queued = vm.session!!.queue.size
+        rule.onNodeWithTag("rate-wrong").performClick()
+        rule.waitForIdle()
+        assertEquals(1, vm.session!!.mistakes)
+        assertEquals(queued + 1, vm.session!!.queue.size)
+        assertEquals(ex, vm.session!!.queue.last())
+        rule.runOnUiThread { vm.back() }
+        rule.waitForIdle()
+
+        // the course's own words, whatever the capitals and stops
+        ex = open()
+        rule.onNodeWithTag("translation-input").performTextInput(ex.sentence.translation.uppercase().trimEnd('.', ':', '?', '!'))
+        rule.onNodeWithTag("check").performClick()
+        rule.onNodeWithTag("feedback-right").assertIsDisplayed()
+        shot("16-translate-same")
+    }
+
+    /**
+     * The placement test: offered before the first lesson; two stages passed and the third failed
+     * opens the units of the first two.
+     */
+    @Test
+    fun thePlacementTestOpensTheStagesThatArePassed() {
+        waitForTag("path")
+        val vm = vm()
+        val content = vm.content!!
+        rule.onNodeWithTag("placement-card").assertIsDisplayed()
+        shot("17-path-placement-offer")
+        rule.onNodeWithTag("placement-card").performClick()
+        rule.onNodeWithTag("placement-title").assertIsDisplayed()
+        shot("17-placement-intro")
+        rule.onNodeWithTag("placement-begin").performClick()
+        rule.waitForIdle()
+        val session = vm.session!!
+        assertEquals(Activity.PLACEMENT, session.activity)
+        assertEquals(4 * LessonBuilder.PLACEMENT_QUESTIONS, session.total)
+        var asked = 0
+        var pictured = false
+        while (vm.session != null) {
+            val ex = vm.session!!.current!!
+            val stage = vm.session!!.stage
+            val sentence = when (ex) {
+                is ParseExercise -> ex.sentence
+                is GapExercise -> ex.sentence
+                is FindExercise -> ex.sentence
+                else -> throw AssertionError("not a one-tap question: $ex")
+            }
+            assertEquals(stage, content.units[sentence.unit].stage)
+            if (stage == 3 && !pictured) {
+                shot("17-placement-question")
+                pictured = true
+            }
+            // the first two stages are known; the third is not
+            answer(ex, correctly = stage < 3)
+            rule.onNodeWithTag("check").performClick()
+            rule.onNodeWithTag(if (stage < 3) "feedback-right" else "feedback-wrong").assertIsDisplayed()
+            rule.onNodeWithTag("continue").performClick()
+            rule.waitForIdle()
+            asked++
+            assertTrue(asked < 40)
+        }
+        // six right answers pass a stage; the third wrong one ends the test
+        assertEquals(2 * LessonBuilder.PLACEMENT_PASS + 3, asked)
+        val done = vm.screen as Screen.PlacementDone
+        assertEquals(2, done.stages)
+        assertEquals(24, done.start)
+        assertEquals(12, done.right)
+        rule.onNodeWithTag("placement-result").assertTextEquals("Start at Unit 25")
+        shot("17-placement-done")
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+        assertEquals(Screen.Path, vm.screen)
+
+        val progress = vm.progress
+        assertEquals(24, progress.placed)
+        assertEquals(23, progress.reached)
+        assertEquals(0, progress.totalXp)
+        assertTrue(progress.items.isEmpty())                                   // nothing was learnt, so nothing to review
+        assertTrue(progress.unlocked(content.units[24], content.units))
+        assertFalse(progress.unlocked(content.units[25], content.units))
+        assertTrue(content.passages.filter { it.unit < 24 }.all { progress.unlocked(it, content.units) })
+        rule.onAllNodesWithTag("placement-card").assertCountEquals(0)
+        rule.onNodeWithTag("path").performScrollToNode(hasTestTag("unit-25"))
+        rule.onNodeWithTag("unit-24").assertIsDisplayed()
+        shot("17-path-after-placement")
+
+        // taken again, it starts at the third stage; passing that and the fourth opens everything
+        rule.runOnUiThread { vm.open(Screen.Profile) }
+        rule.onNodeWithTag("placement-open").performScrollTo().performClick()
+        rule.onNodeWithTag("placement-begin").performClick()
+        rule.waitForIdle()
+        assertEquals(3, vm.session!!.stage)
+        while (vm.session != null) {
+            answer(vm.session!!.current!!, correctly = true)
+            rule.onNodeWithTag("check").performClick()
+            rule.onNodeWithTag("continue").performClick()
+            rule.waitForIdle()
+        }
+        assertEquals(null, (vm.screen as Screen.PlacementDone).start)
+        assertEquals(content.units.size, vm.progress.placed)
+        shot("17-placement-all")
+    }
+
     /** Plays the session on screen to its end; returns the number of exercises answered. */
     private fun play(vm: AppViewModel, shots: String? = null, missOnce: Boolean = false): Int {
         var steps = 0
@@ -445,6 +613,21 @@ class AppWalkthroughTest {
         val xpBefore = vm.progress.totalXp
         rule.onNodeWithTag("finish-reading").performClick()
         rule.waitForIdle()
+
+        // its questions follow: one is missed and comes back, and only then does the passage count as read
+        val questions = vm.session!!
+        assertEquals(Activity.READING, questions.activity)
+        assertEquals(content.passages.first { it.id == "john-1" }.questions.size, questions.total)
+        assertEquals(null, vm.progress.passagesRead["john-1"])
+        shot("30-question")
+        val first = questions.current as PassageExercise
+        answer(first, correctly = false)
+        rule.onNodeWithTag("check").performClick()
+        rule.onNodeWithTag("feedback-wrong").assertIsDisplayed()
+        shot("30-question-missed")
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+        assertEquals(questions.total, play(vm))
         assertEquals(Activity.READING, (vm.screen as Screen.LessonDone).activity)
         assertEquals(xpBefore + 15, vm.progress.totalXp)
         assertEquals(1, vm.progress.passagesRead["john-1"])

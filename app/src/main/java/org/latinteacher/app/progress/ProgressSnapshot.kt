@@ -14,6 +14,8 @@ data class ProgressSnapshot(
     val unlockAll: Boolean = false,
     val items: Map<String, ReviewItem> = emptyMap(),
     val passagesRead: Map<String, Int> = emptyMap(),
+    /** How many units, counted from the first, a placement test has opened: the learner knew them already. */
+    val placed: Int = 0,
 ) {
     val totalXp: Int get() = days.values.sum()
     val lessonsCompleted: Int get() = lessonsDone.values.sum()
@@ -25,16 +27,22 @@ data class ProgressSnapshot(
     fun lessonsDoneIn(unit: CourseUnit): Int = (0 until unit.lessons).count { times(unit.n, it) > 0 }
     fun complete(unit: CourseUnit): Boolean = lessonsDoneIn(unit) == unit.lessons
 
-    /** A unit opens when the one before it is finished. */
-    fun unlocked(unit: CourseUnit, units: List<CourseUnit>): Boolean =
-        unlockAll || unit.n == 0 || units.getOrNull(unit.n - 1)?.let(::complete) == true
+    /** Whether a placement test showed that the learner knows what this unit teaches. */
+    fun placedOut(unit: CourseUnit): Boolean = unit.n < placed
 
-    /** The furthest unit in which a lesson has been done; -1 before the first lesson. */
-    val reached: Int get() = lessonsDone.keys.maxOfOrNull { it.first } ?: -1
+    /** A unit opens when the one before it is finished, or when a placement test reached it. */
+    fun unlocked(unit: CourseUnit, units: List<CourseUnit>): Boolean =
+        unlockAll || unit.n == 0 || unit.n <= placed || units.getOrNull(unit.n - 1)?.let(::complete) == true
+
+    /**
+     * The furthest unit whose grammar the learner has met: in a lesson, or before the course began,
+     * as a placement test showed. -1 before the first lesson.
+     */
+    val reached: Int get() = maxOf(lessonsDone.keys.maxOfOrNull { it.first } ?: -1, placed - 1)
 
     /** A passage opens when the unit it follows is finished. */
     fun unlocked(passage: Passage, units: List<CourseUnit>): Boolean =
-        unlockAll || units.getOrNull(passage.unit)?.let(::complete) == true
+        unlockAll || passage.unit < placed || units.getOrNull(passage.unit)?.let(::complete) == true
 
     fun timesRead(passage: Passage): Int = passagesRead[passage.id] ?: 0
 

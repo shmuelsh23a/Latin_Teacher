@@ -11,6 +11,7 @@ import org.latinteacher.app.model.GapOption
 import org.latinteacher.app.model.Paradigm
 import org.latinteacher.app.model.ParadigmRow
 import org.latinteacher.app.model.Passage
+import org.latinteacher.app.model.PassageQuestion
 import org.latinteacher.app.model.ReadingSentence
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.Token
@@ -80,9 +81,14 @@ object ContentLoader {
         val readings = db.query("select * from reading order by passage, n").groupBy({ it.str("passage") }) { r ->
             ReadingSentence(r.int("id"), r.str("text"), r.str("translation"), readingTokens[r.int("id")] ?: emptyList())
         }
+        val questions = db.query("select * from question order by passage, n").groupBy({ it.str("passage") }) { q ->
+            PassageQuestion(q.int("n"), q.str("text"), (Json.parse(q.str("options")) as List<*>).map { it as String },
+                q.str("why"), (Json.parse(q.str("sentences")) as List<*>).map { (it as Number).toInt() })
+        }
         val passages = db.query("select * from passage order by n").map {
             Passage(it.str("id"), it.int("n"), it.int("unit"), it.str("title"), it.str("citation"), it.str("intro"),
-                it.int("verse") != 0, it.str("translator"), readings[it.str("id")] ?: emptyList())
+                it.int("verse") != 0, it.str("translator"), readings[it.str("id")] ?: emptyList(),
+                questions[it.str("id")] ?: emptyList())
         }
         return Content(units, cards, paradigms, words, sentences, explanations, credits, passages)
     }

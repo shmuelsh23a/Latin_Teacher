@@ -43,10 +43,15 @@ sealed interface Screen {
     /** One grammar card, opened from the reference. */
     data class RefCard(val unit: Int, val card: Int) : Screen
 
+    /** What the placement test is, before it starts. */
+    data object Placement : Screen
+    /** [stages]: how many stages are now open through the test; [start]: the unit to begin at, null when all are open. */
+    data class PlacementDone(val stages: Int, val start: Int?, val right: Int, val asked: Int) : Screen
+
     val isTab: Boolean get() = this == Path || this == Practice || this == Library || this == Reference
 }
 
-enum class Activity { LESSON, REVIEW, DRILL, READING }
+enum class Activity { LESSON, REVIEW, DRILL, READING, PLACEMENT }
 
 /**
  * A lesson, review or drill in progress. A missed exercise goes to the back of the queue
@@ -59,9 +64,21 @@ class LessonSession(
     exercises: List<Exercise>,
     val firstTime: Boolean,
     val label: String,
+    /** The passage whose questions these are. */
+    val passage: String? = null,
+    /** A placement test: the stage its questions are on. A stage's questions are added when the one before is passed. */
+    stage: Int = 0,
+    /** How many answers fill the bar. */
+    val total: Int = exercises.size,
 ) {
     val queue = mutableStateListOf<Exercise>().apply { addAll(exercises) }
-    val total = exercises.size
+    var stage by mutableIntStateOf(stage)
+    val firstStage = stage
+    /** A placement test: right and wrong answers on the stage in hand, and on the whole test. */
+    var stageRight = 0
+    var stageWrong = 0
+    var right = 0
+    var asked = 0
     var position by mutableIntStateOf(0)
     var completed by mutableIntStateOf(0)
     var mistakes by mutableIntStateOf(0)
@@ -110,6 +127,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         unlockAll = store.setting("unlock_all", "0") == "1",
         items = store.items(),
         passagesRead = store.passagesRead(),
+        placed = store.setting("placed", "0").toIntOrNull() ?: 0,
     )
 
     fun open(screen: Screen) {
@@ -183,6 +201,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun answered(correct: Boolean, grades: List<Grade> = emptyList()) {
         val s = session ?: return
         val ex = s.current ?: return
+        if (s.activity == Activity.PLACEMENT) {
+            // a test of what is known already: nothing is remembered for review, and nothing comes back
+            s.asked++
+            if (correct) { s.stageRight++; s.right++ } else { s.stageWrong++; s.mistakes++ }
+            s.completed++
+            return
+        }
         if (grades.isNotEmpty()) {
             val today = clock().toEpochDay()
             val changed = grades.map { g -> scheduler.answer(progress.items[g.key], g.key, g.right, today) }
@@ -195,6 +220,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             is TilesExercise -> ex.sentence.id
             is org.latinteacher.app.exercise.FindExercise -> ex.sentence.id
             is org.latinteacher.app.exercise.BuildExercise -> ex.sentence.id
+            is org.latinteacher.app.exercise.TranslateExercise -> ex.sentence.id
             else -> null
         }
         if (sentence != null) store.recordSentence(sentence, correct)
@@ -210,14 +236,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun next() {
         val s = session ?: return
         s.position++
+        if (s.activity == Activity.PLACEMENT) {
+            placementNext(s)
+            return
+        }
         if (s.finished) {
             val today = clock()
             val xp = when (s.activity) {
                 Activity.REVIEW -> Streak.reviewXp(s.mistakes)
                 Activity.DRILL -> Streak.drillXp(s.mistakes)
+                Activity.READING -> Streak.readingXp(s.firstTime)
                 else -> Streak.lessonXp(s.firstTime, s.mistakes)
             }
-            if (s.activity == Activity.LESSON) store.finishLesson(s.unit, s.lesson, xp, today) else store.addXp(xp, today)
+            when {
+                s.activity == Activity.LESSON -> store.finishLesson(s.unit, s.lesson, xp, today)
+                s.passage != null -> store.finishPassage(s.passage, xp, today)
+                else -> store.addXp(xp, today)
+            }
             progress = readProgress()
             session = null
             stack.removeAt(stack.size - 1)
@@ -225,9 +260,62 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** The learner has read a passage to the end. */
+    /**
+     * The placement test, from the first stage it has not yet opened. Each stage has
+     * [LessonBuilder.PLACEMENT_QUESTIONS] questions; the next stage follows when enough are right.
+     */
+    fun startPlacement() {
+        val c = content ?: return
+        val stage = c.units.getOrNull(progress.placed)?.stage ?: return      // every unit is open already
+        val exercises = LessonBuilder(c).placement(stage)
+        if (exercises.isEmpty()) return
+        val stages = c.units.maxOf { it.stage } - stage + 1
+        session = LessonSession(Activity.PLACEMENT, c.units.first { it.stage == stage }.n, 0, exercises, firstTime = true,
+            label = "", stage = stage, total = stages * LessonBuilder.PLACEMENT_QUESTIONS)
+        if (screen == Screen.Placement) stack.removeAt(stack.size - 1)
+        open(Screen.Lesson)
+    }
+
+    /** After an answer in the placement test: the same stage, the next one, or the end. */
+    private fun placementNext(s: LessonSession) {
+        val c = content ?: return
+        val passed = s.stageRight >= LessonBuilder.PLACEMENT_PASS
+        val failed = s.stageWrong > LessonBuilder.PLACEMENT_QUESTIONS - LessonBuilder.PLACEMENT_PASS
+        if (!passed && !failed && !s.finished) return
+        if (passed) {
+            val more = LessonBuilder(c).placement(s.stage + 1)
+            if (more.isNotEmpty()) {
+                // what is left of this stage's questions is not needed
+                while (s.queue.size > s.position) s.queue.removeAt(s.queue.size - 1)
+                s.queue.addAll(more)
+                s.stage++
+                s.stageRight = 0
+                s.stageWrong = 0
+                s.completed = (s.stage - s.firstStage) * LessonBuilder.PLACEMENT_QUESTIONS
+                return
+            }
+        }
+        val stages = if (passed) s.stage else s.stage - 1
+        val placed = maxOf(progress.placed, c.units.count { it.stage <= stages })
+        store.setSetting("placed", placed.toString())
+        progress = readProgress()
+        session = null
+        stack.removeAt(stack.size - 1)
+        open(Screen.PlacementDone(stages, c.units.getOrNull(placed)?.n, s.right, s.asked))
+    }
+
+    /** The learner has read a passage to the end: its questions follow, and then it counts as read. */
     fun finishPassage(id: String) {
-        val passage = content?.passages?.firstOrNull { it.id == id } ?: return
+        val c = content ?: return
+        val passage = c.passages.firstOrNull { it.id == id } ?: return
+        val questions = LessonBuilder(c).passageQuestions(passage)
+        if (questions.isNotEmpty()) {
+            session = LessonSession(Activity.READING, passage.unit, 0, questions,
+                firstTime = progress.timesRead(passage) == 0, label = passage.title, passage = passage.id)
+            stack.removeAt(stack.size - 1)
+            open(Screen.Lesson)
+            return
+        }
         val xp = Streak.readingXp(firstTime = progress.timesRead(passage) == 0)
         store.finishPassage(id, xp, clock())
         progress = readProgress()

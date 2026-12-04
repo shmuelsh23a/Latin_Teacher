@@ -1347,10 +1347,11 @@ def tiles(translation, proper):
 # ---------------------------------------------------------------- reading passages
 
 def read_passage(path):
-    """A passage file: '# Title', 'key: value' lines, then '## Text' (Latin<TAB>English per sentence)
-    and '## Notes' ('3.form: note' for a word of the third sentence; '3.form#2: note' for the
-    second time that word occurs in it)."""
-    p = {"rows": [], "notes": [], "file": os.path.basename(path)}
+    """A passage file: '# Title', 'key: value' lines, then '## Text' (Latin<TAB>English per sentence),
+    '## Notes' ('3.form: note' for a word of the third sentence; '3.form#2: note' for the
+    second time that word occurs in it) and '## Questions': '? question', '@ 3' or '@ 3-4' for the
+    sentences it is about, '+ the right answer', '- a wrong answer' (two or more), '! why'."""
+    p = {"rows": [], "notes": [], "questions": [], "file": os.path.basename(path)}
     part = "head"
     for raw in open(path, encoding="utf8"):
         line = raw.rstrip("\n")
@@ -1373,9 +1374,30 @@ def read_passage(path):
             if not m:
                 fail("%s: cannot read the note: %s" % (p["file"], line))
             p["notes"].append((int(m.group(1)), m.group(2).strip(), int(m.group(3) or 0), m.group(4).strip()))
+        elif part == "questions":
+            mark, text = line[:1], line[1:].strip()
+            if mark == "?":
+                p["questions"].append({"text": text, "right": [], "wrong": [], "why": "", "about": []})
+            elif not p["questions"] or mark not in "@+-!" or not text:
+                fail("%s: cannot read the question line: %s" % (p["file"], line))
+            elif mark == "@":
+                m = re.fullmatch(r"(\d+)(?:-(\d+))?", text)
+                if not m:
+                    fail("%s: cannot read the sentences of a question: %s" % (p["file"], line))
+                p["questions"][-1]["about"] = list(range(int(m.group(1)), int(m.group(2) or m.group(1)) + 1))
+            elif mark == "!":
+                p["questions"][-1]["why"] = text
+            else:
+                p["questions"][-1]["right" if mark == "+" else "wrong"].append(text)
     for k in ("title", "id", "edition", "from", "to", "cite", "after", "translation", "intro"):
         if not p.get(k):
             fail("%s: no %s" % (p["file"], k))
+    for q in p["questions"]:
+        answers = q["right"] + q["wrong"]
+        if len(q["right"]) != 1 or len(q["wrong"]) < 2 or len(set(answers)) != len(answers) or not q["why"]:
+            fail("%s: a question needs one right answer, two wrong ones and a reason: %s" % (p["file"], q["text"]))
+        if not q["about"] or q["about"][0] < 1 or q["about"][-1] > len(p["rows"]):
+            fail("%s: a question must name the sentences it is about: %s" % (p["file"], q["text"]))
     return p
 
 
@@ -1518,8 +1540,13 @@ def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules
                    (p["id"], n, unit_n[p["after"]], p["title"], "%s, %s %s" % (author, title, p["cite"]), p["intro"],
                     int(p.get("verse") == "yes"), "" if p["translation"] == "own" else p["translation"],
                     ",".join(sorted(modules)), p["edition"]))
+        for i, q in enumerate(p["questions"]):
+            # the right answer first: the app shuffles; sentences counted from 0
+            db.execute("insert into question values (?,?,?,?,?,?)",
+                       (p["id"], i, q["text"], json.dumps(q["right"] + q["wrong"], ensure_ascii=False), q["why"],
+                        json.dumps([k - 1 for k in q["about"]])))
         used_modules.update(modules)
-        done.append({"id": p["id"], "rows": rows, "words": words, "lemmas": lemmas})
+        done.append({"id": p["id"], "rows": rows, "words": words, "lemmas": lemmas, "questions": len(p["questions"])})
     return done
 
 
@@ -1540,6 +1567,7 @@ create table reading (id integer primary key, passage text, n int, text text, tr
 create table reading_token (reading int, n int, start int, end int, form text, lemma text, pos text, gcase text,
     number text, gender text, person text, tense text, mood text, voice text, vform text, degree text, enclitic text,
     line_start int, note text, primary key (reading, n));
+create table question (passage text, n int, text text, options text, why text, sentences text, primary key (passage, n));
 create table explain (key text primary key, unit int, text text, label text);  -- label: the name of a use, as an answer
 create table credit (n int primary key, title text, licence text, credit text, url text);
 """
@@ -1831,7 +1859,7 @@ def main():
         "words": len(word_unit), "gap_words": gaps,
         "cards": sum(len(u["cards"]) for u in units), "paradigm_forms": total,
         "paradigm_forms_printed_in_grammar": attested, "paradigm_forms_not_found_in_grammar_text": missing,
-        "passages": {p["id"]: {"sentences": len(p["rows"]), "words": p["words"]} for p in readings},
+        "passages": {p["id"]: {"sentences": len(p["rows"]), "words": p["words"], "questions": p["questions"]} for p in readings},
         "modules": sorted(used_modules), "notes": notes, "gap_forms_left_out": sorted(forms_dropped),
         "links_by_rule": sorted(links_by_rule), "uses_marked": use_count, "links_taken_back": unlinked,
     }

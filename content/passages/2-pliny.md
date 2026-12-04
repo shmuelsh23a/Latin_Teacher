@@ -27,3 +27,32 @@ Fac sciam quid agas, quod sine sollicitudine summa nescire non possum.	Let me kn
 7.agas: *quid agas*: "how you are", literally "what you are doing".
 7.quod: "which": it refers to *quid agas*, and is the object of *nescire*.
 7.summa: "the greatest": *summus* is the superlative of *superus*.
+
+## Questions
+? What is Pliny's complaint?
+@ 1
++ His friend sends him no letters
+- His friend's letters are too long
+- His friend has not come to see him
+! *nullas epistulas mittis*: "you send no letters".
+
+? What excuse does the friend give?
+@ 2
++ He has nothing to write about
+- He has no time to write
+- He is not well
+! *Nihil est quod scribam*: "there is nothing for me to write". *inquis*, "you say", shows that the words are the friend's.
+
+? What should the friend write, if he has nothing else?
+@ 3
++ That he has nothing to write, or only the old opening of a letter
+- A long account of all that he is doing
+- Nothing at all until he has news
+! *hoc ipsum scribe, nihil esse quod scribas*: "write just that, that there is nothing to write"; *vel solum illud*: "or only that" with which letters used to begin.
+
+? Why does Pliny want to hear from him?
+@ 7
++ Not knowing how his friend is makes him very anxious
+- He needs his friend's advice
+- He wants to joke with him
+! *sine sollicitudine summa nescire non possum*: "I cannot be without knowing it without the greatest anxiety". He has just said *serio peto*: he is not joking.

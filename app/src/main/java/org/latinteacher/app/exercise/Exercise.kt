@@ -1,6 +1,8 @@
 package org.latinteacher.app.exercise
 
 import org.latinteacher.app.model.Paradigm
+import org.latinteacher.app.model.Passage
+import org.latinteacher.app.model.PassageQuestion
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.Token
 
@@ -43,6 +45,21 @@ data class GapExercise(
 
 /** The learner arranges English tiles to translate the sentence. */
 data class TilesExercise(val sentence: Sentence, val bank: List<String>) : Exercise
+
+/**
+ * The learner writes a translation of their own, compares it with the course's, and says whether
+ * they had the sense. Nothing is marked by machine unless the words are the same as the course's.
+ */
+data class TranslateExercise(val sentence: Sentence) : Exercise
+
+/** A question on a passage that has just been read, with the answers in the order shown. */
+data class PassageExercise(
+    val passage: Passage,
+    val question: PassageQuestion,
+    val options: List<String>,
+) : Exercise {
+    val answer: String get() = question.options.first()
+}
 
 /** Latin words on one side, meanings on the other. [keys] gives the dictionary key of each Latin word. */
 data class PairsExercise(

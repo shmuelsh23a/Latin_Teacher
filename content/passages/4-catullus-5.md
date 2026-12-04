@@ -21,3 +21,32 @@ da mi basia mille, deinde centum, dein mille altera, dein secunda centum, deinde
 3.mi: a short form of *mihi*, "to me".
 3.conturbabimus: a bookkeeper's word: to throw the accounts into disorder, so that the total cannot be known.
 3.invidere: to look at with the evil eye. It was thought that an ill-wisher who knew the exact number of your good things could put a spell on them.
+
+## Questions
+? What value should they set on the talk of the old men?
+@ 1
++ One as: next to nothing
+- A thousand kisses
+- More than their own lives
+! *unius aestimemus assis*: "let us value at one *as*". The *as* was a small copper coin.
+
+? What can suns do that we cannot?
+@ 2
++ Set and come back again
+- Shine without end
+- Sleep through the night
+! *soles occidere et redire possunt*: "suns can set and return". For us, once the short light has set, there is *nox perpetua*, an unending night.
+
+? How many kisses does he ask for first?
+@ 3
++ A thousand
+- A hundred
+- Many thousands
+! *da mi basia mille, deinde centum*: "give me a thousand kisses, then a hundred".
+
+? Why will they muddle up the count?
+@ 3
++ So that no ill-wisher can know the number and envy them
+- So that Lesbia will give still more
+- Because the old men are counting
+! *ne quis malus invidere possit, cum tantum sciat esse basiorum*: "so that no evil person can cast the evil eye, when he knows there are so many kisses".

@@ -66,6 +66,12 @@ fun ProfileScreen(vm: AppViewModel, content: Content) {
                     modifier = Modifier.testTag("unlock-all"))
             }
 
+            Section(stringResource(R.string.placement_title))
+            Text(stringResource(R.string.placement_offer_text), style = MaterialTheme.typography.bodyMedium)
+            TextButton(onClick = { vm.open(Screen.Placement) }, modifier = Modifier.testTag("placement-open")) {
+                Text(stringResource(R.string.placement_take))
+            }
+
             Section(stringResource(R.string.about))
             Text(stringResource(R.string.about_text), style = MaterialTheme.typography.bodyMedium)
 

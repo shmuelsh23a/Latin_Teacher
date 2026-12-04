@@ -54,6 +54,26 @@ fun PathScreen(vm: AppViewModel, content: Content) {
         }
         DayBar(progress, today)
         LazyColumn(Modifier.fillMaxSize().testTag("path")) {
+            if (progress.lessonsCompleted == 0 && progress.placed == 0 && !progress.unlockAll) {
+                // before the first lesson: an offer to those who have Latin already
+                item(key = "placement") {
+                    Column(
+                        Modifier
+                            .padding(horizontal = 16.dp, vertical = 6.dp)
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .clickable { vm.open(Screen.Placement) }
+                            .padding(horizontal = 14.dp, vertical = 12.dp)
+                            .testTag("placement-card")
+                    ) {
+                        Text(stringResource(R.string.placement_offer), style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.placement_offer_text), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
             for ((stage, units) in content.units.groupBy { it.stage }.toSortedMap()) {
                 item(key = "stage-$stage") {
                     Text(stringResource(R.string.stage_title, stage, stageName(stage)),
@@ -118,6 +138,7 @@ fun DayBar(progress: ProgressSnapshot, today: LocalDate) {
 private fun UnitRow(unit: CourseUnit, progress: ProgressSnapshot, unlocked: Boolean, onOpen: () -> Unit) {
     val done = progress.lessonsDoneIn(unit)
     val complete = done == unit.lessons
+    val placedOut = !complete && progress.placedOut(unit)
     Row(
         Modifier
             .fillMaxWidth()
@@ -136,7 +157,7 @@ private fun UnitRow(unit: CourseUnit, progress: ProgressSnapshot, unlocked: Bool
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = if (complete) "✓" else (unit.n + 1).toString(),
+                text = if (complete || placedOut) "✓" else (unit.n + 1).toString(),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = if (complete) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimaryContainer,
@@ -146,6 +167,10 @@ private fun UnitRow(unit: CourseUnit, progress: ProgressSnapshot, unlocked: Bool
             Text(unit.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(if (unlocked) unit.summary else stringResource(R.string.locked_hint),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (placedOut) {
+                Text(stringResource(R.string.placed_out), style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("placed-out"))
+            }
             if (unlocked) {
                 Spacer(Modifier.height(6.dp))
                 LinearProgressIndicator(

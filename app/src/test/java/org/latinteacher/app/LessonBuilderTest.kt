@@ -17,6 +17,8 @@ import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.QuestionKind
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
+import org.latinteacher.app.exercise.TranslateExercise
+import org.latinteacher.app.model.Sentence
 import kotlin.random.Random
 
 /** Builds every lesson of the course several times over and checks each exercise can be answered. */
@@ -42,26 +44,96 @@ class LessonBuilderTest {
             exercises.mapTo(kinds) { it::class.simpleName!! }
             assertTrue("unit $unit has a tile exercise", exercises.any { it is TilesExercise })
             assertTrue("unit $unit has a table", exercises.any { it is TableExercise })
+            // writing a translation: once a lesson at most, never in Stage 1, never a long sentence
+            val written = exercises.filterIsInstance<TranslateExercise>()
+            assertTrue("unit $unit", written.size <= 1)
+            if (written.isNotEmpty()) {
+                assertTrue("unit $unit", content.units[unit].stage >= 2)
+                assertTrue(written[0].sentence.text, written[0].sentence.tokens.size in 3..LessonBuilder.TRANSLATE_WORDS)
+                // and before anything else has shown what the sentence means
+                val first = exercises.indexOfFirst { sentenceOf(it)?.id == written[0].sentence.id }
+                assertEquals(written[0], exercises[first])
+            }
         }
         assertEquals(setOf("ParseExercise", "GapExercise", "TilesExercise", "PairsExercise", "TableExercise",
-            "FindExercise", "BuildExercise"), kinds)
+            "FindExercise", "BuildExercise", "TranslateExercise"), kinds)
+    }
+
+    private fun sentenceOf(ex: Exercise): Sentence? = when (ex) {
+        is ParseExercise -> ex.sentence
+        is GapExercise -> ex.sentence
+        is TilesExercise -> ex.sentence
+        is FindExercise -> ex.sentence
+        is BuildExercise -> ex.sentence
+        is TranslateExercise -> ex.sentence
+        else -> null
     }
 
     @Test
     fun sentencesNeverUseLaterGrammar() {
         everyLesson { unit, exercises ->
             for (ex in exercises) {
-                val sentence = when (ex) {
-                    is ParseExercise -> ex.sentence
-                    is GapExercise -> ex.sentence
-                    is TilesExercise -> ex.sentence
-                    is FindExercise -> ex.sentence
-                    is BuildExercise -> ex.sentence
-                    else -> null
-                }
+                val sentence = sentenceOf(ex)
                 if (sentence != null) assertTrue("${sentence.text} in unit $unit", sentence.unit <= unit)
             }
         }
+    }
+
+    @Test
+    fun aTranslationIsAskedForInMostLessonsAfterStageOne() {
+        var lessons = 0
+        var withOne = 0
+        everyLesson { unit, exercises ->
+            if (content.units[unit].stage >= 2) {
+                lessons++
+                if (exercises.any { it is TranslateExercise }) withOne++
+            }
+        }
+        assertTrue("$withOne of $lessons lessons", withOne * 2 > lessons)
+    }
+
+    @Test
+    fun thePlacementTestAsksEachStageAboutItsOwnUnits() {
+        for (seed in 1..20) {
+            val builder = LessonBuilder(content, Random(seed))
+            for (stage in content.units.map { it.stage }.distinct()) {
+                val questions = builder.placement(stage)
+                assertEquals("stage $stage", LessonBuilder.PLACEMENT_QUESTIONS, questions.size)
+                val sentences = questions.map { sentenceOf(it)!! }
+                assertEquals(sentences.size, sentences.map { it.id }.distinct().size)
+                for (s in sentences) assertEquals(s.text, stage, content.units[s.unit].stage)
+                // spread over the stage: no unit asked twice while another has not been asked
+                val perUnit = sentences.groupingBy { it.unit }.eachCount()
+                val unitsInStage = content.units.count { it.stage == stage }
+                assertTrue("stage $stage: $perUnit", perUnit.size >= minOf(unitsInStage, questions.size) - 1)
+                for (ex in questions) {
+                    assertTrue(ex is ParseExercise || ex is GapExercise || ex is FindExercise)
+                    if (ex is ParseExercise) assertTrue(ex.answer in ex.options)
+                    if (ex is GapExercise) assertEquals(1, ex.options.count { it == ex.answer })
+                }
+            }
+            assertTrue(builder.placement(content.units.maxOf { it.stage } + 1).isEmpty())
+        }
+    }
+
+    @Test
+    fun everyPassageHasQuestionsWithOneRightAnswer() {
+        val builder = LessonBuilder(content, Random(3))
+        val firstPlaces = HashSet<Int>()
+        for (p in content.passages) {
+            assertTrue(p.id, p.questions.size >= 3)
+            val exercises = builder.passageQuestions(p)
+            assertEquals(p.questions.size, exercises.size)
+            for (ex in exercises) {
+                assertEquals(ex.question.options.sorted(), ex.options.sorted())
+                assertEquals(1, ex.options.count { it == ex.answer })
+                assertTrue(ex.question.text, ex.options.size >= 3)
+                assertTrue(ex.question.text, ex.question.why.isNotBlank())
+                assertTrue(ex.question.text, ex.question.sentences.isNotEmpty() && ex.question.sentences.all { it in p.sentences.indices })
+                firstPlaces += ex.options.indexOf(ex.answer)
+            }
+        }
+        assertTrue("the right answer is not always in the same place", firstPlaces.size >= 2)
     }
 
     @Test

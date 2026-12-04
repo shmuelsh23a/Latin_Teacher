@@ -1,5 +1,7 @@
 package org.latinteacher.app.exercise
 
+import org.latinteacher.app.model.Sentence
+
 /** Decides whether an answer is right. */
 object Checker {
 
@@ -7,9 +9,13 @@ object Checker {
     fun normalise(s: String): String =
         s.lowercase().replace(Regex("[^\\p{L}\\p{N}' -]"), " ").trim().replace(Regex("\\s+"), " ")
 
-    fun tiles(ex: TilesExercise, chosen: List<String>): Boolean {
-        val given = normalise(chosen.joinToString(" "))
-        return given == normalise(ex.sentence.translation) || ex.sentence.alternatives.any { normalise(it) == given }
+    fun tiles(ex: TilesExercise, chosen: List<String>): Boolean = translation(ex.sentence, chosen.joinToString(" "))
+
+    /** Whether a translation is, word for word, one the course has. Anything else the learner judges. */
+    fun translation(sentence: Sentence, written: String): Boolean {
+        val given = normalise(written)
+        return given.isNotEmpty() &&
+            (given == normalise(sentence.translation) || sentence.alternatives.any { normalise(it) == given })
     }
 
     /**
