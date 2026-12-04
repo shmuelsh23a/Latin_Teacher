@@ -37,9 +37,10 @@ AUTHORS = {
 TITLES = {"phi1017.phi002.perseus-lat2": "Troades", "phi0959.phi002.perseus-lat2": "Heroides",
           "phi1017.phi015.perseus-lat2": "Epistulae Morales"}
 
-CASES = {"nom": "nominative", "gen": "genitive", "dat": "dative", "acc": "accusative", "abl": "ablative", "voc": "vocative"}
-CASE_UNIT = {"nom": 0, "acc": 2, "gen": 6, "dat": 7, "abl": 8, "voc": 9}
-IMPERATIVE_UNIT, INFINITIVE_UNIT = 9, 10
+CASES = {"nom": "nominative", "gen": "genitive", "dat": "dative", "acc": "accusative", "abl": "ablative", "voc": "vocative",
+         "loc": "locative"}
+CASE_UNIT = {"nom": 0, "acc": 2, "gen": 6, "dat": 7, "abl": 8, "voc": 9, "loc": 33}
+IMPERATIVE_UNIT, INFINITIVE_UNIT, PASSIVE_UNIT = 9, 10, 24
 
 
 def plain(s):
@@ -264,6 +265,39 @@ CONJUGATIONS = {
     "c4": _conjugation("io is it imus itis iunt", "iebam iebas iebat iebamus iebatis iebant",
                        "iam ies iet iemus ietis ient", "i ite", "ire"),
 }
+
+
+def _passive(pres, impf, fut, inf):
+    t = _persons(pres, "pass.")
+    t.update(_persons(impf, "impf.pass."))
+    t.update(_persons(fut, "fut.pass."))
+    t["inf.pass"] = inf
+    return t
+
+
+# The passive of the present, imperfect and future, on the same stems.
+PASSIVE = {
+    "c1": _passive("or aris atur amur amini antur", "abar abaris abatur abamur abamini abantur",
+                   "abor aberis abitur abimur abimini abuntur", "ari"),
+    "c2": _passive("eor eris etur emur emini entur", "ebar ebaris ebatur ebamur ebamini ebantur",
+                   "ebor eberis ebitur ebimur ebimini ebuntur", "eri"),
+    "c3": _passive("or eris itur imur imini untur", "ebar ebaris ebatur ebamur ebamini ebantur",
+                   "ar eris etur emur emini entur", "i"),
+    "c3io": _passive("ior eris itur imur imini iuntur", "iebar iebaris iebatur iebamur iebamini iebantur",
+                     "iar ieris ietur iemur iemini ientur", "i"),
+    "c4": _passive("ior iris itur imur imini iuntur", "iebar iebaris iebatur iebamur iebamini iebantur",
+                   "iar ieris ietur iemur iemini ientur", "iri"),
+}
+D4M = {"nom.sg": "us", "gen.sg": "us", "dat.sg": "ui", "acc.sg": "um", "abl.sg": "u", "voc.sg": "us",
+       "nom.pl": "us", "gen.pl": "uum", "dat.pl": "ibus", "acc.pl": "us", "abl.pl": "ibus", "voc.pl": "us"}
+D4N = {"nom.sg": "u", "gen.sg": "us", "dat.sg": "u", "acc.sg": "u", "abl.sg": "u", "voc.sg": "u",
+       "nom.pl": "ua", "gen.pl": "uum", "dat.pl": "ibus", "acc.pl": "ua", "abl.pl": "ibus", "voc.pl": "ua"}
+D5 = {"nom.sg": "es", "gen.sg": "ei", "dat.sg": "ei", "acc.sg": "em", "abl.sg": "e", "voc.sg": "es",
+      "nom.pl": "es", "gen.pl": "erum", "dat.pl": "ebus", "acc.pl": "es", "abl.pl": "ebus", "voc.pl": "es"}
+# The comparative: fortior, fortius. The same for every adjective.
+CMP_MF = {"nom.sg": "ior", "gen.sg": "ioris", "dat.sg": "iori", "acc.sg": "iorem", "abl.sg": "iore", "voc.sg": "ior",
+          "nom.pl": "iores", "gen.pl": "iorum", "dat.pl": "ioribus", "acc.pl": "iores", "abl.pl": "ioribus", "voc.pl": "iores"}
+CMP_N = dict(CMP_MF, **{"nom.sg": "ius", "acc.sg": "ius", "voc.sg": "ius", "nom.pl": "iora", "acc.pl": "iora", "voc.pl": "iora"})
 # Endings on the perfect stem: the same for every verb.
 PERFECT = {**_persons("i isti it imus istis erunt", "perf."), **_persons("eram eras erat eramus eratis erant", "plup."),
            **_persons("ero eris erit erimus eritis erint", "futp.")}
@@ -274,6 +308,8 @@ POSSUM = {**_persons("possum potes potest possumus potestis possunt"),
           **{"impf." + k: "pot" + SUM["impf." + k] for k in PERSONS},
           **{"fut." + k: "pot" + SUM["fut." + k] for k in PERSONS}, "inf": "posse",
           **{k: "potu" + e for k, e in PERFECT.items()}}
+SUM_KEYS = {f: k for k, f in SUM.items()}                  # est -> 3sg: the form itself says which it is
+POSSUM_KEYS = {f: k for k, f in POSSUM.items()}
 SHORT_IMPERATIVE = ("dico", "duco", "facio")            # dic, duc, fac; so too their compounds in -dico, -duco
 
 # The pronouns of Stage 2, by gender: nom gen dat acc abl, singular then plural.
@@ -299,7 +335,16 @@ PRONOUNS = {
     "idem": _pronoun("idem eiusdem eidem eundem eodem eidem eorundem eisdem eosdem eisdem",
                      "eadem eiusdem eidem eandem eadem eaedem earundem eisdem easdem eisdem",
                      "idem eiusdem eidem idem eodem eadem eorundem eisdem eadem eisdem"),
+    "qui": _pronoun("qui cuius cui quem quo qui quorum quibus quos quibus",
+                    "quae cuius cui quam qua quae quarum quibus quas quibus",
+                    "quod cuius cui quod quo quae quorum quibus quae quibus"),
+    "quis": _pronoun("quis cuius cui quem quo qui quorum quibus quos quibus",
+                     "quis cuius cui quem quo quae quarum quibus quas quibus",
+                     "quid cuius cui quid quo quae quorum quibus quae quibus"),
 }
+# Pronouns the course does not drill form by form, but whose case and number can be asked.
+OTHER_PRONOUNS = {"aliquis", "aliqui", "quidam", "quisque", "quisquam", "quicumque", "quisquis", "uterque", "nemo",
+                  "alius", "quiuis", "quilibet", "unusquisque", "ecquis", "quisnam", "neuter", "uter"}
 # The genitive of the personal pronouns (mei, nostri, nostrum) is left out: it is rare and has two forms in the plural.
 PERSONAL = {
     "ego": {"nom.sg": "ego", "dat.sg": "mihi", "acc.sg": "me", "abl.sg": "me"},
@@ -333,26 +378,47 @@ def tense_of(key):
     return first if first in PRESENT_SYSTEM + PERFECT_SYSTEM else None
 
 
+def voice_of(key):
+    """'pass.3sg', 'impf.pass.3sg', 'inf.pass' -> 'pass'; every other key 'act'."""
+    return "pass" if "pass" in key.split(".") else "act"
+
+
 def form_key(t):
     """The label of the form a token has: 'acc.pl', '3sg', 'impf.3sg', 'imp.sg', 'inf'; None if it is not one
     the course drills."""
-    if t["pos"] in ("noun", "propn", "adj", "det") or (t["pos"] == "pron" and is_pronoun(t["lemma"])):
-        if bare(t["lemma"]) in PERSONAL and t["gcase"] == "gen":
+    lemma = bare(t["lemma"])
+    if t["pos"] in ("noun", "propn", "adj", "det") or (t["pos"] == "pron" and (is_pronoun(lemma) or lemma in OTHER_PRONOUNS)):
+        if lemma in PERSONAL and t["gcase"] == "gen":
             return None
         if t["gcase"] in CASES and t["number"] in ("sg", "pl"):
             return "%s.%s" % (t["gcase"], t["number"])
         return None
-    if t["pos"] == "verb" and t["voice"] != "pass":
-        if t["vform"] == "inf" and t["tense"] == "pres":
-            return "inf"
-        if t["vform"] == "fin" and t["number"] in ("sg", "pl"):
-            if t["mood"] == "imp" and t["person"] == "2" and t["tense"] == "pres":
-                return "imp." + t["number"]
-            if t["mood"] == "ind" and t["person"] in ("1", "2", "3"):
-                if t["tense"] == "pres":
-                    return t["person"] + t["number"]
-                if t["tense"] in PRESENT_SYSTEM + PERFECT_SYSTEM:
-                    return "%s.%s%s" % (t["tense"], t["person"], t["number"])
+    if t["pos"] != "verb":
+        return None
+    if t["vform"] == "part":                # the perfect participle is declined like bonus: missus, missa, missum
+        if t["tense"] == "perf" and t["gcase"] in CASES and t["gcase"] != "loc" and t["number"] in ("sg", "pl") \
+                and not lemma.endswith("or"):
+            return "%s.%s" % (t["gcase"], t["number"])
+        return None
+    if lemma in ("sum", "possum") and t["vform"] == "fin" and t["mood"] == "ind":
+        # a closed table: the form says which it is, also where a source's tag for an auxiliary differs
+        known = (SUM_KEYS if lemma == "sum" else POSSUM_KEYS).get(plain(t["form"]))
+        if known:
+            return known
+    passive = t["voice"] == "pass"
+    if passive and lemma.endswith("or"):                      # deponents come in Stage 4
+        return None
+    voice = "pass." if passive else ""
+    if t["vform"] == "inf" and t["tense"] == "pres":
+        return "inf.pass" if passive else "inf"
+    if t["vform"] == "fin" and t["number"] in ("sg", "pl"):
+        if t["mood"] == "imp" and t["person"] == "2" and t["tense"] == "pres" and not passive:
+            return "imp." + t["number"]
+        if t["mood"] == "ind" and t["person"] in ("1", "2", "3"):
+            if t["tense"] == "pres":
+                return voice + t["person"] + t["number"]
+            if t["tense"] in PRESENT_SYSTEM or (t["tense"] in PERFECT_SYSTEM and not passive):
+                return "%s.%s%s%s" % (t["tense"], voice, t["person"], t["number"])
     return None
 
 
@@ -416,6 +482,19 @@ def item_of(t, head=""):
     if key is None:
         return None
     lemma, infl = bare(t["lemma"]), t["infl"]
+    if key.startswith("loc."):
+        return None
+    if t["pos"] == "verb" and t["vform"] == "part":
+        table = {"m": D2M, "f": D1, "n": D2N}.get(t["gender"])
+        if table is None or not plain(t["form"]).endswith(table[key]):
+            return None
+        return "%s.%s" % ("d1" if t["gender"] == "f" else "d2", key)
+    if t["pos"] == "verb" and voice_of(key) == "pass":
+        parts = verb_parts(head)
+        cls = infl if infl in PASSIVE else None
+        if cls is None or (parts and parts[0] != cls) or not plain(t["form"]).endswith(PASSIVE[cls][key]):
+            return None
+        return "%s.%s" % (cls, key)
     if t["pos"] == "verb":
         if tense_of(key) in PERFECT_SYSTEM:
             return "v." + key if plain(t["form"]).endswith(PERFECT[key]) else None
@@ -434,6 +513,9 @@ def item_of(t, head=""):
             return "%s.%s" % (lemma, key)
         gender = pronoun_gender(t)
         return "%s.%s.%s" % (lemma, key, gender) if gender else None
+    if t["degree"] == "cmp":
+        table = CMP_N if t["gender"] == "n" else CMP_MF
+        return "cmp." + key if t["pos"] == "adj" and plain(t["form"]).endswith(table[key]) and lemma != "multus" else None
     if t["degree"]:
         return "%s.%s" % (infl, key) if infl in ("d1", "d2") else None
     if lemma in IUS:
@@ -446,6 +528,22 @@ def item_of(t, head=""):
         if t["pos"] in ("adj", "det"):
             return "a3." + key if adjective_parts(head) else None
         return "%s.%s" % (infl, key) if noun_parts(head) else None
+    if infl in ("d4", "d5") and t["pos"] in ("noun", "propn"):
+        table = fourth_fifth(infl, head)
+        return "%s.%s" % (infl, key) if table and plain(t["form"]).endswith(table[key]) else None
+    return None
+
+
+def fourth_fifth(infl, head):
+    """The endings of a noun of the fourth or fifth declension, from its dictionary form; None for domus
+    (which mixes two declensions) and anything else that is not regular."""
+    nominative = head.split(",")[0].strip()
+    if infl == "d4" and nominative.endswith("us") and plain(nominative) != "domus":
+        return D4M
+    if infl == "d4" and nominative.endswith("u"):
+        return D4N
+    if infl == "d5" and nominative.endswith("es"):
+        return D5
     return None
 
 
@@ -457,6 +555,8 @@ TENSE_UNIT = {}             # filled from the curriculum: the unit that teaches 
 def key_unit(key, lemma=None):
     """The unit from which a learner knows this form."""
     tense = tense_of(key)
+    if voice_of(key) == "pass":
+        return max(TENSE_UNIT[tense] if tense else 0, PASSIVE_UNIT)
     if tense:
         return TENSE_UNIT[tense]
     if key == "inf":
@@ -484,11 +584,17 @@ def verb_forms(t, printed, head, u_only):
         if plain(printed) != table.get(key):
             return {}
         return {k: recase(f, printed) for k, f in table.items()}
+    if t["vform"] == "part":
+        table = {"m": D2M, "f": D1, "n": D2N}.get(t["gender"])
+        if table is None or not low.endswith(table[key]):
+            return {}
+        stem = printed[:len(printed) - len(table[key])]
+        return {k: stem + e for k, e in table.items() if not k.startswith("voc.")}
     parts = verb_parts(head)
     if parts is None:                                         # licet, oportet: one form only
         return {}
     cls, present, perfect = parts
-    table = CONJUGATIONS[cls]
+    table = dict(CONJUGATIONS[cls], **PASSIVE[cls])
     if t["infl"] in CONJUGATIONS and t["infl"] != cls:
         return {}
     short = cls in ("c3", "c3io") and any(lemma.endswith(x) for x in SHORT_IMPERATIVE)
@@ -591,8 +697,23 @@ def other_forms(t, printed, head, W=None, u_only=False):
         return pronoun_forms(t, printed)
     if "," not in head:                                       # parum, satis: no other forms
         return {}
+    if t["degree"] == "cmp":
+        table = CMP_N if t["gender"] == "n" else CMP_MF if t["gender"] in ("m", "f", "fm", "mf") else None
+        if table is None or t["pos"] != "adj" or lemma == "multus" or not low.endswith(table[key]):
+            return {}
+        stem = printed[:len(printed) - len(table[key])]
+        return {k: stem + e for k, e in table.items()}
     if infl in ("d3", "d3i"):
         return third_declension(t, printed, head, u_only, W)
+    if infl in ("d4", "d5"):
+        table = fourth_fifth(infl, head) if t["pos"] in ("noun", "propn") else None
+        if table is None or key not in table or not low.endswith(table[key]):
+            return {}
+        stem = printed[:len(printed) - len(table[key])]
+        forms = {k: stem + e for k, e in table.items()}
+        if t["pos"] == "propn":
+            forms = {k: f for k, f in forms.items() if not k.endswith(".pl")}
+        return forms
     if lemma in IUS and t["gender"] in ("m", "f", "n"):
         infl = "d1" if t["gender"] == "f" else "d2"
     plural_only = " pl." in head
@@ -600,7 +721,8 @@ def other_forms(t, printed, head, W=None, u_only=False):
     nominative = words[0]
     if t["pos"] in ("adj", "det"):
         gender = t["gender"]
-        if gender not in ("m", "f", "n") or infl not in ("d1", "d2") or not nominative.endswith(("us", "er")):
+        regular = nominative.endswith(("us", "er")) or t["degree"] == "sup"     # fortissimus, from fortis
+        if gender not in ("m", "f", "n") or infl not in ("d1", "d2") or not regular:
             return {}
         table = {"m": D2M, "f": D1, "n": D2N}[gender]
         if lemma in IUS:
@@ -618,6 +740,10 @@ def other_forms(t, printed, head, W=None, u_only=False):
             table, oblique = D2M, words[1][:-1]
         else:
             return {}
+    if key not in table:                                      # the locative
+        return {}
+    if t["degree"] == "sup":
+        oblique = None
     ending = table[key]
     special_nom = oblique is not None and table is D2M
     if special_nom and key in ("nom.sg", "voc.sg"):
@@ -657,14 +783,15 @@ def confirmed(W, form, key, lemma):
     readings = [r for r in W.analyse(form) if r.enclitic is None]
     if is_pronoun(lemma):
         return True                                           # a closed table, written out above
-    if key == "inf":
-        return any(r.vform == "inf" and r.tense == "pres" and r.voice == "act" for r in readings)
+    voice = voice_of(key)
+    if key in ("inf", "inf.pass"):
+        return any(r.vform == "inf" and r.tense == "pres" and r.voice == voice for r in readings)
     if key.startswith("imp."):
         return any(r.mood == "imp" and r.tense == "pres" and r.voice == "act" and r.number == key[4:] for r in readings)
     tense = tense_of(key)
     last = key.split(".")[-1]
     if last in PERSONS:
-        return any(r.mood == "ind" and r.voice == "act" and r.tense == (tense or "pres") and r.person == last[0]
+        return any(r.mood == "ind" and r.voice == voice and r.tense == (tense or "pres") and r.person == last[0]
                    and r.number == last[1:] for r in readings)
     case, number = key.split(".")[:2]
     return any(r.case == case and r.number == number for r in readings)
@@ -700,10 +827,13 @@ def gap_options(t, printed, head, W, problems, u_only, dropped, in_if_clause=Fal
     found = {}
     for k, f in forms.items():
         # English "you" cannot tell one person from several
+        same_voice = voice_of(k) == voice_of(key)
         if plain(f) == plain(printed) or k.split(".")[-1] == pair.get(key.split(".")[-1]) and tense_of(k) == tense_of(key) \
-                or k == pair.get(key):
+                and same_voice or k == pair.get(key):
             continue
-        if k.split(".")[-1] == key.split(".")[-1] and k.split(".")[-1] in PERSONS:
+        if not same_voice and t["pos"] == "verb" and t["vform"] != "part" and not confirmed(W, f, k, t["lemma"]):
+            continue                                          # no passive of venio to offer, or no active of a passive-only form
+        if same_voice and k.split(".")[-1] == key.split(".")[-1] and k.split(".")[-1] in PERSONS:
             tenses = (tense_of(key), tense_of(k))
             if tenses in SAME_IN_ENGLISH or in_if_clause and tenses in AFTER_IF:
                 continue
@@ -766,6 +896,8 @@ def role(i, aligned, has_syntax, tokens):
 
 SUBJECT_RELS = {"nsubj", "SBJ"}
 OBJECT_RELS = {"obj", "OBJ"}
+AUXILIARY_RELS = {"aux", "aux:pass", "AuxV", "cop"}
+RELATIVE_RELS = {"acl", "acl:relcl", "ATR", "ATR_CO"}
 
 
 def find_link(i, aligned, has_syntax):
@@ -778,6 +910,39 @@ def find_link(i, aligned, has_syntax):
     head = lambda x: place.get(x["head"] - 1) if has_syntax and x["head"] else None
     finite = [j for j, a in enumerate(aligned) if a[2]["pos"] == "verb" and a[2]["vform"] == "fin"]
     verbs = [j for j, a in enumerate(aligned) if a[2]["pos"] == "verb"]
+    agree = lambda a, b: a["number"] == b["number"] and bool(a["gender"]) and bool(b["gender"]) \
+        and bool(set(a["gender"]) & set(b["gender"]))
+    if t["pos"] == "verb" and t["vform"] == "part":
+        # missus est: the participle and the form of sum make one verb form between them
+        if t["tense"] != "perf" or t["gcase"] != "nom" or bare(t["lemma"]).endswith("or"):
+            return None, None
+        def auxiliary(j):
+            a = aligned[j][2]
+            return a["lemma"] == "sum" and a["number"] == t["number"] and (form_key(a) or "").split(".")[0] in \
+                PERSONS + ["impf", "fut"]
+        if has_syntax:
+            found = [j for j, a in enumerate(aligned) if auxiliary(j) and head(a[2]) == i and a[2]["rel"] in AUXILIARY_RELS]
+        else:
+            found = [j for j in (i - 1, i + 1) if 0 <= j < len(aligned) and auxiliary(j)]
+        return ("aux", found[0]) if len(found) == 1 else (None, None)
+    if bare(t["lemma"]) == "qui" and t["pos"] in ("pron", "det") and t["gcase"]:
+        # the word a relative pronoun stands for: it has the pronoun's gender and number, and comes before it
+        fits = [j for j, a in enumerate(aligned) if j < i and a[2]["pos"] in ("noun", "propn", "pron", "det")
+                and a[2]["gcase"] and agree(a[2], t) and bare(a[2]["lemma"]) not in ("qui", "quis")]
+        if has_syntax:
+            x, clause = t, None
+            for _ in range(3):
+                h = head(x)
+                if h is None:
+                    break
+                x = aligned[h][2]
+                if x["pos"] == "verb" and x["vform"] == "fin" or x["rel"] in RELATIVE_RELS:
+                    clause = x
+                    break
+            j = head(clause) if clause is not None else None
+            return ("ant", j) if j in fits else (None, None)
+        before = i - 2 if i >= 2 and aligned[i - 1][2]["pos"] == "adp" else i - 1
+        return ("ant", before) if fits == [before] else (None, None)
     if t["pos"] in ("adj", "det") and t["gcase"]:
         fits = [j for j, a in enumerate(aligned) if j != i and a[2]["pos"] in ("noun", "propn")
                 and a[2]["gcase"] == t["gcase"] and a[2]["number"] == t["number"]
@@ -835,7 +1000,9 @@ LABELS = [("nominative", ("case", "nom")), ("genitive", ("case", "gen")), ("dati
           ("singular", ("number", "sg")), ("plural", ("number", "pl")),
           ("masculine", ("gender", "m")), ("feminine", ("gender", "f")), ("neuter", ("gender", "n")),
           ("1st person", ("person", "1")), ("2nd person", ("person", "2")), ("3rd person", ("person", "3")),
-          ("infinitive", ("vform", "inf")), ("to one person", ("number", "sg")), ("to several", ("number", "pl"))]
+          ("infinitive", ("vform", "inf")), ("to one person", ("number", "sg")), ("to several", ("number", "pl")),
+          ("passive", ("voice", "pass")), ("locative", ("case", "loc")),
+          ("comparative", ("degree", "cmp")), ("superlative", ("degree", "sup"))]
 TENSE_LABEL = re.compile("future perfect|pluperfect|imperfect|perfect|future|present")
 TENSE_NAME = {"future perfect": "futp", "pluperfect": "plup", "imperfect": "impf", "perfect": "perf", "future": "fut",
               "present": "pres"}
@@ -854,7 +1021,7 @@ def expected(table, row, col):
     if "imperative" in table["title"].lower():
         want.update(mood="imp", person="2")
     if want.get("vform") == "inf":
-        want = {"vform": "inf"}
+        want = {"vform": "inf", **({"voice": "pass"} if want.get("voice") == "pass" else {})}
     elif "person" in want and "mood" not in want:
         want["mood"] = "ind"
     if "person" not in want:
@@ -865,7 +1032,7 @@ def expected(table, row, col):
 # The class of the forms in a table: from the first part of the table's id, or else from the row or column label.
 TABLE_CLASS = {"decl1": "d1", "decl2": "d2", "decl3": "d3", "decl3i": "d3i", "adj3": "a3", "conj1": "c1", "conj2": "c2",
                "conj3": "c3", "conj3io": "c3io", "conj4": "c4", "perfect": "v", "sum": "sum", "possum": "possum",
-               "ius": "ius", **{k: k for k in PRONOUNS}}
+               "ius": "ius", "decl4": "d4", "decl5": "d5", "cmp": "cmp", **{k: k for k in PRONOUNS}}
 LABEL_CLASS = [("first declension", "d1"), ("second declension", "d2"), ("first conjugation", "c1"),
                ("second conjugation", "c2"), ("third conjugation in -io", "c3io"), ("third conjugation", "c3"),
                ("fourth conjugation", "c4"), ("amo", "c1"), ("habeo", "c2"), ("duco", "c3"), ("capio", "c3io"),
@@ -887,13 +1054,16 @@ def cell_item(table, row, col):
     if cls is None:
         return None
     tense = want.get("tense")
+    passive = want.get("voice") == "pass"
     if want.get("vform") == "inf":
-        key = "inf"
+        key = "inf.pass" if passive else "inf"
     elif want.get("mood") == "imp" and "number" in want:
         key = "imp." + want["number"]
     elif "person" in want and "number" in want:
-        key = want["person"] + want["number"]
+        key = ("pass." if passive else "") + want["person"] + want["number"]
         if tense in PERFECT_SYSTEM:
+            if passive:
+                return None                              # two words: amatus sum
             cls = "v"
         if tense and tense != "pres":
             key = "%s.%s" % (tense, key)
@@ -955,6 +1125,12 @@ def check_paradigms(units, W, ag_words):
                         problems.append("%s: %s has an ending not in the list (%s)" % (p["id"], form, ending))
                     word = form.replace("·", "")
                     want = expected(p, r["label"], col)
+                    if " " in word:                       # amatus sum: each word must be Latin; the pair is not looked up
+                        for part in word.split():
+                            if not W.analyse(strip_macrons(part)):
+                                problems.append("%s: %s is not in the dictionary" % (p["id"], part))
+                        total += 1
+                        continue
                     readings = W.analyse(strip_macrons(word)) + dem_readings(W, strip_macrons(word))
                     if not any(reading_fits(x, want) for x in readings):
                         problems.append("%s: %s is not %s according to the dictionary" % (p["id"], word, want))
@@ -1181,14 +1357,14 @@ create table sentence (id integer primary key, unit int, lesson int, text text, 
     tiles text, citation text, module text, edition text);
 create table token (sentence int, n int, start int, end int, form text, lemma text, pos text, gcase text, number text,
     gender text, person text, mood text, vform text, form_key text, enclitic text, role text, options text,
-    tense text, voice text, degree text, item text, link text, link_to int, primary key (sentence, n));
+    tense text, voice text, degree text, item text, link text, link_to int, use text, primary key (sentence, n));
 create table passage (id text primary key, n int, unit int, title text, citation text, intro text, verse int,
     translator text, module text, edition text);
 create table reading (id integer primary key, passage text, n int, text text, translation text);
 create table reading_token (reading int, n int, start int, end int, form text, lemma text, pos text, gcase text,
     number text, gender text, person text, tense text, mood text, voice text, vform text, degree text, enclitic text,
     line_start int, note text, primary key (reading, n));
-create table explain (key text primary key, unit int, text text);
+create table explain (key text primary key, unit int, text text, label text);  -- label: the name of a use, as an answer
 create table credit (n int primary key, title text, licence text, credit text, url text);
 """
 
@@ -1308,6 +1484,17 @@ def main():
         for i, c in enumerate(group):
             c["lesson"] = i % k
 
+    # what a case is doing in a sentence ("ablative of the agent"), marked by hand for some words: uses.tsv
+    explained = {key: uid for d in stages for key, uid, _ in read_tsv(os.path.join(d, "explain.tsv"), "\t", 3)}
+    uses = {}
+    for d in stages:
+        path = os.path.join(d, "uses.tsv")
+        for text, word, use in (read_tsv(path, "\t", 3) if os.path.exists(path) else []):
+            if "use." + use not in explained:
+                problems.append("uses.tsv: no explanation for use.%s" % use)
+            uses.setdefault(key_of(text), []).append((word, use, text))
+    use_count = 0
+
     word_unit, gaps = {}, 0
     links_by_rule = []
     by_key = {}
@@ -1316,6 +1503,21 @@ def main():
     for c in sorted(chosen, key=lambda c: (c["unit"], c["lesson"], len(c["aligned"]), c["id"])):
         sid = c["id"]
         by_key[key_of(c["text"])] = c
+        use_of = {}
+        for word, use, text in uses.pop(key_of(c["text"]), []):
+            word, _, nth = word.partition("#")
+            places = [i for i, a in enumerate(c["aligned"]) if plain(a[4]) == plain(word)]
+            if len(places) < int(nth or 1) or (len(places) > 1 and not nth):
+                problems.append("uses.tsv: %s is not once in: %s (write word#2 for the second)" % (word, text))
+                continue
+            i = places[int(nth or 1) - 1]
+            t = c["aligned"][i][2]
+            if use.split(".")[0] not in CASES and use.split(".")[0] != "q" or use.split(".")[0] in CASES and t["gcase"] != use.split(".")[0]:
+                problems.append("uses.tsv: %s is not %s in: %s" % (word, use.split(".")[0], text))
+            if unit_n[explained.get("use." + use, units[0]["id"])] > c["unit"]:
+                problems.append("uses.tsv: use.%s is taught after the unit of: %s" % (use, text))
+            use_of[i] = use
+            use_count += 1
         db.execute("insert into sentence values (?,?,?,?,?,?,?,?,?,?)",
                    (sid, c["unit"], c["lesson"], c["text"], c["english"][0], json.dumps(c["english"][1:]),
                     json.dumps(tiles(c["english"][0], proper)), c["citation"], c["row"]["module"], c["row"]["edition"]))
@@ -1328,16 +1530,21 @@ def main():
             link, link_to = find_link(i, c["aligned"], c["row"]["has_syntax"])
             if link and not c["row"]["has_syntax"]:
                 links_by_rule.append("%s: %s %s %s" % (c["text"], w, link, c["aligned"][link_to][4]))
-            db.execute("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            db.execute("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (sid, i, s, e, w, t["lemma"], pos, t["gcase"], t["number"],
                         t["gender"] if t["gender"] in ("m", "f", "n") else None, t["person"], t["mood"], t["vform"],
                         form_key(t), ("-" + enc["lemma"]) if enc is not None else None,
                         role(i, c["aligned"], c["row"]["has_syntax"], None), json.dumps(options) if options else None,
-                        t["tense"], t["voice"], t["degree"], item_of(t, head) if enc is None else None, link, link_to))
+                        t["tense"], t["voice"], t["degree"], item_of(t, head) if enc is None else None, link, link_to,
+                        use_of.get(i)))
             for x in (t, enc):
                 if x is not None:
                     word_unit[x["lemma"]] = min(word_unit.get(x["lemma"], 99), c["unit"])
 
+    for rest in uses.values():
+        for word, use, text in rest:
+            if a.profile == "free":
+                problems.append("uses.tsv: not one of the chosen sentences: %s" % text)
     readings = export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules, problems, notes)
     for p in readings:
         for lemma in p["lemmas"]:
@@ -1379,14 +1586,15 @@ def main():
         for k, p in enumerate(u["paradigms"]):
             for r in p["rows"]:
                 for col, cell in zip(p["cols"], r["cells"]):
-                    cell["item"] = cell_item(p, r["label"], col)
+                    cell["item"] = None if " " in cell["form"] else cell_item(p, r["label"], col)
             db.execute("insert into paradigm values (?,?,?,?,?,?,?)",
                        (p["id"], n, k, p["title"], p["caption"], json.dumps(p["cols"], ensure_ascii=False),
                         json.dumps(p["rows"], ensure_ascii=False)))
 
     for d in stages:
         for key, uid, text in read_tsv(os.path.join(d, "explain.tsv"), "\t", 3):
-            db.execute("insert into explain values (?,?,?)", (key, unit_n[uid], text))
+            label, _, text = text.rpartition(" :: ")       # "Agent :: With a or ab ...": a use has a name to choose
+            db.execute("insert into explain values (?,?,?,?)", (key, unit_n[uid], text, label or None))
 
     n = 0
     for m in modules.values():
@@ -1412,7 +1620,7 @@ def main():
         "paradigm_forms_printed_in_grammar": attested, "paradigm_forms_not_found_in_grammar_text": missing,
         "passages": {p["id"]: {"sentences": len(p["rows"]), "words": p["words"]} for p in readings},
         "modules": sorted(used_modules), "notes": notes, "gap_forms_left_out": sorted(forms_dropped),
-        "links_by_rule": sorted(links_by_rule),
+        "links_by_rule": sorted(links_by_rule), "uses_marked": use_count,
     }
     for k, v in (("version", VERSION), ("profile", a.profile), ("report", json.dumps(report, ensure_ascii=False))):
         db.execute("insert into meta values (?,?)", (k, str(v)))

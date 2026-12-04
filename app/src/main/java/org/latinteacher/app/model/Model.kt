@@ -87,6 +87,8 @@ data class Token(
      */
     val link: String? = null,
     val linkTo: Int? = null,
+    /** What the word's case is doing here, where that was marked by hand: "abl.agent", "gen.part". */
+    val use: String? = null,
 )
 
 data class Sentence(
@@ -119,7 +121,8 @@ data class Passage(
     val words: Int get() = sentences.sumOf { it.tokens.size }
 }
 
-data class Explanation(val key: String, val unit: Int, val text: String)
+/** [label] is the short name of a use of a case, shown as an answer to choose: "Agent (by whom)". */
+data class Explanation(val key: String, val unit: Int, val text: String, val label: String? = null)
 
 data class Credit(val title: String, val licence: String, val credit: String, val url: String)
 

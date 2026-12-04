@@ -104,7 +104,12 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
                             Text(word.headword, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic)
                             Text(word.gloss, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         } else {
-                            Text(if (item.isWord) item.name else itemLabel(item.name), style = MaterialTheme.typography.bodyLarge)
+                            val label = when {
+                                item.isWord -> item.name
+                                item.isUse -> content.explanations["use." + item.name]?.label ?: item.name
+                                else -> itemLabel(item.name)
+                            }
+                            Text(label, style = MaterialTheme.typography.bodyLarge)
                         }
                     }
                     Text(pluralStringResource(R.plurals.missed_times, item.lapses, item.lapses),

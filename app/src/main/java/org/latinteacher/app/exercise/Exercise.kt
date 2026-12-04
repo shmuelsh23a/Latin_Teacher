@@ -4,7 +4,11 @@ import org.latinteacher.app.model.Paradigm
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.Token
 
-enum class QuestionKind { CASE, NUMBER, PERSON, VERB_FORM, TENSE }
+/**
+ * What a parse question asks for. COMPOUND is the tense of a participle with a form of sum (missus est);
+ * USE is what a case is doing in the sentence ("ablative of the agent"), or what answer a question expects.
+ */
+enum class QuestionKind { CASE, NUMBER, PERSON, VERB_FORM, TENSE, VOICE, DEGREE, COMPOUND, USE }
 
 sealed interface Exercise
 
@@ -13,9 +17,14 @@ data class ParseExercise(
     val sentence: Sentence,
     val tokenIndex: Int,
     val kind: QuestionKind,
-    /** Answer keys in display order: "nom", "acc"; "sg", "pl"; "1sg".."3pl"; "ind", "imp", "inf"; "pres", "impf". */
+    /**
+     * Answer keys in display order: "nom", "acc"; "sg", "pl"; "1sg".."3pl"; "ind", "imp", "inf"; "pres", "impf";
+     * "act", "pass"; "pos", "cmp", "sup"; uses such as "abl.agent".
+     */
     val options: List<String>,
     val answer: String,
+    /** A second word that belongs to the question: the form of sum beside a participle. */
+    val partner: Int? = null,
 ) : Exercise {
     val token: Token get() = sentence.tokens[tokenIndex]
 }
@@ -41,11 +50,12 @@ data class PairsExercise(
     val keys: Map<String, String> = emptyMap(),
 ) : Exercise
 
-enum class FindKind { AGREES, OBJECT, SUBJECT, CASE, TENSE }
+enum class FindKind { AGREES, OBJECT, SUBJECT, CASE, TENSE, ANTECEDENT }
 
 /**
  * The learner taps the word of the sentence that is asked for: the noun an adjective agrees with,
- * the object or subject of a verb, a word in a given case, the verb in a given tense.
+ * the object or subject of a verb, a word in a given case, the verb in a given tense, the word a
+ * relative pronoun stands for.
  */
 data class FindExercise(
     val sentence: Sentence,
@@ -57,8 +67,9 @@ data class FindExercise(
     /** Every word that is a right answer. */
     val answers: Set<Int>,
 ) : Exercise {
-    /** The word whose form the question turns on: the adjective for AGREES, otherwise the first right answer. */
-    val token: Token get() = sentence.tokens[if (kind == FindKind.AGREES) about!! else answers.min()]
+    /** The word whose form the question turns on: the adjective or the pronoun, otherwise the first right answer. */
+    val token: Token get() =
+        sentence.tokens[if (kind == FindKind.AGREES || kind == FindKind.ANTECEDENT) about!! else answers.min()]
 }
 
 /**
@@ -81,9 +92,14 @@ data class TableExercise(val paradigm: Paradigm, val blanks: List<CellRef>, val 
     fun item(ref: CellRef): String? = paradigm.rows[ref.row].cells[ref.col].item
 }
 
-/** What the grammar of the course says about forms: which key explains which form. */
+/**
+ * What the grammar of the course says about forms: which key explains which form.
+ *
+ * A form key is "acc.pl" for a noun, adjective, pronoun or participle; for a verb "3sg", "impf.3sg",
+ * "pass.3sg", "impf.pass.3sg", "imp.sg", "inf", "inf.pass".
+ */
 object Forms {
-    val CASES = listOf("nom", "gen", "dat", "acc", "abl", "voc")
+    val CASES = listOf("nom", "gen", "dat", "acc", "abl", "voc", "loc")
     val PERSONS = listOf("1sg", "2sg", "3sg", "1pl", "2pl", "3pl")
 
     val TENSES = listOf("pres", "impf", "fut", "perf", "plup", "futp")
@@ -91,38 +107,51 @@ object Forms {
     /** Whether a form key is a finite verb's with its tense in front: "impf.3sg". The present has none: "3sg". */
     private fun hasTense(formKey: String): Boolean = formKey.substringBefore(".") in TENSES
 
-    /** The tense of a finite verb form: "impf.3sg" -> "impf", "3sg" -> "pres"; null for other forms. */
+    fun isVerbKey(formKey: String): Boolean =
+        formKey == "inf" || formKey == "inf.pass" || formKey.startsWith("imp.") || person(formKey) != null
+
+    fun passive(formKey: String): Boolean = "pass" in formKey.split(".")
+
+    /** The tense of a finite verb form: "impf.3sg" -> "impf", "3sg" and "pass.3sg" -> "pres"; null for other forms. */
     fun tense(formKey: String): String? = when {
+        person(formKey) == null -> null
         hasTense(formKey) -> formKey.substringBefore(".")
-        formKey in PERSONS -> "pres"
-        else -> null
+        else -> "pres"
     }
 
     /** The person of a finite verb form: "impf.3sg" -> "3sg"; null for other forms. */
     fun person(formKey: String): String? = formKey.substringAfterLast(".").takeIf { it in PERSONS }
 
     /**
-     * The key of the explanation for a form:
-     * "acc.pl" -> "case.acc", "3sg" -> "person.3sg", "impf.3sg" -> "tense.impf".
+     * The key of the explanation for a form, which is also the last thing a learner must have been taught to
+     * know it: "acc.pl" -> "case.acc", "3sg" -> "person.3sg", "impf.3sg" -> "tense.impf", "pass.3sg" -> "voice.pass".
      */
     fun explainKey(formKey: String): String = when {
+        passive(formKey) -> "voice.pass"
         formKey == "inf" -> "vform.inf"
         formKey.startsWith("imp.") -> "mood.imp"
+        person(formKey) == null -> "case." + formKey.substringBefore(".")
         hasTense(formKey) -> "tense." + formKey.substringBefore(".")
-        "." in formKey -> "case." + formKey.substringBefore(".")
         else -> "person.$formKey"
     }
 
     fun verbForm(formKey: String): String = when {
-        formKey == "inf" -> "inf"
+        formKey == "inf" || formKey == "inf.pass" -> "inf"
         formKey.startsWith("imp.") -> "imp"
         else -> "ind"
     }
 
-    fun isNominal(t: Token): Boolean =
-        t.formKey != null && "." in t.formKey && !t.formKey.startsWith("imp.") && !hasTense(t.formKey)
-    fun isVerb(t: Token): Boolean = t.formKey != null && !isNominal(t)
+    fun isNominal(t: Token): Boolean = t.formKey != null && !isVerbKey(t.formKey)
+    fun isVerb(t: Token): Boolean = t.formKey != null && isVerbKey(t.formKey)
 
     /** Two forms of one verb that differ in one thing only: the same tense, or the same person. */
     fun near(a: String, b: String): Boolean = tense(a) == tense(b) || person(a) == person(b)
+
+    /** The tense a perfect participle makes with a form of sum: est -> perfect, erat -> pluperfect, erit -> future perfect. */
+    fun compound(auxiliary: String): String? = when (tense(auxiliary)) {
+        "pres" -> "perf"
+        "impf" -> "plup"
+        "fut" -> "futp"
+        else -> null
+    }
 }

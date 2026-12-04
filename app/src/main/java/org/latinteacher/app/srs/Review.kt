@@ -17,6 +17,8 @@ data class ReviewItem(
     val lastRight: Boolean,
 ) {
     val isWord: Boolean get() = key.startsWith("w:")
+    /** "u:" and a use of a case, such as abl.agent. */
+    val isUse: Boolean get() = key.startsWith("u:")
     val name: String get() = key.substring(2)
 }
 

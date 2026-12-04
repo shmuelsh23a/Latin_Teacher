@@ -8,13 +8,16 @@ data class Grade(val key: String, val right: Boolean)
 
 /**
  * Works out, from an answer, which words and forms the learner knew.
- * Keys are those of the review: "w:" and a word, "f:" and a form.
+ * Keys are those of the review: "w:" and a word, "f:" and a form, "u:" and a use of a case.
  */
 object Grader {
 
     /** Parse and gap: the form of the word asked about. */
     fun choice(token: Token, right: Boolean): List<Grade> =
         listOfNotNull(token.item?.let { Grade("f:$it", right) })
+
+    /** What a case is doing in the sentence: the use itself is what is remembered. */
+    fun use(ex: ParseExercise, right: Boolean): List<Grade> = listOf(Grade("u:${ex.answer}", right))
 
     /** A table: each blank on its own, so two right cells count even when the third is wrong. */
     fun table(ex: TableExercise, filled: List<String?>): List<Grade> = merge(

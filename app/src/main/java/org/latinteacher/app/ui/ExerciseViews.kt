@@ -146,13 +146,13 @@ private fun mark(option: String, answer: String, selected: String?, result: Bool
 
 @Composable
 fun ParseView(content: Content, ex: ParseExercise, state: AnswerState, result: Boolean?) {
-    Prompt(question(ex.kind, ex.token.form))
-    LatinSentence(content, ex.sentence, highlight = ex.token.n)
+    Prompt(question(ex))
+    LatinSentence(content, ex.sentence, highlight = ex.token.n, also = ex.partner)
     Source(ex.sentence, translation = true)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for (option in ex.options) {
             Choice(
-                label = optionLabel(ex.kind, option),
+                label = optionLabel(content, ex.kind, option),
                 selected = state.selected == option,
                 right = mark(option, ex.answer, state.selected, result),
                 enabled = result == null,

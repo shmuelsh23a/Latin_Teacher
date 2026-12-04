@@ -15,7 +15,7 @@ import kotlin.random.Random
  */
 class LessonBuilder(private val content: Content, private val random: Random = Random.Default) {
 
-    private enum class Kind { TILES, PARSE, FIND, GAP, BUILD }
+    private enum class Kind { TILES, PARSE, FIND, GAP, BUILD, NAME }
 
     /** The unit from which a kind of form may be asked. Persons are met at once, with sum. */
     private fun unitOf(explainKey: String): Int =
@@ -42,6 +42,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                     Kind.GAP -> gap(s, unit)
                     Kind.FIND -> find(s, unit)
                     Kind.BUILD -> buildLatin(s, unit)
+                    Kind.NAME -> name(s, unit)
                 } ?: continue
                 out.add(ex)
                 had.add(kind)
@@ -96,10 +97,25 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         val formsTaught = unitOf("mood.imp") <= unit
         val knownTenses = Forms.TENSES.filter { it == "pres" || unitOf("tense.$it") <= unit }
         val candidates = ArrayList<Pair<ParseExercise, Int>>()
+        val degreesTaught = unitOf("degree.cmp") <= unit
         for ((i, t) in s.tokens.withIndex()) {
             if (only != null && i != only) continue
+            if (degreesTaught && t.degree != null && (t.pos == "adj" || t.pos == "adv")) {
+                candidates += ParseExercise(s, i, QuestionKind.DEGREE, DEGREES, t.degree) to
+                    (3 + if ("degree.${t.degree}" in focus) 4 else 0)
+            } else if (degreesTaught && t.pos == "adj" && t.item?.substringBefore(".") in PLAIN_ADJECTIVES) {
+                // a positive now and then, and only one whose form the tables confirm
+                candidates += ParseExercise(s, i, QuestionKind.DEGREE, DEGREES, "pos") to 1
+            }
             val key = t.formKey ?: continue
             if (!known(key, unit)) continue
+            val partner = t.linkTo?.takeIf { t.link == "aux" }?.let(s.tokens::getOrNull)
+            val compound = partner?.formKey?.let(Forms::compound)
+            if (compound != null && unitOf("compound.$compound") <= unit) {
+                // missus est: what the two words are together
+                candidates += ParseExercise(s, i, QuestionKind.COMPOUND, COMPOUNDS, compound, partner.n) to
+                    (4 + if ("compound.$compound" in focus) 5 else 0)
+            }
             if (Forms.isNominal(t)) {
                 val case = key.substringBefore(".")
                 val number = key.substringAfter(".")
@@ -118,9 +134,16 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                 if (form == "ind" && person != null && tense != null) {
                     candidates += ParseExercise(s, i, QuestionKind.PERSON, Forms.PERSONS, person) to
                         (2 + if ("person.$person" in focus) 3 else 0)
-                    if (knownTenses.size >= 2) {
+                    // est beside a participle is half of a perfect: its own tense is not asked
+                    val auxiliary = s.tokens.any { it.link == "aux" && it.linkTo == i }
+                    if (knownTenses.size >= 2 && !auxiliary) {
                         candidates += ParseExercise(s, i, QuestionKind.TENSE, knownTenses, tense) to
                             (2 + (if ("tense.$tense" in focus) 5 else 0) + (if (focus.any { it.startsWith("tense.") }) 1 else 0))
+                    }
+                    if (unitOf("voice.pass") <= unit && t.lemma != "sum" && t.lemma != "possum") {
+                        val voice = if (Forms.passive(key)) "pass" else "act"
+                        candidates += ParseExercise(s, i, QuestionKind.VOICE, listOf("act", "pass"), voice) to
+                            (1 + (if (voice == "pass") 2 else 0) + (if ("voice.pass" in focus) 4 else 0))
                     }
                 }
                 if (formsTaught) {
@@ -129,6 +152,29 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                         (1 + if (Forms.explainKey(key) in focus) 5 else 0)
                 }
             }
+        }
+        return weighted(candidates)
+    }
+
+    // ---------------------------------------------------------------- name the use
+
+    /**
+     * "What is the ablative doing here?": asked of a word whose use was marked by hand. The other answers
+     * are uses of the same case the learner has been taught.
+     */
+    fun name(s: Sentence, unit: Int, only: Int? = null): ParseExercise? {
+        val candidates = ArrayList<Pair<ParseExercise, Int>>()
+        for ((i, t) in s.tokens.withIndex()) {
+            if (only != null && i != only) continue
+            val use = t.use ?: continue
+            if (unitOf("use.$use") > unit) continue
+            val group = use.substringBefore(".")
+            val others = content.explanations.values
+                .filter { it.key.startsWith("use.$group.") && it.unit <= unit && it.key != "use.$use" }
+                .map { it.key.removePrefix("use.") }
+            if (others.isEmpty()) continue
+            val options = (others.shuffled(random).take(3) + use).sorted()
+            candidates += ParseExercise(s, i, QuestionKind.USE, options, use) to (1 + if ("use.$use" in focus(unit)) 3 else 0)
         }
         return weighted(candidates)
     }
@@ -173,6 +219,10 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                     (3 + if (Forms.explainKey(t.formKey!!) in focus) 2 else 0)
             }
         }
+        for (t in tokens) {
+            val antecedent = t.linkTo?.takeIf { t.link == "ant" }?.let(tokens::getOrNull) ?: continue
+            if (usable(antecedent)) candidates += FindExercise(s, FindKind.ANTECEDENT, t.n, null, setOf(antecedent.n)) to 5
+        }
         for ((link, kind, case) in listOf(Triple("obj", FindKind.OBJECT, "acc"), Triple("subj", FindKind.SUBJECT, "nom"))) {
             val byVerb = tokens.filter { it.link == link && it.linkTo != null && usable(it) }.groupBy { it.linkTo!! }
             if (byVerb.size != 1) continue
@@ -196,7 +246,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         val finite = tokens.filter { it.pos == "verb" && it.vform == "fin" }
         val verbs = finite.filter { t -> usable(t) && Forms.person(t.formKey!!) != null }
         val byTense = verbs.groupBy { Forms.tense(it.formKey!!)!! }
-        if (byTense.size >= 2 && verbs.size == finite.size) {
+        if (byTense.size >= 2 && verbs.size == finite.size && tokens.none { it.link == "aux" }) {
             for ((tense, words) in byTense) {
                 candidates += FindExercise(s, FindKind.TENSE, null, tense, words.map { it.n }.toSet()) to
                     (2 + if ("tense.$tense" in focus) 5 else 0)
@@ -370,9 +420,13 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         const val BLANKS = 3
         const val TRAPS = 2
         const val DRILL_ROUNDS = 5
+        val DEGREES = listOf("pos", "cmp", "sup")
+        private val PLAIN_ADJECTIVES = setOf("d1", "d2", "a3")
+        /** The tenses offered for a participle with a form of sum; "pres" is the tempting wrong answer for missus est. */
+        val COMPOUNDS = listOf("pres", "perf", "plup", "futp")
         private val CASE_NAMES = mapOf(
             "nominative" to "nom", "genitive" to "gen", "dative" to "dat",
-            "accusative" to "acc", "ablative" to "abl", "vocative" to "voc",
+            "accusative" to "acc", "ablative" to "abl", "vocative" to "voc", "locative" to "loc",
         )
     }
 }

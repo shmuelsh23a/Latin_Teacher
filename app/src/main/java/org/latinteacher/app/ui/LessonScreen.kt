@@ -46,6 +46,7 @@ import org.latinteacher.app.exercise.Grade
 import org.latinteacher.app.exercise.Grader
 import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
+import org.latinteacher.app.exercise.QuestionKind
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.model.Content
@@ -134,7 +135,7 @@ private fun ExerciseHost(
                             val ok = answer.check(ex)
                             result = ok
                             onAnswered(ok, when (ex) {
-                                is ParseExercise -> Grader.choice(ex.token, ok)
+                                is ParseExercise -> if (ex.kind == QuestionKind.USE) Grader.use(ex, ok) else Grader.choice(ex.token, ok)
                                 is GapExercise -> Grader.choice(ex.token, ok)
                                 is TilesExercise -> Grader.tiles(content, ex, ok)
                                 is FindExercise -> Grader.choice(ex.token, ok)
@@ -166,10 +167,24 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
     when (ex) {
         is ParseExercise -> {
             val t = ex.token
-            lines += describe(content, t)
+            val word = content.words[t.lemma]
+            val partner = ex.partner?.let(ex.sentence.tokens::getOrNull)
+            val person = partner?.formKey?.let(org.latinteacher.app.exercise.Forms::person)
+            lines += when {
+                ex.kind == QuestionKind.COMPOUND && person != null -> stringResource(R.string.desc_compound, compoundForm(ex),
+                    stringResource(R.string.compound_tense, tenseName(ex.answer)), personName(person),
+                    word?.simple ?: t.lemma, word?.shortGloss ?: "")
+                t.formKey == null && t.degree != null -> stringResource(R.string.desc_adverb_degree, t.form,
+                    degreeName(t.degree), word?.simple ?: t.lemma, word?.shortGloss ?: "")
+                else -> describe(content, t)
+            }
             if (t.role.isNotEmpty()) lines += t.role.replaceFirstChar { it.uppercase() } + "."
+            val explanation = content.explanations[explainKey(ex.kind, ex.answer, t)]
+            // what a case is doing is the lesson itself, so it is said after a right answer too
+            if (correct && ex.kind == QuestionKind.USE) explanation?.let { lines += it.text }
             if (!correct) {
-                content.explanations[explainKey(ex.kind, ex.answer, t)]?.let {
+                explanation?.let {
+                    if (ex.kind == QuestionKind.USE) lines += stringResource(R.string.use_answer, it.label ?: ex.answer)
                     lines += it.text
                     linkUnit = minOf(it.unit, ex.sentence.unit)   // never a unit the learner has not reached
                 }
@@ -211,11 +226,17 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
                     lines += stringResource(R.string.find_subject, tokens[ex.about!!].form)
                 }
                 FindKind.CASE, FindKind.TENSE -> lines += describe(content, first)
+                FindKind.ANTECEDENT -> {
+                    lines += describe(content, tokens[ex.about!!])
+                    lines += describe(content, first)
+                    lines += stringResource(R.string.find_antecedent)
+                }
             }
             if (!correct) {
                 val key = when (ex.kind) {
                     FindKind.OBJECT -> "case.acc"
                     FindKind.SUBJECT -> "case.nom"
+                    FindKind.ANTECEDENT -> "rel.antecedent"
                     else -> ex.token.formKey?.let { org.latinteacher.app.exercise.Forms.explainKey(it) }
                 }
                 content.explanations[key]?.let {

@@ -89,6 +89,32 @@ class LessonBuilderTest {
                             assertTrue("$tense in unit $unit", tense == "pres" || unitOf("tense.$tense") <= unit)
                         }
                     }
+                    QuestionKind.VOICE -> {
+                        assertEquals(if (Forms.passive(ex.token.formKey!!)) "pass" else "act", ex.answer)
+                        assertEquals(ex.token.voice ?: "act", ex.answer)
+                        assertTrue(unitOf("voice.pass") <= unit)
+                    }
+                    QuestionKind.DEGREE -> {
+                        assertEquals(ex.token.degree ?: "pos", ex.answer)
+                        assertTrue(unitOf("degree.cmp") <= unit && unitOf("degree.sup") <= unit)
+                    }
+                    QuestionKind.COMPOUND -> {
+                        val partner = ex.sentence.tokens[ex.partner!!]
+                        assertEquals("aux", ex.token.link)
+                        assertEquals(partner.n, ex.token.linkTo)
+                        assertEquals("sum", partner.lemma)
+                        assertEquals(Forms.compound(partner.formKey!!), ex.answer)
+                        assertTrue(unitOf("compound.${ex.answer}") <= unit)
+                    }
+                    QuestionKind.USE -> {
+                        assertEquals(ex.token.use, ex.answer)
+                        for (use in ex.options) {
+                            val explanation = content.explanations.getValue("use.$use")
+                            assertTrue("$use in unit $unit", explanation.unit <= unit)
+                            assertFalse(use, explanation.label.isNullOrBlank())
+                            assertEquals(ex.answer.substringBefore("."), use.substringBefore("."))
+                        }
+                    }
                 }
             }
         }
@@ -155,10 +181,20 @@ class LessonBuilderTest {
                         assertTrue(text, unitOf("tense." + ex.key!!) <= unit || ex.key == "pres")
                         assertTrue(text, tokens.all { (it.vform == "fin" && it.tense == ex.key) == (it.n in ex.answers) })
                     }
+                    FindKind.ANTECEDENT -> {
+                        val pronoun = tokens[ex.about!!]
+                        val antecedent = tokens[ex.answers.single()]
+                        assertEquals(text, "ant", pronoun.link)
+                        assertEquals(text, antecedent.n, pronoun.linkTo)
+                        assertEquals(text, pronoun.number, antecedent.number)
+                        assertTrue(text, antecedent.n < pronoun.n)
+                    }
                 }
             }
         }
-        assertEquals(FindKind.entries.toSet(), kinds)
+        // antecedents come with the relative clauses of Stage 3
+        val relatives = content.sentences.any { s -> s.tokens.any { it.link == "ant" } }
+        assertEquals(FindKind.entries.filter { it != FindKind.ANTECEDENT || relatives }.toSet(), kinds)
     }
 
     @Test

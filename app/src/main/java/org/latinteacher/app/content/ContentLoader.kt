@@ -57,7 +57,7 @@ object ContentLoader {
                 t.opt("gcase"), t.opt("number"), t.opt("gender"), t.opt("person"), t.opt("mood"), t.opt("vform"),
                 t.opt("form_key"), t.opt("enclitic"), t.opt("role") ?: "", options,
                 t.opt("tense"), t.opt("voice"), t.opt("degree"), t.opt("item"),
-                link = t.opt("link"), linkTo = (t["link_to"] as Number?)?.toInt())
+                link = t.opt("link"), linkTo = (t["link_to"] as Number?)?.toInt(), use = t.opt("use"))
         }
         val sentences = db.query("select * from sentence order by id").map { s ->
             Sentence(s.int("id"), s.int("unit"), s.int("lesson"), s.str("text"), s.str("translation"),
@@ -66,7 +66,7 @@ object ContentLoader {
                 s.str("citation"), tokens[s.int("id")] ?: emptyList())
         }
         val explanations = db.query("select * from explain").map {
-            Explanation(it.str("key"), it.int("unit"), it.str("text"))
+            Explanation(it.str("key"), it.int("unit"), it.str("text"), it.opt("label"))
         }.associateBy { it.key }
         val credits = db.query("select * from credit order by n").map {
             Credit(it.str("title"), it.str("licence"), it.str("credit"), it.str("url"))

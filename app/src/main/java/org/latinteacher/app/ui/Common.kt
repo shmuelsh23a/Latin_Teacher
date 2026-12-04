@@ -50,6 +50,8 @@ fun LatinSentence(
     sentence: Sentence,
     modifier: Modifier = Modifier,
     highlight: Int? = null,
+    /** A second word marked with the first: est in missus est. */
+    also: Int? = null,
     gap: Int? = null,
     filled: String? = null,
 ) {
@@ -64,7 +66,7 @@ fun LatinSentence(
                 val token = sentence.tokens.firstOrNull { it.start >= start && it.start < end }
                 val isGap = token != null && token.n == gap
                 val shown = if (isGap) piece.replace(token!!.form, filled ?: "______") else piece
-                val marked = token != null && token.n == highlight
+                val marked = token != null && (token.n == highlight || token.n == also)
                 Text(
                     text = shown,
                     fontSize = 24.sp,

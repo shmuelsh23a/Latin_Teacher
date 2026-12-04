@@ -25,7 +25,8 @@ class ReviewBuilder(private val content: Content, private val random: Random = R
     fun build(items: List<ReviewItem>, unit: Int, seen: Map<Int, Int> = emptyMap(), size: Int = SIZE): List<Exercise> {
         val used = HashSet<Int>()
         val words = wordExercises(items.filter { it.isWord }.mapNotNull { content.words[it.name] }, unit, seen, used, size)
-        val forms = formExercises(items.filter { !it.isWord }.map { it.name }, unit, seen, used, size)
+        val forms = formExercises(items.filter { !it.isWord && !it.isUse }.map { it.name }, unit, seen, used, size) +
+            items.filter { it.isUse }.mapNotNull { useExercise(it.name, unit, seen, used) }
         // forms take what the words leave, and the words always get a few places
         val wordCount = minOf(words.size, maxOf(WORD_PLACES, size - forms.size))
         val formCount = minOf(forms.size, size - wordCount)
@@ -96,6 +97,18 @@ class ReviewBuilder(private val content: Content, private val random: Random = R
                 used.add(sentence.id)
                 return ex
             }
+        }
+        return null
+    }
+
+    /** A use of a case ("ablative of the agent") in a sentence where it was marked. */
+    private fun useExercise(use: String, unit: Int, seen: Map<Int, Int>, used: MutableSet<Int>): Exercise? {
+        val candidates = content.sentences.filter { s -> s.unit <= unit && s.id !in used && s.tokens.any { it.use == use } }
+        for (sentence in candidates.shuffled(random).sortedBy { seen[it.id] ?: 0 }.take(4)) {
+            val index = sentence.tokens.indices.filter { sentence.tokens[it].use == use }.random(random)
+            val ex = lessons.name(sentence, unit, index) ?: continue
+            used.add(sentence.id)
+            return ex
         }
         return null
     }

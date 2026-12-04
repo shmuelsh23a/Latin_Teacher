@@ -6,6 +6,7 @@ import org.latinteacher.app.R
 import org.latinteacher.app.exercise.Forms
 import org.latinteacher.app.exercise.FindExercise
 import org.latinteacher.app.exercise.FindKind
+import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.QuestionKind
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.model.Token
@@ -19,6 +20,7 @@ fun caseName(case: String): String = stringResource(
         "dat" -> R.string.case_dat
         "acc" -> R.string.case_acc
         "abl" -> R.string.case_abl
+        "loc" -> R.string.case_loc
         else -> R.string.case_voc
     }
 )
@@ -40,7 +42,11 @@ fun personName(key: String): String = stringResource(
 
 /** The label of an answer button in a parse exercise. */
 @Composable
-fun optionLabel(kind: QuestionKind, key: String): String = when (kind) {
+fun optionLabel(content: Content, kind: QuestionKind, key: String): String = when (kind) {
+    QuestionKind.VOICE -> stringResource(if (key == "pass") R.string.voice_pass else R.string.voice_act).replaceFirstChar { it.uppercase() }
+    QuestionKind.DEGREE -> degreeName(key).replaceFirstChar { it.uppercase() }
+    QuestionKind.COMPOUND -> stringResource(R.string.compound_tense, tenseName(key)).replaceFirstChar { it.uppercase() }
+    QuestionKind.USE -> content.explanations["use.$key"]?.label ?: key
     QuestionKind.CASE -> caseName(key)
     QuestionKind.NUMBER -> numberName(key)
     QuestionKind.PERSON -> stringResource(
@@ -85,16 +91,36 @@ fun genderName(gender: String): String = stringResource(
 )
 
 @Composable
-fun question(kind: QuestionKind, form: String): String = stringResource(
-    when (kind) {
-        QuestionKind.CASE -> R.string.q_case
-        QuestionKind.NUMBER -> R.string.q_number
-        QuestionKind.PERSON -> R.string.q_person
-        QuestionKind.VERB_FORM -> R.string.q_verb_form
-        QuestionKind.TENSE -> R.string.q_tense
-    },
-    form,
+fun degreeName(degree: String): String = stringResource(
+    when (degree) {
+        "cmp" -> R.string.degree_cmp
+        "sup" -> R.string.degree_sup
+        else -> R.string.degree_pos
+    }
 )
+
+/** The two words of a compound form in the order the author has them: "missus est", "est missus". */
+fun compoundForm(ex: ParseExercise): String {
+    val partner = ex.partner?.let(ex.sentence.tokens::getOrNull) ?: return ex.token.form
+    return listOf(ex.token, partner).sortedBy { it.n }.joinToString(" ") { it.form }
+}
+
+@Composable
+fun question(ex: ParseExercise): String = when (ex.kind) {
+    QuestionKind.CASE -> stringResource(R.string.q_case, ex.token.form)
+    QuestionKind.NUMBER -> stringResource(R.string.q_number, ex.token.form)
+    QuestionKind.PERSON -> stringResource(R.string.q_person, ex.token.form)
+    QuestionKind.VERB_FORM -> stringResource(R.string.q_verb_form, ex.token.form)
+    QuestionKind.TENSE -> stringResource(R.string.q_tense, ex.token.form)
+    QuestionKind.VOICE -> stringResource(R.string.q_voice, ex.token.form)
+    QuestionKind.DEGREE -> stringResource(R.string.q_degree, ex.token.form)
+    QuestionKind.COMPOUND -> stringResource(R.string.q_compound, compoundForm(ex))
+    QuestionKind.USE -> {
+        val group = ex.answer.substringBefore(".")
+        if (group in Forms.CASES) stringResource(R.string.q_use_case, ex.token.form, caseName(group))
+        else stringResource(R.string.q_use_question)
+    }
+}
 
 /** The question of a find-the-word exercise. */
 @Composable
@@ -104,6 +130,7 @@ fun findQuestion(ex: FindExercise): String = when (ex.kind) {
     FindKind.SUBJECT -> stringResource(R.string.q_find_subject, ex.sentence.tokens[ex.about!!].form)
     FindKind.CASE -> stringResource(R.string.q_find_case, caseName(ex.key!!))
     FindKind.TENSE -> stringResource(R.string.q_find_tense, tenseName(ex.key!!))
+    FindKind.ANTECEDENT -> stringResource(R.string.q_find_antecedent, ex.sentence.tokens[ex.about!!].form)
 }
 
 /** A sentence saying what form a word is: "*aquilas* is the accusative plural of *aquila* (eagle)." */
@@ -113,7 +140,15 @@ fun describe(content: Content, t: Token): String {
     val word = content.words[t.lemma]
     val head = word?.simple ?: t.lemma
     val gloss = word?.shortGloss ?: ""
+    val nominal = Forms.isNominal(t)
+    val case = if (nominal) caseName(key.substringBefore(".")) else ""
+    val number = if (nominal) numberName(key.substringAfter(".")) else ""
     return when {
+        key == "inf.pass" -> stringResource(R.string.desc_passive_inf, t.form, head, gloss)
+        nominal && t.pos == "verb" -> stringResource(R.string.desc_participle, t.form, case, number, head, gloss)
+        nominal && t.degree != null -> stringResource(R.string.desc_degree, t.form, case, number, head, gloss, degreeName(t.degree))
+        Forms.passive(key) -> stringResource(R.string.desc_tense, t.form,
+            stringResource(R.string.compound_tense, tenseName(Forms.tense(key) ?: "pres")), personName(Forms.person(key) ?: key), head, gloss)
         key == "inf" -> stringResource(R.string.desc_inf, t.form, head, gloss)
         key == "imp.sg" -> stringResource(R.string.desc_imp_sg, t.form, head, gloss)
         key == "imp.pl" -> stringResource(R.string.desc_imp_pl, t.form, head, gloss)
@@ -132,12 +167,17 @@ fun explainKey(kind: QuestionKind, answer: String, t: Token): String = when (kin
     QuestionKind.PERSON -> "person.$answer"
     QuestionKind.VERB_FORM -> Forms.explainKey(t.formKey ?: answer)
     QuestionKind.TENSE -> "tense.$answer"
+    QuestionKind.VOICE -> "voice.$answer"
+    QuestionKind.DEGREE -> "degree.$answer"
+    QuestionKind.COMPOUND -> "compound.$answer"
+    QuestionKind.USE -> "use.$answer"
 }
 
 /** The Latin words that name a class of forms by themselves. */
 private val LATIN_CLASS = mapOf(
     "is" to "is, ea, id", "hic" to "hic, haec, hoc", "ille" to "ille, illa, illud", "iste" to "iste, ista, istud",
     "ipse" to "ipse, ipsa, ipsum", "idem" to "idem, eadem, idem", "uos" to "vos", "ius" to "unus, solus, totus",
+    "qui" to "qui, quae, quod", "quis" to "quis, quid",
 )
 
 /**
@@ -161,11 +201,17 @@ fun itemLabel(item: String): String {
         "c3io" -> stringResource(R.string.class_c3io)
         "c4" -> stringResource(R.string.class_c4)
         "v" -> stringResource(R.string.class_v)
+        "d4" -> stringResource(R.string.class_d4)
+        "d5" -> stringResource(R.string.class_d5)
+        "cmp" -> stringResource(R.string.class_cmp)
         else -> LATIN_CLASS[cls] ?: cls               // sum, possum, ego: the Latin word itself
     }
     val tense = Forms.tense(form)
     val person = Forms.person(form)
     val formName = when {
+        form == "inf.pass" -> stringResource(R.string.form_name_inf_pass)
+        person != null && Forms.passive(form) ->
+            stringResource(R.string.tense_person, stringResource(R.string.compound_tense, tenseName(tense ?: "pres")), personName(person))
         form == "inf" -> stringResource(R.string.form_name_inf)
         form == "imp.sg" -> stringResource(R.string.form_name_imp_sg)
         form == "imp.pl" -> stringResource(R.string.form_name_imp_pl)
