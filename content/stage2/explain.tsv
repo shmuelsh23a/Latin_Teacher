@@ -1,5 +1,5 @@
 # key | unit that teaches it | what is shown when the learner gets it wrong
-tense.pres	2.03	The present has the personal ending straight after the stem: "does", "is doing".
+tense.pres	2.03	The present has no tense sign: the ending follows the stem, in the third conjugation with the linking vowel -i- or -u-: "does", "is doing".
 tense.impf	2.03	The imperfect has -ba- before the ending (eram for sum): "was doing", "used to do".
 tense.fut	2.04	The future has -bo, -bis, -bit in the first and second conjugations and -am, -es, -et in the third and fourth (ero for sum): "will do".
 tense.perf	2.11	The perfect has the perfect stem with -i, -isti, -it, -imus, -istis, -erunt: "did", "has done".

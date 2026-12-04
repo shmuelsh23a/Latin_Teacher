@@ -35,7 +35,7 @@ the placement test. The plan is updated.
 <p>
 <img src="img/4a-path.png" width="200" alt="The path of units, with the heading of Stage 2">
 <img src="img/4a-card.png" width="200" alt="A grammar card of unit 2.10 with the table of hic">
-<img src="img/4a-find.png" width="200" alt="Find the word: the direct objects, after checking">
+<img src="img/4a-find.png" width="200" alt="Find the word: the noun an adjective agrees with, after checking">
 <img src="img/4a-build.png" width="200" alt="Build the Latin, after checking">
 </p>
 
@@ -102,7 +102,7 @@ accusative singular of *gratia*. It is the direct object of *debeo*."
 
 **Build the Latin** (type 6). The English is shown; the learner picks the
 Latin words. Among the tiles are one or two **wrong forms of the same words**
-(*domuerit* beside *domuerat*, *omne* beside *omnia*), and only forms the
+(*dolueris* beside *dolebis*, *omne* beside *omnia*), and only forms the
 learner has been taught. So the exercise is about choosing the form. **The
 order of the words is not marked**: Latin order is free, and the author's
 order is one of many correct ones. After the check the app shows the sentence
@@ -161,7 +161,93 @@ other. A new test checks this on every sentence.
 | No wrong answer reads the same in English as the right one | pass |
 | Saved progress: the format has not changed since Milestone 3, and the upgrade test from the first version still runs | pass |
 | Headless run: the cards and a lesson of every one of the 24 units, a review five days later, all passages | pass |
-| Stage 2 translations, cards, tables and dictionary entries read a second time, independently | Under way when this was committed; the result and the corrections follow in the next commit. |
+| Stage 2 translations, cards, tables and dictionary entries read a second time, independently | 9 errors and about 40 smaller points found; 46 translations, 13 places in the cards, 2 references and 2 dictionary entries changed. No wrong form in any table. Details below. |
+
+### The second reading
+
+I wrote the translations, the cards and the dictionary entries, so I did not
+check them myself. Three separate passes read all of it without seeing my
+reasoning: two took half of the 533 translations each and compared every one
+with the Latin, looking up the passage where the sense depended on it; the
+third read the 13 units, every table cell and the 239 dictionary entries
+against Allen & Greenough.
+
+**Translations: 6 errors, all corrected.**
+
+- *nullum eorum perstat* (Seneca, of the stars) was "None of them lasts". It
+  means "None of them stands still".
+- *'Quam brevis est!'* (Ovid) was "How short it is!". The lover is finding
+  fault with a girl: "How short she is!"
+- *'hic faciet, si vos non feceritis'* (Suetonius) was "This man will do it".
+  The centurion is pointing at his sword: "This will do it".
+- *Nescierat soror hoc* (Ovid) was "His sister had not known this". The
+  speaker means her own sister.
+- *sunt et sua dona parenti* (Vergil) left out *sua*: now "There are gifts of
+  his own for the father too".
+- *Causa tua est dispar* (Ovid): the second accepted answer, "unlike mine",
+  compared the wrong people.
+
+**About 30 smaller points, 40 lines changed.** The largest group is the
+imperfect: 11 sentences showed it as a plain English past ("he asked") with
+"he was asking" only as a second accepted answer. They are now the other way
+round, so the English shows the tense the unit is teaching. *At illi tacebant*
+(Mark) and *At illi tacuerunt* (Luke) had the same English; they are now "But
+they kept silent" and "But they held their peace". Four sentences where
+*hic* was shown as "him", "her" or "he" now say "this one", "this woman",
+"this man". In five the English named the wrong person where the Latin leaves
+it open and the passage settles it ("She had given advice", of Hersilia).
+The rest are single words: *neque enim* without an added "either", *tamen*
+not dropped, *de aliis* as "other things", *praesidium* as "protection", and
+second accepted answers that turned *si* into "when" or "though".
+
+**Left as it is:** sixteen sentences where Latin has the future or future
+perfect after *si* or *cum* and the English has the present ("if I can", "when
+it comes"). That is how English says it, the cards of units 2.04 and 2.12
+explain it with these very sentences, and the build keeps the look-alike forms
+out of the answers (see above).
+
+**Cards: 3 errors, all corrected.**
+
+- Unit 2.06 gave *nox, noctis* as an example of a noun "ending in *-s* or *-x*
+  after a consonant". The rule is now stated by the stem: one syllable in the
+  nominative and a stem ending in two consonants (*noct-*, *urb-*).
+- Unit 2.11 said perfects in *-avi* and *-ivi* "drop the *-v-* and the vowel
+  after it", with *nesciit* as an example. In *nesciit* only the *-v-* is
+  gone. The two are now described separately.
+- Unit 2.11 listed *veni*, *vidi* and *dedi* under the third conjugation, and
+  *credidi* as doubling its first syllable. Reworded.
+
+**Nine smaller points in the cards changed:** "first person" where "first
+person singular" was meant; *capio* said to go like *duco* "everywhere else",
+which is true only of the present; *canis* and *iuvenis* now named as
+exceptions among the i-stems; *rete* replaced by *mare* as the model neuter
+(the ablative of *rete* is irregular); *parens* taken out of an i-stem table;
+the three adjectives in *-er* among the nine in *-ius*; the one-line
+explanation of the present tense; a note on *fer*; the rule of thumb for
+telling *habeo, habere* from *duco, ducere*. Two references pointed at a
+section of Allen & Greenough that belongs to another topic. Two dictionary
+entries: *parens* is masculine or feminine, *sustineo* lacked its fourth part.
+
+**One point decided and now stated in the card.** Allen & Greenough print the
+nominative *hīc* and *hōc* with long marks. The course writes *hic* and *hoc*
+(nominative and accusative) short, as modern grammars do, and *hōc* long only
+in the ablative. The card of unit 2.10 now says so.
+
+**Not changed:** nouns such as *hostis* and *testis* are given as masculine,
+the usual simplification, though they can be feminine; three verbs are shown
+without a rare fourth part (*doleo, fremo, fugio*).
+
+**What this check did not cover.** The third pass could read Allen &
+Greenough's text but its paradigms are pictures in that edition. It opened the
+pictures for *possum*, *capio*, the future perfect, *ego*, *tu*, *is*, *hic*
+and *idem*, and checked the other tables from its own knowledge. Every table
+form is separately accepted by Whitaker's dictionary with the right analysis,
+but the dictionary does not check long marks. So the long marks of those
+other tables rest on my reading and one second reading, neither against the
+printed paradigm.
+
+This is a check by a second reader, not by a Latinist, as in the earlier
+milestones.
 
 ## Limits you should know about
 
