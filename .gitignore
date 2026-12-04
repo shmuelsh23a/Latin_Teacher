@@ -3,3 +3,10 @@ __pycache__/
 /raw/
 *.part
 /build/
+
+# Android
+/local.properties
+/.gradle/
+/app/build/
+/build/
+*.apk
