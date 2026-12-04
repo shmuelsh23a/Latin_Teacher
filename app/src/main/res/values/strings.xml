@@ -7,6 +7,9 @@
     <string name="profile">Profile</string>
     <string name="stage_title">Stage %1$d · %2$s</string>
     <string name="stage_1_name">Foundations</string>
+    <string name="stage_2_name">More verbs, nouns and pronouns</string>
+    <string name="stage_3_name">Building sentences</string>
+    <string name="stage_4_name">Verbal nouns and adjectives</string>
     <string name="more_to_come">More units are on the way.</string>
     <string name="streak_days">🔥 %1$d</string>
     <string name="streak_label">day streak</string>
@@ -66,6 +69,7 @@
     <string name="q_number">Is **%1$s** singular or plural?</string>
     <string name="q_person">Who is the subject of **%1$s**?</string>
     <string name="q_verb_form">What kind of verb form is **%1$s**?</string>
+    <string name="q_tense">What tense is **%1$s**?</string>
     <string name="q_gap">Fill the gap with the word the author wrote</string>
     <string name="gap_word">The missing word: %1$s · %2$s</string>
     <string name="q_tiles">Translate this sentence</string>
@@ -79,6 +83,7 @@
     <string name="not_quite">Not quite</string>
     <string name="desc_nominal">*%1$s* is the %2$s %3$s of *%4$s* (%5$s).</string>
     <string name="desc_person">*%1$s* is the %2$s of *%3$s* (%4$s).</string>
+    <string name="desc_tense">*%1$s* is the %2$s, %3$s, of *%4$s* (%5$s).</string>
     <string name="desc_imp_sg">*%1$s* is the imperative, to one person, of *%2$s* (%3$s).</string>
     <string name="desc_imp_pl">*%1$s* is the imperative, to several people, of *%2$s* (%3$s).</string>
     <string name="desc_inf">*%1$s* is the present infinitive of *%2$s* (%3$s).</string>
@@ -141,6 +146,14 @@
     <string name="class_d2">2nd declension</string>
     <string name="class_c1">1st conjugation</string>
     <string name="class_c2">2nd conjugation</string>
+    <string name="class_d3">3rd declension</string>
+    <string name="class_d3i">3rd declension, i-stems</string>
+    <string name="class_a3">3rd-declension adjectives</string>
+    <string name="class_c3">3rd conjugation</string>
+    <string name="class_c3io">3rd conjugation in -io</string>
+    <string name="class_c4">4th conjugation</string>
+    <string name="class_v">all verbs</string>
+    <string name="tense_person">%1$s, %2$s</string>
     <string name="item_form">%1$s · %2$s</string>
     <string name="form_name_inf">infinitive</string>
     <string name="form_name_imp_sg">imperative singular</string>

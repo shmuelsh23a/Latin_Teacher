@@ -73,6 +73,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         val focus = focus(unit)
         val knownCases = Forms.CASES.filter { unitOf("case.$it") <= unit }
         val formsTaught = unitOf("mood.imp") <= unit
+        val knownTenses = Forms.TENSES.filter { it == "pres" || unitOf("tense.$it") <= unit }
         val candidates = ArrayList<Pair<ParseExercise, Int>>()
         for ((i, t) in s.tokens.withIndex()) {
             if (only != null && i != only) continue
@@ -91,9 +92,15 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                     (1 + if ("number.$number" in focus) 2 else 0)
             } else {
                 val form = Forms.verbForm(key)
-                if (form == "ind") {
-                    candidates += ParseExercise(s, i, QuestionKind.PERSON, Forms.PERSONS, key) to
-                        (2 + if ("person.$key" in focus) 3 else 0)
+                val person = Forms.person(key)
+                val tense = Forms.tense(key)
+                if (form == "ind" && person != null && tense != null) {
+                    candidates += ParseExercise(s, i, QuestionKind.PERSON, Forms.PERSONS, person) to
+                        (2 + if ("person.$person" in focus) 3 else 0)
+                    if (knownTenses.size >= 2) {
+                        candidates += ParseExercise(s, i, QuestionKind.TENSE, knownTenses, tense) to
+                            (2 + (if ("tense.$tense" in focus) 5 else 0) + (if (focus.any { it.startsWith("tense.") }) 1 else 0))
+                    }
                 }
                 if (formsTaught) {
                     val options = listOf("ind", "imp", "inf").filter { it != "inf" || unitOf("vform.inf") <= unit }
@@ -114,9 +121,12 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             if (only != null && i != only) continue
             val key = t.formKey ?: continue
             if (!known(key, unit)) continue
-            val wrong = t.options.filter { it.unit <= unit }.map { it.form }.distinct().filter { it != t.form }
+            val wrong = t.options.filter { it.unit <= unit && it.form != t.form }.distinctBy { it.form }
             if (wrong.size < 2) continue
-            val options = (wrong.shuffled(random).take(3) + t.form).shuffled(random)
+            // A verb has dozens of forms: two of the wrong ones differ from the answer in one thing only.
+            val (near, far) = wrong.shuffled(random).partition { Forms.isNominal(t) || Forms.near(it.key, key) }
+            val picked = (near.take(2) + far + near.drop(2)).take(3).map { it.form }
+            val options = (picked + t.form).shuffled(random)
             candidates += GapExercise(s, i, options, t.form) to (1 + if (Forms.explainKey(key) in focus) 4 else 0)
         }
         return weighted(candidates)
@@ -197,7 +207,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             .map { (p, cells) ->
                 val hasFocus = cells.any { rowCase(p.rows[it.row].label) in focusCases }
                 (p to cells) to when {
-                    p.unit == unit -> 5
+                    p.unit == unit -> 12
                     hasFocus -> 4
                     p.unit >= unit - 2 -> 2
                     else -> 1

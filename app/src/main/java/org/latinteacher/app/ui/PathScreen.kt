@@ -54,13 +54,15 @@ fun PathScreen(vm: AppViewModel, content: Content) {
         }
         DayBar(progress, today)
         LazyColumn(Modifier.fillMaxSize().testTag("path")) {
-            item {
-                Text(stringResource(R.string.stage_title, 1, stringResource(R.string.stage_1_name)),
-                    style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 4.dp))
-            }
-            items(content.units) { unit ->
-                UnitRow(unit, progress, progress.unlocked(unit, content.units)) { vm.open(Screen.UnitDetail(unit.n)) }
+            for ((stage, units) in content.units.groupBy { it.stage }.toSortedMap()) {
+                item(key = "stage-$stage") {
+                    Text(stringResource(R.string.stage_title, stage, stageName(stage)),
+                        style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 4.dp).testTag("stage-$stage"))
+                }
+                items(units, key = { it.n }) { unit ->
+                    UnitRow(unit, progress, progress.unlocked(unit, content.units)) { vm.open(Screen.UnitDetail(unit.n)) }
+                }
             }
             item {
                 Text(stringResource(R.string.more_to_come), style = MaterialTheme.typography.bodySmall,
@@ -69,6 +71,16 @@ fun PathScreen(vm: AppViewModel, content: Content) {
         }
     }
 }
+
+@Composable
+private fun stageName(stage: Int): String = stringResource(
+    when (stage) {
+        1 -> R.string.stage_1_name
+        2 -> R.string.stage_2_name
+        3 -> R.string.stage_3_name
+        else -> R.string.stage_4_name
+    }
+)
 
 @Composable
 fun DayBar(progress: ProgressSnapshot, today: LocalDate) {

@@ -4,7 +4,7 @@ import org.latinteacher.app.model.Paradigm
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.Token
 
-enum class QuestionKind { CASE, NUMBER, PERSON, VERB_FORM }
+enum class QuestionKind { CASE, NUMBER, PERSON, VERB_FORM, TENSE }
 
 sealed interface Exercise
 
@@ -13,7 +13,7 @@ data class ParseExercise(
     val sentence: Sentence,
     val tokenIndex: Int,
     val kind: QuestionKind,
-    /** Answer keys in display order: "nom", "acc"; "sg", "pl"; "1sg".."3pl"; "ind", "imp", "inf". */
+    /** Answer keys in display order: "nom", "acc"; "sg", "pl"; "1sg".."3pl"; "ind", "imp", "inf"; "pres", "impf". */
     val options: List<String>,
     val answer: String,
 ) : Exercise {
@@ -54,10 +54,29 @@ object Forms {
     val CASES = listOf("nom", "gen", "dat", "acc", "abl", "voc")
     val PERSONS = listOf("1sg", "2sg", "3sg", "1pl", "2pl", "3pl")
 
-    /** The key of the explanation for a form: "acc.pl" -> "case.acc", "3sg" -> "person.3sg". */
+    val TENSES = listOf("pres", "impf", "fut", "perf", "plup", "futp")
+
+    /** Whether a form key is a finite verb's with its tense in front: "impf.3sg". The present has none: "3sg". */
+    private fun hasTense(formKey: String): Boolean = formKey.substringBefore(".") in TENSES
+
+    /** The tense of a finite verb form: "impf.3sg" -> "impf", "3sg" -> "pres"; null for other forms. */
+    fun tense(formKey: String): String? = when {
+        hasTense(formKey) -> formKey.substringBefore(".")
+        formKey in PERSONS -> "pres"
+        else -> null
+    }
+
+    /** The person of a finite verb form: "impf.3sg" -> "3sg"; null for other forms. */
+    fun person(formKey: String): String? = formKey.substringAfterLast(".").takeIf { it in PERSONS }
+
+    /**
+     * The key of the explanation for a form:
+     * "acc.pl" -> "case.acc", "3sg" -> "person.3sg", "impf.3sg" -> "tense.impf".
+     */
     fun explainKey(formKey: String): String = when {
         formKey == "inf" -> "vform.inf"
         formKey.startsWith("imp.") -> "mood.imp"
+        hasTense(formKey) -> "tense." + formKey.substringBefore(".")
         "." in formKey -> "case." + formKey.substringBefore(".")
         else -> "person.$formKey"
     }
@@ -68,6 +87,10 @@ object Forms {
         else -> "ind"
     }
 
-    fun isNominal(t: Token): Boolean = t.formKey != null && "." in t.formKey && !t.formKey.startsWith("imp.")
+    fun isNominal(t: Token): Boolean =
+        t.formKey != null && "." in t.formKey && !t.formKey.startsWith("imp.") && !hasTense(t.formKey)
     fun isVerb(t: Token): Boolean = t.formKey != null && !isNominal(t)
+
+    /** Two forms of one verb that differ in one thing only: the same tense, or the same person. */
+    fun near(a: String, b: String): Boolean = tense(a) == tense(b) || person(a) == person(b)
 }

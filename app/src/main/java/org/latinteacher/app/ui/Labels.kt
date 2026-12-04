@@ -58,7 +58,29 @@ fun optionLabel(kind: QuestionKind, key: String): String = when (kind) {
             else -> R.string.form_ind
         }
     )
+    QuestionKind.TENSE -> tenseName(key).replaceFirstChar { it.uppercase() }
 }
+
+@Composable
+fun tenseName(tense: String): String = stringResource(
+    when (tense) {
+        "impf" -> R.string.tense_impf
+        "fut" -> R.string.tense_fut
+        "perf" -> R.string.tense_perf
+        "plup" -> R.string.tense_plup
+        "futp" -> R.string.tense_futp
+        else -> R.string.tense_pres
+    }
+)
+
+@Composable
+fun genderName(gender: String): String = stringResource(
+    when (gender) {
+        "m" -> R.string.gender_m
+        "f" -> R.string.gender_f
+        else -> R.string.gender_n
+    }
+)
 
 @Composable
 fun question(kind: QuestionKind, form: String): String = stringResource(
@@ -67,6 +89,7 @@ fun question(kind: QuestionKind, form: String): String = stringResource(
         QuestionKind.NUMBER -> R.string.q_number
         QuestionKind.PERSON -> R.string.q_person
         QuestionKind.VERB_FORM -> R.string.q_verb_form
+        QuestionKind.TENSE -> R.string.q_tense
     },
     form,
 )
@@ -84,7 +107,9 @@ fun describe(content: Content, t: Token): String {
         key == "imp.pl" -> stringResource(R.string.desc_imp_pl, t.form, head, gloss)
         Forms.isNominal(t) -> stringResource(R.string.desc_nominal, t.form,
             caseName(key.substringBefore(".")), numberName(key.substringAfter(".")), head, gloss)
-        else -> stringResource(R.string.desc_person, t.form, personName(key), head, gloss)
+        Forms.tense(key) == "pres" -> stringResource(R.string.desc_person, t.form, personName(key), head, gloss)
+        else -> stringResource(R.string.desc_tense, t.form, tenseName(Forms.tense(key) ?: "pres"),
+            personName(Forms.person(key) ?: key), head, gloss)
     }
 }
 
@@ -94,9 +119,20 @@ fun explainKey(kind: QuestionKind, answer: String, t: Token): String = when (kin
     QuestionKind.NUMBER -> "number.$answer"
     QuestionKind.PERSON -> "person.$answer"
     QuestionKind.VERB_FORM -> Forms.explainKey(t.formKey ?: answer)
+    QuestionKind.TENSE -> "tense.$answer"
 }
 
-/** The name of a form the review remembers: "d1.acc.pl" -> "1st declension · accusative plural". */
+/** The Latin words that name a class of forms by themselves. */
+private val LATIN_CLASS = mapOf(
+    "is" to "is, ea, id", "hic" to "hic, haec, hoc", "ille" to "ille, illa, illud", "iste" to "iste, ista, istud",
+    "ipse" to "ipse, ipsa, ipsum", "idem" to "idem, eadem, idem", "uos" to "vos", "ius" to "unus, solus, totus",
+)
+
+/**
+ * The name of a form the review remembers: "d1.acc.pl" -> "1st declension · accusative plural",
+ * "c3.fut.3sg" -> "3rd conjugation · future, 3rd person singular", "is.acc.sg.f" -> "is, ea, id · accusative
+ * singular feminine".
+ */
 @Composable
 fun itemLabel(item: String): String {
     val cls = item.substringBefore(".")
@@ -104,17 +140,31 @@ fun itemLabel(item: String): String {
     val clsName = when (cls) {
         "d1" -> stringResource(R.string.class_d1)
         "d2" -> stringResource(R.string.class_d2)
+        "d3" -> stringResource(R.string.class_d3)
+        "d3i" -> stringResource(R.string.class_d3i)
+        "a3" -> stringResource(R.string.class_a3)
         "c1" -> stringResource(R.string.class_c1)
         "c2" -> stringResource(R.string.class_c2)
-        else -> cls                                   // sum, possum: the Latin word itself
+        "c3" -> stringResource(R.string.class_c3)
+        "c3io" -> stringResource(R.string.class_c3io)
+        "c4" -> stringResource(R.string.class_c4)
+        "v" -> stringResource(R.string.class_v)
+        else -> LATIN_CLASS[cls] ?: cls               // sum, possum, ego: the Latin word itself
     }
+    val tense = Forms.tense(form)
+    val person = Forms.person(form)
     val formName = when {
         form == "inf" -> stringResource(R.string.form_name_inf)
         form == "imp.sg" -> stringResource(R.string.form_name_imp_sg)
         form == "imp.pl" -> stringResource(R.string.form_name_imp_pl)
-        "." in form -> stringResource(R.string.case_number, caseName(form.substringBefore(".")),
-            numberName(form.substringAfter(".")))
-        else -> personName(form)
+        person != null && tense != null && tense != "pres" ->
+            stringResource(R.string.tense_person, tenseName(tense), personName(person))
+        person != null -> personName(person)
+        else -> {
+            val parts = form.split(".")
+            val caseNumber = stringResource(R.string.case_number, caseName(parts[0]), numberName(parts.getOrElse(1) { "sg" }))
+            if (parts.size > 2) stringResource(R.string.case_number, caseNumber, genderName(parts[2])) else caseNumber
+        }
     }
     return stringResource(R.string.item_form, clsName, formName)
 }

@@ -77,6 +77,12 @@ class LessonBuilderTest {
                         assertTrue(unitOf("mood.imp") <= unit)
                         if ("inf" in ex.options) assertTrue(unitOf("vform.inf") <= unit)
                     }
+                    QuestionKind.TENSE -> {
+                        assertEquals(ex.token.tense, ex.answer)
+                        for (tense in ex.options) {
+                            assertTrue("$tense in unit $unit", tense == "pres" || unitOf("tense.$tense") <= unit)
+                        }
+                    }
                 }
             }
         }
