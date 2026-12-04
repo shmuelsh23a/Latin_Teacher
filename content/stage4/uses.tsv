@@ -1,0 +1,202 @@
+# What a word is doing in its sentence, marked by hand, for the exercise that asks the learner to name it.
+# sentence as shown | the word (word#2 for the second time it occurs) | the use, explained in explain.tsv as use.<name>
+gravis ille sociis stante adhuc Troia fuit:	Troia	abl.absolute
+His datis mandatis eos ab se dimisit.	mandatis	abl.absolute
+Haec acta sunt absente Certo;	Certo	abl.absolute
+tu tamen amisso non numquam flebis amico:	amico	abl.absolute
+Nemo istud alius, me quidem excepto, audiet.	me	abl.absolute
+Lesbia mi praesente viro mala plurima dicit:	viro	abl.absolute
+multis iam sententiis dictis rogatus sum sententiam;	sententiis	abl.absolute
+nullum erit tempus hoc amisso.	hoc	abl.absolute
+Qua re impetrata arma tradere iussi faciunt.	re	abl.absolute
+Signa deus bis sex acto lustraverat anno.	anno	abl.absolute
+et salutatis fratribus, mansimus die una apud illos.	fratribus	abl.absolute
+et salutatis fratribus, mansimus die una apud illos.	die	abl.time
+quem absentem reum fecerat, eum absente accusatore condemnat.	accusatore	abl.absolute
+contempsit omnia et damnatis humanae vitae furoribus fugit.	furoribus	abl.absolute
+ambulantibus illis in via, dixit quidam ad illum:	illis	abl.absolute
+Quo audito, dixerunt illi:	Quo	abl.absolute
+Jesus autem, audito hoc verbo, respondit patri puellae:	verbo	abl.absolute
+His auditis, tacuerunt:	His	abl.absolute
+Ingratum me iudicas, si istud te tacente nemo sciturus est!	te	abl.absolute
+ubi inventis fratribus rogati sumus manere apud eos dies septem:	fratribus	abl.absolute
+ubi inventis fratribus rogati sumus manere apud eos dies septem:	dies	acc.duration
+si nihil egerimus nisi ratione suadente.	ratione	abl.absolute
+et sublevatis oculis in caelum, dixit:	oculis	abl.absolute
+Quibus adductis eos in fidem recipit.	Quibus	abl.absolute
+et timuerunt, intrantibus illis in nubem.	illis	abl.absolute
+quid faciunt hostes capta crudelius urbe?	urbe	abl.absolute
+Tunc, dimissis turbis, venit in domum:	turbis	abl.absolute
+Jesus autem emissa voce magna expiravit.	voce	abl.absolute
+Missis ad Vitellium litteris auxilium postulat.	litteris	abl.absolute
+Ipse quoque accepto munere mutus erit.	munere	abl.absolute
+his litteris acceptis, quos advocaverat, dimittit;	litteris	abl.absolute
+his rebus conpletis legionem reduci iussit.	rebus	abl.absolute
+Positis autem genibus, clamavit voce magna,	genibus	abl.absolute
+Positis autem genibus, clamavit voce magna,	voce	abl.means
+Ille omnibus praeparatis regis expectabat adventum	omnibus	abl.absolute
+Et manducantibus illis, accepit Jesus panem:	illis	abl.absolute
+Separor a domina nocte iubente mea.	nocte	abl.absolute
+Et vocatis duobus centurionibus, dixit illis:	centurionibus	abl.absolute
+Inventis autem discipulis, mansimus ibi diebus septem:	discipulis	abl.absolute
+Et convocatis ad se turbis, dixit eis:	turbis	abl.absolute
+Illo dimisso primus interrogatur sententiam Ianus pater.	Illo	abl.absolute
+et positis genibus orabat, dicens:	genibus	abl.absolute
+laceratisque crinibus humi corpus abiecit.	crinibus	abl.absolute
+Hospite venturo cessabit nemo tuorum.	Hospite	abl.absolute
+ita reus cognito negotio damnatur.	negotio	abl.absolute
+offenso pulsus es urbe deo.	deo	abl.absolute
+Et circumspectis omnibus dixit homini:	omnibus	abl.absolute
+quos reddito pretio dominis liberavit:	pretio	abl.absolute
+His ego non visis arsi;	His	abl.absolute
+Congregatis autem pharisaeis, interrogavit eos Jesus, dicens:	pharisaeis	abl.absolute
+Audiente autem omni populo, dixit discipulis suis:	populo	abl.absolute
+quae esse non possunt civili pace sublata.	pace	abl.absolute
+Congregatis ergo illis, dixit Pilatus:	illis	abl.absolute
+Rationes quasi absente me negleguntur.	me	abl.absolute
+Hac oratione habita, concilium dimisit.	oratione	abl.absolute
+Ingenio facies conciliante placet.	Ingenio	abl.absolute
+haec illis volventibus tandem vicit fortuna rei publicae.	illis	abl.absolute
+Et deficiente vino, dicit mater Jesu ad eum:	vino	abl.absolute
+Ita re bene gesta se recipiunt in castra.	re	abl.absolute
+Et edentibus illis, dixit:	illis	abl.absolute
+et genu flexo dixit	genu	abl.absolute
+inter bonos viros ac deos amicitia est conciliante virtute.	virtute	abl.absolute
+Quibus rebus cognitis Caesar consilium capit ex loci natura.	rebus	abl.absolute
+'at dimissa anima corpus caret undique sensu.'	anima	abl.absolute
+Solventibus autem illis pullum, dixerunt domini ejus ad illos:	illis	abl.absolute
+hac lege sublata videnturne vobis posse Caesaris acta servari?	lege	abl.absolute
+facta potestate discedit.	potestate	abl.absolute
+Nam plerisque mutatis ea quoque mutata videntur, quae manent.	plerisque	abl.absolute
+Munitis castris duas ibi legiones reliquit et partem auxiliorum,	castris	abl.absolute
+Exitus hic fractis puppibus esse solet.	puppibus	abl.absolute
+Sic demum socios consumpta nocte reviso.	nocte	abl.absolute
+at me composita pace fefellit Amor.	pace	abl.absolute
+et amoto illo, suscitavit illis David regem:	illo	abl.absolute
+Sic quoque mutatis requiescunt fetibus arva;	fetibus	abl.absolute
+haec populos, haec magnos formula reges, excepto sapiente, tenet.	sapiente	abl.absolute
+hoc probato consilio ex castris proficiscuntur.	consilio	abl.absolute
+Gavisi sunt ergo discipuli, viso Domino.	Domino	abl.absolute
+at ille vobis audientibus cum fabris se domum meam venturum esse dixit.	vobis	abl.absolute
+capta urbe nihil fit reliqui victis.	urbe	abl.absolute
+at potest te volente.	te	abl.absolute
+et videns eum, misericordia motus est.	misericordia	abl.means
+Erat autem diebus docens in templo:	diebus	abl.time
+patior telis vulnera facta meis!	telis	abl.means
+amore didicimus vinci feros.	amore	abl.means
+neminem me fortiorem esse censebam.	me	abl.comparison
+is qui armis proterritus, fugatus, pulsus est, non videtur esse deiectus?	armis	abl.means
+quid enim erat turpius quam Pompeium vivere beneficio regis?	beneficio	abl.means
+Crede mihi, frater, non intellego me virum esse, non sentio.	me	acc.subject
+Putas tu posse unam omnium esse sententiam?	sententiam	acc.subject
+Ludere me putas?	me	acc.subject
+Hoc dicam falsum esse;	Hoc	acc.subject
+Haec non nego sentire sapientem;	sapientem	acc.subject
+Haec non nego sentire sapientem;	Haec	acc.object
+Sapientiam bonum esse dicunt;	Sapientiam	acc.subject
+negavi me audire;	me	acc.subject
+Non est beatus, esse se qui non putat.	se	acc.subject
+Idem enim negat umquam virtutem esse sine voluptate;	virtutem	acc.subject
+Sapientem esse me dico?	me	acc.subject
+amore didicimus vinci feros.	feros	acc.subject
+neminem me fortiorem esse censebam.	neminem	acc.subject
+Quid me existimas dicere?	me	acc.subject
+Quid me existimas dicere?	Quid	acc.object
+Ingratus est, qui beneficium accepisse se negat, quod accepit;	se	acc.subject
+Ingratus est, qui beneficium accepisse se negat, quod accepit;	beneficium	acc.object
+agi fortunas omnium dicebat;	fortunas	acc.subject
+Dum tales deos facitis, nemo vos deos esse credet.	vos	acc.subject
+An nescis longas regibus esse manus?	manus	acc.subject
+Multum tibi esse animi scio.	Multum	acc.subject
+Suam familiam fecisse dicit.	familiam	acc.subject
+Haec negat se tuam esse matrem.	se	acc.subject
+Nos quoque animum habere nos scimus;	nos#2	acc.subject
+Nos quoque animum habere nos scimus;	animum	acc.object
+Verba mihi data esse video.	Verba	acc.subject
+vos enim dominos esse dicitis.	vos	acc.subject
+Scit enim illa non esse mala, sed videri.	illa	acc.subject
+mortem me timuisse dicis.	me	acc.subject
+mortem me timuisse dicis.	mortem	acc.object
+Ego vero et gaudeo et gaudere me dico.	me	acc.subject
+Ne id quidem Caesar ab se impetrari posse dixit.	id	acc.subject
+Iurabis — scit te fallere posse deos!	te	acc.subject
+Iurabis — scit te fallere posse deos!	deos	acc.object
+audient enim te supervenisse.	te	acc.subject
+Domine, bonum est nos hic esse:	nos	acc.subject
+Scies hoc ita esse.	hoc	acc.subject
+Hos esse in voluptatibus dices;	Hos	acc.subject
+Ita se facturum esse respondit:	se	acc.subject
+Puta itaque deum dicere:	deum	acc.subject
+Scio te stimulis non egere:	te	acc.subject
+Respondit non sufficere sibi hunc numerum, idque se scripturum tibi.	numerum	acc.subject
+Respondit non sufficere sibi hunc numerum, idque se scripturum tibi.	se	acc.subject
+nam Gallos quoque in bellis floruisse accepimus;	Gallos	acc.subject
+Cognoscit ex suis eadem haec accidisse rex.	haec	acc.subject
+provinciam enim omnem Caesaris rebus favere cognoverat.	provinciam	acc.subject
+aude dicere te prius ad parentem tuam venisse quam ad me.	te	acc.subject
+negabant illi quicquam sibi esse mandatum.	quicquam	acc.subject
+confirmo, iudices, neminem esse dicturum.	neminem	acc.subject
+at ille vobis audientibus cum fabris se domum meam venturum esse dixit.	se	acc.subject
+at ille vobis audientibus cum fabris se domum meam venturum esse dixit.	domum	acc.to
+quod ita futurum esse confido.	quod	acc.subject
+negasne illud iudicium esse corruptum?	iudicium	acc.subject
+at enim senatus universus iudicavit illud corruptum esse iudicium.	iudicium	acc.subject
+bona sibi erepta esse dixerunt.	bona	acc.subject
+urbem se divisurum esse promisit.	se	acc.subject
+urbem se divisurum esse promisit.	urbem	acc.object
+consul se cum praesidio descensurum esse dixit.	se	acc.subject
+iudica hoc factum esse aut numquam esse factum;	hoc	acc.subject
+menses iam tibi esse actos vides.	menses	acc.subject
+Si iniuriam accepi, necesse est factam esse;	iniuriam	acc.object
+factum esse ambitum scitis, et hoc vos scire omnes sciunt.	ambitum	acc.subject
+factum esse ambitum scitis, et hoc vos scire omnes sciunt.	vos	acc.subject
+factum esse ambitum scitis, et hoc vos scire omnes sciunt.	hoc	acc.object
+spero multa vos liberosque vestros in re publica bona esse visuros:	vos	acc.subject
+sentiet sibi bellum cum re publica esse susceptum;	bellum	acc.subject
+Promissam satis est te semel esse mihi.	te	acc.subject
+dicentes enim se esse sapientes, stulti facti sunt.	se	acc.subject
+quid enim horum se negat fecisse?	se	acc.subject
+quid enim horum se negat fecisse?	quid	acc.object
+Istum tu dices nec dolere?	Istum	acc.subject
+Quam tu nunc vitam dici existimas stultam?	vitam	acc.subject
+Ostendes morbum posse superari vel certe sustineri.	morbum	acc.subject
+populus libertatem agi putabat suam;	libertatem	acc.subject
+ne ipsum quidem scire puto;	ipsum	acc.subject
+Is perdet beneficia, qui cito se perdidisse credit;	se	acc.subject
+Is perdet beneficia, qui cito se perdidisse credit;	beneficia	acc.object
+legatos venire non credo.	legatos	acc.subject
+quem qui beatum fuisse putant, miseri ipsi sunt.	quem	acc.subject
+Non intellegis te, cum hoc dicis, mutare nomen deo?	te	acc.subject
+Non intellegis te, cum hoc dicis, mutare nomen deo?	nomen	acc.object
+Non intellegis te, cum hoc dicis, mutare nomen deo?	hoc	acc.object
+quid enim erat turpius quam Pompeium vivere beneficio regis?	Pompeium	acc.subject
+dices te emisse.	te	acc.subject
+scribit ad me frater omnia sua per te unum sustineri.	omnia	acc.subject
+vides honorem et notam posse contemni:	honorem	acc.subject
+vides honorem et notam posse contemni:	notam	acc.subject
+scio quid dictura es: hanc esse pauperem.	hanc	acc.subject
+Scis tu me non mentiri.	me	acc.subject
+nam illum agrum publicum esse fatentur;	agrum	acc.subject
+rursus iam me irasci fortasse dices.	me	acc.subject
+nemo enim unquam illum natum putavit.	illum	acc.subject
+Fratres, ego me non arbitror comprehendisse.	me	acc.subject
+nam illis quinque iudicibus uti se negat;	se	acc.subject
+Caesar me sibi vult esse legatum.	me	acc.subject
+nunc ego te facere hoc volo.	te	acc.subject
+nunc ego te facere hoc volo.	hoc	acc.object
+Volo autem vos sine sollicitudine esse.	vos	acc.subject
+Nolumus hunc regnare super nos.	hunc	acc.subject
+quo usque enim dices pacem velle te?	te	acc.subject
+quo usque enim dices pacem velle te?	pacem	acc.object
+Quem vultis vobis de duobus dimitti?	Quem	acc.subject
+At ego nolo dare te quicquam.	te	acc.subject
+At ego nolo dare te quicquam.	quicquam	acc.object
+negabant eum Romam esse rediturum.	eum	acc.subject
+negabant eum Romam esse rediturum.	Romam	acc.to
+Deos rerum omnium esse testes ait.	Deos	acc.subject
+Iam te sequor.	te	acc.object
+ipse me Caesar ad pacem hortatur;	me	acc.object
+Verebuntur filium meum.	filium	acc.object
+patior telis vulnera facta meis!	vulnera	acc.object
+Lacrimae sunt verba secutae.	verba	acc.object
+Ego sum Jesus, quem tu persequeris:	quem	acc.object

@@ -90,9 +90,34 @@ class LessonBuilderTest {
                         }
                     }
                     QuestionKind.VOICE -> {
-                        assertEquals(if (Forms.passive(ex.token.formKey!!)) "pass" else "act", ex.answer)
+                        if (ex.answer == "dep") {
+                            // passive endings, and the answer is offered only once deponents are taught
+                            assertTrue(Forms.passive(ex.token.formKey!!))
+                            assertTrue(unitOf("voice.dep") <= unit)
+                        } else {
+                            assertEquals(if (Forms.passive(ex.token.formKey!!)) "pass" else "act", ex.answer)
+                        }
                         assertEquals(ex.token.voice ?: "act", ex.answer)
+                        assertEquals("dep" in ex.options, unitOf("voice.dep") <= unit)
                         assertTrue(unitOf("voice.pass") <= unit)
+                    }
+                    QuestionKind.PARTICIPLE -> {
+                        assertEquals("part", ex.token.vform)
+                        assertEquals(ex.token.tense, ex.answer)
+                        for (which in ex.options) assertTrue("$which in unit $unit", unitOf("part.$which") <= unit)
+                    }
+                    QuestionKind.INFINITIVE -> {
+                        for (which in ex.options) assertTrue("$which in unit $unit", unitOf("inf.$which") <= unit)
+                        val partner = ex.partner?.let { ex.sentence.tokens[it] }
+                        if (partner == null) {
+                            assertEquals("inf", ex.token.vform)
+                            assertEquals(if (ex.token.tense == "perf") "perf" else "pres", ex.answer)
+                        } else {
+                            // amatum esse, amaturum esse
+                            assertEquals("part", ex.token.vform)
+                            assertEquals("esse", partner.form.lowercase())
+                            assertEquals(if (ex.token.tense == "fut") "fut" else "perf", ex.answer)
+                        }
                     }
                     QuestionKind.DEGREE -> {
                         assertEquals(ex.token.degree ?: "pos", ex.answer)

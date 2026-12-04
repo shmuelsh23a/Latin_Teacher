@@ -102,11 +102,16 @@ class AppContentTest(unittest.TestCase):
             elif t["link"] == "obj":          # a direct object and its verb
                 self.assertEqual(t["gcase"], "acc")
                 self.assertEqual(to["pos"], "verb")
-            elif t["link"] == "aux":          # a perfect participle and the form of sum that makes its tense
+            elif t["link"] == "aux":          # a participle and the form of sum that makes its tense or infinitive
                 self.assertEqual((t["pos"], t["vform"]), ("verb", "part"))
-                self.assertEqual(t["gcase"], "nom")
-                self.assertEqual((to["lemma"], to["vform"]), ("sum", "fin"))
-                self.assertEqual(t["number"], to["number"])
+                self.assertEqual(to["lemma"], "sum")
+                if to["vform"] == "fin":      # amatus est: the participle is nominative
+                    self.assertEqual(t["gcase"], "nom")
+                else:                         # amatum esse, amaturum esse: nominative or accusative
+                    self.assertEqual(to["vform"], "inf")
+                    self.assertIn(t["gcase"], ("nom", "acc"))
+                if to["vform"] == "fin":
+                    self.assertEqual(t["number"], to["number"])
             elif t["link"] == "ant":          # a relative pronoun and the word it refers to: same number, and before it
                 self.assertEqual(t["lemma"], "qui")
                 self.assertEqual(t["number"], to["number"])

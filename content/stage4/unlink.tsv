@@ -1,0 +1,4 @@
+# Links between words that the rules of the export, or a source, get wrong: taken back by hand.
+# Columns: sentence as shown | word (word#2 for a second occurrence) | why
+cur iste fit consul?	consul	the subject is iste; consul is what he becomes
+Quid est autem turpius quam senex vivere incipiens?	turpius	it is neuter and goes with quid; senex stands in the comparison

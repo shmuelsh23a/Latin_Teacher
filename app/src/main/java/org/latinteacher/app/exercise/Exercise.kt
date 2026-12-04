@@ -7,8 +7,10 @@ import org.latinteacher.app.model.Token
 /**
  * What a parse question asks for. COMPOUND is the tense of a participle with a form of sum (missus est);
  * USE is what a case is doing in the sentence ("ablative of the agent"), or what answer a question expects.
+ * PARTICIPLE is which participle a word is (present, perfect, future); INFINITIVE which infinitive, in one word
+ * (amavisse) or two (amatum esse, amaturum esse).
  */
-enum class QuestionKind { CASE, NUMBER, PERSON, VERB_FORM, TENSE, VOICE, DEGREE, COMPOUND, USE }
+enum class QuestionKind { CASE, NUMBER, PERSON, VERB_FORM, TENSE, VOICE, DEGREE, COMPOUND, USE, PARTICIPLE, INFINITIVE }
 
 sealed interface Exercise
 
@@ -108,7 +110,7 @@ object Forms {
     private fun hasTense(formKey: String): Boolean = formKey.substringBefore(".") in TENSES
 
     fun isVerbKey(formKey: String): Boolean =
-        formKey == "inf" || formKey == "inf.pass" || formKey.startsWith("imp.") || person(formKey) != null
+        formKey == "inf" || formKey == "inf.pass" || formKey == "inf.perf" || formKey.startsWith("imp.") || person(formKey) != null
 
     fun passive(formKey: String): Boolean = "pass" in formKey.split(".")
 
@@ -127,6 +129,7 @@ object Forms {
      * know it: "acc.pl" -> "case.acc", "3sg" -> "person.3sg", "impf.3sg" -> "tense.impf", "pass.3sg" -> "voice.pass".
      */
     fun explainKey(formKey: String): String = when {
+        formKey == "inf.perf" -> "inf.perf"
         passive(formKey) -> "voice.pass"
         formKey == "inf" -> "vform.inf"
         formKey.startsWith("imp.") -> "mood.imp"
@@ -136,7 +139,7 @@ object Forms {
     }
 
     fun verbForm(formKey: String): String = when {
-        formKey == "inf" || formKey == "inf.pass" -> "inf"
+        formKey == "inf" || formKey == "inf.pass" || formKey == "inf.perf" -> "inf"
         formKey.startsWith("imp.") -> "imp"
         else -> "ind"
     }

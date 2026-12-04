@@ -1,0 +1,10 @@
+# key | unit that teaches it | what is shown when the learner gets it wrong. A use has a name to choose, before " :: ".
+part.pres	4.01	The present participle ends in -ns, with -nt- in the other cases: amans, amantis, "loving". It is active, and of the same time as the main verb.
+part.perf	4.01	The perfect participle ends in -tus or -sus and is declined like bonus: amatus, "loved", "having been loved". It is passive, and earlier than the main verb. (Of a deponent it is active: secutus, "having followed".)
+part.fut	4.01	The future participle ends in -urus and is declined like bonus: amaturus, "about to love". It is active, and later than the main verb.
+use.abl.absolute	4.02	Ablative absolute :: A noun or pronoun in the ablative with a participle agreeing with it, standing apart from the rest of the sentence. It tells when, why or on what condition the main action happens: his auditis, "when this had been heard".
+inf.pres	4.03	The present infinitive (amare, amari; of a deponent sequi) is of the same time as the main verb: "to love", "to be loved".
+inf.perf	4.03	The perfect infinitive is earlier than the main verb. Active: the perfect stem with -isse, amavisse, "to have loved". Passive: the perfect participle with esse, amatus esse, "to have been loved".
+inf.fut	4.03	The future infinitive is later than the main verb: the future participle with esse, amaturus esse, "to be going to love".
+use.acc.subject	4.04	Subject of an infinitive :: After a verb of saying, thinking or knowing, the subject of what is said stands in the accusative and its verb in the infinitive: dicit me errare, "he says that I am wrong".
+voice.dep	4.05	A deponent verb is passive in form but active in meaning: sequitur, "he follows"; secutus est, "he followed". The dictionary gives it in -or: sequor, sequi, secutus sum.

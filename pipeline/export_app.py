@@ -41,6 +41,7 @@ CASES = {"nom": "nominative", "gen": "genitive", "dat": "dative", "acc": "accusa
          "loc": "locative"}
 CASE_UNIT = {"nom": 0, "acc": 2, "gen": 6, "dat": 7, "abl": 8, "voc": 9, "loc": 33}
 IMPERATIVE_UNIT, INFINITIVE_UNIT, PASSIVE_UNIT = 9, 10, 24
+PERFECT_INFINITIVE_UNIT = 36
 
 
 def plain(s):
@@ -310,6 +311,69 @@ POSSUM = {**_persons("possum potes potest possumus potestis possunt"),
           **{"impf." + k: "pot" + SUM["impf." + k] for k in PERSONS},
           **{"fut." + k: "pot" + SUM["fut." + k] for k in PERSONS}, "inf": "posse",
           **{k: "potu" + e for k, e in PERFECT.items()}}
+# The present participle: amans, amantis. One set of endings on the present stem (ama-, habe-, duce-, capie-, audie-).
+PPA_MF = {"nom.sg": "ns", "gen.sg": "ntis", "dat.sg": "nti", "acc.sg": "ntem", "abl.sg": "nte", "voc.sg": "ns",
+          "nom.pl": "ntes", "gen.pl": "ntium", "dat.pl": "ntibus", "acc.pl": "ntes", "abl.pl": "ntibus", "voc.pl": "ntes"}
+PPA_N = dict(PPA_MF, **{"acc.sg": "ns", "nom.pl": "ntia", "acc.pl": "ntia", "voc.pl": "ntia"})
+PPA_ALSO = {"abl.sg": "nti", "acc.pl": "ntis", "gen.pl": "ntum"}     # endings also found: the form is accepted, not offered
+
+
+def _closed(pres, impf, fut, inf, imp=None, passive=None):
+    """A verb written out: the present by persons ('-' where it has no one-word form), the first persons of the
+    imperfect and future (the rest follow), the infinitive, the imperatives."""
+    t = {k: f for k, f in zip(PERSONS, pres.split()) if f != "-"}
+    t.update({"impf." + k: impf[:-2] + e for k, e in zip(PERSONS, "am as at amus atis ant".split())})
+    if fut.endswith("bo"):
+        t.update({"fut." + k: fut[:-2] + e for k, e in zip(PERSONS, "bo bis bit bimus bitis bunt".split())})
+    else:
+        t.update({"fut." + k: fut[:-2] + e for k, e in zip(PERSONS, "am es et emus etis ent".split())})
+    t["inf"] = inf
+    if imp:
+        t["imp.sg"], t["imp.pl"] = imp.split()
+    t.update(passive or {})
+    return t
+
+
+# The irregular verbs of Stage 4, present system. Their perfects (volui, ii, tuli) take the common endings.
+IRREGULAR = {
+    "uolo": _closed("uolo uis uult uolumus uultis uolunt", "uolebam", "uolam", "uelle"),
+    "nolo": _closed("nolo - - nolumus - nolunt", "nolebam", "nolam", "nolle", "noli nolite"),
+    "malo": _closed("malo mauis mauult malumus mauultis malunt", "malebam", "malam", "malle"),
+    "eo": _closed("eo is it imus itis eunt", "ibam", "ibo", "ire", "i ite"),
+    "fero": _closed("fero fers fert ferimus fertis ferunt", "ferebam", "feram", "ferre", "fer ferte", {
+        **_persons("feror ferris fertur ferimur ferimini feruntur", "pass."),
+        **_persons("ferebar ferebaris ferebatur ferebamur ferebamini ferebantur", "impf.pass."),
+        **_persons("ferar fereris feretur feremur feremini ferentur", "fut.pass."), "inf.pass": "ferri"}),
+    "fio": _closed("fio fis fit - - fiunt", "fiebam", "fiam", "fieri"),
+}
+IRREGULAR_KEYS = {verb: {f: k for k, f in table.items()} for verb, table in IRREGULAR.items()}
+
+
+def irregular_of(t):
+    """('eo', 'ab') for a form of abeo: the irregular verb a word belongs to and what stands before it; else None."""
+    lemma = bare(t["lemma"])
+    if t["pos"] != "verb" or t["infl"] != "irr":
+        return None
+    for verb in IRREGULAR:
+        if lemma == verb:
+            return verb, ""
+    for verb in ("fero", "eo"):
+        if lemma.endswith(verb) and len(lemma) > len(verb):
+            return verb, lemma[:-len(verb)]
+    return None
+
+
+def with_v(form):
+    """The plain spelling of the tables above as most editions print it: uolo -> volo, uult -> vult, mauis -> mavis."""
+    if form[:1] == "u" and form[1:2] in ("a", "e", "i", "o", "u"):
+        form = "v" + form[1:]
+    return "mav" + form[3:] if form.startswith("mau") else form
+
+
+def is_deponent(t):
+    return t["pos"] == "verb" and bare(t["lemma"]).endswith("or")
+
+
 SUM_KEYS = {f: k for k, f in SUM.items()}                  # est -> 3sg: the form itself says which it is
 POSSUM_KEYS = {f: k for k, f in POSSUM.items()}
 SHORT_IMPERATIVE = ("dico", "duco", "facio")            # dic, duc, fac; so too their compounds in -dico, -duco
@@ -397,9 +461,9 @@ def form_key(t):
         return None
     if t["pos"] != "verb":
         return None
-    if t["vform"] == "part":                # the perfect participle is declined like bonus: missus, missa, missum
-        if t["tense"] == "perf" and t["gcase"] in CASES and t["gcase"] != "loc" and t["number"] in ("sg", "pl") \
-                and not lemma.endswith("or"):
+    if t["vform"] == "part":                # missus and missurus are declined like bonus, mittens like a noun in -ns
+        if t["tense"] in ("perf", "fut", "pres") and t["gcase"] in CASES and t["gcase"] != "loc" \
+                and t["number"] in ("sg", "pl"):
             return "%s.%s" % (t["gcase"], t["number"])
         return None
     if lemma in ("sum", "possum") and t["vform"] == "fin" and t["mood"] == "ind":
@@ -407,10 +471,22 @@ def form_key(t):
         known = (SUM_KEYS if lemma == "sum" else POSSUM_KEYS).get(plain(t["form"]))
         if known:
             return known
+    irregular = irregular_of(t)
+    if irregular and t["vform"] in ("fin", "inf") and plain(t["form"]).startswith(irregular[1]):
+        # written out: the form says which it is (fieri is called active by one source and passive by another)
+        known = IRREGULAR_KEYS[irregular[0]].get(plain(t["form"])[len(irregular[1]):])
+        if known and known.startswith("inf"):
+            fits = t["vform"] == "inf"
+        elif known and known.startswith("imp."):
+            fits = t["mood"] == "imp"
+        else:
+            fits = known and t["mood"] == "ind" and "%s%s" % (t["person"], t["number"]) == known.split(".")[-1]
+        if fits:
+            return known
     passive = t["voice"] == "pass"
-    if passive and lemma.endswith("or"):                      # deponents come in Stage 4
-        return None
     voice = "pass." if passive else ""
+    if t["vform"] == "inf" and t["tense"] == "perf" and not passive and plain(t["form"]).endswith("isse"):
+        return "inf.perf"
     if t["vform"] == "inf" and t["tense"] == "pres":
         return "inf.pass" if passive else "inf"
     if t["vform"] == "fin" and t["number"] in ("sg", "pl"):
@@ -451,6 +527,25 @@ def verb_parts(head):
     return cls, stem, (perfect[:-1] if perfect and perfect.endswith("i") and len(perfect) > 1 else None)
 
 
+def deponent_parts(head):
+    """(class, present stem) of a deponent from its dictionary form: 'sequor, sequi, secutus sum' -> ('c3', 'sequ')."""
+    m = re.match(r"^(\w+or), (\w+i)\b", head)
+    if not m:
+        return None
+    first, inf = m.groups()
+    if inf.endswith("ari"):
+        cls, stem = "c1", first[:-2]
+    elif inf.endswith("eri") and first.endswith("eor"):
+        cls, stem = "c2", first[:-3]
+    elif inf.endswith("iri") and first.endswith("ior"):
+        cls, stem = "c4", first[:-3]
+    elif first.endswith("ior"):
+        cls, stem = "c3io", first[:-3]
+    else:
+        cls, stem = "c3", first[:-2]
+    return (cls, stem) if stem and inf.startswith(stem) else None
+
+
 def adjective_parts(head):
     """For an adjective of the third declension: (masculine, feminine, neuter nominative, stem);
     None for bonus, -a, -um and for comparatives."""
@@ -486,11 +581,20 @@ def item_of(t, head=""):
     lemma, infl = bare(t["lemma"]), t["infl"]
     if key.startswith("loc."):
         return None
+    if t["pos"] == "verb" and t["vform"] == "part" and t["tense"] == "pres":
+        ends = [x[key] for x in ((PPA_N,) if t["gender"] == "n" else (PPA_MF,) if t["gender"] in ("m", "f") else (PPA_MF, PPA_N))]
+        ends += [PPA_ALSO[key]] if key in PPA_ALSO else []
+        return "ppa." + key if plain(t["form"]).endswith(tuple(ends)) else None
     if t["pos"] == "verb" and t["vform"] == "part":
         table = {"m": D2M, "f": D1, "n": D2N}.get(t["gender"])
         if table is None or not plain(t["form"]).endswith(table[key]):
             return None
         return "%s.%s" % ("d1" if t["gender"] == "f" else "d2", key)
+    if key == "inf.perf":
+        return "v.inf.perf"
+    irregular = irregular_of(t)
+    if irregular and IRREGULAR[irregular[0]].get(key) == plain(t["form"])[len(irregular[1]):]:
+        return "%s.%s" % (irregular[0], key)
     if t["pos"] == "verb" and voice_of(key) == "pass":
         parts = verb_parts(head)
         cls = infl if infl in PASSIVE else None
@@ -559,6 +663,8 @@ TENSE_UNIT = {}             # filled from the curriculum: the unit that teaches 
 def key_unit(key, lemma=None):
     """The unit from which a learner knows this form."""
     tense = tense_of(key)
+    if key == "inf.perf":
+        return PERFECT_INFINITIVE_UNIT
     if voice_of(key) == "pass":
         return max(TENSE_UNIT[tense] if tense else 0, PASSIVE_UNIT)
     if tense:
@@ -588,12 +694,45 @@ def verb_forms(t, printed, head, u_only):
         if plain(printed) != table.get(key):
             return {}
         return {k: recase(f, printed) for k, f in table.items()}
+    if t["vform"] == "part" and t["tense"] == "pres":
+        # The treebanks often give a participle no gender: its own ending then says which table it is from.
+        tables = (PPA_N,) if t["gender"] == "n" else (PPA_MF,) if t["gender"] in ("m", "f") else (PPA_MF, PPA_N)
+        table = next((x for x in tables if low.endswith(x[key])), None)
+        if table is None:
+            return {}
+        stem = short = printed[:len(printed) - len(table[key])]
+        if (irregular_of(t) or ("",))[0] == "eo":       # iens, euntis: the nominative alone has ie-
+            if table[key] == "ns":
+                stem = short[:-2] + recase("eu", short[-2:])
+            else:
+                short = stem[:-2] + recase("ie", stem[-2:])
+        return {k: (short if e == "ns" else stem) + e for k, e in table.items() if not k.startswith("voc.")}
     if t["vform"] == "part":
         table = {"m": D2M, "f": D1, "n": D2N}.get(t["gender"])
         if table is None or not low.endswith(table[key]):
             return {}
         stem = printed[:len(printed) - len(table[key])]
         return {k: stem + e for k, e in table.items() if not k.startswith("voc.")}
+    irregular = irregular_of(t)
+    if irregular:
+        verb, before = irregular
+        table = IRREGULAR[verb]
+        if key in table:
+            if plain(printed) != before + table[key]:
+                return {}
+            return {k: recase(before + (f if u_only else with_v(f)), printed) for k, f in table.items()}
+        if key in PERFECT and low.endswith(PERFECT[key]):
+            stem = printed[:len(printed) - len(PERFECT[key])]
+            return {k: stem + e for k, e in PERFECT.items()}
+        return {}
+    deponent = deponent_parts(head) if is_deponent(t) else None
+    if deponent:
+        cls, present = deponent
+        table = PASSIVE[cls]
+        if t["infl"] != cls or key not in table or not low.endswith(table[key]):
+            return {}
+        stem = printed[:len(printed) - len(table[key])]
+        return {k: stem + e for k, e in table.items()} if plain(stem) == plain(present) else {}
     parts = verb_parts(head)
     if parts is None:                                         # licet, oportet: one form only
         return {}
@@ -610,11 +749,13 @@ def verb_forms(t, printed, head, u_only):
         forms.update({k: stem + e for k, e in table.items()})
         if perfect and plain(stem) == plain(present):
             forms.update({k: recase(respell(perfect, u_only), printed) + e for k, e in PERFECT.items()})
-    elif key in PERFECT:
-        if not low.endswith(PERFECT[key]):
+    elif key in PERFECT or key == "inf.perf":
+        ending = PERFECT.get(key, "isse")
+        if not low.endswith(ending):
             return {}
-        stem = printed[:len(printed) - len(PERFECT[key])]
+        stem = printed[:len(printed) - len(ending)]
         forms.update({k: stem + e for k, e in PERFECT.items()})
+        forms["inf.perf"] = stem + "isse"
         if perfect and plain(stem) == plain(perfect):
             forms.update({k: recase(respell(present, u_only), printed) + e for k, e in table.items()})
     if short:
@@ -788,6 +929,10 @@ def confirmed(W, form, key, lemma):
     if is_pronoun(lemma):
         return True                                           # a closed table, written out above
     voice = voice_of(key)
+    if bare(lemma).endswith("or"):
+        voice = "act"                                         # the dictionary calls a deponent's forms active
+    if key == "inf.perf":
+        return any(r.vform == "inf" and r.tense == "perf" for r in readings)
     if key in ("inf", "inf.pass"):
         return any(r.vform == "inf" and r.tense == "pres" and r.voice == voice for r in readings)
     if key.startswith("imp."):
@@ -930,12 +1075,16 @@ def find_link(i, aligned, has_syntax):
         and bool(set(a["gender"]) & set(b["gender"]))
     if t["pos"] == "verb" and t["vform"] == "part":
         # missus est: the participle and the form of sum make one verb form between them
-        if t["tense"] != "perf" or t["gcase"] != "nom" or bare(t["lemma"]).endswith("or"):
+        if t["tense"] not in ("perf", "fut") or t["gcase"] not in ("nom", "acc"):
             return None, None
         def auxiliary(j):
             a = aligned[j][2]
-            return a["lemma"] == "sum" and a["number"] == t["number"] and (form_key(a) or "").split(".")[0] in \
-                PERSONS + ["impf", "fut"]
+            if a["lemma"] != "sum":
+                return False
+            if form_key(a) == "inf":                          # missum esse, missurum esse: an infinitive in two words
+                return True
+            return t["tense"] == "perf" and t["gcase"] == "nom" and a["number"] == t["number"] and \
+                (form_key(a) or "").split(".")[0] in PERSONS + ["impf", "fut"]
         if has_syntax:
             found = [j for j, a in enumerate(aligned) if auxiliary(j) and head(a[2]) == i and a[2]["rel"] in AUXILIARY_RELS]
         else:
@@ -1009,14 +1158,15 @@ ENDINGS = set("""a ae am ā ārum īs ās us ī ō um e ōrum ōs mus tis s t nt
     or ris tur mur minī ntur bar bāris bātur bāmur bāminī bantur bor beris bitur bimur biminī buntur
     ar ēris ētur ēmur ēminī entur rī
     ūs uī ū uum ua eī ēī ē ērum ēbus
-    ior ius iōris iōrī iōrem iōre iōrēs iōra iōrum iōribus issimus rimus limus""".split())
+    ior ius iōris iōrī iōrem iōre iōrēs iōra iōrum iōribus issimus rimus limus
+    ns ntis ntī ntem nte ntēs ntium ntibus ntia isse""".split())
 LABELS = [("nominative", ("case", "nom")), ("genitive", ("case", "gen")), ("dative", ("case", "dat")),
           ("accusative", ("case", "acc")), ("ablative", ("case", "abl")), ("vocative", ("case", "voc")),
           ("singular", ("number", "sg")), ("plural", ("number", "pl")),
           ("masculine", ("gender", "m")), ("feminine", ("gender", "f")), ("neuter", ("gender", "n")),
           ("1st person", ("person", "1")), ("2nd person", ("person", "2")), ("3rd person", ("person", "3")),
           ("infinitive", ("vform", "inf")), ("to one person", ("number", "sg")), ("to several", ("number", "pl")),
-          ("passive", ("voice", "pass")), ("locative", ("case", "loc")),
+          ("passive", ("voice", "pass")), ("locative", ("case", "loc")), ("participle", ("vform", "part")),
           ("comparative", ("degree", "cmp")), ("superlative", ("degree", "sup"))]
 TENSE_LABEL = re.compile("future perfect|pluperfect|imperfect|perfect|future|present")
 TENSE_NAME = {"future perfect": "futp", "pluperfect": "plup", "imperfect": "impf", "perfect": "perf", "future": "fut",
@@ -1038,10 +1188,11 @@ def expected(table, row, col):
     if "imperative" in table["title"].lower():
         want.update(mood="imp", person="2")
     if want.get("vform") == "inf":
-        want = {"vform": "inf", **({"voice": "pass"} if want.get("voice") == "pass" else {})}
+        want = {"vform": "inf", **({"voice": "pass"} if want.get("voice") == "pass" else {}),
+                **({"tense": "perf"} if want.get("tense") == "perf" else {})}
     elif "person" in want and "mood" not in want:
         want["mood"] = "ind"
-    if "person" not in want:
+    if "person" not in want and want.get("vform") not in ("inf", "part"):
         want.pop("tense", None)                      # "present" in the caption of a table of nouns
     return want
 
@@ -1049,11 +1200,13 @@ def expected(table, row, col):
 # The class of the forms in a table: from the first part of the table's id, or else from the row or column label.
 TABLE_CLASS = {"decl1": "d1", "decl2": "d2", "decl3": "d3", "decl3i": "d3i", "adj3": "a3", "conj1": "c1", "conj2": "c2",
                "conj3": "c3", "conj3io": "c3io", "conj4": "c4", "perfect": "v", "sum": "sum", "possum": "possum",
-               "ius": "ius", "decl4": "d4", "decl5": "d5", "cmp": "cmp", **{k: k for k in PRONOUNS}}
+               "ius": "ius", "decl4": "d4", "decl5": "d5", "cmp": "cmp", "ppa": "ppa", "volo": "uolo", "nolo": "nolo",
+               "malo": "malo", "eo": "eo", "fero": "fero", "fio": "fio", **{k: k for k in PRONOUNS}}
 LABEL_CLASS = [("first declension", "d1"), ("second declension", "d2"), ("first conjugation", "c1"),
                ("second conjugation", "c2"), ("third conjugation in -io", "c3io"), ("third conjugation", "c3"),
                ("fourth conjugation", "c4"), ("amo", "c1"), ("habeo", "c2"), ("duco", "c3"), ("capio", "c3io"),
-               ("audio", "c4"), ("sum", "sum"), ("possum", "possum")]
+               ("audio", "c4"), ("sum", "sum"), ("possum", "possum"), ("volo", "uolo"), ("nolo", "nolo"),
+               ("malo", "malo"), ("eo", "eo"), ("fero", "fero"), ("fio", "fio")]
 
 
 def cell_item(table, row, col):
@@ -1072,12 +1225,18 @@ def cell_item(table, row, col):
         return None
     tense = want.get("tense")
     passive = want.get("voice") == "pass"
-    if want.get("vform") == "inf":
+    if want.get("vform") == "inf" and tense == "perf":
+        if passive:
+            return None                                  # two words: amatum esse
+        cls, key = "v", "inf.perf"
+    elif want.get("vform") == "inf":
         key = "inf.pass" if passive else "inf"
     elif want.get("mood") == "imp" and "number" in want:
         key = "imp." + want["number"]
     elif "person" in want and "number" in want:
         key = ("pass." if passive else "") + want["person"] + want["number"]
+        if cls in IRREGULAR and key not in IRREGULAR[cls] and not tense:
+            return None                                  # non vis: two words
         if tense in PERFECT_SYSTEM:
             if passive:
                 return None                              # two words: amatus sum
@@ -1585,7 +1744,7 @@ def main():
                         t["gender"] if t["gender"] in ("m", "f", "n") else None, t["person"], t["mood"], t["vform"],
                         form_key(t), ("-" + enc["lemma"]) if enc is not None else None,
                         why, json.dumps(options) if options else None,
-                        t["tense"], t["voice"], t["degree"], item_of(t, head) if enc is None else None, link, link_to,
+                        t["tense"], "dep" if is_deponent(t) and t["voice"] == "pass" else t["voice"], t["degree"], item_of(t, head) if enc is None else None, link, link_to,
                         use_of.get(i)))
             for x in (t, enc):
                 if x is not None:

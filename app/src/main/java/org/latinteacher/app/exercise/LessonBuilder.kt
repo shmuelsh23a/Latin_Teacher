@@ -116,6 +116,20 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                 candidates += ParseExercise(s, i, QuestionKind.COMPOUND, COMPOUNDS, compound, partner.n) to
                     (4 + if ("compound.$compound" in focus) 5 else 0)
             }
+            if (t.vform == "part" && t.tense in PARTICIPLES && unitOf("part.pres") <= unit) {
+                // amans, amatus, amaturus: which participle
+                val options = PARTICIPLES.filter { unitOf("part.$it") <= unit }
+                if (t.tense in options && options.size >= 2) {
+                    candidates += ParseExercise(s, i, QuestionKind.PARTICIPLE, options, t.tense!!) to
+                        (3 + if ("part.${t.tense}" in focus) 4 else 0)
+                }
+                if (partner?.formKey == "inf" && unitOf("inf.perf") <= unit) {
+                    // missum esse, missurum esse: an infinitive in two words
+                    val answer = if (t.tense == "fut") "fut" else "perf"
+                    candidates += ParseExercise(s, i, QuestionKind.INFINITIVE, INFINITIVES, answer, partner.n) to
+                        (4 + if ("inf.$answer" in focus) 5 else 0)
+                }
+            }
             if (Forms.isNominal(t)) {
                 val case = key.substringBefore(".")
                 val number = key.substringAfter(".")
@@ -140,11 +154,23 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                         candidates += ParseExercise(s, i, QuestionKind.TENSE, knownTenses, tense) to
                             (2 + (if ("tense.$tense" in focus) 5 else 0) + (if (focus.any { it.startsWith("tense.") }) 1 else 0))
                     }
-                    if (unitOf("voice.pass") <= unit && t.lemma != "sum" && t.lemma != "possum") {
-                        val voice = if (Forms.passive(key)) "pass" else "act"
-                        candidates += ParseExercise(s, i, QuestionKind.VOICE, listOf("act", "pass"), voice) to
-                            (1 + (if (voice == "pass") 2 else 0) + (if ("voice.pass" in focus) 4 else 0))
+                    if (unitOf("voice.pass") <= unit && t.lemma !in NO_VOICE) {
+                        // sequitur has the endings of the passive and the meaning of the active: a third answer
+                        val deponents = unitOf("voice.dep") <= unit
+                        val voice = if (t.voice == "dep") "dep" else if (Forms.passive(key)) "pass" else "act"
+                        if (voice != "dep" || deponents) {
+                            val options = if (deponents) listOf("act", "pass", "dep") else listOf("act", "pass")
+                            candidates += ParseExercise(s, i, QuestionKind.VOICE, options, voice) to
+                                (1 + (if (voice != "act") 2 else 0) + (if ("voice.$voice" in focus) 4 else 0))
+                        }
                     }
+                }
+                val auxiliaryInfinitive = s.tokens.any { it.link == "aux" && it.linkTo == i }
+                if (form == "inf" && unitOf("inf.perf") <= unit && !auxiliaryInfinitive) {
+                    // amare, amari or amavisse: which infinitive
+                    val answer = if (key == "inf.perf") "perf" else "pres"
+                    candidates += ParseExercise(s, i, QuestionKind.INFINITIVE, INFINITIVES, answer) to
+                        (2 + if ("inf.$answer" in focus) 4 else 0)
                 }
                 if (formsTaught) {
                     val options = listOf("ind", "imp", "inf").filter { it != "inf" || unitOf("vform.inf") <= unit }
@@ -424,6 +450,10 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         private val PLAIN_ADJECTIVES = setOf("d1", "d2", "a3")
         /** The tenses offered for a participle with a form of sum; "pres" is the tempting wrong answer for missus est. */
         val COMPOUNDS = listOf("pres", "perf", "plup", "futp")
+        val PARTICIPLES = listOf("pres", "perf", "fut")
+        val INFINITIVES = listOf("pres", "perf", "fut")
+        /** Verbs of which "active or passive?" is not a fair question. */
+        private val NO_VOICE = setOf("sum", "possum", "fio")
         private val CASE_NAMES = mapOf(
             "nominative" to "nom", "genitive" to "gen", "dative" to "dat",
             "accusative" to "acc", "ablative" to "abl", "vocative" to "voc", "locative" to "loc",
