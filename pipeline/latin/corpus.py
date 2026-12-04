@@ -102,3 +102,68 @@ def editions(corpus_dir, allowed_modules):
                 continue    # the data release has it
             out.append(Edition(corpus_dir, folder, module, e))
     return out
+
+
+ABBREV = set("""a c cn d l m n p q t k s ti sex ser sp ap app mam kal non id cos coss pr tr pl f hs des imp aug
+    caes ii iii iv v vi vii viii ix x xi xii xv xx cf sc etc""".split())
+_END = re.compile(r"([.?!]+[\"'\u201d\u2019\u00bb)\]]*)\s+")
+
+
+def sentences(edition):
+    """Cut a loaded edition into sentences on . ? ! (not after Roman name and date
+    abbreviations). Yields (ref_from, ref_to, text)."""
+    parts, bounds, pos = [], [], 0
+    for u in edition.units:
+        parts.append(u["text"])
+        bounds.append((pos, pos + len(u["text"]), u["ref"]))
+        pos += len(u["text"]) + 1
+    text = " ".join(parts)
+    spans, start = [], 0
+    for m in _END.finditer(text):
+        last = re.search(r"([^\W\d_]+)'?$", text[start:m.start()], re.UNICODE)
+        if m.group(1).startswith(".") and last and last.group(1).lower() in ABBREV:
+            continue
+        spans.append((start, m.end(1)))
+        start = m.end()
+    if start < len(text):
+        spans.append((start, len(text)))
+    i = 0
+    for a, b in spans:
+        while i < len(bounds) and bounds[i][1] <= a:
+            i += 1
+        if i >= len(bounds):
+            break
+        j = i
+        while j + 1 < len(bounds) and bounds[j + 1][0] < b:
+            j += 1
+        if text[a:b].strip():
+            yield bounds[i][2], bounds[j][2], text[a:b].strip()
+
+
+def translated_refs(corpus_dir, allowed_modules):
+    """{work id: set of citations that some English translation in the corpus has}."""
+    out = {}
+    for folder, module in CORPORA:
+        if module not in allowed_modules:
+            continue
+        with open(os.path.join(corpus_dir, folder, "catalog.json"), encoding="utf-8") as f:
+            catalog = json.load(f)
+        for e in catalog:
+            if e["lang"] != "eng" or not e.get("file"):
+                continue
+            work = e["id"].rsplit(".", 1)[0] if folder != "vulgate" else e["id"]
+            refs = out.setdefault(work, set())
+            with gzip.open(os.path.join(corpus_dir, folder, e["file"]), "rt", encoding="utf-8") as f:
+                for line in f:
+                    refs.add(json.loads(line)["ref"])
+    return out
+
+
+def has_translation(edition_key, ref, translated):
+    """Is there an English unit with this citation (or the section above it) for the edition's work?"""
+    folder, eid = edition_key.split("/", 1)
+    work = eid if folder == "vulgate" else eid.rsplit(".", 1)[0]
+    refs = translated.get(work)
+    if not refs or not ref:
+        return False
+    return ref in refs or ref.rsplit(".", 1)[0] in refs

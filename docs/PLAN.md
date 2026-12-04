@@ -170,10 +170,10 @@ and the tables must match Allen & Greenough's.
 | Grade | Source | Size | Used for |
 |---|---|---|---|
 | A. Hand-annotated | Perseus Latin Dependency Treebank: full syntax for parts of Caesar, Cicero, Sallust, Vergil, Ovid, Propertius, Petronius, Phaedrus, Suetonius, Tacitus, Augustus and the Vulgate | about 80,000 words | Every exercise type |
-| A. Hand-annotated | PROIEL treebank: full syntax for most of the Vulgate New Testament and selections of Caesar, Cicero and Palladius | to be measured | Every exercise type |
-| A. Hand-verified | LASLA corpus: dictionary form and morphology of every word in 242 texts by 22 classical authors, among them Caesar, Cicero, Vergil, Ovid, Horace, Catullus, Livy, Sallust, Seneca, Tacitus, Plautus | to be measured; large | Parse the word, fill the gap, vocabulary |
-| B. From the grammars | The classical sentences Allen & Greenough quote under each rule, with their citation and translation | to be measured | Examples on grammar cards; name-the-construction |
-| C. Certain by form | Words whose form has only one possible analysis (*amavissent* can only be one thing; *puellae* can be three) | most of the corpus | Parse the word, in sentences outside grade A |
+| A. Hand-annotated | PROIEL treebank: full syntax for most of the Vulgate New Testament and selections of Caesar, Cicero and Palladius | 17,542 sentences | Every exercise type |
+| A. Hand-verified | LASLA corpus: dictionary form and morphology of every word in 242 texts by 22 classical authors, among them Caesar, Cicero, Vergil, Ovid, Horace, Catullus, Livy, Sallust, Seneca, Tacitus, Plautus | 92,051 sentences | Parse the word, fill the gap, vocabulary |
+| B. From the grammars | The classical sentences Allen & Greenough quote under each rule, with their citation and translation | 2,705 examples | Examples on grammar cards; name-the-construction |
+| C. Certain by form | Words whose form has only one possible analysis (*amavissent* can only be one thing; *puellae* can be three) | Measured in Milestone 1: only a third of word forms, and only 1,200 whole sentences. Too few to matter; recommended to drop. | Parse the word, in sentences outside grade A |
 | D. Machine only | Automatic parser (LatinCy or Stanza) | everything else | The reader, labelled "machine-analysed". Never lessons. |
 
 A parser's guess is never the answer key in a lesson. Where syntax is needed
@@ -238,17 +238,18 @@ from, and the build takes a profile:
 | `perseus-dl` | Classical texts, Perseus translations | CC BY-SA 4.0 | yes |
 | `vulgate` | Clementine Vulgate, Douay-Rheims | Public domain | yes |
 | `perseus-treebank` | Hand syntax, about 80,000 words | CC BY-SA 3.0 US | yes |
-| `lewis-short` | Dictionary | CC BY-SA | yes |
-| `grammars` | Allen & Greenough, Bennett, D'Ooge | Public domain (taken from a digital copy without added restrictions) | yes |
+| `whitaker` | Whitaker's Words: dictionary, ending tables, short glosses | Free for any use | yes |
+| `allen-greenough` | Allen & Greenough's worked examples | CC BY-NC-SA 3.0 US for the digital edition used (the 1903 book is public domain) | no |
 | `hopper-only` | Servius, Cicero *De Legibus*, *Res Gestae* | Non-commercial | no |
 | `proiel` | Hand syntax | CC BY-NC-SA 3.0 | no |
 | `lasla` | Hand-verified lemma and morphology | CC BY-NC-SA 4.0 | no |
 
-Dropping the three non-commercial modules would cost most of the hand-verified
-analysis, and with it most lesson sentences outside the Perseus treebank. A
-commercial version would therefore be much thinner unless those licences were
-negotiated or the analysis redone. Milestone 1 reports the size of the path
-under both profiles.
+Dropping the non-commercial modules costs nearly all the hand-verified
+analysis. Milestone 1 measured it: the `free` profile has 138,879 usable
+sentences and clauses, the `commercial` profile 4,664, with 19 for the whole of
+Stage 1. A commercial version is not possible unless those licences are
+negotiated or the analysis is redone. See
+[reports/milestone-1.md](reports/milestone-1.md).
 
 All of these licences, commercial or not, require credit, and the share-alike
 ones require the content database to be published under the same terms.
@@ -349,16 +350,17 @@ Each ends with something you can check.
 | # | Milestone | Done when |
 |---|---|---|
 | 0 | **Corpus** | Done. Texts extracted with citations; sentence bank measured; Vulgate added. |
-| 1 | **Grounded content** | Treebanks, LASLA and the grammar examples are loaded as modules and matched to the corpus sentences; constructions tagged; a report shows, for each unit of Stages 1–2 and each build profile, how many sentences qualify and at which grade. |
+| 1 | **Grounded content** | Done: [reports/milestone-1.md](reports/milestone-1.md). Treebanks, LASLA and the grammar examples are loaded as modules and matched to the corpus sentences; constructions tagged; a report shows, for each unit of Stages 1–2 and each build profile, how many sentences qualify and at which grade. |
 | 2 | **Vertical slice** | Installable APK with Stage 1 complete: path, grammar cards with citations, exercise types 1, 3, 5, 7 and 8, explained feedback, XP and streak. |
 | 3 | **Review and reading** | Practice tab with spaced repetition; passage reader with glosses; dictionary; reference grammar. |
 | 4 | **Stages 2–4** | Remaining exercise types; placement test. |
 | 5 | **Stages 5–7** | Subjunctive and advanced syntax; verse and scansion; downloadable author packs. |
 | 6 | **Release** | Accessibility pass, attribution screen, privacy policy, Play Store listing. |
 
-Milestone 1 carries the most risk and comes before any app code. If too few
-sentences reach grades A–C for some units, the options are fewer exercises in
-those units or a narrower curriculum; that report decides.
+Milestone 1 carried the most risk and came before any app code. Its result:
+the free version has enough authentic, hand-checked sentences for every unit
+(618 in Stage 1 and 6,602 in Stage 2 with one glossed word each); the four
+case units of Stage 1 are the thinnest.
 
 ## 9. Licensing
 

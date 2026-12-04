@@ -58,6 +58,26 @@
       "licence": "CC BY-NC-SA 4.0",
       "commercial": false,
       "credit": "Lemmatisation and morphological analysis from the LASLA corpus, Université de Liège, linked by the LiLa project."
+    },
+    {
+      "id": "whitaker",
+      "provides": ["dictionary"],
+      "title": "Whitaker's WORDS: Latin dictionary and inflection tables",
+      "url": "https://github.com/mk270/whitakers-words",
+      "commit": "e958a5b",
+      "licence": "Free for any use (William Whitaker's licence)",
+      "commercial": true,
+      "credit": "Dictionary data from WORDS by William Whitaker."
+    },
+    {
+      "id": "allen-greenough",
+      "provides": ["grammar examples"],
+      "title": "Allen and Greenough's New Latin Grammar (1903), Alpheios / Dickinson College Commentaries edition",
+      "url": "https://github.com/alpheios-project/grammar-allen-greenough",
+      "commit": "faff261",
+      "licence": "CC BY-NC-SA 3.0 US (digital edition; the 1903 book is in the public domain)",
+      "commercial": false,
+      "credit": "Allen and Greenough's New Latin Grammar, digitized by the Perseus Project, edited by Dickinson College Commentaries and the Alpheios Project."
     }
   ]
 }

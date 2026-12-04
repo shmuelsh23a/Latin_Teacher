@@ -17,3 +17,6 @@ get() {  # repo commit folder [sparse path]
 get PerseusDL/treebank_data bf4334f treebank_data v2.1/Latin
 get UniversalDependencies/UD_Latin-PROIEL 56e6e8c UD_Latin-PROIEL
 get CIRCSE/LASLA c2e2bb6 LASLA conllup
+mkdir -p "$dir/whitaker" "$dir/ag"
+get mk270/whitakers-words e958a5b whitaker/whitakers-words
+get alpheios-project/grammar-allen-greenough faff261 ag/alpheios

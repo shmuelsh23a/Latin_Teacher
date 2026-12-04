@@ -42,6 +42,11 @@ class Sentence:
     ref: str                        # citation as the source gives it
     tokens: list = field(default_factory=list)
     has_syntax: bool = False
+    printed: Optional[str] = None   # the sentence as a corpus edition prints it, once matched
+    edition: Optional[str] = None   # corpus edition key, e.g. "perseus-dl/phi0448.phi001.perseus-lat2"
+    cite_from: Optional[str] = None
+    cite_to: Optional[str] = None
+    excerpt_of: Optional[str] = None    # sid of the sentence this clause was cut from
 
     def words(self):
         return [t for t in self.tokens if t.pos != "punct"]

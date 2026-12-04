@@ -1,10 +1,11 @@
 """Give annotated sentences the corpus's printed text and citation."""
-import collections
-from dataclasses import dataclass
+import collections, unicodedata
+from dataclasses import dataclass, replace
 
 from . import align as AL
 from .corpus import fold
 
+STRONG = ";:?!"            # punctuation that ends a clause able to stand alone
 OPENING = "\"'“‘(«["
 CLOSING = ".,;:!?\"'”’)»]"
 
@@ -49,8 +50,16 @@ def _text(ed, first, last):
     while b < len(t1) and t1[b] in CLOSING:
         b += 1
     if u0 == u1:
-        return t0[a:b]
-    return " ".join([t0[a:]] + [ed.units[u]["text"] for u in range(u0 + 1, u1)] + [t1[:b]])
+        return _plain_accents(t0[a:b])
+    return _plain_accents(" ".join([t0[a:]] + [ed.units[u]["text"] for u in range(u0 + 1, u1)] + [t1[:b]]))
+
+
+def _plain_accents(text):
+    """Drop the acute and grave accents some editions print to mark the metre (Plautus: Íta, núnc)."""
+    if text.isascii():
+        return text
+    return unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", text)
+                                                if c not in "\u0301\u0300"))
 
 
 def match_all(sentences, editions, min_share=0.3, log=None):
@@ -102,3 +111,48 @@ def match_all(sentences, editions, min_share=0.3, log=None):
             stats.append((key, ed_key, choice[key][1], len(members), ok))
         # the edition stays loaded: Match objects point into it
     return out, stats
+
+
+def apply(sentences, matches):
+    """Write each match onto its sentence."""
+    for n, m in matches.items():
+        s = sentences[n]
+        s.printed, s.edition, s.cite_from, s.cite_to = m.text, m.edition.key, m.ref_from, m.ref_to
+
+
+def _breaks_after(ed, j):
+    """Does the edition put clause-ending punctuation between word j and the next?"""
+    u0, u1 = ed.unit_of[j], ed.unit_of[j + 1]
+    if u0 == u1:
+        gap = ed.units[u0]["text"][ed.end[j]:ed.start[j + 1]]
+    else:
+        gap = ed.units[u0]["text"][ed.end[j]:] + " " + ed.units[u1]["text"][:ed.start[j + 1]]
+    if any(c in gap for c in STRONG):
+        return True
+    return "." in gap and ed.end[j] - ed.start[j] > 3       # not after an abbreviation: C. Caesar, a. d.
+
+
+def excerpts(s, m):
+    """Clauses the editor set off with ; : ? ! or a full stop inside a matched sentence.
+    Each must have its own finite verb. They are new Sentence objects pointing back to s."""
+    ws = orth_words(s)
+    if m.last - m.first + 1 != len(ws) or len(ws) < 4:
+        return []
+    ed = m.edition
+    cuts = [k for k in range(len(ws) - 1) if _breaks_after(ed, m.first + k)]
+    if not cuts:
+        return []
+    out, start = [], 0
+    for end in cuts + [len(ws) - 1]:
+        idx = [i for k in range(start, end + 1) for i in ws[k][1]]
+        a, b = start, end
+        start = end + 1
+        if b - a + 1 < 2 or not any(s.tokens[i].vform == "fin" for i in idx):
+            continue
+        new = {old: n + 1 for n, old in enumerate(idx)}
+        tokens = [replace(s.tokens[i], head=new.get(s.tokens[i].head - 1, 0)) for i in idx]
+        first, last = m.first + a, m.first + b
+        out.append(type(s)(s.module, s.work, "%s#%d" % (s.sid, len(out) + 1), s.ref, tokens, s.has_syntax,
+                           _text(ed, first, last), ed.key, ed.units[ed.unit_of[first]]["ref"],
+                           ed.units[ed.unit_of[last]]["ref"], s.sid))
+    return out
