@@ -47,17 +47,17 @@ listed below. Nobody who knows Latin has reviewed any of it.
 | Things a "parse the word" question can ask | 9 | 11 |
 | Kinds of exercise in a lesson | 7 | 8 |
 | Reading passages with questions | 0 | 5 (20 questions) |
-| App tests | 42 | 49 |
-| Pipeline tests | 38 | 39 |
+| App tests | 42 | 50 |
+| Pipeline tests | 38 | 40 |
 
 <p>
 <img src="img/4c-card.png" width="200" alt="The first grammar card of unit 4.04: accusative and infinitive, with four real examples">
-<img src="img/4c-participle.png" width="200" alt="Which participle is victuri? After checking">
-<img src="img/4c-infinitive.png" width="200" alt="Which infinitive is erepta esse? After checking">
+<img src="img/4c-participle.png" width="200" alt="Which participle is dormituro? After checking">
+<img src="img/4c-infinitive.png" width="200" alt="Which infinitive is esse susceptum? After checking">
 <img src="img/4c-deponent.png" width="200" alt="Active, passive or deponent? A wrong answer, explained">
 </p>
 <p>
-<img src="img/4c-subject.png" width="200" alt="What is the accusative se doing here? A wrong answer, explained">
+<img src="img/4c-subject.png" width="200" alt="What is the accusative virtutem doing here? A wrong answer, explained">
 <img src="img/4c-translate.png" width="200" alt="A written translation set beside the course's, with the two buttons">
 <img src="img/4c-question.png" width="200" alt="A question on the passage from John, missed and explained">
 <img src="img/4c-placement.png" width="200" alt="The result of a placement test: start at unit 25">
@@ -157,6 +157,8 @@ there for anyone who wants to jump about.
 | Every form the lessons drill has a table cell where it can be looked up | pass |
 | No sentence uses a form taught in a later unit; no question asks for one; no wrong answer offered is one | pass, all 194 lessons, eight random builds each |
 | Every kind of question is asked over those builds, and every use that has an explanation is asked | pass |
+| A lesson asks about what its unit teaches (which participle, which infinitive, deponent or not, and the like) | in at least 8 lessons of 10; measured 89% to 100% |
+| The label a question takes its answer from agrees with the analysis its explanation is taken from | pass, every word of every sentence |
 | Links: adjective and noun share case and number; subjects, objects and antecedents fit their verbs; a participle or an infinitive in two words is linked to its form of *sum* | pass |
 | Marked uses: each has a name and a card, is taught no later than its sentence, and fits the case of its word | pass, 346 uses in the course |
 | A translation is asked for at most once a lesson, never in Stage 1, never of more than nine words, and in most lessons after Stage 1 | pass |
@@ -166,7 +168,32 @@ there for anyone who wants to jump about.
 | Headless run: cards and a lesson in every stage, the new questions of Stage 4 each played and pictured, a translation written and compared, a placement test taken, a passage read and its questions answered | pass, 329 pictures |
 | Stage 4 translations, cards, tables, dictionary entries, marked uses, answer keys and the passage questions read a second time, independently | 13 errors and about 40 smaller points found. Details below. |
 
-The same 39 pipeline tests and 49 app tests run on GitHub at every push.
+The same 40 pipeline tests and 50 app tests run on GitHub at every push.
+
+**One fault was found by that run and not by me.** After a batch of
+corrections one push failed on GitHub: a "which tense?" question about
+*transit* gave "present" as the answer while the analysis behind it said
+"perfect". The spelling is both, the treebank calls it a perfect, and the
+app's table of *eo* calls it a present. It had not shown before because the
+lessons are drawn at random and the test tries eight draws. A word whose
+spelling and source disagree in this way now gets no question at all (two
+words in the course), a new test checks every word of every sentence for it
+rather than a sample, and the lesson checks were run once over 52 further
+draws without a failure.
+
+**Following that up, I measured how often a lesson asks what its own unit
+teaches, and it was too seldom.** A lesson has two or three "parse the word"
+questions, and which sentence they fall on was left to chance. Over 200
+draws, a lesson of the unit on deponents asked "active, passive or
+deponent?" of a deponent in 26% of the cases; a lesson of unit 4.01 asked
+"which participle?" in 49%; and the infinitive in two words (*amatum esse*)
+was asked in 6% of the lessons of unit 4.04, where nearly all its examples
+are. Now every lesson asks one question of each kind its unit teaches,
+whenever one of its sentences allows it; the question takes the place of
+another of the same sort, so the lesson keeps its length. The figures are now
+100%, 100% and 89%, and a test holds them above 80%. The same rule applies
+to the passive, the perfect passive and the comparative in Stage 3, which
+were already asked in most lessons and are now asked in all.
 
 ### The second reading
 
@@ -248,10 +275,10 @@ quotation marks and punctuation, nine dictionary entries that now say more
   so that form is taught in the table but not drilled in a sentence.
 - ***fieri*** is never asked for its voice, since it is passive in form and
   not in meaning.
-- **Spellings that are both present and perfect** (*venit*, *invenit*,
-  *transit*) and *dicam*, future or subjunctive: the app follows the
-  treebank, and the translation shown with the question tells the learner
-  which is meant.
+- **Spellings that are both present and perfect** (*venit*, *invenit*) and
+  *dicam*, future or subjunctive: the app follows the treebank, and the
+  translation shown with the question tells the learner which is meant.
+  *transit* is the exception described above: it is no longer asked about.
 - Two marks that the reader of the grammar questioned and I kept: *reddito
   pretio* as an ablative absolute, and *voce magna*, "with a loud voice", as
   means.

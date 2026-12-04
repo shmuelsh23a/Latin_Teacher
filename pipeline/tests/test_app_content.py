@@ -242,6 +242,23 @@ class AppContentTest(unittest.TestCase):
             seen = {v for (v,) in self.db.execute(f"select distinct {column} from reading_token") if v is not None}
             self.assertTrue(seen <= values, (column, seen - values))
 
+    def test_the_label_of_a_form_agrees_with_its_analysis(self):
+        """A question takes its answer from the label and its explanation from the analysis: they must agree.
+        (transit is a present by its spelling and a perfect in one source: such a word has no label.)"""
+        tenses = {"impf", "fut", "perf", "plup", "futp"}
+        cases = {"nom", "gen", "dat", "acc", "abl", "voc", "loc"}
+        rows = self.db.execute("select form, form_key, gcase, number, person, tense, mood, vform from token "
+                               "where form_key is not null").fetchall()
+        self.assertGreater(len(rows), 5000)
+        for form, key, gcase, number, person, tense, mood, vform in rows:
+            parts = key.split(".")
+            if parts[0] in cases:
+                self.assertEqual((gcase, number), (parts[0], parts[1]), (form, key))
+            elif parts[-1][:1] in "123" and parts[0] != "imp":
+                self.assertEqual((person or "") + (number or ""), parts[-1], (form, key))
+                self.assertEqual(tense, parts[0] if parts[0] in tenses else "pres", (form, key))
+                self.assertEqual(mood, "ind", (form, key))
+
     def test_review_items_name_forms_of_the_tables(self):
         cells = set()
         for (rows,) in self.db.execute("select rows from paradigm"):

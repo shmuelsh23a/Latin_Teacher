@@ -449,6 +449,12 @@ def voice_of(key):
     return "pass" if "pass" in key.split(".") else "act"
 
 
+def key_tense(key):
+    """The tense a finite form's label names: '3sg' -> 'pres', 'impf.pass.3sg' -> 'impf'."""
+    first = key.split(".")[0]
+    return first if first in TENSE_NAME.values() else "pres"
+
+
 def form_key(t):
     """The label of the form a token has: 'acc.pl', '3sg', 'impf.3sg', 'imp.sg', 'inf'; None if it is not one
     the course drills."""
@@ -481,6 +487,8 @@ def form_key(t):
             fits = t["mood"] == "imp"
         else:
             fits = known and t["mood"] == "ind" and "%s%s" % (t["person"], t["number"]) == known.split(".")[-1]
+            if fits and t["tense"] and key_tense(known) != t["tense"]:
+                return None                 # transit: present by its spelling, perfect in the source. Not asked about.
         if fits:
             return known
     passive = t["voice"] == "pass"

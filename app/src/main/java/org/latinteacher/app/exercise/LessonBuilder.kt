@@ -74,6 +74,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             if (add(again.next())) idle = 0 else idle++
         }
         while (out.size > SENTENCE_EXERCISES) out.removeAt(out.size - 1)
+        askAboutTheUnit(unit, own, out)
 
         val tables = ArrayList<TableExercise>()
         repeat(2) { table(unit, tables.map { it.paradigm.id }.toSet())?.let(tables::add) }
@@ -81,6 +82,58 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         tables.getOrNull(1)?.let { out.add(minOf(7, out.size), it) }
         pairs(own, unit)?.let { out.add(0, it) }
         return out
+    }
+
+    /**
+     * Which participle, which infinitive, deponent or not: a question of each kind the unit teaches is in
+     * every lesson where one of its sentences allows it. Left to chance, a lesson on deponents asked for
+     * one in a quarter of the cases. The question takes the place of another "parse the word" question,
+     * on the same sentence if it can, so the lesson keeps its length and its mix.
+     */
+    private fun askAboutTheUnit(unit: Int, own: List<Sentence>, out: MutableList<Exercise>) {
+        // an infinitive in two words, amatum esse, is asked for by itself: it is the rarer and the harder
+        val wanted = kindsTaught(unit).flatMap { if (it == QuestionKind.INFINITIVE) listOf(it to true, it to false) else listOf(it to false) }
+        for ((kind, two) in wanted) {
+            if (out.any { it is ParseExercise && it.kind == kind && ofUnit(it, unit) && (!two || it.partner != null) }) continue
+            fun ask(s: Sentence) = (if (kind == QuestionKind.USE) name(s, unit, ofUnit = true) else parse(s, unit, want = kind, two = two))
+            val free = out.indices.filter { i -> out[i].let { it is ParseExercise && !ofUnit(it, unit) } }.shuffled(random)
+            val same = free.firstNotNullOfOrNull { i -> ask((out[i] as ParseExercise).sentence)?.let { i to it } }
+            if (same != null) {
+                out[same.first] = same.second
+                continue
+            }
+            val used = out.mapNotNull { sentenceOf(it)?.id }.toSet()
+            val fresh = own.filter { it.id !in used }.firstNotNullOfOrNull(::ask) ?: continue
+            val at = free.firstOrNull() ?: out.indices.lastOrNull { i ->
+                out[i].let { it !is TilesExercise && it !is TranslateExercise && !(it is ParseExercise && ofUnit(it, unit)) }
+            } ?: continue
+            out[at] = fresh
+        }
+    }
+
+    /** The kinds of question that belong to what this unit teaches and that only some sentences allow. */
+    private fun kindsTaught(unit: Int): List<QuestionKind> {
+        val topics = (focus(unit) + focus(unit - 1).filter { it.startsWith("inf.") }).map { it.substringBefore(".") }.toSet()
+        return listOf("part" to QuestionKind.PARTICIPLE, "inf" to QuestionKind.INFINITIVE, "voice" to QuestionKind.VOICE,
+            "compound" to QuestionKind.COMPOUND, "degree" to QuestionKind.DEGREE, "use" to QuestionKind.USE)
+            .filter { it.first in topics }.map { it.second }
+    }
+
+    /**
+     * Is this a question on what the unit itself teaches? The infinitives count for one unit more:
+     * they are taught in one unit and mostly met in the next, in indirect statement.
+     */
+    private fun ofUnit(ex: ParseExercise, unit: Int): Boolean {
+        val focus = focus(unit)
+        return when (ex.kind) {
+            QuestionKind.PARTICIPLE -> "part.${ex.answer}" in focus
+            QuestionKind.INFINITIVE -> "inf.${ex.answer}" in focus || "inf.${ex.answer}" in focus(unit - 1)
+            QuestionKind.VOICE -> ex.answer != "act" && "voice.${ex.answer}" in focus
+            QuestionKind.COMPOUND -> "compound.${ex.answer}" in focus
+            QuestionKind.DEGREE -> "degree.${ex.answer}" in focus
+            QuestionKind.USE -> "use.${ex.answer}" in focus
+            else -> false
+        }
     }
 
     private fun sentenceOf(ex: Exercise): Sentence? = when (ex) {
@@ -140,9 +193,12 @@ class LessonBuilder(private val content: Content, private val random: Random = R
 
     // ---------------------------------------------------------------- parse the word
 
-    /** [only]: ask about this word and no other. */
-    fun parse(s: Sentence, unit: Int, only: Int? = null): ParseExercise? {
-        val focus = focus(unit)
+    /**
+     * [only]: ask about this word and no other. [want]: only a question of this kind on what the unit
+     * teaches; with [two], only about a form in two words.
+     */
+    fun parse(s: Sentence, unit: Int, only: Int? = null, want: QuestionKind? = null, two: Boolean = false): ParseExercise? {
+        val focus = focus(unit) + focus(unit - 1).filter { it.startsWith("inf.") }
         val knownCases = Forms.CASES.filter { unitOf("case.$it") <= unit }
         val formsTaught = unitOf("mood.imp") <= unit
         val knownTenses = Forms.TENSES.filter { it == "pres" || unitOf("tense.$it") <= unit }
@@ -229,7 +285,9 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                 }
             }
         }
-        return weighted(candidates)
+        return weighted(if (want == null) candidates else candidates.filter {
+            it.first.kind == want && ofUnit(it.first, unit) && (!two || it.first.partner != null)
+        })
     }
 
     // ---------------------------------------------------------------- name the use
@@ -238,7 +296,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
      * "What is the ablative doing here?": asked of a word whose use was marked by hand. The other answers
      * are uses of the same case the learner has been taught.
      */
-    fun name(s: Sentence, unit: Int, only: Int? = null): ParseExercise? {
+    fun name(s: Sentence, unit: Int, only: Int? = null, ofUnit: Boolean = false): ParseExercise? {
         val candidates = ArrayList<Pair<ParseExercise, Int>>()
         for ((i, t) in s.tokens.withIndex()) {
             if (only != null && i != only) continue
@@ -252,7 +310,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             val options = (others.shuffled(random).take(3) + use).sorted()
             candidates += ParseExercise(s, i, QuestionKind.USE, options, use) to (1 + if ("use.$use" in focus(unit)) 3 else 0)
         }
-        return weighted(candidates)
+        return weighted(if (ofUnit) candidates.filter { ofUnit(it.first, unit) } else candidates)
     }
 
     // ---------------------------------------------------------------- fill the gap

@@ -137,6 +137,31 @@ class LessonBuilderTest {
     }
 
     @Test
+    fun aLessonAsksAboutWhatItsUnitTeaches() {
+        // left to chance, a lesson on deponents asked for one in a quarter of the cases
+        val wanted: Map<String, (ParseExercise) -> Boolean> = mapOf(
+            "3.01" to { it.kind == QuestionKind.VOICE && it.answer == "pass" },
+            "3.02" to { it.kind == QuestionKind.COMPOUND },
+            "3.08" to { it.kind == QuestionKind.DEGREE },
+            "4.01" to { it.kind == QuestionKind.PARTICIPLE },
+            "4.02" to { it.kind == QuestionKind.USE && it.answer == "abl.absolute" },
+            "4.03" to { it.kind == QuestionKind.INFINITIVE },
+            "4.04" to { it.kind == QuestionKind.INFINITIVE && it.partner != null },
+            "4.05" to { it.kind == QuestionKind.VOICE && it.answer == "dep" },
+        )
+        val lessons = HashMap<String, Int>()
+        val asked = HashMap<String, Int>()
+        everyLesson { unit, exercises ->
+            val id = content.units[unit].id
+            val isWanted = wanted[id] ?: return@everyLesson
+            lessons.merge(id, 1, Int::plus)
+            if (exercises.any { it is ParseExercise && isWanted(it) }) asked.merge(id, 1, Int::plus)
+        }
+        assertEquals(wanted.keys, lessons.keys)
+        for ((id, n) in lessons) assertTrue("$id: asked in ${asked[id]} of $n lessons", (asked[id] ?: 0) * 10 >= n * 8)
+    }
+
+    @Test
     fun parseQuestionsAskOnlyWhatHasBeenTaught() {
         everyLesson { unit, exercises ->
             for (ex in exercises.filterIsInstance<ParseExercise>()) {
