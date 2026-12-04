@@ -69,7 +69,7 @@ class AppWalkthroughTest {
     private val seen = HashSet<String>()
 
     /** Units whose cards and exercises are pictured: 2.03, 2.07, 2.10, 2.12, and 3.01, 3.05, 3.08. */
-    private val STAGE_TWO_SHOTS = setOf(13, 17, 20, 22, 24, 28, 31)
+    private val STAGE_TWO_SHOTS = setOf(13, 17, 20, 22, 24, 28, 31, 34, 37, 38, 40)
 
     private fun shot(name: String) {
         rule.waitForIdle()
@@ -248,7 +248,6 @@ class AppWalkthroughTest {
     fun theNewQuestionsOfStageThreeAreShown() {
         waitForTag("path")
         val vm = vm()
-        val content = vm.content!!
         rule.runOnUiThread { vm.setUnlockAll(true) }
         fun parse(kind: QuestionKind, answer: String = ""): (Exercise) -> Boolean =
             { it is ParseExercise && it.kind == kind && it.answer.startsWith(answer) }
@@ -260,8 +259,53 @@ class AppWalkthroughTest {
             Triple("use-ablative", "3.08", parse(QuestionKind.USE, "abl.")),
             Triple("degree", "3.08", parse(QuestionKind.DEGREE)),
         )
+        showQuestions(vm, "14-stage3", wanted, missed = setOf("voice", "use-ablative"))
+        rule.runOnUiThread { vm.tab(Screen.Path) }
+        waitForTag("path")
+        rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-3"))
+        rule.onNodeWithTag("stage-3").assertIsDisplayed()
+        shot("13-path-stage3")
+    }
+
+    /**
+     * The questions that are new in Stage 4: which participle, which infinitive (in one word and in two),
+     * the ablative absolute, the accusative that is the subject of an infinitive, and the deponent.
+     */
+    @Test
+    fun theNewQuestionsOfStageFourAreShown() {
+        waitForTag("path")
+        val vm = vm()
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        fun parse(kind: QuestionKind, answer: String = "", two: Boolean? = null): (Exercise) -> Boolean =
+            { it is ParseExercise && it.kind == kind && it.answer.startsWith(answer) && (two == null || (it.partner != null) == two) }
+        val wanted = listOf(
+            Triple("participle", "4.01", parse(QuestionKind.PARTICIPLE)),
+            Triple("ablative-absolute", "4.02", parse(QuestionKind.USE, "abl.absolute")),
+            Triple("infinitive", "4.03", parse(QuestionKind.INFINITIVE, "perf", two = false)),
+            Triple("infinitive-two-words", "4.04", parse(QuestionKind.INFINITIVE, two = true)),
+            Triple("accusative-subject", "4.04", parse(QuestionKind.USE, "acc.subject")),
+            Triple("deponent", "4.05", parse(QuestionKind.VOICE, "dep")),
+        )
+        showQuestions(vm, "15-stage4", wanted, missed = setOf("deponent", "accusative-subject"))
+        rule.runOnUiThread { vm.tab(Screen.Path) }
+        waitForTag("path")
+        rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-4"))
+        rule.onNodeWithTag("stage-4").assertIsDisplayed()
+        shot("13-path-stage4")
+    }
+
+    /**
+     * Finds each wanted question in a lesson of its unit, pictures it, answers it (wrongly for the
+     * names in [missed], to show what a miss looks like) and pictures it again.
+     */
+    private fun showQuestions(
+        vm: AppViewModel,
+        shots: String,
+        wanted: List<Triple<String, String, (Exercise) -> Boolean>>,
+        missed: Set<String>,
+    ) {
         for ((name, id, isWanted) in wanted) {
-            val unit = content.units.first { it.id == id }
+            val unit = vm.content!!.units.first { it.id == id }
             var found = false
             var tries = 0
             while (!found) {
@@ -280,23 +324,18 @@ class AppWalkthroughTest {
                     }
                     val ex = vm.session!!.current!!
                     assertTrue(isWanted(ex))
-                    shot("14-stage3-$name")
-                    val wrong = name == "voice" || name == "use-ablative"      // these two show what a miss looks like
+                    shot("$shots-$name")
+                    val wrong = name in missed
                     answer(ex, correctly = !wrong)
                     rule.onNodeWithTag("check").performClick()
                     rule.onNodeWithTag(if (wrong) "feedback-wrong" else "feedback-right").assertIsDisplayed()
-                    shot("14-stage3-$name-checked")
+                    shot("$shots-$name-checked")
                     found = true
                 }
                 rule.runOnUiThread { vm.back() }
                 rule.waitForIdle()
             }
         }
-        rule.runOnUiThread { vm.tab(Screen.Path) }
-        waitForTag("path")
-        rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-3"))
-        rule.onNodeWithTag("stage-3").assertIsDisplayed()
-        shot("13-path-stage3")
     }
 
     /** Plays the session on screen to its end; returns the number of exercises answered. */
