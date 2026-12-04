@@ -1,12 +1,14 @@
 """The common shape every source is converted to."""
-import re
+import re, unicodedata
 from dataclasses import dataclass, field
 from typing import Optional
 
 
 def norm(s):
-    """Spelling-independent key for a form or lemma: lower case, u for v, i for j, letters only."""
-    return re.sub(r"[^a-z]", "", s.lower().replace("v", "u").replace("j", "i"))
+    """Spelling-independent key for a form or lemma: lower case, u for v, i for j,
+    no accents or ligatures, letters only."""
+    s = unicodedata.normalize("NFD", s.lower()).replace("\u00e6", "ae").replace("\u0153", "oe")
+    return re.sub(r"[^a-z]", "", s.replace("v", "u").replace("j", "i"))
 
 
 @dataclass(slots=True)
