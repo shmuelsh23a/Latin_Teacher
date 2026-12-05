@@ -150,6 +150,9 @@ class LessonBuilderTest {
             "4.05" to { it.kind == QuestionKind.VOICE && it.answer == "dep" },
             "5.01" to { it.kind == QuestionKind.VERB_FORM && it.answer == "subj" },
             "5.01 why" to { it.kind == QuestionKind.USE && it.answer.startsWith("subj.") },
+            "5.02" to { it.kind == QuestionKind.USE && it.answer in setOf("subj.purpose", "subj.result", "subj.kind") },
+            "5.03" to { it.kind == QuestionKind.USE && it.answer == "subj.cum" },
+            "5.04" to { it.kind == QuestionKind.USE && it.answer in setOf("subj.question", "subj.fear") },
         )
         val lessons = HashMap<String, Int>()
         val asked = HashMap<String, Int>()
@@ -187,6 +190,8 @@ class LessonBuilderTest {
                         assertEquals(ex.token.tense, ex.answer)
                         for (tense in ex.options) {
                             assertTrue("$tense in unit $unit", tense == "pres" || unitOf("tense.$tense") <= unit)
+                            // a subjunctive is asked among the tenses of the subjunctive taught so far
+                            if (ex.token.mood == "subj") assertTrue("subj.$tense in unit $unit", unitOf("subj.$tense") <= unit)
                         }
                     }
                     QuestionKind.VOICE -> {

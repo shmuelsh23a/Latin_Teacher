@@ -973,6 +973,8 @@ def other_forms(t, printed, head, W=None, u_only=False):
         return {}
     if t["degree"] == "sup":
         oblique = None
+    if key == "gen.sg" and plain(nominative).endswith(("ium", "ius")) and not low.endswith("ii"):
+        return {}                                             # negoti for negotii: the stem is not what is left
     ending = table[key]
     special_nom = oblique is not None and table["nom.sg"] == "us"     # alter, altera: the masculine table of unus too
     if special_nom and key in ("nom.sg", "voc.sg"):

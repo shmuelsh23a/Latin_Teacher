@@ -228,3 +228,100 @@ Et cum gustasset, noluit bibere.	gustasset	subj.cum
 et cum occiderentur, detuli sententiam.	occiderentur	subj.cum
 Te spectem, suprema mihi cum venerit hora, Te teneam moriens deficiente manu.	spectem	subj.wish
 Te spectem, suprema mihi cum venerit hora, Te teneam moriens deficiente manu.	teneam	subj.wish
+Rogata est ut taceret.	taceret	subj.wanted
+peto abs te ut haec diligenter cures.	cures	subj.wanted
+quod ego ut facias te oro.	facias	subj.wanted
+cura ut valeas.	valeas	subj.wanted
+cura ut omnia sciam sed maxime ut valeas.	sciam	subj.wanted
+cura ut omnia sciam sed maxime ut valeas.	valeas	subj.wanted
+rogat ut rem sic relinquam.	relinquam	subj.wanted
+petit ab his omnibus, ut se frumento iuvent.	iuvent	subj.wanted
+ipse hominem appellat, rogat ut reddat.	reddat	subj.wanted
+Tu modo deos roga, ut illi facto tuo ignoscant.”	ignoscant	subj.wanted
+Eamus nos quoque intro, hortemur ut properent.	properent	subj.wanted
+Eamus nos quoque intro, hortemur ut properent.	hortemur	subj.let
+Eamus nos quoque intro, hortemur ut properent.	Eamus	subj.let
+Hortaris ut orationem amicis pluribus recitem.	recitem	subj.wanted
+Itaque imperavi mihi, ut viverem.	viverem	subj.wanted
+Quid ergo nunc te hortor ut facias?	facias	subj.wanted
+rogatus eras ne referres;	referres	subj.wanted
+rogo, ne me ingratum existimes;	existimes	subj.wanted
+frater ut regnes rogat.	regnes	subj.wanted
+Cum te tam valde rogo, ut studeas, meum negotium ago;	studeas	subj.wanted
+et viso eo, rogabant ut transiret a finibus eorum.	transiret	subj.wanted
+et rogaverunt eum ut signum de caelo ostenderet eis.	ostenderet	subj.wanted
+Rogabat autem illum quidam de pharisaeis ut manducaret cum illo.	manducaret	subj.wanted
+Et praecepit illis ne cui dicerent.	dicerent	subj.wanted
+Et ipse praecepit illi ut nemini diceret:	diceret	subj.wanted
+Vigilate, et orate ut non intretis in tentationem.	intretis	subj.wanted
+Vide ne me ludas.	ludas	subj.wanted
+Vide ne istud amplius facias, nunc tibi ignosco.	facias	subj.wanted
+Videte ne quis sciat.	sciat	subj.wanted
+Videte ne quis vos seducat:	seducat	subj.wanted
+Itaque dabimus operam, ne quis sciat.	sciat	subj.wanted
+Vt ille te videat volo.	videat	subj.wanted
+Magister, volumus ut quodcumque petierimus, facias nobis.	facias	subj.wanted
+video quid dicas.	dicas	subj.question
+quid dicam nescio;	dicam	subj.question
+ad te quid scribam nescio.	scribam	subj.question
+quaeris quid hic agam.	agam	subj.question
+dici non potest quam invitus a vobis absim;	absim	subj.question
+et velim scire qui sit eius status.	sit	subj.question
+cur ego non timuerim quaeris?	timuerim	subj.question
+quas res gesserit, quaero!	gesserit	subj.question
+quantam potestatem habuerit videtis, quas res gesserit cognoscite.	habuerit	subj.question
+quantam potestatem habuerit videtis, quas res gesserit cognoscite.	gesserit	subj.question
+quis vestrum igitur nescit quanti haec aestimentur?	aestimentur	subj.question
+quid dicam ipse optime intellegit.	dicam	subj.question
+quid enim legati egerint nondum scimus.	egerint	subj.question
+sed iam video quae loquantur; neque enim id occulte faciunt.	loquantur	subj.question
+nunc quaero utrum vestras iniurias an rei publicae persequamini.	persequamini	subj.question
+mulieres negant se scire qui sit.	sit	subj.question
+Vtrum quid agatur non vides, an apud quos agatur?	agatur#1	subj.question
+Vtrum quid agatur non vides, an apud quos agatur?	agatur#2	subj.question
+quid placeat dic:	placeat	subj.question
+nunc ubi sit, quaeritis?	sit	subj.question
+Quid faciam, dubito;	faciam	subj.question
+Quaeris, ubi invenias?	invenias	subj.question
+me miseram, quid agam nescio.	agam	subj.question
+sed quid agam scio.	agam	subj.question
+Quid negoti sit rogas?	sit	subj.question
+nunc ego teneo, nunc scio quid hoc sit negoti.	sit	subj.question
+Dicas quid velis.	velis	subj.question
+Dicas quid velis.	Dicas	subj.let
+Cogito quo amico, quo viro caream.	caream	subj.question
+Quaeris quid sentiam.	sentiam	subj.question
+Dubito num idem tibi suadere quod mihi debeam.	debeam	subj.question
+Non vultis cogitare, quam parva vobis corpora sint?	sint	subj.question
+nemo tamen sciit, utrum servus essem an liber.	essem	subj.question
+tum natos suos Interrogavit, an bove esset latior.	esset	subj.question
+Eius rei quae causa esset miratus ex ipsis quaesiit.	esset	subj.question
+'Qui sim, ex eo, quem ad te misi, cognosces.	sim	subj.question
+Nescitis quid petatis.	petatis	subj.question
+Non enim sciebat quid diceret:	diceret	subj.question
+nescitis enim quando tempus sit.	sit	subj.question
+et quaerebat videre Jesum, quis esset:	esset	subj.question
+ipse enim sciebat quid esset in homine.	esset	subj.question
+Iterum ergo interrogabant eum pharisaei quomodo vidisset.	vidisset	subj.question
+quomodo autem nunc videat, nescimus:	videat	subj.question
+Scitis quid fecerim vobis?	fecerim	subj.question
+et interrogabat quis esset, et quid fecisset.	esset	subj.question
+et interrogabat quis esset, et quid fecisset.	fecisset	subj.question
+ipse enim sciebat quid esset facturus.	esset	subj.question
+videamus an veniat Elias liberans eum.	veniat	subj.question
+timebant enim populum ne lapidarentur.	lapidarentur	subj.fear
+quid erat causae cur metueret ne condemnaretur?	condemnaretur	subj.fear
+Non est quod timeas, ne operam perdideris; tibi didicisti.	perdideris	subj.fear
+Non est quod timeas, ne operam perdideris; tibi didicisti.	timeas	subj.kind
+Sed vereri debeo, ne tam longas epistulas peius quam mortem oderis.	oderis	subj.fear
+At vereor, ne homines de me sequius loquantur."	loquantur	subj.fear
+ne mali fiant times?	fiant	subj.fear
+metuit ne hoc vos existimetis;	existimetis	subj.fear
+sed unam rem vereor ne non probes:	probes	subj.fear
+etenim vereor ne haec ipsa nimium multa esse videantur.	videantur	subj.fear
+Timeo vos, ne forte sine causa laboraverim in vobis.	laboraverim	subj.fear
+an ne nummi vobis eriperentur timebatis?	eriperentur	subj.fear
+Timui ego, ne me poetam vocaret.	vocaret	subj.fear
+sedit qui timuit ne non succederet.	succederet	subj.fear
+est alius metuens ne crimen poena sequatur;	sequatur	subj.fear
+addo etiam illud quod vereor tibi ipsi ut probem.	probem	subj.fear
