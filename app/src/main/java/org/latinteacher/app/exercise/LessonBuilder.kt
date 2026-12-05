@@ -73,7 +73,11 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             if (!again.hasNext()) again = own.iterator()
             if (add(again.next())) idle = 0 else idle++
         }
-        while (out.size > SENTENCE_EXERCISES) out.removeAt(out.size - 1)
+        while (out.size > SENTENCE_EXERCISES) {
+            // the lesson's one translation stays, wherever a long list of short sentences put it
+            val tiles = out.count { it is TilesExercise }
+            out.removeAt(out.indices.last { tiles > 1 || out[it] !is TilesExercise })
+        }
         askAboutTheUnit(unit, own, out)
 
         val tables = ArrayList<TableExercise>()
@@ -116,8 +120,8 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         val topics = (focus(unit) + focus(unit - 1).filter { it.startsWith("inf.") }).map { it.substringBefore(".") }.toSet()
         return listOf("part" to QuestionKind.PARTICIPLE, "inf" to QuestionKind.INFINITIVE, "voice" to QuestionKind.VOICE,
             "compound" to QuestionKind.COMPOUND, "degree" to QuestionKind.DEGREE, "use" to QuestionKind.USE,
-            "subj" to QuestionKind.VERB_FORM)
-            .filter { it.first in topics }.map { it.second }
+            "subj" to QuestionKind.VERB_FORM, "imp" to QuestionKind.VERB_FORM, "verbal" to QuestionKind.VERBAL)
+            .filter { it.first in topics }.map { it.second }.distinct()
     }
 
     /**
@@ -133,8 +137,9 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             QuestionKind.COMPOUND -> "compound.${ex.answer}" in focus
             QuestionKind.DEGREE -> "degree.${ex.answer}" in focus
             QuestionKind.USE -> "use.${ex.answer}" in focus
-            // which mood, asked of a subjunctive in the tense this unit teaches
-            QuestionKind.VERB_FORM -> ex.answer == "subj" && ex.token.formKey?.let(Forms::explainKey) in focus
+            // which mood, asked of a subjunctive in the tense this unit teaches, or of an imperative it teaches
+            QuestionKind.VERB_FORM -> ex.answer !in PLAIN_FORMS && ex.token.formKey?.let(Forms::explainKey) in focus
+            QuestionKind.VERBAL -> "verbal.${ex.answer}" in focus
             else -> false
         }
     }
@@ -216,6 +221,15 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                 // a positive now and then, and only one whose form the tables confirm
                 candidates += ParseExercise(s, i, QuestionKind.DEGREE, DEGREES, "pos") to 1
             }
+            if (t.vform in VERBALS && unitOf("verbal.ger") <= unit) {
+                // amandi, amandus, amatum, amatu: which of the forms made from a verb. A participle is asked now
+                // and then, so that "participle" is not always the wrong answer
+                val options = VERBALS.filter { it == "part" || unitOf("verbal.$it") <= unit }
+                if (t.vform in options) {
+                    candidates += ParseExercise(s, i, QuestionKind.VERBAL, options, t.vform!!) to
+                        (if (t.vform == "part") 1 else 3 + if ("verbal.${t.vform}" in focus) 4 else 0)
+                }
+            }
             val key = t.formKey ?: continue
             if (!known(key, unit)) continue
             val partner = t.linkTo?.takeIf { t.link == "aux" }?.let(s.tokens::getOrNull)
@@ -291,8 +305,9 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                 }
                 if (formsTaught) {
                     val moods = unitOf("subj.pres") <= unit
-                    val options = listOf("ind", "subj", "imp", "inf")
-                        .filter { (it != "inf" || unitOf("vform.inf") <= unit) && (it != "subj" || moods) }
+                    val options = listOf("ind", "subj", "imp", "imp.fut", "inf")
+                        .filter { (it != "inf" || unitOf("vform.inf") <= unit) && (it != "subj" || moods) &&
+                            (it != "imp.fut" || unitOf("imp.fut") <= unit) }
                     // once the subjunctive is known, telling it from the indicative is asked of both
                     candidates += ParseExercise(s, i, QuestionKind.VERB_FORM, options, form) to
                         (1 + (if (Forms.explainKey(key) in focus) 5 else 0) + (if (moods && form in MOODS) 1 else 0))
@@ -586,6 +601,10 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         val COMPOUNDS = listOf("pres", "perf", "plup", "futp")
         val SUBJUNCTIVE_COMPOUNDS = listOf("perf", "subj.perf", "plup", "subj.plup")
         val MOODS = listOf("ind", "subj")
+        /** The verb forms every learner knows before the subjunctive: a question on one of them belongs to no unit. */
+        val PLAIN_FORMS = listOf("ind", "inf")
+        /** The forms made from a verb that decline or stand as nouns: gerund, gerundive, participle, supine. */
+        val VERBALS = listOf("ger", "gdv", "part", "sup")
         val PARTICIPLES = listOf("pres", "perf", "fut")
         val INFINITIVES = listOf("pres", "perf", "fut")
         /** Verbs of which "active or passive?" is not a fair question. */

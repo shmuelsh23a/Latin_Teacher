@@ -41,6 +41,8 @@ CASES = {"nom": "nominative", "gen": "genitive", "dat": "dative", "acc": "accusa
          "loc": "locative"}
 CASE_UNIT = {"nom": 0, "acc": 2, "gen": 6, "dat": 7, "abl": 8, "voc": 9, "loc": 33}
 IMPERATIVE_UNIT, INFINITIVE_UNIT, PASSIVE_UNIT = 9, 10, 24
+RARE_IMPERATIVE_UNIT = 47                   # sequere, esto: the imperative of a deponent and the future imperative
+GERUND_CASES = ("gen", "dat", "acc", "abl")
 PERFECT_INFINITIVE_UNIT = 36
 
 
@@ -537,6 +539,19 @@ def form_key(t):
                 and t["number"] in ("sg", "pl"):
             return "%s.%s" % (t["gcase"], t["number"])
         return None
+    if t["vform"] == "gdv":                 # amandus is declined like bonus
+        if t["gcase"] in CASES and t["gcase"] != "loc" and t["number"] in ("sg", "pl"):
+            return "%s.%s" % (t["gcase"], t["number"])
+        return None
+    if t["vform"] == "ger":                 # amandi, amando, amandum: a neuter noun with no nominative and no plural
+        return t["gcase"] + ".sg" if t["gcase"] in GERUND_CASES else None
+    if t["vform"] == "fin" and t["mood"] == "imp" and t["number"] in ("sg", "pl"):
+        if t["tense"] == "pres" and t["person"] == "2" and t["voice"] == "pass":
+            return "imp.pass." + t["number"]                  # sequere, sequimini
+        if t["tense"] == "fut" and t["voice"] != "pass" and (t["person"] == "2" or t["number"] == "sg"):
+            return "imp.fut." + t["number"]                   # esto, "be" and "let him be"; estote
+        if t["tense"] != "pres" or t["person"] != "2" or t["voice"] == "pass":
+            return None
     if lemma in ("sum", "possum") and t["vform"] == "fin" and t["mood"] in ("ind", "subj"):
         # a closed table: the form says which it is, also where a source's tag for an auxiliary differs
         known = key_for(SUM if lemma == "sum" else POSSUM, plain(t["form"]), t)
@@ -658,13 +673,15 @@ def item_of(t, head=""):
     if key is None:
         return None
     lemma, infl = bare(t["lemma"]), t["infl"]
-    if key.startswith("loc."):
+    if key.startswith(("loc.", "imp.pass.", "imp.fut.")):
         return None
+    if t["pos"] == "verb" and t["vform"] == "ger":
+        return "d2." + key if plain(t["form"]).endswith(D2N[key]) else None
     if t["pos"] == "verb" and t["vform"] == "part" and t["tense"] == "pres":
         ends = [x[key] for x in ((PPA_N,) if t["gender"] == "n" else (PPA_MF,) if t["gender"] in ("m", "f") else (PPA_MF, PPA_N))]
         ends += [PPA_ALSO[key]] if key in PPA_ALSO else []
         return "ppa." + key if plain(t["form"]).endswith(tuple(ends)) else None
-    if t["pos"] == "verb" and t["vform"] == "part":
+    if t["pos"] == "verb" and t["vform"] in ("part", "gdv"):
         table = {"m": D2M, "f": D1, "n": D2N}.get(t["gender"])
         if table is None or not plain(t["form"]).endswith(table[key]):
             return None
@@ -749,6 +766,8 @@ def key_unit(key, lemma=None):
         return SUBJUNCTIVE_UNIT[tense]
     if key == "inf.perf":
         return PERFECT_INFINITIVE_UNIT
+    if key.startswith(("imp.pass.", "imp.fut.")):
+        return RARE_IMPERATIVE_UNIT
     if voice_of(key) == "pass":
         return max(TENSE_UNIT[tense] if tense else 0, PASSIVE_UNIT)
     if tense:
@@ -778,6 +797,13 @@ def verb_forms(t, printed, head, u_only):
         if plain(printed) != table.get(key):
             return {}
         return {k: recase(f, printed) for k, f in table.items()}
+    if key.startswith(("imp.pass.", "imp.fut.")):
+        return {}                                             # asked about, not offered as a gap
+    if t["vform"] == "ger":
+        if not low.endswith(D2N[key]):
+            return {}
+        stem = printed[:len(printed) - len(D2N[key])]
+        return {k: stem + D2N[k] for k in ("gen.sg", "dat.sg", "acc.sg", "abl.sg")}
     if t["vform"] == "part" and t["tense"] == "pres":
         # The treebanks often give a participle no gender: its own ending then says which table it is from.
         tables = (PPA_N,) if t["gender"] == "n" else (PPA_MF,) if t["gender"] in ("m", "f") else (PPA_MF, PPA_N)
@@ -791,7 +817,7 @@ def verb_forms(t, printed, head, u_only):
             else:
                 short = stem[:-2] + recase("ie", stem[-2:])
         return {k: (short if e == "ns" else stem) + e for k, e in table.items() if not k.startswith("voc.")}
-    if t["vform"] == "part":
+    if t["vform"] in ("part", "gdv"):
         table = {"m": D2M, "f": D1, "n": D2N}.get(t["gender"])
         if table is None or not low.endswith(table[key]):
             return {}
@@ -1068,7 +1094,7 @@ def gap_options(t, printed, head, W, problems, u_only, dropped, in_if_clause=Fal
         if plain(f) == plain(printed) or k.split(".")[-1] == pair.get(key.split(".")[-1]) and tense_of(k) == tense_of(key) \
                 and same_voice or k == pair.get(key):
             continue
-        if not same_voice and t["pos"] == "verb" and t["vform"] != "part" and not confirmed(W, f, k, t["lemma"]):
+        if not same_voice and t["pos"] == "verb" and t["vform"] not in ("part", "gdv", "ger") and not confirmed(W, f, k, t["lemma"]):
             continue                                          # no passive of venio to offer, or no active of a passive-only form
         if same_voice and k.split(".")[-1] == key.split(".")[-1] and k.split(".")[-1] in PERSONS:
             tenses = (tense_of(key), tense_of(k))
@@ -1248,7 +1274,8 @@ ENDINGS = set("""a ae am ā ārum īs ās us ī ō um e ōrum ōs mus tis s t nt
     ūs uī ū uum ua eī ēī ē ērum ēbus
     ior ius iōris iōrī iōrem iōre iōrēs iōra iōrum iōribus issimus rimus limus
     ns ntis ntī ntem nte ntēs ntium ntibus ntia isse
-    at āmus ātis ant er āris ātur āmur āminī antur r erim erīs erīmus erītis""".split())
+    at āmus ātis ant er āris ātur āmur āminī antur r erim erīs erīmus erītis
+    tō tōte ere iminī ndī ndō ndum ndus re minī""".split())
 LABELS = [("nominative", ("case", "nom")), ("genitive", ("case", "gen")), ("dative", ("case", "dat")),
           ("accusative", ("case", "acc")), ("ablative", ("case", "abl")), ("vocative", ("case", "voc")),
           ("singular", ("number", "sg")), ("plural", ("number", "pl")),
@@ -1322,6 +1349,8 @@ def cell_item(table, row, col):
     elif want.get("vform") == "inf":
         key = "inf.pass" if passive else "inf"
     elif want.get("mood") == "imp" and "number" in want:
+        if tense == "fut" or passive:
+            return None                                  # amato, sequere: shown, and asked about in sentences only
         key = "imp." + want["number"]
     elif "person" in want and "number" in want:
         key = ("pass." if passive else "") + want["person"] + want["number"]
@@ -1827,9 +1856,12 @@ def main():
                 continue
             i = places[int(nth or 1) - 1]
             t = c["aligned"][i][2]
-            group = use.split(".")[0]                      # a case, "q" for a question, "subj" for a subjunctive
-            if group not in CASES and group not in ("q", "subj") or group in CASES and t["gcase"] != group \
-                    or group == "subj" and t["mood"] != "subj":
+            # a case, "q" for a question, "subj" for a subjunctive, "cond" for the verb of an if-clause,
+            # "gv" for a gerund or gerundive
+            group = use.split(".")[0]
+            if group not in CASES and group not in ("q", "subj", "cond", "gv") or group in CASES and t["gcase"] != group \
+                    or group == "subj" and t["mood"] != "subj" or group == "cond" and t["vform"] != "fin" \
+                    or group == "gv" and t["vform"] not in ("ger", "gdv"):
                 problems.append("uses.tsv: %s is not %s in: %s" % (word, group, text))
             if unit_n[explained.get("use." + use, units[0]["id"])] > c["unit"]:
                 problems.append("uses.tsv: use.%s is taught after the unit of: %s" % (use, text))

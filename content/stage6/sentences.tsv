@@ -1,0 +1,343 @@
+# Stage 6 practice sentences. Each line: edition in corpus/ | citation | text as in that edition | English (alternatives after ||)
+# The translations were written for this course; they are literal on purpose. See docs/reports/milestone-5b.md.
+perseus-dl/phi0119.phi001.perseus-lat2	2.2.857b	Abeo, si iubes.	I am going, if you say so.||I go, if you order it.	6.01
+perseus-dl/phi0119.phi003.perseus-lat2	2.1.137c	Si negas, nego.	If you say no, I say no.||If you deny it, I deny it.	6.01
+perseus-dl/stoa0255.stoa004.perseus-lat2	10.9.2	Nisi occupas, fugit."	Unless you seize it, it flies.||If you do not lay hold of it, it escapes.	6.01
+perseus-dl/phi1017.phi003.perseus-lat2	76	si vivis, sequor.	If you are alive, I follow.||If you live, I am following.	6.01
+perseus-dl/phi1318.phi001.perseus-lat1	1.11.1	'Si vales, bene est;	If you are well, it is well.||If you are in good health, that is good.	6.01
+vulgate/vulgate.MRK	1.40	Si vis, potes me mundare.	If you are willing, you can make me clean.||If you want to, you can cleanse me.	6.01
+perseus-dl/phi1017.phi015.perseus-lat2	3.25.1	Non amo illum, nisi offendo.	I do not love him unless I offend him.||I do not love him if I do not give offence.	6.01
+perseus-dl/phi1017.phi015.perseus-lat2	15.93.2	Longa est vita, si plena est;	Life is long if it is full.||A life is long, if it is full.	6.01
+perseus-dl/stoa0255.stoa013.perseus-lat2	9.2.14.1	Sed quid prodest, si non effugit?	But what good is it, if he does not escape?||But what use is it, if he does not get away?	6.01
+perseus-dl/phi0972.phi001.perseus-lat1	48	si factum non est, nihil est.	If it has not happened, it is nothing.||If it was not done, there is nothing in it.	6.01
+perseus-dl/phi0119.phi008.perseus-lat2	2.3.328b	Invenire possum, si mi operam datis.	I can find it, if you give me your help.||I am able to find it, if you give me your attention.	6.01
+perseus-dl/stoa0255.stoa012.perseus-lat2	1.4.7	Erratis enim, si quem iudicatis exceptum.	For you are wrong if you think anyone exempt.||You are mistaken, if you judge that anyone is excepted.	6.01
+perseus-dl/phi1017.phi013.perseus-lat2	7.30.1	Si ingratus est, iam nihil debet.	If he is ungrateful, he now owes nothing.||If he is an ingrate, he no longer owes anything.	6.01
+perseus-dl/phi1017.phi015.perseus-lat2	5.48.2	alteri vivas oportet, si vis tibi vivere.	You must live for another, if you want to live for yourself.||You have to live for someone else, if you wish to live for yourself.
+vulgate/vulgate.2TH	3.10	quoniam si quis non vult operari, nec manducet.	That if anyone does not want to work, neither should he eat.||For if anyone will not work, let him not eat either.	6.01
+perseus-dl/phi0474.phi005.perseus-lat2	2.4.19.9	negent, si possunt.	Let them deny it, if they can.||They may deny it, if they are able.
+perseus-dl/stoa0255.stoa009.perseus-lat2	2.5.1	Dividamus, si tibi videtur.	Let us divide it, if you agree.||Let us make a division, if it seems good to you.
+perseus-dl/phi0474.phi051.perseus-lat2	81.23	nos, si placet, nostra videamus.	Let us, if you please, look to our own affairs.||As for us, if you agree, let us see to our own things.
+perseus-dl/phi1017.phi015.perseus-lat2	9.75.11	Vel si mavis, ita finiamus:	Or if you prefer, let us end like this:||Or, if you would rather, let us finish thus:
+perseus-dl/stoa0255.stoa007.perseus-lat2	6.19.5	Si mortuorum aliquis miseretur, et non natorum misereatur.	If anyone pities the dead, let him pity also those not born.||If someone feels pity for the dead, he should pity the unborn too.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.199	dabunt, si voletis.	They will give it, if you wish.||They will give, if you want.	6.01
+perseus-dl/phi0959.phi001.perseus-lat2	3.11b.35	Odero, si potero;	I shall hate, if I can.||I will hate you, if I am able.	6.01
+perseus-dl/phi1017.phi015.perseus-lat2	17_18.108.24.1	nisi properamus, relinquemur;	Unless we hurry, we shall be left behind.||If we do not make haste, we will be left behind.	6.01
+perseus-dl/phi0972.phi001.perseus-lat1	66	Dicam inquit si potuero;	"I will say," he says, "if I can."||"I shall tell it," he said, "if I am able."	6.01
+perseus-dl/phi0119.phi001.perseus-lat2	1.1.320	perii, si me aspexerit.	I am done for, if he catches sight of me.||I am lost, if he sees me.	6.01
+perseus-dl/phi0620.phi001.perseus-lat3	2.28b.8	si cadet illa, cadam.	If she falls, I shall fall.||If she dies, I will die.	6.01
+vulgate/vulgate.MAT	21.26	Si dixerimus, e caelo, dicet nobis:	If we say, "From heaven", he will say to us:||If we say it was from heaven, he will say to us:	6.01
+perseus-dl/phi0474.phi057.perseus-lat2	4.12.1	videbis ergo hominem si voles.	So you will see the man, if you wish.||You will see the man, then, if you want to.	6.01
+perseus-dl/phi0474.phi057.perseus-lat2	3.3	si id non feceris, mirabor;	If you do not do it, I shall be surprised.||I shall wonder if you do not do that.	6.01
+perseus-dl/phi1017.phi013.perseus-lat2	6.14.3	vivere non possum, nisi emero;	I cannot live unless I buy.||I am not able to live, if I do not buy.	6.01
+perseus-dl/phi0474.phi057.perseus-lat2	1.20.6	alii si scripserint, mittemus ad te;	If others write anything, we shall send it to you.||If others write, I will send them to you.	6.01
+perseus-dl/phi0474.phi024.perseus-lat2	37.16.2	si egebis, tibi dolebit, non mihi.	If you are in need, it will hurt you, not me.||If you go without, the pain will be yours, not mine.	6.01
+perseus-dl/phi1017.phi015.perseus-lat2	1.5.7	Desines, inquit, timere, si sperare desieris.	"You will cease to fear," he says, "if you cease to hope."||"You will stop fearing," he says, "if you stop hoping."	6.01
+perseus-dl/phi0620.phi001.perseus-lat3	2.5.10	si dolor afuerit, crede, redibit amor.	If the pain goes, believe me, love will come back.||Once the pain is gone, trust me, love will return.	6.01
+perseus-dl/phi0474.phi035.perseus-lat2	6.19	nunc si quis erit, erit voluntarius.	Now if there is anyone, he will be a volunteer.||If anyone comes forward now, he will be a volunteer.	6.01
+perseus-dl/stoa0255.stoa010.perseus-lat2	2.33.1	Minus," inquit, " contemnemur, si vindicaverimus iniuriam."	"We shall be less despised," he says, "if we avenge the wrong."||"We will be held in less contempt," he says, "if we have avenged the injury."	6.01
+perseus-dl/phi0119.phi002.perseus-lat2	1.1.109c	Si quid te volam, ubi eris?	If I want you for anything, where will you be?||Where will you be, if I want you for something?	6.01
+perseus-dl/phi0119.phi008.perseus-lat2	1.1.12b	Si tu me roges, dicam ut scias.	If you were to ask me, I would tell you, so that you may know.||If you should ask me, I would say it for you to know.
+perseus-dl/phi0474.phi017.perseus-lat2	88.36	quid si veniat?	What if he should come?||What if he were to come?
+perseus-dl/phi1017.phi007.perseus-lat2	552	quid si ipse mittat?'	What if he himself should hurl it?||What if he were to throw it himself?
+perseus-dl/phi0893.phi004.perseus-lat2	2.3.264	non, si obsecret.’	"Not if she were to beg."||"No, not if she should entreat me."
+perseus-dl/stoa0255.stoa010.perseus-lat2	2.31.7	Quid si nocere velint manus pedibus, manibus oculi?	What if the hands should wish to harm the feet, or the eyes the hands?||What if the hands wanted to hurt the feet, the eyes the hands?
+perseus-dl/phi0893.phi004.perseus-lat2	1.2.23	siquis nunc quaerat ‘quo res haec pertinet?’	If anyone should now ask, "What is the point of this?"||Should someone now ask, "Where is this leading?"
+perseus-dl/phi0893.phi004.perseus-lat2	1.1.15	si quis Deus ‘en ego’ dicat ‘iam faciam quod voltis:	If some god were to say, "Here I am: I will now do what you want:"||Suppose a god should say, "Look, I shall now do what you wish:"
+perseus-dl/phi0959.phi006.perseus-lat2	6.Procne et Philomela..545	Si copia detur, in populos veniam;	If the chance is given, I shall come among the peoples.||Should I be given the chance, I will go before the people.
+perseus-dl/phi0119.phi009.perseus-lat2	4.2.589	hanc quoque etiam, si me appellet filiam, matrem vocem.	Her too, if she were to call me daughter, I would call mother.||Even this woman I would call mother, if she called me her daughter.
+perseus-dl/phi0893.phi004.perseus-lat2	2.3.66	‘accipe quod numquam reddas mihi’ si tibi dicam:	If I were to say to you, "Take what you need never give back to me":||Suppose I said to you, "Accept what you are never to repay me":
+perseus-dl/phi0119.phi003.perseus-lat2	2.1.153b	Si lubeat, faciam.	If it pleased me, I would do it.||I would do it, if I felt like it.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.73.31	aut, si omnes homines velint, obscura esse possunt?	Or, if all men wished it, can these things be hidden?||Or can they be obscure, even if everyone should wish it?
+perseus-dl/phi0550.phi001.perseus-lat1	4.1170	cetera de genere hoc longum est si dicere coner.	It would be long if I tried to tell the rest of this kind.||To tell the other things of this sort would take long, should I attempt it.
+perseus-dl/stoa0255.stoa004.perseus-lat2	10.2.1	vita, si uti scias, longa est.	Life, if you know how to use it, is long.||Life is long, if one knows how to use it.
+perseus-dl/phi1017.phi015.perseus-lat2	1.12.4	Conplectamur illam et amemus; plena est voluptatis, si illa scias uti.	Let us embrace it and love it; it is full of pleasure, if you know how to use it.||Let us welcome it and love it: it is full of delight, if one knows how to use it.
+perseus-dl/phi1017.phi007.perseus-lat2	994b	Si recusares, darem,	If you refused it, I would grant it.||Were you refusing death, I would give it.
+perseus-dl/phi0474.phi002.perseus-lat2	103	si diceret, non crederetur.	If he said it, he would not be believed.||If he were to say so, no one would believe him.
+perseus-dl/phi0474.phi057.perseus-lat2	3.7.1	quod si auderem, Athenas peterem.	And if I dared, I would make for Athens.||But if I had the courage, I would go to Athens.
+perseus-dl/phi0474.phi003.perseus-lat2	42	si viveret, verba eius audiretis.	If he were alive, you would hear his words.||Were he living, you would be hearing what he said.
+vulgate/vulgate.JHN	9.41	Si caeci essetis, non haberetis peccatum.	If you were blind, you would not have sin.||If you were blind, you would have no sin.
+perseus-dl/phi0474.phi057.perseus-lat2	5.20.7	his tu si adesses, nihil timerem.	If you were here for this, I would fear nothing.||If you were at hand for these matters, I should have no fear.
+perseus-dl/phi0119.phi001.perseus-lat2	1.3.525	nisi te amarem plurimum, non facerem.	If I did not love you very much, I would not do it.||I would not be doing it, unless I loved you dearly.
+perseus-dl/phi0474.phi010.perseus-lat2	18	mihi ignoscere non deberetis, si tacerem.	You ought not to forgive me, if I kept silent.||You would be bound not to pardon me, if I were silent.
+perseus-dl/phi1318.phi001.perseus-lat1	2.1.9	'Etiam si filium haberem, tibi mandarem.'	"Even if I had a son, I would entrust it to you."||"Even if I had a son, I would give the charge to you."
+perseus-dl/phi1017.phi015.perseus-lat2	5.42.8	nostri essemus, si ista nostra non essent.	We would be our own, if those things were not ours.||We should belong to ourselves, if these things did not belong to us.
+vulgate/vulgate.GAL	1.10	si adhuc hominibus placerem, Christi servus non essem.	If I were still pleasing men, I would not be the servant of Christ.||If I still pleased men, I should not be Christ's servant.
+perseus-dl/phi1017.phi015.perseus-lat2	19.117.29	Si illud bonum haberem, iam hoc carerem malo.	If I had that good, I would by now be free of this evil.||Had I that good thing, I would already be without this bad one.
+perseus-dl/phi1017.phi013.perseus-lat2	4.15.2	Quod non accideret, nisi ipsa nos delectarent beneficia.	This would not happen, if the benefits themselves did not delight us.||That would not occur, unless we took pleasure in the benefits themselves.
+perseus-dl/phi1017.phi013.perseus-lat2	7.20.5	Diligenter istud excuterem, si non redderem, sed darem.	I would look into that carefully, if I were not repaying but giving.||I should examine that with care, if I were making a gift, not a repayment.
+perseus-dl/phi0474.phi004.perseus-lat2	19	Sicilia tota si una voce loqueretur, hoc diceret:	If all Sicily spoke with one voice, she would say this:||If the whole of Sicily were speaking with a single voice, it would say this:
+perseus-dl/phi0474.phi057.perseus-lat2	6.1.11	sed scriberem ad te de hoc plura, si Romae esses.	But I would write more to you about this, if you were at Rome.||I should write you more on this, if you were in Rome.
+vulgate/vulgate.1CO	12.19	Quod si essent omnia unum membrum, ubi corpus?	But if they were all one member, where would the body be?||And if all were a single member, where would the body be?
+perseus-dl/phi0959.phi006.perseus-lat2	7.Iason et Medea..18	Si possem, sanior essem.	If I could, I would be saner.||Were I able, I should be more sane.
+perseus-dl/stoa0255.stoa010.perseus-lat2	1.15.3	Caederem te, nisi irascerer."	"I would beat you, if I were not angry."||"I should strike you, were I not angry."
+perseus-dl/phi0975.phi001.perseus-lat2	1.13.8	Si vocem haberes, nulla prior ales foret.	If you had a voice, no bird would rank before you.||Had you a voice, no bird would be ahead of you.
+vulgate/vulgate.JHN	9.33	Nisi esset hic a Deo, non poterat facere quidquam.	If this man were not from God, he could do nothing.||Unless he were from God, he was not able to do anything.
+perseus-dl/phi1017.phi013.perseus-lat2	5.6.6	Negasset, si vellet.	He would have refused, if he wanted to.||He would have said no, had he wished.
+perseus-dl/phi1017.phi015.perseus-lat2	16.99.2	quid faceres, si amicum perdidisses?	What would you do, if you had lost a friend?||What would you be doing, had you lost a friend?
+perseus-dl/phi1017.phi013.perseus-lat2	6.3.1	quantum habere potuit, si voluisset!	How much he could have had, if he had wished!||How much he might have had, had he wanted it!
+perseus-dl/phi1017.phi003.perseus-lat2	B.588	quid paterer aliud, si fefellissem fidem?	What else would I be suffering, if I had broken faith?||What different thing should I suffer, had I betrayed my word?
+perseus-dl/phi1017.phi013.perseus-lat2	7.26.2	magis mirari deberes, si non accidisset.	You ought to wonder more, if it had not happened.||You should be more surprised, had it not happened.
+perseus-dl/phi1017.phi014.perseus-lat2	1.10.1	nam si non ignovisset, quibus imperasset?	For if he had not pardoned them, whom would he have ruled?||If he had not forgiven, over whom would he have had command?
+perseus-dl/stoa0255.stoa010.perseus-lat2	2.33.6	Contempsisses Romanum patrem, si sibi timuisset;	You would have despised a Roman father, if he had feared for himself.||You would have scorned the Roman father, had he been afraid for himself.
+perseus-dl/phi0959.phi002.perseus-lat2	17.105	Si te vidissem, primus de mille fuisses.	If I had seen you, you would have been first of a thousand.||Had I seen you, you would have been the first among a thousand.
+perseus-dl/phi1017.phi015.perseus-lat2	7.65.5	Nam nisi hoc fuisset, facta non esset.	For if this had not been, it would not have been made.||Unless this had existed, the thing would not have been made.
+vulgate/vulgate.ACT	26.32	Dimitti poterat homo hic, si non appellasset Caesarem.	This man could have been set free, if he had not appealed to Caesar.||This man might have been released, had he not appealed to Caesar.
+perseus-dl/phi0959.phi006.perseus-lat2	8.Nisus et Scylla..46	sed nisi bella forent, numquam mihi cognitus esset.	But if there were no wars, he would never have been known to me.||Were it not for the war, I should never have come to know him.
+perseus-dl/phi1318.phi001.perseus-lat1	2.18.4	quam curam mihi etiam si non mandasses vindicassem.	A care which I would have claimed for myself even if you had not entrusted it to me.||This charge I would have claimed even had you not given it to me.
+perseus-dl/phi0474.phi005.perseus-lat2	2.4.119	quod iste si portare potuisset, non dubitasset auferre.	If that man had been able to carry it, he would not have hesitated to take it away.||Had he been able to carry it off, he would not have hesitated to remove it.
+vulgate/vulgate.JHN	11.21	Domine, si fuisses hic, frater meus non fuisset mortuus:	Lord, if you had been here, my brother would not have died.||Lord, had you been here, my brother would not be dead.
+perseus-dl/phi0474.phi051.perseus-lat2	11	certe, inquit ridens, nam nisi tu amisisses, numquam recepissem.	"Certainly," he said, laughing, "for if you had not lost it, I would never have recovered it."||"Of course," he said with a laugh, "for had you not lost it, I should never have got it back."
+perseus-dl/phi0474.phi005.perseus-lat2	2.5.133.51	quod certe non fecisset si suum numerum naves haberent;	Which he certainly would not have done, if the ships had their full number.||He would surely not have done this, if the ships had their complement.
+perseus-dl/phi1318.phi001.perseus-lat1	3.21.6	Dedit enim mihi, quantum maximum potuit, daturus amplius, si potuisset.	For he gave me as much as he possibly could, and would have given more, if he had been able.||He gave me the most he could, and was ready to give more, had he been able.
+perseus-dl/phi0448.phi002.perseus-lat2	1.32.3	qui si inprobasset, cur ferri passus esset?	If he had disapproved of it, why had he allowed it to be proposed?||And if he disapproved, why had he let it be brought forward?
+perseus-dl/phi0119.phi006.perseus-lat2	5.3.956_962	quasi non audiam, abibo.	I shall go away as if I did not hear.||I will go off, as though I were not listening.
+perseus-dl/phi0631.phi002.perseus-lat3	85.19	ita hos petunt, quasi honeste vixerint.	They seek these just as if they had lived honourably.||They go after them as though they had led honourable lives.
+perseus-dl/phi0959.phi006.perseus-lat2	6.Procne et Philomela..471	Addidit et lacrimas, tamquam mandasset et illas.	He added tears too, as if she had ordered those as well.||He even added tears, as though she had charged him with them too.	6.01
+perseus-dl/phi1017.phi015.perseus-lat2	3.27.1	Sic itaque me audi, tamquam mecum loquar.	So listen to me as if I were talking to myself.||Hear me, then, as though I were speaking with myself.	6.01
+perseus-dl/phi1017.phi015.perseus-lat2	7.63.7	Habui enim illos tamquam amissurus, amisi tamquam habeam.	For I had them as one about to lose them; I lost them as if I still have them.||I possessed them as though I would lose them; I have lost them as though I have them still.	6.01
+perseus-dl/phi1318.phi001.perseus-lat1	2.3.1	dicit semper ex tempore, sed tamquam diu scripserit.	He always speaks without preparation, but as if he had long been writing it.||He always speaks off the cuff, yet as though he had written it out long before.	6.01
+vulgate/vulgate.1CO	4.18	Tamquam non venturus sim ad vos, sic inflati sunt quidam.	Some are puffed up, as though I were not going to come to you.||As if I were not coming to you, some have become puffed up.	6.01
+perseus-dl/phi1351.phi005.perseus-lat2	14.9	atque illa occidat inquit, dum imperet.	"Let him kill me," she said, "provided he rules."||And she said, "Let him kill, so long as he is emperor."	6.01
+perseus-dl/phi0959.phi006.perseus-lat2	10.Myrrha..318	dum ne sit in omnibus unus.	Provided that one man is not among them all.||So long as a certain one is not among all of those.	6.01
+perseus-dl/phi0972.phi001.perseus-lat2	138	Modo redire in gratiam liceat”	Only let me be allowed to return to favour.||If only I may come back into favour.	6.01
+perseus-dl/phi0959.phi004.perseus-lat2	2.276	Dummodo sit dives, barbarus ipse placet.	Provided he is rich, even a barbarian pleases.||So long as he is wealthy, a barbarian himself finds favour.	6.01
+perseus-dl/phi0474.phi013.perseus-lat2	2.15	dicatur sane eiectus esse a me, dum modo eat in exsilium.	Let him by all means be said to have been driven out by me, provided he goes into exile.||By all means let it be said that I drove him out, so long as he goes into exile.	6.01
+perseus-dl/phi1017.phi015.perseus-lat2	7.68.11	est tanti ab omnibus vinci, dum a me fortuna vincatur,	It is worth being beaten by everyone, provided fortune is beaten by me,||To be defeated by all is a price worth paying, so long as I defeat fortune,	6.01
+perseus-dl/phi1017.phi007.perseus-lat2	971b	Dummodo hac moriar manu.	Provided I die by this hand.||So long as I die by this hand.	6.01
+perseus-dl/phi0959.phi005.perseus-lat2	391	vivam modo, plura dolebis;	Only let me live, and you will grieve more;||Provided I live, you will have more to grieve over;	6.01
+perseus-dl/phi1017.phi015.perseus-lat2	4.36.4	Hoc est discendi tempus.	This is the time for learning.||This is the time to learn.
+perseus-dl/phi0474.phi010.perseus-lat2	183	quae fuit igitur alia causa quaerendi?	What other reason was there, then, for inquiring?||So what other cause was there for holding the inquiry?
+perseus-dl/phi0959.phi006.perseus-lat2	1.Daphne..507	amor est mihi causa sequendi.	Love is my reason for following.||Love is the cause of my pursuing you.
+perseus-dl/phi1276.phi001.perseus-lat2	1.5.166	spes bene cenandi vos decipit:	The hope of dining well deceives you:||It is the hope of a good dinner that takes you in:
+perseus-dl/phi1017.phi015.perseus-lat2	9.78.17	In utroque finis dolendi est.	In either case there is an end of suffering.||In both cases there is an end to the pain.
+perseus-dl/phi1318.phi001.perseus-lat1	5.20.7	Haec forma negandi fuit.	This was the form of his refusal.||This was his way of refusing.
+perseus-dl/phi0959.phi002.perseus-lat2	16.79	Tantaque vincendi cura est;	And so great is the care for winning;||So great is their concern to win;
+perseus-dl/phi0474.phi033.perseus-lat2	28	omnes enim vincendi studio tenebamur.	For we were all held by the desire of winning.||For all of us were gripped by eagerness to win.
+perseus-dl/phi0474.phi010.perseus-lat2	147	cur mihi tam diu potestas dicendi datur?	Why is the chance of speaking given to me for so long?||Why am I allowed to speak for so long?
+perseus-dl/phi0474.phi028.perseus-lat2	24.10	valuit causa rogandi, non gratia.	The reason for asking prevailed, not influence.||It was my reason for asking that carried weight, not favour.
+perseus-dl/phi1318.phi001.perseus-lat1	4.13.2	Sed prius accipe causas rogandi,	But first hear my reasons for asking,||But first learn the reasons for my request,
+perseus-dl/phi0474.phi057.perseus-lat2	1.3.2	neque enim exeundi Roma potestas nobis fuit.	For we had no chance of leaving Rome.||For I had no opportunity to get away from Rome.
+perseus-dl/phi1276.phi001.perseus-lat2	5.13.240	nam quis peccandi finem posuit sibi?	For who has set himself a limit to sinning?||Who has ever fixed an end of wrongdoing for himself?
+perseus-dl/phi1276.phi001.perseus-lat2	5.13.208	has patitur poenas peccandi sola voluntas.	The mere will to sin suffers these punishments.||The bare wish to do wrong pays this penalty.
+perseus-dl/phi1017.phi015.perseus-lat2	9.77.15	Nam vita, si moriendi virtus abest, servitus est.	For life, if the courage to die is absent, is slavery.||Life is slavery, if the courage for dying is lacking.
+perseus-dl/phi1017.phi015.perseus-lat2	19.117.23	Omnia ista tam causae vivendi sunt quam viae mortis.	All those things are as much reasons for living as roads to death.||All these are causes of life just as much as ways of death.
+perseus-dl/phi0474.phi014.perseus-lat2	44	sed aliud tempus est petendi, aliud persequendi.	But there is one time for canvassing, another for prosecuting.||But the time for seeking office is one thing, the time for prosecuting another.
+perseus-dl/phi0119.phi002.perseus-lat2	3.1.517	Et meam partem loquendi et tuam trado tibi;	I hand over to you both my share of the talking and yours;||I give you my part of the speaking and yours too;
+perseus-dl/phi1318.phi001.perseus-lat1	8.17.6	nisi quod tamen est dolendi modus, non est timendi.	Except that there is a limit to grieving; there is none to fearing.||Only that grief has a limit, and fear has none.
+perseus-dl/phi0474.phi055.perseus-lat2	2.4	id autem omne consumebatur in legendo, scribendi otium non erat.	But all of it was spent in reading; there was no leisure for writing.||All of it, however, was used up in reading; I had no free time to write.
+perseus-dl/phi0690.phi001.perseus-lat2	1.27	Et quae tanta fuit Romam tibi causa videndi?	And what was so great a reason for you to see Rome?||And what was your reason, so great a one, for seeing Rome?
+perseus-dl/phi1017.phi015.perseus-lat2	7.65.10	Quae deo faciendi mundum fuit causa?	What reason did god have for making the world?||What was god's reason for creating the world?
+perseus-dl/phi1017.phi015.perseus-lat2	15.95.48	Quae causa est dis bene faciendi? Natura.	What reason do the gods have for doing good? Nature.||What cause have the gods for doing kindness? Their nature.
+perseus-dl/phi0620.phi001.perseus-lat3	1.18.6	quod mihi das flendi, Cynthia, principium?	What beginning of weeping do you give me, Cynthia?||What start, Cynthia, do you give to my tears?
+perseus-dl/phi1017.phi013.perseus-lat2	5.8.6	accipiendo das, dando accipis.	By receiving you give, by giving you receive.||In accepting you give, in giving you accept.
+perseus-dl/phi0959.phi004.perseus-lat2	3.368	ludendo saepe paratur amor.	Love is often won by playing.||Love is often got by play.
+vulgate/vulgate.ACT	10.33	et tu benefecisti veniendo.	And you have done well in coming.||And you did well to come.
+perseus-dl/phi0474.phi055.perseus-lat2	1.105.30	hominis autem mens discendo alitur et cogitando,	But the mind of man is nourished by learning and thinking,||The human mind, however, is fed by learning and reflecting,
+perseus-dl/phi0631.phi002.perseus-lat3	85.13	quae illi litteris, ea ego militando didici.	What they learned from books, I learned by serving as a soldier.||What those men have learned by reading, I have learned by soldiering.
+perseus-dl/phi0959.phi004.perseus-lat2	1.666	Pugnando vinci se tamen illa volet.	Though she fights, she will still want to be overcome.||While resisting, she will yet wish to be conquered.
+perseus-dl/phi1017.phi015.perseus-lat2	15.94.47	et discas oportet et quod didicisti agendo confirmes.	You must both learn and confirm by doing what you have learned.||You ought to learn, and to strengthen by action what you have learned.
+perseus-dl/phi1017.phi013.perseus-lat2	5.19.7	Patri ergo beneficium non dedi filium eius servando?	So did I not give a benefit to the father by saving his son?||Have I then done the father no kindness in saving his son?
+perseus-dl/phi1017.phi013.perseus-lat2	6.16.6	Alter rursus docendo et laborem et taedium tulit;	The other again, in teaching, bore both toil and weariness;||The other, in his turn, endured labour and tedium in teaching;
+perseus-dl/phi0474.phi022.perseus-lat2	47.21	nihil audieram, nihil videram, nihil ipse legendo quaerendoque cognoveram?	Had I heard nothing, seen nothing, learned nothing myself by reading and inquiring?||Had I heard nothing, seen nothing, found out nothing by my own reading and asking?
+perseus-dl/phi1017.phi015.perseus-lat2	9.77.12.1	Desine fata deum flecti sperare precando.	Cease to hope that the decrees of the gods are bent by praying.||Stop hoping that the gods' decrees can be turned by prayer.
+perseus-dl/phi1017.phi013.perseus-lat2	1.1.9	Dignus est decipi, qui de recipiendo cogitavit, cum daret.	He deserves to be deceived who thought about getting it back when he gave.||A man who was thinking of repayment while he gave deserves to be cheated.
+perseus-dl/phi1017.phi015.perseus-lat2	17_18.103.4	Sic vivendo quid consequaris?	What would you gain by living so?||What may you achieve by living in this way?
+vulgate/vulgate.LUK	10.25	Magister, quid faciendo vitam aeternam possidebo?	Master, by doing what shall I possess eternal life?||Teacher, what must I do to gain eternal life?
+perseus-dl/phi0474.phi022.perseus-lat2	89	descendit ad accusandum.	He came down to prosecute.||He went down into court to accuse.
+vulgate/vulgate.MRK	4.3	ecce exiit seminans ad seminandum.	Behold, the sower went out to sow.||See, a man sowing went out to sow.
+perseus-dl/stoa0255.stoa010.perseus-lat2	1.3.2	ad nocendum potentes sumus.	We are powerful for doing harm.||We have power to hurt.
+perseus-dl/phi0474.phi055.perseus-lat2	3.30	Haec ad iudicandum sunt facillima.	These things are very easy to judge.||These are very easy matters for judging.
+perseus-dl/phi1017.phi015.perseus-lat2	17_18.105.4	Nulli non ad nocendum satis virium est.	No one lacks strength enough to do harm.||There is nobody who has not strength enough for hurting.
+perseus-dl/phi1017.phi015.perseus-lat2	7.66.43	Alius inter cenandum solutus est.	One man passed away while dining.||Another was set free in the middle of dinner.
+perseus-dl/phi0474.phi057.perseus-lat2	2.21.6	ad resistendum me paro.	I am preparing myself to resist.||I am getting ready for resistance.
+perseus-dl/phi0975.phi001.perseus-lat2	3.prologus.62	Induxi te ad legendum;	I have led you on to read;||I have induced you to read;
+perseus-dl/phi0474.phi022.perseus-lat2	74	noctem sibi ad deliberandum postulavit.	He asked for a night to think it over.||He demanded a night for himself for deliberating.
+perseus-dl/phi1017.phi015.perseus-lat2	20.123.16	Discenda virtus est.	Virtue must be learned.||Virtue has to be learned.
+perseus-dl/phi1017.phi004.perseus-lat2	168	Rex est timendus,	A king is to be feared,||The king must be feared,
+perseus-dl/phi1017.phi015.perseus-lat2	1.3.4	Neutrum faciendum est.	Neither should be done.||Neither thing is to be done.
+perseus-dl/phi0959.phi002.perseus-lat2	20.109	Dicendum tamen est.	Yet it must be said.||All the same it has to be said.
+perseus-dl/phi0474.phi028.perseus-lat2	59.1	vigilandum est semper;	One must always be on the watch;||We must be watchful always;
+perseus-dl/phi1017.phi015.perseus-lat2	2.17.5	ab hoc incipiendum est.	One must begin from this.||We must start with this.
+perseus-dl/phi0631.phi001.perseus-lat3	52.35	quo magis properandum est.	All the more must we make haste.||For this reason there is the more need to hurry.
+perseus-dl/phi0474.phi005.perseus-lat2	2.4.11.6	quid igitur nobis faciendum est?	What then must we do?||What, then, are we to do?
+perseus-dl/phi1017.phi015.perseus-lat2	7.68.4	idem tibi faciendum est.	You must do the same.||The same thing has to be done by you.
+perseus-dl/phi0474.phi057.perseus-lat2	5.4.2	etiamne hic mihi curandus est?	Must I take care of this man too?||Am I to look after him as well?
+perseus-dl/phi0474.phi057.perseus-lat2	2.21.5	eo magis vis nobis est timenda.	All the more must we fear violence.||For that reason we have the more to fear from force.
+perseus-dl/phi0474.phi001.perseus-lat2	94	qui deus appellandus est?	Which god is to be called upon?||What god must be appealed to?
+perseus-dl/phi0474.phi028.perseus-lat2	33	at id ipsum, inquit, non est ferendum.	"But that very thing," he says, "is not to be borne."||"But this itself," he says, "must not be put up with."
+perseus-dl/phi0474.phi014.perseus-lat2	18	non est respondendum ad omnia.	There is no need to answer everything.||One should not reply to every point.
+perseus-dl/phi0474.phi035.perseus-lat2	8.9	invitus dico, sed dicendum est:	I say it unwillingly, but it must be said:||I speak against my will, but speak I must:
+perseus-dl/phi1017.phi015.perseus-lat2	17_18.108.28	Quod fugit, occupandum est.	What flees must be seized.||What is flying away has to be caught.
+perseus-dl/stoa0255.stoa010.perseus-lat2	2.10.5	Aut ridenda omnia aut flenda sunt.	Everything is either to be laughed at or to be wept over.||All things call either for laughter or for tears.
+perseus-dl/phi1017.phi015.perseus-lat2	11_13.85.27	Ista timidis timenda sunt.	Those things are for the timid to fear.||It is the fearful who must fear such things.
+perseus-dl/phi0474.phi055.perseus-lat2	2.87	Sunt tamen ea cognoscenda;	Yet those things must be learned;||Still, one has to get to know them;
+perseus-dl/phi1017.phi015.perseus-lat2	5.43.3	eo tibi diligentius vivendum est.	All the more carefully must you live.||For that reason you have to live more carefully.
+perseus-dl/phi1017.phi015.perseus-lat2	4.36.4	iuveni parandum, seni utendum est.	The young man must store up, the old man must use.||A young man has to acquire, an old man to enjoy.
+perseus-dl/phi0959.phi007.perseus-lat2	2.685	Nunc mihi dicenda est regis fuga:	Now I must tell of the flight of the king:||Now the king's flight has to be told by me:
+perseus-dl/phi0448.phi001.perseus-lat2	2.20.1	Caesari omnia uno tempore erant agenda:	Caesar had to do everything at one time:||Everything had to be done by Caesar at once:
+vulgate/vulgate.MAT	17.21	Filius hominis tradendus est in manus hominum:	The Son of man is to be handed over into the hands of men:||The Son of man must be delivered into men's hands:
+perseus-dl/phi1017.phi015.perseus-lat2	3.23.11	Quidam vero tunc incipiunt, cum desinendum est.	But some begin just when they ought to stop.||Certain people, indeed, start at the moment when one should leave off.
+perseus-dl/phi1017.phi015.perseus-lat2	3.29.1	Nulli enim nisi audituro dicendum est.	For one should speak to no one unless he is going to listen.||You must speak only to a man who will listen.
+perseus-dl/phi1017.phi015.perseus-lat2	16.99.18	Omnia itaque ad rationem revocanda sunt.	And so all things must be brought back to reason.||Everything, therefore, has to be referred to reason.
+perseus-dl/phi1017.phi015.perseus-lat2	8.71.24	Magno animo de rebus magnis iudicandum est;	Great matters must be judged with a great spirit;||About great things one must judge with a great mind;
+perseus-dl/phi1017.phi015.perseus-lat2	8.70.6	omnia, inquit, homini, dum vivit, speranda sunt.	"A man," he says, "while he lives, must hope for everything."||"While there is life," he says, "a man should hope for all things."
+perseus-dl/phi1017.phi015.perseus-lat2	10.81.19	Omnia facienda sunt, ut quam gratissimi simus.	Everything must be done so that we may be as grateful as possible.||We must do all we can to be as grateful as we can.
+perseus-dl/phi1017.phi015.perseus-lat2	16.98.17	Quid faciendum sit, a faciente discendum est.	What should be done must be learned from one who does it.||What ought to be done has to be learned from the doer.
+perseus-dl/phi1017.phi013.perseus-lat2	2.26.1	Videndum est nunc, quid maxime faciat ingratos.	We must now see what most makes men ungrateful.||Now we have to consider what chiefly makes people ungrateful.
+perseus-dl/phi0690.phi003.perseus-lat2	5.710	quidquid erit, superanda omnis fortuna ferendo est.	Whatever it is to be, every fortune must be overcome by bearing it.||Whatever happens, all fortune is to be conquered by endurance.
+perseus-dl/phi0474.phi028.perseus-lat2	88	esset igitur pugnandum cum consulibus.	So there would have to be a fight with the consuls.||We should then have had to fight the consuls.
+perseus-dl/phi1318.phi001.perseus-lat1	7.9.15	Aiunt enim multum legendum esse, non multa.	For they say that one should read much, not many things.||They say we ought to read a great deal, not a great many things.
+perseus-dl/stoa0255.stoa014.perseus-lat2	7.21.1	Vitam contemnendam putat et tamen vivit?	He thinks life should be despised and yet he lives?||Does he hold that life is to be scorned, and still live?
+perseus-dl/phi1017.phi008.perseus-lat2	435	nihil timendum video, sed timeo tamen.	I see nothing to be feared, but I am afraid all the same.||I see nothing that need be feared, yet I fear.
+perseus-dl/phi0474.phi002.perseus-lat2	145.50	patior et ferendum puto.	I endure it and think it must be borne.||I put up with it and consider that it has to be endured.
+perseus-dl/phi0474.phi035.perseus-lat2	12.17	ego numquam legatos mittendos censui;	I never voted that envoys should be sent;||I was never of the opinion that an embassy ought to be sent;
+perseus-dl/phi0474.phi005.perseus-lat2	2.5.181.71	semper nobis vigilandum, semper laborandum videmus.	We see that we must always be watchful, always toil.||We see that we have always to be awake, always to labour.
+vulgate/vulgate.ROM	2.21	qui praedicas non furandum, furaris:	You who preach that one must not steal, you steal:||You who proclaim that there should be no stealing, do you steal?
+perseus-dl/phi0474.phi020.perseus-lat2	14.6	fuit igitur causa capiendi novi consili:	So there was a reason for adopting a new plan:||There was, then, cause for forming a new plan:
+perseus-dl/phi1017.phi013.perseus-lat2	7.5.1	Tempus istius probandae rei veniet;	The time for proving that point will come;||There will come a time to prove that matter;
+perseus-dl/phi0448.phi001.perseus-lat2	5.44.3	aut quem locum tuae probandae virtutis exspectas?	Or what chance of proving your courage are you waiting for?||Or what opportunity to show your valour do you look for?
+perseus-dl/phi0474.phi027.perseus-lat2	47	dimittendi vero exercitus quam potes adferre causam?	But what reason can you bring for dismissing the army?||And what cause can you offer for having disbanded your army?
+perseus-dl/phi0448.phi002.perseus-lat2	1.71.1	Erat occasio bene gerendae rei.	There was a chance of carrying the thing through well.||There was an opportunity for a successful action.
+perseus-dl/phi0448.phi002.perseus-lat2	1.33.1	Probat rem senatus de mittendis legatis;	The senate approves the proposal about sending envoys;||The senate agrees to the motion for the sending of envoys;
+perseus-dl/phi0474.phi055.perseus-lat2	1.27	Ac de inferenda quidem iniuria satis dictum est.	And about inflicting wrong, indeed, enough has been said.||About the doing of injury, at least, enough has been said.
+perseus-dl/phi0959.phi002.perseus-lat2	7.13	Facta fugis, facienda petis;	You flee what is done, you seek what is still to be done;||You run from what is achieved and go after what must be achieved;
+perseus-dl/stoa0255.stoa010.perseus-lat2	1.16.6	bonus iudex damnat improbanda, non odit.	A good judge condemns what must be disapproved; he does not hate it.||The good judge condemns things that deserve blame, he does not hate them.
+perseus-dl/phi0474.phi035.perseus-lat2	2.49.20	venis e Gallia ad quaesturam petendam.	You come from Gaul to stand for the quaestorship.||You arrive from Gaul to seek the quaestorship.
+perseus-dl/phi0631.phi002.perseus-lat3	28.7	Calpurnius Romam ad magistratus rogandos proficiscitur.	Calpurnius sets out for Rome to hold the election of magistrates.||Calpurnius leaves for Rome for the electing of magistrates.
+perseus-dl/phi0448.phi001.perseus-lat2	8.4.3	ita cum duabus legionibus ad persequendos Carnutes proficiscitur.	So he sets out with two legions to pursue the Carnutes.||Accordingly he marches with two legions to hunt down the Carnutes.
+vulgate/vulgate.1TH	3.5	Propterea et ego amplius non sustinens, misi ad cognoscendam fidem vestram:	For this reason I too, bearing it no longer, sent to learn of your faith:||Therefore I also, unable to endure more, sent to find out about your faith:
+perseus-dl/phi0474.phi010.perseus-lat2	87.32	nam id quoque ad corrumpendum iudicium pertinet.	For that too has to do with bribing a court.||That also is relevant to the corrupting of a trial.
+perseus-dl/phi1017.phi015.perseus-lat2	11_13.88.4	Vis scire, quam non ad docendam virtutem consederint?	Do you want to know how far they are from having sat down to teach virtue?||Would you like to know how they have not taken their seats for the teaching of virtue?
+perseus-dl/phi0860.phi001.perseus-lat2	7.7.19	Satis virium est ad toleranda ista:	There is strength enough to endure those things:||We have force enough for bearing all that:
+perseus-dl/phi0860.phi001.perseus-lat2	4.13.10	Sic incitatos ad corpora curanda dimisit.	Having roused them in this way he sent them off to refresh themselves.||He dismissed them, so stirred, to look after their bodies.
+perseus-dl/phi1017.phi015.perseus-lat2	3.24.6	iam mihi, cum ad contemnendam mortem ventum fuerit, Catonem narrabis.	Soon, when we have come to despising death, you will be telling me about Cato.||Presently, when we reach contempt of death, you will tell me the story of Cato.
+perseus-dl/phi0474.phi005.perseus-lat2	2.1.16	in Siciliam sum inquirendi causa profectus;	I set out for Sicily to make inquiries;||I went to Sicily for the purpose of collecting evidence;
+perseus-dl/phi0448.phi001.perseus-lat2	6.6.2	Quibus rebus coacti Menapii legatos ad eum pacis petendae causa mittunt.	Forced by these things, the Menapii send envoys to him to ask for peace.||Compelled by this, the Menapii send ambassadors to him for the sake of seeking peace.
+perseus-dl/phi1318.phi001.perseus-lat1	3.18.10	Omnes enim, qui placendi causa scribunt, qualia placere viderint scribent.	For all who write in order to please will write the kind of things they see please.||Everyone who writes to win favour will write whatever he has seen win favour.
+perseus-dl/phi0474.phi002.perseus-lat2	45.16	non enim exprobrandi causa sed commonendi gratia dicam.	For I shall speak not to reproach but to remind.||I will say it not for the sake of blaming but in order to warn.
+perseus-dl/phi0474.phi005.perseus-lat2	2.4.2	non enim verbi neque criminis augendi causa complector omnia:	For I do not include everything for the sake of a phrase or to swell the charge:||It is not as a figure of speech, nor to enlarge the accusation, that I take in everything:
+perseus-dl/phi0448.phi002.perseus-lat2	1.81.5	prima nocte aquandi causa nemo egreditur ex castris;	At nightfall no one goes out of the camp to fetch water;||In the first part of the night nobody leaves the camp for water;
+perseus-dl/phi0426.phi001.perseus-lat1	68	Huc Scipio legiones duas frumentandi gratia misit.	Scipio sent two legions here to get corn.||To this place Scipio sent two legions for the sake of foraging for grain.
+perseus-dl/phi0474.phi005.perseus-lat2	2.4.124.56	ea detrahenda curavit omnia.	He had them all pulled off.||He saw to it that all of those were removed.
+perseus-dl/phi0959.phi002.perseus-lat2	7.15	Ut terram invenias, quis eam tibi tradet habendam?	Though you find the land, who will hand it over to you to hold?||Suppose you do find a country: who will give it to you to possess?
+perseus-dl/stoa0255.stoa010.perseus-lat2	3.25.4	Vetat hoc ratio, cui vitam regendam dedi.	Reason forbids this, and to her I have given my life to be ruled.||This is forbidden by reason, to which I have entrusted the guiding of my life.
+perseus-dl/phi1017.phi015.perseus-lat2	1.3.1	Epistulas ad me perferendas tradidisti, ut scribis, amico tuo;	You handed letters to your friend, as you write, to be delivered to me;||As you write, you gave a friend of yours letters to bring to me;
+perseus-dl/phi1017.phi015.perseus-lat2	8.73.14	Iuppiter omnia habet, sed nempe aliis tradidit habenda;	Jupiter has everything, but of course he has handed it over to others to have;||Jupiter possesses all things, but surely he has given them to others to possess;
+perseus-dl/phi1017.phi008.perseus-lat2	1112	Te puniendum liberis trado tuis.	I hand you over to your children to be punished.||I deliver you to your own sons for punishment.
+perseus-dl/phi0959.phi004.perseus-lat2	1.433	Multa rogant utenda dari, data reddere nolunt:	They ask for many things to be given on loan; once given, they will not return them:||They beg the loan of many things, and refuse to give back what they are lent:
+perseus-dl/phi0119.phi008.perseus-lat2	1.3.183	quin tu is dormitum?	Why don't you go to sleep?||Why not go off to bed?
+perseus-dl/phi0119.phi006.perseus-lat2	5.4.977b	Etiamne imus cubitum?	Are we going to bed now?||Well, are we going to lie down?
+perseus-dl/phi0119.phi005.perseus-lat2	3.4.658b	Num lignatum mittimur?	We are not being sent to fetch wood, are we?||Surely we are not being sent to gather firewood?
+perseus-dl/phi0959.phi004.perseus-lat2	1.99	Spectatum veniunt, veniunt spectentur ut ipsae:	They come to watch; they come so that they themselves may be watched:||They come to see, they come to be seen themselves:
+perseus-dl/phi0893.phi004.perseus-lat2	1.5.48	lusum it Maecenas, dormitum ego Vergiliusque;	Maecenas goes to play, Virgil and I to sleep;||Maecenas goes off to play ball, I and Virgil to sleep;
+perseus-dl/phi0474.phi005.perseus-lat2	2.4.24.11	laudatum etiam vos quemquam venitis?	Do you even come to praise anyone?||Have you really come to speak in praise of someone?
+perseus-dl/phi0474.phi006.perseus-lat2	55	illi oppugnatum venturi erant?	Were those men going to come to attack?||Were they intending to come to make an assault?
+perseus-dl/phi0119.phi004.perseus-lat2	2.3.347	Deos atque amicos iit salutatum ad forum.	He has gone to the forum to greet the gods and his friends.||He went to the forum to pay his respects to the gods and his friends.
+perseus-dl/phi0119.phi008.perseus-lat2	5.2.644_645	ea me spectatum tulerat per Dionysia.	She had taken me to watch at the Dionysia.||She had carried me to see the show during the festival of Dionysus.
+perseus-dl/phi1017.phi013.perseus-lat2	4.39.3	Sponsum descendam, quia promisi;	I shall go down to stand surety, because I promised;||I will go down to the forum to give bail, since I promised;
+perseus-dl/phi0660.phi001.perseus-lat2	3.8.2	spectatum e caelo, si sapis, ipse ueni;	Come yourself from heaven to look, if you are wise;||If you have sense, come from the sky yourself to see her;
+perseus-dl/phi0474.phi057.perseus-lat2	2.8.1	et scito Curionem adulescentem venisse ad me salutatum.	And know that young Curio has come to greet me.||You should know, too, that the young Curio came to pay me a call.
+perseus-dl/phi0448.phi001.perseus-lat2	1.11.2	Haedui, cum se suaque ab iis defendere non possent, legatos ad Caesarem mittunt rogatum auxilium:	The Haedui, since they could not defend themselves and their property from them, send envoys to Caesar to ask for help:||As the Haedui were unable to protect themselves and what was theirs against them, they send ambassadors to Caesar to beg aid:
+perseus-dl/phi0448.phi001.perseus-lat2	1.30.1	Bello Helvetiorum confecto totius fere Galliae legati, principes civitatum, ad Caesarem gratulatum convenerunt:	When the war with the Helvetii was finished, envoys of almost all Gaul, the chief men of the states, came together to Caesar to congratulate him:||The Helvetian war being over, ambassadors from nearly the whole of Gaul, leaders of their communities, assembled before Caesar to offer congratulations:
+perseus-dl/phi0474.phi005.perseus-lat2	2.4.63	mittit rogatum vasa ea quae pulcherrima apud eum viderat;	He sends to ask for those vessels, the most beautiful ones he had seen at his house;||He sends men to ask for the vessels which he had seen at the king's, the finest ones;
+perseus-dl/phi0119.phi003.perseus-lat2	3.6.579	nisi quid me vis, eo lavatum, ut sacruficem.	Unless you want me for something, I am going to wash, so that I may sacrifice.||If there is nothing you want of me, I am off to bathe in order to offer sacrifice.
+perseus-dl/phi0119.phi006.perseus-lat2	2.1.160	nunc huc meas fortunas eo questum ad vicinam.	Now I am going here to my neighbour to complain of my lot.||Now I go over here to the woman next door to lament my fortunes.
+perseus-dl/phi0119.phi003.perseus-lat2	2.2.223	Neque edepol ego te derisum venio neque derideo, neque dignum arbitror.	By Pollux, I do not come to mock you, nor am I mocking you, nor do I think it right.||Indeed I have not come to make fun of you, I am not making fun, and I do not think it proper.
+perseus-dl/phi0893.phi005.perseus-lat2	2.2.67	hic sponsum vocat, hic auditum scripta, relictis omnibus officiis;	One calls me to stand surety, another to hear his writings, all my duties left aside;||This man summons me to give bail, that one to listen to what he has written, dropping every duty;
+perseus-dl/phi0474.phi052.perseus-lat2	12	quo de genere mortis difficile dictu est;	About the manner of his death it is difficult to speak;||As to the kind of death, it is hard to say;
+perseus-dl/phi0426.phi001.perseus-lat1	47	Per id tempus fere Caesaris exercitui res accidit incredibilis auditu.	About that time a thing happened to Caesar's army, incredible to hear.||Around then something befell the army of Caesar that is unbelievable to hear.
+perseus-dl/phi0474.phi052.perseus-lat2	64	ad quas non est facile inventu qui descendant.	To these it is not easy to find men who will go down.||It is not easy to find people ready to stoop to them.
+perseus-dl/phi0959.phi004.perseus-lat2	3.217	Ista dabunt formam, sed erunt deformia visu:	Those things will give beauty, but they will be ugly to see:||These will bring you good looks, yet they will be unsightly to watch:
+perseus-dl/phi0893.phi004.perseus-lat2	1.8.25	pallor utrasque fecerat horrendas adspectu.	Pallor had made both dreadful to look at.||Paleness had made the two women horrible to behold.
+perseus-dl/phi0959.phi007.perseus-lat2	3.31	inde duae pariter, visu mirabile, palmae surgunt:	From it two palms, wonderful to see, rise together:||Then two palm trees, a marvel to see, spring up side by side:
+perseus-dl/phi0959.phi007.perseus-lat2	3.541	occurrit nuper (visa est mihi digna relatu) pompa:	Lately a procession met me (it seemed to me worth telling):||Not long ago I came upon a procession (I thought it worth relating):
+perseus-dl/phi1351.phi003.perseus-lat2	16.1	Magnam inquit Secundus et dignam tractatu quaestionem movisti.	"You have raised," says Secundus, "a great question and one worth discussing."||"A great question, and one deserving treatment, is what you have raised," says Secundus.
+perseus-dl/phi0860.phi001.perseus-lat2	4.2.10	Inter quae parva dictu res Tyriorum fiduciam accendit.	Meanwhile a thing small in the telling kindled the confidence of the Tyrians.||In the midst of this a matter slight to relate fired the Tyrians' confidence.
+perseus-dl/phi0860.phi001.perseus-lat2	5.13.22	Vix credibile dictu, plures captivi quam, qui caperent, erant:	Scarcely credible to tell, there were more prisoners than men to take them:||It is hardly believable to say: the captives were more than their captors:
+perseus-dl/phi1017.phi015.perseus-lat2	14.90.30	Nihil enim dignum inventu iudicasset, quod non erat dignum perpetuo usu iudicaturus.	For he would have judged nothing worth discovering that he was not going to judge worth lasting use.||He would have thought nothing worth finding out which he would not think worth using always.
+perseus-dl/phi0474.phi055.perseus-lat2	1.9	Nam aut honestumne factu sit an turpe dubitant id, quod in deliberationem cadit;	For either they doubt whether what comes under consideration is honourable to do or base;||For they are in doubt whether the thing being considered is right to do or wrong;
+vulgate/vulgate.MAT	9.9	Sequere me.	Follow me.||Come after me.
+vulgate/vulgate.JHN	21.22	tu me sequere.	You follow me.||As for you, follow me.
+perseus-dl/phi0119.phi002.perseus-lat2	4.1.809	sequere intro.	Follow me inside.||Come inside after me.
+perseus-dl/phi0119.phi004.perseus-lat2	1.1.87	manum da et sequere.	Give me your hand and follow.||Give your hand and come along.
+perseus-dl/phi0119.phi004.perseus-lat2	3.4.525	vos me sequimini.	You, follow me.||Follow me, all of you.
+perseus-dl/phi0119.phi003.perseus-lat2	2.5.329	illum sequimini.	Follow him.||Go after that man.
+perseus-dl/phi1017.phi015.perseus-lat2	14.90.16	sequere naturam.	Follow nature.||Take nature as your guide.
+perseus-dl/stoa0255.stoa014.perseus-lat2	7.15.5	deum sequere!	Follow god!||Follow the god!
+perseus-dl/phi1017.phi004.perseus-lat2	895	sequere felicem impetum.	Follow up the lucky onset.||Pursue this fortunate impulse.
+vulgate/vulgate.MAT	8.22	Sequere me, et dimitte mortuos sepelire mortuos suos.	Follow me, and leave the dead to bury their dead.||Follow me, and let the dead bury their own dead.
+perseus-dl/phi0474.phi057.perseus-lat2	4.15.7	sequere nunc me in campum.	Follow me now to the Campus.||Now come with me into the Campus.
+perseus-dl/phi0119.phi002.perseus-lat2	4.1.791d	Loquere, audio.	Speak, I am listening.||Say on, I hear you.
+perseus-dl/phi0119.phi001.perseus-lat2	1.1.377	loquere, quid venisti?	Speak: why have you come?||Tell me, what have you come for?
+perseus-dl/phi0119.phi002.perseus-lat2	3.3.626	Tum tu igitur loquere quod lubet.	Then say what you please.||Well then, you say whatever you like.
+perseus-dl/phi1017.phi015.perseus-lat2	1.10.4	Sic loquere, sic vive;	Speak so, live so;||Talk in this way, live in this way;
+perseus-dl/phi1017.phi004.perseus-lat2	515	Quid facere possim, loquere,	Tell me what I can do,||Say what I am able to do,
+perseus-dl/phi0119.phi002.perseus-lat2	2.2.317	quidquid est, eloquere.	Whatever it is, speak out.||Out with it, whatever it is.
+vulgate/vulgate.MAT	9.27	Miserere nostri, fili David.	Have mercy on us, son of David.||Son of David, pity us.
+perseus-dl/phi1017.phi002.perseus-lat2	792	Miserere, mater.	Have pity, mother.||Mother, have mercy.
+perseus-dl/phi0959.phi002.perseus-lat2	5.155	dignae miserere puellae!	Pity a girl who deserves it!||Have pity on a deserving girl!
+perseus-dl/phi0690.phi003.perseus-lat2	11.365	Miserere tuorum, pone animos et pulsus abi.	Pity your own people, lay down your pride and, beaten, depart.||Have mercy on your own, put away your high spirit, and go, a defeated man.
+perseus-dl/phi0474.phi017.perseus-lat2	106	miseremini familiae, iudices, miseremini fortissimi patris, miseremini fili;	Have pity on the family, judges, have pity on a most brave father, have pity on the son;||Pity the household, gentlemen, pity the gallant father, pity the son;
+perseus-dl/phi1017.phi005.perseus-lat2	774	dum licet, utere.	While you may, use it.||Enjoy it while it is allowed.
+perseus-dl/phi1017.phi015.perseus-lat2	15.94.11	Sic amico utere, sic cive, sic socio.	Treat a friend thus, a fellow citizen thus, an ally thus.||Deal in this way with a friend, in this way with a citizen, in this way with a partner.
+perseus-dl/phi0959.phi006.perseus-lat2	10.ATALANTA.658	nunc viribus utere totis!	Now use all your strength!||Now put forth your whole strength!
+perseus-dl/phi0690.phi003.perseus-lat2	6.546	melioribus utere fatis!	Enjoy a better fate!||May you meet with happier destinies!
+perseus-dl/phi0690.phi003.perseus-lat2	2.550	Nunc morere.	Now die.||Die now.
+perseus-dl/phi1017.phi005.perseus-lat2	1184	morere, si casta es, viro;	Die, if you are chaste, for your husband;||If you are pure, die for your husband;
+perseus-dl/phi1017.phi003.perseus-lat2	B.495	sed ne verere:	But do not be afraid:||But have no fear:
+perseus-dl/phi1017.phi002.perseus-lat2	507	en intuere, turba quae simus super:	See, look what a throng of us is left:||Come, look how great a crowd of us survives:
+perseus-dl/phi1017.phi013.perseus-lat2	3.11.1	ipse tecum, si deceptus es, querere;	Complain to yourself, if you have been deceived;||If you were taken in, make your complaint to yourself;
+perseus-dl/phi0474.phi013.perseus-lat2	1.10.5	egredere aliquando ex urbe;	Go out of the city at last;||Leave the city at long last;
+perseus-dl/phi0474.phi057.perseus-lat2	2.23.3	si stas ingredere,	If you are standing, start walking,||If you are standing still, step out,
+vulgate/vulgate.EPH	4.26	Irascimini, et nolite peccare:	Be angry, and do not sin:||Be angry, yet do no sin:
+vulgate/vulgate.REV	12.12	Propterea laetamini caeli, et qui habitatis in eis.	Therefore rejoice, heavens, and you who dwell in them.||Rejoice then, you heavens, and you that live in them.
+perseus-dl/phi1017.phi015.perseus-lat2	15.95.50	Bonus esto.	Be good.||Be a good man.
+perseus-dl/phi0119.phi005.perseus-lat2	2.3.452b	Bene ambulato.	Have a good walk.||A pleasant walk to you.
+perseus-dl/phi1017.phi005.perseus-lat2	242	Patris memento.	Remember your father.||Be mindful of your father.
+perseus-dl/phi0959.phi004.perseus-lat2	2.201	si flebit, flere memento;	If she weeps, remember to weep;||If she cries, be sure to cry;
+perseus-dl/phi0690.phi003.perseus-lat2	6.851	tu regere imperio populos, Romane, memento;	You, Roman, remember to rule the peoples with your power;||Remember, Roman, to govern the nations by your authority;
+perseus-dl/phi0959.phi005.perseus-lat2	217	Sed quanto minus ire voles, magis ire memento;	But the less you want to go, the more remember to go;||But the less willing you are to go, the more be sure to go;
+perseus-dl/phi0972.phi001.perseus-lat2	130	Illud unum memento, non me sed instrumenta peccasse.	Remember this one thing: that not I but my tools did wrong.||Keep just this in mind, that it was not I but my equipment that was at fault.
+perseus-dl/phi1017.phi015.perseus-lat2	1.6.7	Scito hunc amicum omnibus esse.	Know that this man is a friend to all.||Be sure that such a man is a friend to everyone.
+perseus-dl/phi1318.phi001.perseus-lat1	2.14.8	scito eum pessime dicere, qui laudabitur maxime.	Know that the man who is praised most speaks worst.||You may be sure that he speaks worst who will be most applauded.
+perseus-dl/phi1017.phi013.perseus-lat2	7.4.1	Idem autem me scito et de amicis interrogare.	But know that I ask the same about friends too.||You must know, however, that I put the same question about friends as well.
+vulgate/vulgate.EPH	5.5	Hoc enim scitote intelligentes:	For know this and understand:||For be sure of this, understanding it:
+vulgate/vulgate.JHN	15.18	Si mundus vos odit, scitote quia me priorem vobis odio habuit.	If the world hates you, know that it hated me before you.||If the world hates you, be sure that it has hated me first.
+vulgate/vulgate.MAT	24.33	ita et vos cum videritis haec omnia, scitote quia prope est, in januis.	So you also, when you see all these things, know that it is near, at the doors.||In the same way, when you see all this, know that he is close, at the gates.
+vulgate/vulgate.LUK	10.11	tamen hoc scitote, quia appropinquavit regnum Dei.	Yet know this, that the kingdom of God has come near.||All the same, be sure of this: the kingdom of God has drawn near.
+perseus-dl/phi0474.phi057.perseus-lat2	4.8a.4	ubi nihil erit quod scribas, id ipsum scribito.	When there is nothing for you to write, write just that.||When you have nothing to write, write that very thing.
+perseus-dl/phi0474.phi057.perseus-lat2	1.16.17	sed pluris etiam ipse mittito.	But send even more yourself.||But you yourself are to send still more.
+perseus-dl/phi0119.phi004.perseus-lat2	5.2.1153	Facito ut facias.	See that you do it.||Mind you do it.
+perseus-dl/phi0119.phi008.perseus-lat2	1.3.210	Facito ut memineris.	See that you remember.||Make sure you remember.
+perseus-dl/phi0119.phi004.perseus-lat2	2.3.327c	Anulum gnati tui facito ut memineris ferre.	See that you remember to bring your son's ring.||Be sure not to forget to bring the ring of your son.
+perseus-dl/phi0959.phi004.perseus-lat2	1.443	Promittas facito:	See that you promise:||Make sure to promise:
+perseus-dl/phi0959.phi001.perseus-lat2	3.14.15	Quae facis, haec facito;	What you do, do;||Go on doing what you do;
+perseus-dl/phi0620.phi001.perseus-lat3	2.18a.3	si quid vidisti, semper vidisse negato!	If you have seen anything, always deny having seen it!||Whatever you saw, always say you did not see it!
+perseus-dl/phi0959.phi002.perseus-lat2	17.255	Hectora, quem laudas, pro te pugnare iubeto;	Tell Hector, whom you praise, to fight in your place;||Bid Hector, the man you praise, do the fighting for you;
+perseus-dl/phi0119.phi008.perseus-lat2	1.1.31	quod amas amato testibus praesentibus.	Love what you love with witnesses present.||Love your love in the presence of witnesses.
+perseus-dl/phi0119.phi009.perseus-lat2	4.2.595	ubi voles pater esse, ibi esto;	Where you want to be a father, there be one;||Be a father in the place where you wish to be one;
+perseus-dl/phi0119.phi005.perseus-lat2	3.5.721	Ergo ab eo petito gratiam istam.	Then ask that favour from him.||Seek that kindness from him, then.
+perseus-dl/phi0474.phi024.perseus-lat2	36	Eum putato tecum loqui:	Imagine him speaking with you:||Suppose that he is talking to you:
+perseus-dl/phi0893.phi005.perseus-lat2	1.7.69	“sic ignovisse putato me tibi, si cenas hodie mecum.”	"Consider that I have forgiven you on this condition, if you dine with me today."||"You may take it that I have pardoned you, provided you have dinner with me today."
+perseus-dl/phi0972.phi001.perseus-lat2	11	“Sic dividere cum fratre nolito”	"Do not share with your brother like that."||"You are not to divide with your brother in that way."
+perseus-dl/stoa0079.stoa001.perseus-lat1	102.1	et idem hoc, si usus venerit, homini facito.	And do this same thing for a man, if the need arises.||You are to do the very same for a person, should occasion come.
+perseus-dl/stoa0079.stoa001.perseus-lat1	156.7	cotidie id facito.	Do this every day.||You are to do that daily.
+perseus-dl/stoa0079.stoa001.perseus-lat1	88.2	cotidie, cum sol erit, in sole ponito.	Every day, when there is sun, put it in the sun.||Daily, when the sun shines, set it out in the sun.
+perseus-dl/stoa0079.stoa001.perseus-lat1	134.3	postea Iano vinum dato sic:	Afterwards give wine to Janus thus:||After that offer wine to Janus in this way:
+perseus-dl/stoa0079.stoa001.perseus-lat1	156.7	ad eundem modum viro et mulieri et puero dato.	Give it in the same way to a man, a woman and a child.||It is to be given in the same manner to man, woman and boy.
+perseus-dl/stoa0079.stoa001.perseus-lat1	33.1	hoc modo eam curato.	Treat it in this way.||Look after it in this manner.
+perseus-dl/phi0474.phi005.perseus-lat2	2.3.25	quantum poposcerit Apronius, dato.	Let him give as much as Apronius has demanded.||He is to pay whatever Apronius demands.
+perseus-dl/phi0690.phi003.perseus-lat2	11.14	timor omnis abesto, quod superest:	Let all fear be gone, for what remains:||As for the rest, let every fear be absent:
+perseus-dl/phi0690.phi003.perseus-lat2	4.624	Nullus amor populis, nec foedera sunto.	Let there be no love between the peoples, and no treaties.||Let the nations have no love and no pacts.
+vulgate/vulgate.REV	3.2	Esto vigilans, et confirma cetera, quae moritura erant.	Be watchful, and strengthen the rest, which were about to die.||Be wakeful, and make firm what remains, which was ready to die.
+vulgate/vulgate.MRK	5.34	vade in pace, et esto sana a plaga tua.	Go in peace, and be healed of your affliction.||Go in peace, and be well from your plague.
+vulgate/vulgate.LUK	18.13	Deus propitius esto mihi peccatori.	God, be merciful to me, a sinner.||O God, be gracious to me, a sinner.
+vulgate/vulgate.LUK	6.36	Estote ergo misericordes sicut et Pater vester misericors est.	Be merciful, then, just as your Father also is merciful.||Therefore be compassionate, as your Father too is compassionate.
+vulgate/vulgate.MAT	5.48	Estote ergo vos perfecti, sicut et Pater vester caelestis perfectus est.	Be perfect, therefore, as your heavenly Father also is perfect.||So you are to be perfect, just as your Father in heaven is perfect.
+vulgate/vulgate.1CO	11.1	Imitatores mei estote, sicut et ego Christi.	Be imitators of me, as I also am of Christ.||Imitate me, as I for my part imitate Christ.
+vulgate/vulgate.1TH	5.14	patientes estote ad omnes.	Be patient towards all.||Show patience to everyone.
+vulgate/vulgate.LUK	3.14	et contenti estote stipendiis vestris.	And be content with your pay.||And be satisfied with your wages.
+vulgate/vulgate.ACT	27.25	Propter quod bono animo estote, viri:	Therefore be of good courage, men:||For which reason keep up your spirits, men:
+perseus-dl/phi0959.phi004.perseus-lat2	3.59	Venturae memores iam nunc estote senectae:	Be mindful even now of the old age that will come:||Even now keep in mind the old age that is on its way:
+perseus-dl/phi0474.phi004.perseus-lat2	47.15	esto, ipse nihil est, nihil potest;	Granted, he himself is nothing, can do nothing;||So be it: the man himself is nothing and can do nothing;

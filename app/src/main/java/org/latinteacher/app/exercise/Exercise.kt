@@ -13,7 +13,7 @@ import org.latinteacher.app.model.Token
  * (amavisse) or two (amatum esse, amaturum esse). VERB_FORM is the mood: indicative, imperative, subjunctive, or
  * the infinitive. TENSE of a subjunctive is asked among the four tenses the subjunctive has.
  */
-enum class QuestionKind { CASE, NUMBER, PERSON, VERB_FORM, TENSE, VOICE, DEGREE, COMPOUND, USE, PARTICIPLE, INFINITIVE }
+enum class QuestionKind { CASE, NUMBER, PERSON, VERB_FORM, TENSE, VOICE, DEGREE, COMPOUND, USE, PARTICIPLE, INFINITIVE, VERBAL }
 
 sealed interface Exercise
 
@@ -155,6 +155,8 @@ object Forms {
     fun explainKey(formKey: String): String = when {
         subjunctive(formKey) -> "subj." + tense(formKey)
         formKey == "inf.perf" -> "inf.perf"
+        formKey.startsWith("imp.pass.") -> "imp.pass"      // sequere: the imperative of a deponent verb
+        formKey.startsWith("imp.fut.") -> "imp.fut"        // esto, memento
         passive(formKey) -> "voice.pass"
         formKey == "inf" -> "vform.inf"
         formKey.startsWith("imp.") -> "mood.imp"
@@ -165,6 +167,7 @@ object Forms {
 
     fun verbForm(formKey: String): String = when {
         formKey == "inf" || formKey == "inf.pass" || formKey == "inf.perf" -> "inf"
+        formKey.startsWith("imp.fut.") -> "imp.fut"
         formKey.startsWith("imp.") -> "imp"
         subjunctive(formKey) -> "subj"
         else -> "ind"

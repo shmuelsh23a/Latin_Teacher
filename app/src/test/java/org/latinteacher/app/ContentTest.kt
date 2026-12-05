@@ -12,12 +12,13 @@ class ContentTest {
 
     @Test
     fun theStagesAreComplete() {
-        assertEquals(45, content.units.size)
+        assertEquals(48, content.units.size)
         assertEquals(11, content.units.count { it.stage == 1 })
         assertEquals(13, content.units.count { it.stage == 2 })
         assertEquals(10, content.units.count { it.stage == 3 })
         assertEquals(7, content.units.count { it.stage == 4 })
         assertEquals(4, content.units.count { it.stage == 5 })
+        assertEquals(3, content.units.count { it.stage == 6 })
         for (unit in content.units) {
             assertTrue("${unit.id} has cards", (content.cards[unit.n]?.size ?: 0) >= 3)
             assertTrue("${unit.id} has lessons", unit.lessons >= 3)

@@ -1,0 +1,256 @@
+# What a verb, gerund or gerundive is doing, marked by hand, for the exercise that asks the learner to name it.
+# sentence as shown | the word (word#2 for the second time it occurs) | the use, explained in explain.tsv as use.<name>
+Abeo, si iubes.	iubes	cond.plain
+Si negas, nego.	negas	cond.plain
+Nisi occupas, fugit."	occupas	cond.plain
+si vivis, sequor.	vivis	cond.plain
+'Si vales, bene est;	vales	cond.plain
+Si vis, potes me mundare.	vis	cond.plain
+Non amo illum, nisi offendo.	offendo	cond.plain
+Longa est vita, si plena est;	est#2	cond.plain
+Sed quid prodest, si non effugit?	effugit	cond.plain
+Invenire possum, si mi operam datis.	datis	cond.plain
+Erratis enim, si quem iudicatis exceptum.	iudicatis	cond.plain
+Si ingratus est, iam nihil debet.	est	cond.plain
+alteri vivas oportet, si vis tibi vivere.	vis	cond.plain
+alteri vivas oportet, si vis tibi vivere.	vivas	subj.wanted
+quoniam si quis non vult operari, nec manducet.	vult	cond.plain
+quoniam si quis non vult operari, nec manducet.	manducet	subj.let
+negent, si possunt.	possunt	cond.plain
+negent, si possunt.	negent	subj.let
+Dividamus, si tibi videtur.	videtur	cond.plain
+Dividamus, si tibi videtur.	Dividamus	subj.let
+nos, si placet, nostra videamus.	placet	cond.plain
+nos, si placet, nostra videamus.	videamus	subj.let
+Vel si mavis, ita finiamus:	mavis	cond.plain
+Vel si mavis, ita finiamus:	finiamus	subj.let
+Si mortuorum aliquis miseretur, et non natorum misereatur.	miseretur	cond.plain
+Si mortuorum aliquis miseretur, et non natorum misereatur.	misereatur	subj.let
+dabunt, si voletis.	voletis	cond.future
+Odero, si potero;	potero	cond.future
+Dicam inquit si potuero;	potuero	cond.future
+perii, si me aspexerit.	aspexerit	cond.future
+si cadet illa, cadam.	cadet	cond.future
+Si dixerimus, e caelo, dicet nobis:	dixerimus	cond.future
+videbis ergo hominem si voles.	voles	cond.future
+si id non feceris, mirabor;	feceris	cond.future
+vivere non possum, nisi emero;	emero	cond.future
+alii si scripserint, mittemus ad te;	scripserint	cond.future
+si egebis, tibi dolebit, non mihi.	egebis	cond.future
+Desines, inquit, timere, si sperare desieris.	desieris	cond.future
+si dolor afuerit, crede, redibit amor.	afuerit	cond.future
+nunc si quis erit, erit voluntarius.	erit#1	cond.future
+Minus," inquit, " contemnemur, si vindicaverimus iniuriam."	vindicaverimus	cond.future
+Si quid te volam, ubi eris?	volam	cond.future
+Si tu me roges, dicam ut scias.	roges	cond.should
+quid si veniat?	veniat	cond.should
+quid si ipse mittat?'	mittat	cond.should
+non, si obsecret.’	obsecret	cond.should
+Quid si nocere velint manus pedibus, manibus oculi?	velint	cond.should
+siquis nunc quaerat ‘quo res haec pertinet?’	quaerat	cond.should
+si quis Deus ‘en ego’ dicat ‘iam faciam quod voltis:	dicat	cond.should
+Si copia detur, in populos veniam;	detur	cond.should
+hanc quoque etiam, si me appellet filiam, matrem vocem.	appellet	cond.should
+hanc quoque etiam, si me appellet filiam, matrem vocem.	vocem	subj.would
+‘accipe quod numquam reddas mihi’ si tibi dicam:	dicam	cond.should
+Si lubeat, faciam.	lubeat	cond.should
+aut, si omnes homines velint, obscura esse possunt?	velint	cond.should
+cetera de genere hoc longum est si dicere coner.	coner	cond.should
+vita, si uti scias, longa est.	scias	cond.should
+Conplectamur illam et amemus; plena est voluptatis, si illa scias uti.	scias	cond.should
+Si recusares, darem,	recusares	cond.unreal
+Si recusares, darem,	darem	subj.would
+si diceret, non crederetur.	diceret	cond.unreal
+si diceret, non crederetur.	crederetur	subj.would
+quod si auderem, Athenas peterem.	auderem	cond.unreal
+quod si auderem, Athenas peterem.	peterem	subj.would
+si viveret, verba eius audiretis.	viveret	cond.unreal
+si viveret, verba eius audiretis.	audiretis	subj.would
+Si caeci essetis, non haberetis peccatum.	essetis	cond.unreal
+Si caeci essetis, non haberetis peccatum.	haberetis	subj.would
+his tu si adesses, nihil timerem.	adesses	cond.unreal
+his tu si adesses, nihil timerem.	timerem	subj.would
+nisi te amarem plurimum, non facerem.	amarem	cond.unreal
+nisi te amarem plurimum, non facerem.	facerem	subj.would
+mihi ignoscere non deberetis, si tacerem.	tacerem	cond.unreal
+mihi ignoscere non deberetis, si tacerem.	deberetis	subj.would
+'Etiam si filium haberem, tibi mandarem.'	haberem	cond.unreal
+'Etiam si filium haberem, tibi mandarem.'	mandarem	subj.would
+nostri essemus, si ista nostra non essent.	essent	cond.unreal
+nostri essemus, si ista nostra non essent.	essemus	subj.would
+si adhuc hominibus placerem, Christi servus non essem.	placerem	cond.unreal
+si adhuc hominibus placerem, Christi servus non essem.	essem	subj.would
+Si illud bonum haberem, iam hoc carerem malo.	haberem	cond.unreal
+Si illud bonum haberem, iam hoc carerem malo.	carerem	subj.would
+Quod non accideret, nisi ipsa nos delectarent beneficia.	delectarent	cond.unreal
+Quod non accideret, nisi ipsa nos delectarent beneficia.	accideret	subj.would
+Diligenter istud excuterem, si non redderem, sed darem.	redderem	cond.unreal
+Diligenter istud excuterem, si non redderem, sed darem.	excuterem	subj.would
+Sicilia tota si una voce loqueretur, hoc diceret:	loqueretur	cond.unreal
+Sicilia tota si una voce loqueretur, hoc diceret:	diceret	subj.would
+sed scriberem ad te de hoc plura, si Romae esses.	esses	cond.unreal
+sed scriberem ad te de hoc plura, si Romae esses.	scriberem	subj.would
+Quod si essent omnia unum membrum, ubi corpus?	essent	cond.unreal
+Si possem, sanior essem.	possem	cond.unreal
+Si possem, sanior essem.	essem	subj.would
+Caederem te, nisi irascerer."	irascerer	cond.unreal
+Caederem te, nisi irascerer."	Caederem	subj.would
+Si vocem haberes, nulla prior ales foret.	haberes	cond.unreal
+Si vocem haberes, nulla prior ales foret.	foret	subj.would
+Nisi esset hic a Deo, non poterat facere quidquam.	esset	cond.unreal
+Negasset, si vellet.	Negasset	subj.would
+quid faceres, si amicum perdidisses?	perdidisses	cond.past
+quid faceres, si amicum perdidisses?	faceres	subj.would
+quantum habere potuit, si voluisset!	voluisset	cond.past
+quid paterer aliud, si fefellissem fidem?	fefellissem	cond.past
+quid paterer aliud, si fefellissem fidem?	paterer	subj.would
+magis mirari deberes, si non accidisset.	accidisset	cond.past
+nam si non ignovisset, quibus imperasset?	ignovisset	cond.past
+nam si non ignovisset, quibus imperasset?	imperasset	subj.would
+Contempsisses Romanum patrem, si sibi timuisset;	timuisset	cond.past
+Contempsisses Romanum patrem, si sibi timuisset;	Contempsisses	subj.would
+Si te vidissem, primus de mille fuisses.	vidissem	cond.past
+Si te vidissem, primus de mille fuisses.	fuisses	subj.would
+Nam nisi hoc fuisset, facta non esset.	fuisset	cond.past
+Dimitti poterat homo hic, si non appellasset Caesarem.	appellasset	cond.past
+quam curam mihi etiam si non mandasses vindicassem.	mandasses	cond.past
+quam curam mihi etiam si non mandasses vindicassem.	vindicassem	subj.would
+quod iste si portare potuisset, non dubitasset auferre.	potuisset	cond.past
+quod iste si portare potuisset, non dubitasset auferre.	dubitasset	subj.would
+Domine, si fuisses hic, frater meus non fuisset mortuus:	fuisses	cond.past
+certe, inquit ridens, nam nisi tu amisisses, numquam recepissem.	amisisses	cond.past
+certe, inquit ridens, nam nisi tu amisisses, numquam recepissem.	recepissem	subj.would
+quod certe non fecisset si suum numerum naves haberent;	fecisset	subj.would
+Dedit enim mihi, quantum maximum potuit, daturus amplius, si potuisset.	potuisset	cond.past
+qui si inprobasset, cur ferri passus esset?	inprobasset	cond.past
+quasi non audiam, abibo.	audiam	subj.asif
+ita hos petunt, quasi honeste vixerint.	vixerint	subj.asif
+Addidit et lacrimas, tamquam mandasset et illas.	mandasset	subj.asif
+Sic itaque me audi, tamquam mecum loquar.	loquar	subj.asif
+Habui enim illos tamquam amissurus, amisi tamquam habeam.	habeam	subj.asif
+dicit semper ex tempore, sed tamquam diu scripserit.	scripserit	subj.asif
+atque illa occidat inquit, dum imperet.	imperet	subj.provided
+atque illa occidat inquit, dum imperet.	occidat	subj.let
+dum ne sit in omnibus unus.	sit	subj.provided
+Modo redire in gratiam liceat”	liceat	subj.provided
+Hoc est discendi tempus.	discendi	gv.noun
+quae fuit igitur alia causa quaerendi?	quaerendi	gv.noun
+amor est mihi causa sequendi.	sequendi	gv.noun
+spes bene cenandi vos decipit:	cenandi	gv.noun
+In utroque finis dolendi est.	dolendi	gv.noun
+Haec forma negandi fuit.	negandi	gv.noun
+Tantaque vincendi cura est;	vincendi	gv.noun
+omnes enim vincendi studio tenebamur.	vincendi	gv.noun
+cur mihi tam diu potestas dicendi datur?	dicendi	gv.noun
+valuit causa rogandi, non gratia.	rogandi	gv.noun
+Sed prius accipe causas rogandi,	rogandi	gv.noun
+neque enim exeundi Roma potestas nobis fuit.	exeundi	gv.noun
+nam quis peccandi finem posuit sibi?	peccandi	gv.noun
+has patitur poenas peccandi sola voluntas.	peccandi	gv.noun
+Nam vita, si moriendi virtus abest, servitus est.	moriendi	gv.noun
+Omnia ista tam causae vivendi sunt quam viae mortis.	vivendi	gv.noun
+sed aliud tempus est petendi, aliud persequendi.	petendi	gv.noun
+sed aliud tempus est petendi, aliud persequendi.	persequendi	gv.noun
+Et meam partem loquendi et tuam trado tibi;	loquendi	gv.noun
+nisi quod tamen est dolendi modus, non est timendi.	dolendi	gv.noun
+nisi quod tamen est dolendi modus, non est timendi.	timendi	gv.noun
+id autem omne consumebatur in legendo, scribendi otium non erat.	scribendi	gv.noun
+Et quae tanta fuit Romam tibi causa videndi?	videndi	gv.noun
+Quae deo faciendi mundum fuit causa?	faciendi	gv.noun
+Quae causa est dis bene faciendi? Natura.	faciendi	gv.noun
+quod mihi das flendi, Cynthia, principium?	flendi	gv.noun
+fuit igitur causa capiendi novi consili:	capiendi	gv.noun
+Tempus istius probandae rei veniet;	probandae	gv.noun
+aut quem locum tuae probandae virtutis exspectas?	probandae	gv.noun
+dimittendi vero exercitus quam potes adferre causam?	dimittendi	gv.noun
+Erat occasio bene gerendae rei.	gerendae	gv.noun
+accipiendo das, dando accipis.	accipiendo	gv.means
+accipiendo das, dando accipis.	dando	gv.means
+ludendo saepe paratur amor.	ludendo	gv.means
+et tu benefecisti veniendo.	veniendo	gv.means
+hominis autem mens discendo alitur et cogitando,	discendo	gv.means
+hominis autem mens discendo alitur et cogitando,	cogitando	gv.means
+quae illi litteris, ea ego militando didici.	militando	gv.means
+et discas oportet et quod didicisti agendo confirmes.	agendo	gv.means
+Patri ergo beneficium non dedi filium eius servando?	servando	gv.means
+nihil audieram, nihil videram, nihil ipse legendo quaerendoque cognoveram?	legendo	gv.means
+Desine fata deum flecti sperare precando.	precando	gv.means
+Sic vivendo quid consequaris?	vivendo	gv.means
+Magister, quid faciendo vitam aeternam possidebo?	faciendo	gv.means
+quidquid erit, superanda omnis fortuna ferendo est.	ferendo	gv.means
+descendit ad accusandum.	accusandum	gv.purpose
+ecce exiit seminans ad seminandum.	seminandum	gv.purpose
+ad resistendum me paro.	resistendum	gv.purpose
+Induxi te ad legendum;	legendum	gv.purpose
+noctem sibi ad deliberandum postulavit.	deliberandum	gv.purpose
+venis e Gallia ad quaesturam petendam.	petendam	gv.purpose
+Calpurnius Romam ad magistratus rogandos proficiscitur.	rogandos	gv.purpose
+ita cum duabus legionibus ad persequendos Carnutes proficiscitur.	persequendos	gv.purpose
+Propterea et ego amplius non sustinens, misi ad cognoscendam fidem vestram:	cognoscendam	gv.purpose
+Sic incitatos ad corpora curanda dimisit.	curanda	gv.purpose
+in Siciliam sum inquirendi causa profectus;	inquirendi	gv.purpose
+Quibus rebus coacti Menapii legatos ad eum pacis petendae causa mittunt.	petendae	gv.purpose
+Omnes enim, qui placendi causa scribunt, qualia placere viderint scribent.	placendi	gv.purpose
+non enim exprobrandi causa sed commonendi gratia dicam.	exprobrandi	gv.purpose
+non enim exprobrandi causa sed commonendi gratia dicam.	commonendi	gv.purpose
+non enim verbi neque criminis augendi causa complector omnia:	augendi	gv.purpose
+prima nocte aquandi causa nemo egreditur ex castris;	aquandi	gv.purpose
+Huc Scipio legiones duas frumentandi gratia misit.	frumentandi	gv.purpose
+Vis scire, quam non ad docendam virtutem consederint?	docendam	gv.purpose
+Discenda virtus est.	Discenda	gv.must
+Rex est timendus,	timendus	gv.must
+Neutrum faciendum est.	faciendum	gv.must
+Dicendum tamen est.	Dicendum	gv.must
+vigilandum est semper;	vigilandum	gv.must
+ab hoc incipiendum est.	incipiendum	gv.must
+quo magis properandum est.	properandum	gv.must
+quid igitur nobis faciendum est?	faciendum	gv.must
+idem tibi faciendum est.	faciendum	gv.must
+etiamne hic mihi curandus est?	curandus	gv.must
+eo magis vis nobis est timenda.	timenda	gv.must
+qui deus appellandus est?	appellandus	gv.must
+at id ipsum, inquit, non est ferendum.	ferendum	gv.must
+non est respondendum ad omnia.	respondendum	gv.must
+invitus dico, sed dicendum est:	dicendum	gv.must
+Quod fugit, occupandum est.	occupandum	gv.must
+Aut ridenda omnia aut flenda sunt.	ridenda	gv.must
+Aut ridenda omnia aut flenda sunt.	flenda	gv.must
+Ista timidis timenda sunt.	timenda	gv.must
+Sunt tamen ea cognoscenda;	cognoscenda	gv.must
+eo tibi diligentius vivendum est.	vivendum	gv.must
+iuveni parandum, seni utendum est.	parandum	gv.must
+iuveni parandum, seni utendum est.	utendum	gv.must
+Nunc mihi dicenda est regis fuga:	dicenda	gv.must
+Caesari omnia uno tempore erant agenda:	agenda	gv.must
+Filius hominis tradendus est in manus hominum:	tradendus	gv.must
+Quidam vero tunc incipiunt, cum desinendum est.	desinendum	gv.must
+Nulli enim nisi audituro dicendum est.	dicendum	gv.must
+Omnia itaque ad rationem revocanda sunt.	revocanda	gv.must
+Magno animo de rebus magnis iudicandum est;	iudicandum	gv.must
+omnia, inquit, homini, dum vivit, speranda sunt.	speranda	gv.must
+Omnia facienda sunt, ut quam gratissimi simus.	facienda	gv.must
+Quid faciendum sit, a faciente discendum est.	faciendum	gv.must
+Quid faciendum sit, a faciente discendum est.	discendum	gv.must
+Videndum est nunc, quid maxime faciat ingratos.	Videndum	gv.must
+quidquid erit, superanda omnis fortuna ferendo est.	superanda	gv.must
+esset igitur pugnandum cum consulibus.	pugnandum	gv.must
+Aiunt enim multum legendum esse, non multa.	legendum	gv.must
+Vitam contemnendam putat et tamen vivit?	contemnendam	gv.must
+patior et ferendum puto.	ferendum	gv.must
+ego numquam legatos mittendos censui;	mittendos	gv.must
+semper nobis vigilandum, semper laborandum videmus.	vigilandum	gv.must
+semper nobis vigilandum, semper laborandum videmus.	laborandum	gv.must
+qui praedicas non furandum, furaris:	furandum	gv.must
+ea detrahenda curavit omnia.	detrahenda	gv.done
+Ut terram invenias, quis eam tibi tradet habendam?	habendam	gv.done
+Vetat hoc ratio, cui vitam regendam dedi.	regendam	gv.done
+Epistulas ad me perferendas tradidisti, ut scribis, amico tuo;	perferendas	gv.done
+Iuppiter omnia habet, sed nempe aliis tradidit habenda;	habenda	gv.done
+Te puniendum liberis trado tuis.	puniendum	gv.done
+Multa rogant utenda dari, data reddere nolunt:	utenda	gv.done
+Dummodo sit dives, barbarus ipse placet.	sit	subj.provided
+dicatur sane eiectus esse a me, dum modo eat in exsilium.	eat	subj.provided
+dicatur sane eiectus esse a me, dum modo eat in exsilium.	dicatur	subj.let
+est tanti ab omnibus vinci, dum a me fortuna vincatur,	vincatur	subj.provided
+Dummodo hac moriar manu.	moriar	subj.provided
+vivam modo, plura dolebis;	vivam	subj.provided

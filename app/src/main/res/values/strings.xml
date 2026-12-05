@@ -11,7 +11,8 @@
     <string name="stage_3_name">Building sentences</string>
     <string name="stage_4_name">Verbal nouns and adjectives</string>
     <string name="stage_5_name">The subjunctive</string>
-    <string name="more_to_come">More stages are on the way: conditions, the gerund and gerundive come next.</string>
+    <string name="stage_6_name">Conditions, gerund and supine</string>
+    <string name="more_to_come">One more stage is on the way: poetry, and how to read it in its metre.</string>
     <string name="streak_days">🔥 %1$d</string>
     <string name="streak_label">day streak</string>
     <string name="xp_today">Today: %1$d of %2$d XP</string>
@@ -64,6 +65,11 @@
     <string name="subject_3pl">they</string>
     <string name="form_ind">a statement or question (indicative)</string>
     <string name="form_imp">an order (imperative)</string>
+    <string name="form_imp_fut">an order for later or for always (future imperative)</string>
+    <string name="verbal_ger">Gerund: a noun, “doing”</string>
+    <string name="verbal_gdv">Gerundive: an adjective, “to be done”</string>
+    <string name="verbal_part">Participle</string>
+    <string name="verbal_sup">Supine</string>
     <string name="form_inf">the infinitive: “to …”</string>
     <string name="form_subj">a wish, a purpose, something thought of (subjunctive)</string>
     <string name="subjunctive_tense">%1$s subjunctive</string>
@@ -81,6 +87,9 @@
     <string name="q_use_case">What is the %2$s **%1$s** doing here?</string>
     <string name="q_use_question">What answer does this question expect?</string>
     <string name="q_use_subjunctive">Why is **%1$s** in the subjunctive?</string>
+    <string name="q_use_condition">**%1$s** is the verb of the if-clause. How is the condition meant?</string>
+    <string name="q_use_verbal">What is **%1$s** doing in this sentence?</string>
+    <string name="q_verbal">Which of these is **%1$s**?</string>
     <string name="q_find_antecedent">Tap the word that **%1$s** refers to</string>
     <string name="find_antecedent">A relative pronoun has the gender and number of the word it refers to; its case comes from its own clause.</string>
     <string name="compound_tense">%1$s passive</string>
@@ -133,6 +142,13 @@
     <string name="desc_imp_sg">*%1$s* is the imperative, to one person, of *%2$s* (%3$s).</string>
     <string name="desc_imp_pl">*%1$s* is the imperative, to several people, of *%2$s* (%3$s).</string>
     <string name="desc_inf">*%1$s* is the present infinitive of *%2$s* (%3$s).</string>
+    <string name="desc_imp_dep_sg">*%1$s* is the imperative, to one person, of the deponent verb *%2$s* (%3$s).</string>
+    <string name="desc_imp_dep_pl">*%1$s* is the imperative, to several people, of the deponent verb *%2$s* (%3$s).</string>
+    <string name="desc_imp_fut_sg">*%1$s* is the future imperative, singular, of *%2$s* (%3$s).</string>
+    <string name="desc_imp_fut_pl">*%1$s* is the future imperative, plural, of *%2$s* (%3$s).</string>
+    <string name="desc_gerund">*%1$s* is the gerund, in the %2$s, of *%3$s* (%4$s).</string>
+    <string name="desc_gerundive">*%1$s* is the gerundive, %2$s %3$s, of *%4$s* (%5$s).</string>
+    <string name="desc_supine">*%1$s* is the supine of *%2$s* (%3$s).</string>
     <string name="gap_answer">The author wrote **%1$s**.</string>
     <string name="tiles_answer">A correct translation: **%1$s**</string>
     <string name="find_answer">The answer: **%1$s**.</string>

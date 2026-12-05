@@ -70,12 +70,21 @@ fun optionLabel(content: Content, kind: QuestionKind, key: String): String = whe
     QuestionKind.VERB_FORM -> stringResource(
         when (key) {
             "imp" -> R.string.form_imp
+            "imp.fut" -> R.string.form_imp_fut
             "inf" -> R.string.form_inf
             "subj" -> R.string.form_subj
             else -> R.string.form_ind
         }
     )
     QuestionKind.TENSE -> tenseName(key).replaceFirstChar { it.uppercase() }
+    QuestionKind.VERBAL -> stringResource(
+        when (key) {
+            "ger" -> R.string.verbal_ger
+            "gdv" -> R.string.verbal_gdv
+            "sup" -> R.string.verbal_sup
+            else -> R.string.verbal_part
+        }
+    )
 }
 
 @Composable
@@ -130,8 +139,11 @@ fun question(ex: ParseExercise): String = when (ex.kind) {
         val group = ex.answer.substringBefore(".")
         if (group in Forms.CASES) stringResource(R.string.q_use_case, ex.token.form, caseName(group))
         else if (group == "subj") stringResource(R.string.q_use_subjunctive, ex.token.form)
+        else if (group == "cond") stringResource(R.string.q_use_condition, ex.token.form)
+        else if (group == "gv") stringResource(R.string.q_use_verbal, ex.token.form)
         else stringResource(R.string.q_use_question)
     }
+    QuestionKind.VERBAL -> stringResource(R.string.q_verbal, ex.token.form)
 }
 
 /** The question of a find-the-word exercise. */
@@ -160,10 +172,18 @@ private fun tenseOf(formKey: String): String =
 /** A sentence saying what form a word is: "*aquilas* is the accusative plural of *aquila* (eagle)." */
 @Composable
 fun describe(content: Content, t: Token): String {
-    val key = t.formKey ?: return ""
     val word = content.words[t.lemma]
     val head = word?.simple ?: t.lemma
     val gloss = word?.shortGloss ?: ""
+    if (t.vform == "sup") return stringResource(R.string.desc_supine, t.form, head, gloss)
+    val key = t.formKey ?: return ""
+    if (t.vform == "ger") return stringResource(R.string.desc_gerund, t.form, caseName(key.substringBefore(".")), head, gloss)
+    if (t.vform == "gdv") return stringResource(R.string.desc_gerundive, t.form, caseName(key.substringBefore(".")),
+        numberName(key.substringAfter(".")), head, gloss)
+    if (key.startsWith("imp.pass.")) return stringResource(
+        if (key.endsWith(".sg")) R.string.desc_imp_dep_sg else R.string.desc_imp_dep_pl, t.form, head, gloss)
+    if (key.startsWith("imp.fut.")) return stringResource(
+        if (key.endsWith(".sg")) R.string.desc_imp_fut_sg else R.string.desc_imp_fut_pl, t.form, head, gloss)
     val nominal = Forms.isNominal(t)
     val case = if (nominal) caseName(key.substringBefore(".")) else ""
     val number = if (nominal) numberName(key.substringAfter(".")) else ""
@@ -202,6 +222,7 @@ fun explainKey(kind: QuestionKind, answer: String, t: Token): String = when (kin
     QuestionKind.USE -> "use.$answer"
     QuestionKind.PARTICIPLE -> "part.$answer"
     QuestionKind.INFINITIVE -> "inf.$answer"
+    QuestionKind.VERBAL -> if (answer == "part") "part.${t.tense ?: "perf"}" else "verbal.$answer"
 }
 
 /** The Latin words that name a class of forms by themselves. */
@@ -337,8 +358,9 @@ fun parseText(t: Token): String {
             }
             null -> Unit
             else -> {
-                // "gerundive" says passive already; "sup" as a verb form is the supine, not the superlative
-                val voice = term(t.voice).takeIf { t.vform != "gdv" }
+                // "gerundive" says passive already, and a gerund is active whatever the source calls it;
+                // "sup" as a verb form is the supine, not the superlative
+                val voice = term(t.voice).takeIf { t.vform != "gdv" && t.vform != "ger" && t.vform != "sup" }
                 parts += listOfNotNull(term(t.tense), voice, term(t.vform)).joinToString(" ")
                 parts += nominal
             }

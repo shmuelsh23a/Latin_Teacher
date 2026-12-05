@@ -153,6 +153,11 @@ class LessonBuilderTest {
             "5.02" to { it.kind == QuestionKind.USE && it.answer in setOf("subj.purpose", "subj.result", "subj.kind") },
             "5.03" to { it.kind == QuestionKind.USE && it.answer == "subj.cum" },
             "5.04" to { it.kind == QuestionKind.USE && it.answer in setOf("subj.question", "subj.fear") },
+            "6.01" to { it.kind == QuestionKind.USE && (it.answer.startsWith("cond.") || it.answer == "subj.would") },
+            "6.02" to { it.kind == QuestionKind.VERBAL && it.answer in setOf("ger", "gdv") },
+            "6.02 use" to { it.kind == QuestionKind.USE && it.answer.startsWith("gv.") },
+            "6.03" to { it.kind == QuestionKind.VERBAL && it.answer == "sup" },
+            "6.03 order" to { it.kind == QuestionKind.VERB_FORM && it.token.formKey!!.let { k -> k.startsWith("imp.pass.") || k.startsWith("imp.fut.") } },
         )
         val lessons = HashMap<String, Int>()
         val asked = HashMap<String, Int>()
@@ -185,6 +190,14 @@ class LessonBuilderTest {
                         assertEquals(Forms.verbForm(ex.token.formKey!!), ex.answer)
                         assertTrue(unitOf("mood.imp") <= unit)
                         if ("inf" in ex.options) assertTrue(unitOf("vform.inf") <= unit)
+                        if ("imp.fut" in ex.options) assertTrue(unitOf("imp.fut") <= unit)
+                        if (ex.answer == "imp.fut") assertEquals("imp" to "fut", ex.token.mood to ex.token.tense)
+                    }
+                    QuestionKind.VERBAL -> {
+                        // gerund, gerundive, participle or supine: the scholar's own word for the form
+                        assertEquals(ex.token.vform, ex.answer)
+                        for (form in ex.options) assertTrue("$form in unit $unit", form == "part" || unitOf("verbal.$form") <= unit)
+                        assertTrue(ex.options.size >= 3)
                     }
                     QuestionKind.TENSE -> {
                         assertEquals(ex.token.tense, ex.answer)
