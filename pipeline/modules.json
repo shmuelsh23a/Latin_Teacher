@@ -78,6 +78,27 @@
       "licence": "CC BY-NC-SA 3.0 US (digital edition; the 1903 book is in the public domain)",
       "commercial": false,
       "credit": "Allen and Greenough's New Latin Grammar, digitized by the Perseus Project, edited by Dickinson College Commentaries and the Alpheios Project."
+    },
+    {
+      "id": "hypotactic",
+      "provides": ["scansion"],
+      "title": "Greek and Roman Verse (hypotactic.com): scansion of Latin verse, data release of June 2025",
+      "url": "https://hypotactic.com/",
+      "file": "https://hypotactic.com/hypotactic_data_6_17_2025.zip",
+      "sha256": "a88919d86275310ea4707d7c338bade193b8bbbb987ec5e19b6191e68721c25f",
+      "licence": "CC BY-SA 4.0",
+      "commercial": true,
+      "credit": "Scansion of the verse by David Chamberlain, hypotactic.com."
+    },
+    {
+      "id": "macronizer",
+      "provides": ["check"],
+      "title": "Latin Macronizer: vowel lengths of Latin word forms",
+      "url": "https://github.com/Alatius/latin-macronizer",
+      "commit": "81f95a1",
+      "licence": "GPL 3.0. Used only to check the scansion; nothing from it is in the app.",
+      "commercial": true,
+      "credit": "Vowel lengths checked against the Latin Macronizer by Johan Winge."
     }
   ]
 }

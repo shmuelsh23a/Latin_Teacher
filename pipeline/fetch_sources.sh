@@ -20,3 +20,9 @@ get CIRCSE/LASLA c2e2bb6 LASLA conllup
 mkdir -p "$dir/whitaker" "$dir/ag"
 get mk270/whitakers-words e958a5b whitaker/whitakers-words
 get alpheios-project/grammar-allen-greenough faff261 ag/alpheios
+# Stage 7: the published scansion of the verse, and a word list used only to check it.
+mkdir -p "$dir/hypotactic" "$dir/macronizer"
+if [ ! -f "$dir/hypotactic/data.zip" ]; then
+    curl -sSL -o "$dir/hypotactic/data.zip" https://hypotactic.com/hypotactic_data_6_17_2025.zip
+fi
+get Alatius/latin-macronizer 81f95a1 macronizer/repo
