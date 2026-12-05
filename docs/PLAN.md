@@ -360,12 +360,15 @@ Each ends with something you can check.
 | 4a | **Stage 2** | Done: [reports/milestone-4a.md](reports/milestone-4a.md). The 13 units of Stage 2 (109 lessons in all); exercise types 2 (find the word) and 6 (build the Latin). |
 | 4b | **Stage 3** | Done: [reports/milestone-4b.md](reports/milestone-4b.md). The 10 units of Stage 3 (159 lessons in all): passive, 4th and 5th declension, relative clauses, questions, numerals, comparison, indefinite pronouns, locative; exercise type 4 as "what is this case doing here?", with the uses marked by hand. |
 | 4c | **Stage 4** | Done: [reports/milestone-4c.md](reports/milestone-4c.md). The 7 units of Stage 4 (194 lessons in all): participles, ablative absolute, infinitives and indirect statement, deponents, irregular verbs; exercise types 9 (translate freely) and 10 (questions on a passage); placement test. |
-| 5 | **Stages 5–7** | Subjunctive and advanced syntax; verse and scansion; downloadable author packs. |
+| 5a | **Stage 5** | Done: [reports/milestone-5a.md](reports/milestone-5a.md). The 4 units of Stage 5 (214 lessons in all): the four tenses of the subjunctive; independent uses, purpose, result, *cum* clauses, indirect commands and questions, fear clauses; the questions "indicative or subjunctive?" and "why is this verb in the subjunctive?", with the reasons marked by hand. |
+| 5b | **Stage 6** | Conditions; the gerund and gerundive; the supine; the rest of the advanced syntax. |
+| 5c | **Stage 7** | Verse and scansion, with exercise type 11; downloadable author packs. |
 | 6 | **Release** | Accessibility pass, attribution screen, privacy policy, Play Store listing. |
 
 Milestone 4 was "Stages 2–4, remaining exercise types, placement test" in the
 first plan. It is split in three so that each stage is delivered, checked and
-usable on its own.
+usable on its own. Milestone 5, "Stages 5–7", is split in the same
+way.
 
 Milestone 1 carried the most risk and came before any app code. Its result:
 the free version has enough authentic, hand-checked sentences for every unit
