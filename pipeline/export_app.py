@@ -115,6 +115,8 @@ def load_tokens(src, sentence_id, glossary):
         if t["lemma"] == "dies" and t["number"] == "pl" and t["gender"] == "f":
             t["gender"] = "m"                                 # one source calls every dies feminine; in the plural it never is
         t["tense"] = spelled_tense(t) or t["tense"]
+        if t["lemma"] == "multus" and plain(t["form"]).startswith("plur") and not t["degree"]:
+            t["degree"], t["infl"] = "cmp", "d3"              # plura, called a noun of the second declension by one source
         k = "%s/%s" % (t["lemma"], t["pos"])
         if k in glossary:
             t["lemma"] = SAME_WORD[k]
@@ -949,8 +951,8 @@ def other_forms(t, printed, head, W=None, u_only=False):
     if t["pos"] in ("adj", "det"):
         gender = t["gender"]
         regular = nominative.endswith(("us", "er")) or t["degree"] == "sup"     # fortissimus, from fortis
-        if gender not in ("m", "f", "n") or infl not in ("d1", "d2") or not regular:
-            return {}
+        if gender not in ("m", "f", "n") or infl not in ("d1", "d2") or not regular or t["degree"] == "cmp":
+            return {}                                         # plura, from multus, is not declined like multa
         table = {"m": D2M, "f": D1, "n": D2N}[gender]
         if lemma in IUS:
             table = dict(table, **{"gen.sg": "ius", "dat.sg": "i"})
@@ -1168,7 +1170,7 @@ def find_link(i, aligned, has_syntax):
             if form_key(a) == "inf":                          # missum esse, missurum esse: an infinitive in two words
                 return True
             return t["tense"] == "perf" and t["gcase"] == "nom" and a["number"] == t["number"] and \
-                (form_key(a) or "").split(".")[0] in PERSONS + ["impf", "fut"]
+                (form_key(a) or "").removeprefix("subj.").split(".")[0] in PERSONS + ["impf", "fut"]
         if has_syntax:
             found = [j for j, a in enumerate(aligned) if auxiliary(j) and head(a[2]) == i and a[2]["rel"] in AUXILIARY_RELS]
         else:

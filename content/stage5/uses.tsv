@@ -155,3 +155,76 @@ estne quisquam omnium mortalium de quo melius existimes tu?	existimes	subj.kind
 Non est quod nos paupertas a philosophia revocet, ne egestas quidem.	revocet	subj.kind
 erunt qui dolorem maximum malum dicant, erunt qui ne malum quidem appellent;	dicant	subj.kind
 erunt qui dolorem maximum malum dicant, erunt qui ne malum quidem appellent;	appellent	subj.kind
+Vtinam fecisset!	fecisset	subj.wish
+Vtinam ille omnis secum suas copias eduxisset!	eduxisset	subj.wish
+quibus utinam ipsis evenissent ea quae tum homines precabantur!	evenissent	subj.wish
+Romanis utinam patuissent castra puellis!	patuissent	subj.wish
+atque hoc utinam a principio tibi placuisset:	placuisset	subj.wish
+hoc utinam caruissem munere semper!	caruissem	subj.wish
+fecissentque utinam!	fecissentque	subj.wish
+quam vellem Romae mansisses!	vellem	subj.soft
+quam vellem Romae mansisses!	mansisses	subj.wanted
+ac vellem te in tuum veterem gregem rettulisses.	vellem	subj.soft
+ac vellem te in tuum veterem gregem rettulisses.	rettulisses	subj.wanted
+sed haec mallem integra re tecum egissem,	mallem	subj.soft
+sed haec mallem integra re tecum egissem,	egissem	subj.wanted
+Ne feceris.	feceris	subj.let
+ne dixeris.	dixeris	subj.let
+sed hoc ne curaris;	curaris	subj.let
+tu illi nihil dixeris.	dixeris	subj.let
+de me nihil timueris, sed tamen promitto nihil.	timueris	subj.let
+Nec cito credideris:	credideris	subj.let
+Ne torseris illum, ne torseris etiam te;	torseris#1	subj.let
+Ne torseris illum, ne torseris etiam te;	torseris#2	subj.let
+Ne itaque invideris fratri tuo;	invideris	subj.let
+Nec timueris contemptum.	timueris	subj.let
+Cum audieritis autem bella, et opiniones bellorum, ne timueritis:	timueritis	subj.let
+Non negaverim.	negaverim	subj.soft
+Sed illud libenter quaesierim:	quaesierim	subj.soft
+Hoc tamen minimum in illis malorum dixerim.	dixerim	subj.soft
+dixerit quispiam.	dixerit	subj.soft
+Oderint, dum metuant."	Oderint	subj.let
+Sed vivorum meminerimus.	meminerimus	subj.let
+Quomodo hic litteras scit, cum non didicerit?	didicerit	subj.cum
+Decipere est istud, docere paupertatem, cum divitias promiseris.	promiseris	subj.cum
+Incredibilia sunt, quae tulerim, cum me ferre non possem;	possem	subj.cum
+Ipse, cum primum pabuli copia esse inciperet, ad exercitum venit.	inciperet	subj.cum
+plura quom scribere vellem, nuntiatum est vim mihi parari.	vellem	subj.cum
+Cum posset in omnibus decuriis Romae esse, tamen noluit.	posset	subj.cum
+Ille cum reddere Vergilium coloribus vellet, ipsum intuebatur.	vellet	subj.cum
+Ille accepit, cum rogasset; ego non rogaram.	rogasset	subj.cum
+qui tamen cum consul fuisset, condemnatus est.	fuisset	subj.cum
+Siciliae provinciae, cum esses pro consule, praefuisti:	esses	subj.cum
+Cum dare non possem munera, verba dabam.	possem	subj.cum
+In his eram curis, cum scriberem ad te;	scriberem	subj.cum
+Numquam ego fortunae credidi, etiam cum videretur pacem agere;	videretur	subj.cum
+hic vero plurimum apud me auctoritatis habuit, cum loqueretur de morte vicina.	loqueretur	subj.cum
+ista enim perierunt, cum darentur.	darentur	subj.cum
+Profuit, cum vellet nocere:	vellet	subj.cum
+ego beneficio meo, cum darem, usus sum.	darem	subj.cum
+poteramusne, inquies, cum senatus censuisset?	censuisset	subj.cum
+quod cum fecissent, permulti saepe vicerunt.	fecissent	subj.cum
+quod cum ita sit, nihil fingam tamen.	sit	subj.cum
+quae cum ita sint, de Caesare satis hoc tempore dictum habebo.	sint	subj.cum
+Ego illam feram, cum in manu mors sit?	sit	subj.cum
+Nam cum similes rationi sint, similes et inter se sunt.	sint	subj.cum
+miserrimum est timere, cum speres nihil.	speres	subj.cum
+Hoc est regnum nolle regnare, cum possis.	possis	subj.cum
+qui non vetat peccare, cum possit, iubet.	possit	subj.cum
+Aliquando et non reddam beneficium, cum possim.	possim	subj.cum
+Hi homines conturbant civitatem nostram, cum sint Judaei:	sint	subj.cum
+Cum autem descendisset de monte, secutae sunt eum turbae multae:	descendisset	subj.cum
+Rex autem cum audisset, iratus est:	audisset	subj.cum
+Et cum dimisisset eos, abiit in montem orare.	dimisisset	subj.cum
+Haec cum dixisset, voce magna clamavit:	dixisset	subj.cum
+Cum ergo audisset Pilatus hunc sermonem, magis timuit.	audisset	subj.cum
+Cum essem parvulus, loquebar ut parvulus,	essem	subj.cum
+Cum essem cum eis, ego servabam eos in nomine tuo.	essem	subj.cum
+unum scio, quia caecus cum essem, modo video.	essem	subj.cum
+et non invenerunt, cum multi falsi testes accessissent.	accessissent	subj.cum
+Et cum vidissem eum, cecidi ad pedes ejus tamquam mortuus.	vidissem	subj.cum
+Et cum accusaretur a principibus sacerdotum et senioribus, nihil respondit.	accusaretur	subj.cum
+Et cum gustasset, noluit bibere.	gustasset	subj.cum
+et cum occiderentur, detuli sententiam.	occiderentur	subj.cum
+Te spectem, suprema mihi cum venerit hora, Te teneam moriens deficiente manu.	spectem	subj.wish
+Te spectem, suprema mihi cum venerit hora, Te teneam moriens deficiente manu.	teneam	subj.wish
