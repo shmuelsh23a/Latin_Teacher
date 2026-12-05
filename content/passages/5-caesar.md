@@ -1,5 +1,6 @@
 # Gaul and its peoples
 id: caesar-bg-1-1
+pack: Caesar
 edition: perseus-dl/phi0448.phi001.perseus-lat2
 from: 1.1.1
 to: 1.1.4

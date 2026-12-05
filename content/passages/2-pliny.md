@@ -1,5 +1,6 @@
 # Write to me
 id: pliny-1-11
+pack: Pliny the Younger
 edition: perseus-dl/phi1318.phi001.perseus-lat1
 from: 1.11.1
 to: 1.11.2

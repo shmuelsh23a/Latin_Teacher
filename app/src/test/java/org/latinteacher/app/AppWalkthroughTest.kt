@@ -731,6 +731,10 @@ class AppWalkthroughTest {
         rule.runOnUiThread { vm.setUnlockAll(true) }
         rule.waitForIdle()
         shot("28-library")
+        for (pack in content.passages.map { it.pack }.distinct()) rule.onNodeWithTag("pack-$pack").assertExists()
+        rule.onNodeWithTag("pack-Virgil").performScrollTo()
+        shot("28-library-packs")
+        rule.onNodeWithTag("passage-john-1").performScrollTo()
 
         // prose: tap a word, show the English, finish
         rule.onNodeWithTag("passage-john-1").performClick()
@@ -782,6 +786,17 @@ class AppWalkthroughTest {
                 rule.onAllNodesWithTag("english")[0].performScrollTo().assertIsDisplayed()
             }
             shot("31-reader-${p.id}")
+            if (p.lines.isNotEmpty()) {
+                // a poem in a metre the course teaches can be shown scanned, and turned back to its words
+                rule.onNodeWithTag("scansion-toggle").performScrollTo().performClick()
+                rule.onNodeWithTag("scanned-0").performScrollTo().assertIsDisplayed()
+                rule.onAllNodesWithTag("word-0-0").assertCountEquals(0)
+                shot("31-reader-${p.id}-scanned")
+                rule.onNodeWithTag("scansion-toggle").performScrollTo().performClick()
+                rule.onNodeWithTag("word-0-0").performScrollTo().assertIsDisplayed()
+            } else {
+                rule.onAllNodesWithTag("scansion-toggle").assertCountEquals(0)
+            }
             rule.runOnUiThread { vm.back() }
             rule.waitForIdle()
         }

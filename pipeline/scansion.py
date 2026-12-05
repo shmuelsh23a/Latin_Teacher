@@ -375,6 +375,10 @@ def scan(text, index, lex):
         for i, at in hidden:
             if info[i]['cluster'].startswith('gn') or any(m[at] == 'L' for m in fits):
                 codes[i] = 'G'
+        # hoc and hic before a vowel: long as hocc, hicc where they are nominative or accusative, by the vowel
+        # where they are ablative or the adverb. The spelling cannot tell which, so the reason is not asked.
+        if word in ('hoc', 'hic') and codes[idxs[0]] == 'N' and any(len(m) == 3 and m[1] == 'S' for m in cands):
+            codes[idxs[0]] = 'G'
     spans = divide(text, spans, [s['word'] for s in syllables])
     result = {'metre': metre, 'syllables': [[a, b, c] for (a, b), c in zip(spans, codes)], 'feet': ft}
     return result, problems

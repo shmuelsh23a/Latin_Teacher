@@ -1,5 +1,6 @@
 # In the beginning
 id: john-1
+pack: The Vulgate
 edition: vulgate/vulgate.JHN
 from: 1.1
 to: 1.5

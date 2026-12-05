@@ -244,7 +244,7 @@
 
     <!-- Read -->
     <string name="read_title">Read</string>
-    <string name="read_intro">Continuous Latin, as the author wrote it. Tap any word for its meaning and its form.</string>
+    <string name="read_intro">Continuous Latin, as the author wrote it, author by author. Tap any word for its meaning and its form.</string>
     <plurals name="passage_words">
         <item quantity="one">%1$d word</item>
         <item quantity="other">%1$d words</item>
@@ -254,6 +254,10 @@
     <string name="passage_new">New</string>
     <string name="show_english">Show the English</string>
     <string name="hide_english">Hide the English</string>
+    <string name="show_scansion">Show the scansion</string>
+    <string name="hide_scansion">Back to the words</string>
+    <string name="scansion_key">A line over a syllable marks it long, a cup short. A grey syllable is elided. The bars divide the feet.</string>
+    <string name="scansion_licence">Not scanned here: this line takes a liberty with the rules.</string>
     <string name="translation_by">Translation: %1$s</string>
     <string name="translation_own">The translation was written for this course.</string>
     <string name="reader_tap">Tap a word to see what it means and what form it is. Words with a note are marked ‹°›.</string>

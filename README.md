@@ -24,14 +24,16 @@ authors.
   [4c, Stage 4, free translation, passage questions and the placement test](docs/reports/milestone-4c.md);
   [5a, Stage 5, the subjunctive](docs/reports/milestone-5a.md);
   [5b, Stage 6, conditions, gerund and gerundive, supine](docs/reports/milestone-5b.md);
-  [5c, Stage 7, verse and how to scan it](docs/reports/milestone-5c.md).
+  [5c, Stage 7, verse and how to scan it](docs/reports/milestone-5c.md);
+  [author packs: Virgil and Ovid in the Read tab](docs/reports/author-packs.md).
 
 ## Status
 
 All seven stages of the course (52 units, 249 lessons, 2,924 real sentences) work
 end to end in the app, with four tabs: the path of units, a review of what is
-due (spaced repetition), five passages of continuous Latin to read, each with
-questions, and a reference with every grammar card, every table and a
+due (spaced repetition), nine passages of continuous Latin to read, grouped by
+author and each with questions (the verse ones can be shown scanned), and a
+reference with every grammar card, every table and a
 dictionary. Stage 1 covers the first two declensions, the cases and the
 present tense; Stage 2 the third and fourth conjugations, the third
 declension, the pronouns and the other five tenses of the indicative active;

@@ -78,13 +78,17 @@ def main():
     say("found in the corpus:", len(matches), "| clause excerpts:", len(cut))
 
     dropped = collections.Counter()
-    sents = []
+    sents, reading_only = [], []
     for s in whole + cut:
         why = A.unusable(s)
         if not why and s.printed is None and s.module not in OWN_PUNCTUATION:
             why = "not found in the corpus (no punctuation to show)"
         if why:
             dropped[("excerpt: " if s.excerpt_of else "") + why] += 1
+            # A sentence without a verb is no lesson material, but a passage cannot skip it:
+            # "Tantaene animis caelestibus irae?". Kept for the reader only, as grade R.
+            if why == "no finite verb" and s.printed is not None and not s.excerpt_of:
+                reading_only.append(s)
         else:
             sents.append(s)
     # choose each unit's new words to complete as many readable sentences as possible
@@ -233,6 +237,14 @@ def main():
             db.executemany("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
                 (sid, k, t.form, t.lemma, t.pos, t.case, t.number, t.gender, t.person, t.tense, t.mood, t.voice,
                  t.vform, t.degree, t.infl, int(t.enclitic), t.head, t.rel) for k, t in enumerate(s.tokens)])
+    for s in reading_only:          # after the others, so that their numbers do not move
+        sid += 1
+        db.execute("insert into sentence values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+            sid, "R", s.module, s.work, s.sid, None, s.edition, s.cite_from or s.ref, s.cite_to,
+            s.printed, A.word_count(s), int(s.has_syntax), A.cross_check(s, W), "", n, n, n, 0))
+        db.executemany("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
+            (sid, k, t.form, t.lemma, t.pos, t.case, t.number, t.gender, t.person, t.tense, t.mood, t.voice,
+             t.vform, t.degree, t.infl, int(t.enclitic), t.head, t.rel) for k, t in enumerate(s.tokens)])
     for e, (lo, hi, unknown) in examples:
         db.execute("insert into example values (null,?,?,?,?,?,?,?,?,?,?)", (
             e.section, e.heading, e.latin, e.plain, e.english, e.citation, json.dumps(e.focus, ensure_ascii=False),

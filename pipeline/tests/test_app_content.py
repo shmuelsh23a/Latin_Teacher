@@ -215,6 +215,36 @@ class AppContentTest(unittest.TestCase):
                 f"where r.passage = '{pid}' and t.line_start = 1")
             self.assertGreaterEqual(lines, 2 if verse else 1, pid)
 
+    def test_passages_stand_in_packs_and_verse_lines_are_scanned(self):
+        rows = self.db.execute("select id, pack, verse, lines, module from passage order by n").fetchall()
+        packs = [r[1] for r in rows]
+        self.assertTrue(all(packs), packs)
+        # the passages of one pack stand together
+        runs = [p for i, p in enumerate(packs) if i == 0 or packs[i - 1] != p]
+        self.assertEqual(len(runs), len(set(runs)), runs)
+        scanned = 0
+        for pid, _, verse, lines, modules in rows:
+            if lines is None:
+                continue
+            self.assertTrue(verse, pid)
+            self.assertIn("hypotactic", modules.split(","), pid)
+            lines = json.loads(lines)
+            starts = self.one(
+                f"select count(*) from reading_token t join reading r on r.id = t.reading "
+                f"where r.passage = '{pid}' and t.line_start = 1")
+            self.assertEqual(len(lines), starts, pid)
+            for line in lines:
+                if "metre" not in line:
+                    continue
+                scanned += 1
+                heard = [s for s in line["syllables"] if s[2] != "E"]
+                self.assertEqual(sum(line["feet"]), len(heard), line["text"])
+                self.assertEqual("".join(line["text"][s[0]:s[1]] for s in line["syllables"]),
+                                 "".join(c for c in line["text"] if c.isalpha()), line["text"])
+            self.assertLessEqual(sum(1 for x in lines if "metre" not in x), 1, pid)
+        if "hypotactic" in self.modules:
+            self.assertGreaterEqual(scanned, 60)
+
     def test_every_passage_has_questions(self):
         for (pid,) in self.db.execute("select id from passage").fetchall():
             sentences = self.db.execute("select count(*) from reading where passage = ?", (pid,)).fetchone()[0]
@@ -246,7 +276,7 @@ class AppContentTest(unittest.TestCase):
             "person": {"1", "2", "3"},
             "tense": {"pres", "impf", "fut", "perf", "plup", "futp"},
             "mood": {"ind", "subj", "imp"},
-            "voice": {"act", "pass"},
+            "voice": {"act", "pass", "dep"},
             "vform": {"fin", "inf", "part", "ger", "gdv", "sup"},
             "degree": {"cmp", "sup"},
         }

@@ -1,0 +1,10 @@
+# Corrections to the analysis the sources give for single words.
+# form | how the sentence begins | field=value, field=value
+# Two different verbs share the dictionary key edo: "eat" (edo, edere, edi) and "bring out" (edo, edere, edidi).
+Edere|Arma gravi numero violentaque bella parabam|lemma=edo2
+# tempus "time" and tempus "temple of the head" are two words.
+tempora|Cingere litorea flaventia tempora myrto|lemma=tempus2
+# tempe is a Greek neuter plural; the source files it as an indeclinable feminine name.
+tempe|tua sunt Heliconia tempe|pos=noun, gcase=nom, number=pl, gender=n
+# si qua fata sinant: the adverb qua, "in any way" (the a is long in the line), not the pronoun.
+qua|Urbs antiqua fuit, Tyrii tenuere coloni|lemma=qua, pos=adv, gcase=, number=, gender=

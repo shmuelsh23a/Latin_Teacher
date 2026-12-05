@@ -108,9 +108,35 @@ ALIAS = {}          # "se" -> "sui": one word under two names in the sources
 PLURAL_OF = {"ego": "nos", "tu": "uos"}     # some sources file nos under ego
 
 
+CORRECTIONS = []    # (form, words the sentence begins with, {field: value}): where a source's analysis is wrong
+
+
+def read_corrections(path):
+    """content/analysis.tsv: 'form | how the sentence begins | field=value, field=value'. A correction that
+    matches no word of the bank is a mistake in the file; the ones that were used are counted at the end."""
+    if not os.path.exists(path):
+        return
+    for form, begins, changes in read_tsv(path, "|", 3):
+        fields = {}
+        for change in changes.split(","):
+            k, _, v = change.strip().partition("=")
+            if k not in ("lemma", "pos", "gcase", "number", "gender", "person", "tense", "mood", "voice", "vform", "degree", "infl"):
+                fail("%s: %s is not a field of the analysis" % (path, k))
+            fields[k] = v or None
+        CORRECTIONS.append([plain(form.strip()), squeeze(begins.strip()), fields, 0])
+
+
 def load_tokens(src, sentence_id, glossary):
     """The annotated words of a bank sentence, each with the key of its glossary entry as lemma."""
     tokens = [dict(t) for t in src.execute("select * from token where sentence=? order by n", (sentence_id,))]
+    if CORRECTIONS:
+        text = squeeze(src.execute("select text from sentence where id=?", (sentence_id,)).fetchone()[0])
+        for c in CORRECTIONS:
+            if text.startswith(c[1]):
+                for t in tokens:
+                    if plain(t["form"]) == c[0]:
+                        t.update(c[2])
+                        c[3] += 1
     for t in tokens:
         if t["lemma"] in PLURAL_OF and t["number"] == "pl":
             t["lemma"] = PLURAL_OF[t["lemma"]]
@@ -1584,10 +1610,44 @@ def corpus_units(entry, source, first, last):
     return out
 
 
+_SCANSION = {}
+
+
+def scansion_data(a):
+    """The published scansion and the word list it is checked against, loaded once."""
+    if "data" not in _SCANSION:
+        import scansion
+        _SCANSION["data"] = (scansion, scansion.load_published(a.sources_dir), scansion.load_lexicon(a.sources_dir))
+    return _SCANSION["data"]
+
+
+def passage_lines(a, units, allowed):
+    """The lines of a verse passage with their scansion, for the reader: [{"text", "metre", "feet", "syllables"}],
+    or {"text"} alone for a line whose scansion does not pass every check (a licence). Empty when no line of
+    the passage is in a metre the course teaches."""
+    if "hypotactic" not in allowed:
+        return []
+    scansion, published, lengths = scansion_data(a)
+    lines = []
+    for u in units:
+        text = squeeze(u["text"])
+        result, why = scansion.scan(text, published, lengths)
+        # Here the learner reads the scansion and is not marked against it: a line stands on the published
+        # scansion alone where only the check against the word list fails (a name it lacks, mihi, hoc).
+        why = [w for w in why if not w.startswith(("the word list disagrees", "not in the word list",
+                                                    "long without a reason"))]
+        if result is None or why:
+            lines.append({"text": text})
+        else:
+            lines.append({"text": text, "metre": result["metre"], "start": 0, "end": len(text),
+                          "feet": result["feet"], "syllables": result["syllables"]})
+    return lines if any("metre" in x for x in lines) else []
+
+
 def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules, problems, left_out):
     """Continuous passages for the reader. Every sentence must be in the bank with a hand-made
     analysis, and together they must be exactly what the edition prints between the two
-    citations: nothing skipped, nothing reordered."""
+    citations: nothing skipped, nothing reordered. Each belongs to a pack: the passages of one author."""
     done = []
     for n, path in enumerate(sorted(glob.glob(os.path.join(a.passages, "*.md")))):
         p = read_passage(path)
@@ -1597,7 +1657,8 @@ def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules
             fail("%s: edition not in the corpus catalogue" % p["file"])
         # A passage needs every one of its sentences. In a profile without the module that
         # analysed one of them, the whole passage is left out, as single sentences are.
-        found = [src.execute("select * from sentence where edition=? and text=? and grade='A' and excerpt_of is null",
+        # grade R: a sentence without a verb, which the bank keeps for passages only
+        found = [src.execute("select * from sentence where edition=? and text=? and grade in ('A','R') and excerpt_of is null",
                              (p["edition"], latin)).fetchall() for latin, _ in p["rows"]]
         outside = source not in allowed or any(len(r) != 1 or r[0]["module"] not in allowed for r in found)
         if outside and a.profile != "free":
@@ -1681,7 +1742,7 @@ def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules
                         gender = stated
                 out.append((sid, k, s, e, latin[s:e], t["lemma"], pos, t["gcase"], t["number"],
                             gender, t["person"], t["tense"], t["mood"],
-                            t["voice"], t["vform"], t["degree"], ("-" + enc["lemma"]) if enc is not None else None,
+                            "dep" if is_deponent(t) and t["voice"] == "pass" else t["voice"], t["vform"], t["degree"], ("-" + enc["lemma"]) if enc is not None else None,
                             int(line_start), notes.get(k)))
             rows.append((sid, p["id"], i, latin, english, out))
             words += len(aligned)
@@ -1693,17 +1754,24 @@ def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules
             db.executemany("insert into reading_token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", out)
         author = AUTHORS.get(entry["author"], entry["author"])
         title = TITLES.get(entry["id"], entry["title"])
-        db.execute("insert into passage values (?,?,?,?,?,?,?,?,?,?)",
+        if not p.get("pack"):
+            fail("%s: no pack (the author it is listed under)" % p["file"])
+        lines = passage_lines(a, units, allowed) if p.get("verse") == "yes" else []
+        if lines:
+            modules.add("hypotactic")
+        db.execute("insert into passage values (?,?,?,?,?,?,?,?,?,?,?,?)",
                    (p["id"], n, unit_n[p["after"]], p["title"], "%s, %s %s" % (author, title, p["cite"]), p["intro"],
                     int(p.get("verse") == "yes"), "" if p["translation"] == "own" else p["translation"],
-                    ",".join(sorted(modules)), p["edition"]))
+                    ",".join(sorted(modules)), p["edition"], p["pack"],
+                    json.dumps(lines, ensure_ascii=False) if lines else None))
         for i, q in enumerate(p["questions"]):
             # the right answer first: the app shuffles; sentences counted from 0
             db.execute("insert into question values (?,?,?,?,?,?)",
                        (p["id"], i, q["text"], json.dumps(q["right"] + q["wrong"], ensure_ascii=False), q["why"],
                         json.dumps([k - 1 for k in q["about"]])))
         used_modules.update(modules)
-        done.append({"id": p["id"], "rows": rows, "words": words, "lemmas": lemmas, "questions": len(p["questions"])})
+        done.append({"id": p["id"], "rows": rows, "words": words, "lemmas": lemmas, "questions": len(p["questions"]),
+                     "pack": p["pack"], "lines": len(lines), "scanned": sum("metre" in x for x in lines)})
     return done
 
 
@@ -1719,7 +1787,7 @@ create table token (sentence int, n int, start int, end int, form text, lemma te
     gender text, person text, mood text, vform text, form_key text, enclitic text, role text, options text,
     tense text, voice text, degree text, item text, link text, link_to int, use text, primary key (sentence, n));
 create table passage (id text primary key, n int, unit int, title text, citation text, intro text, verse int,
-    translator text, module text, edition text);
+    translator text, module text, edition text, pack text, lines text);  -- lines: a verse passage's lines, scanned
 create table reading (id integer primary key, passage text, n int, text text, translation text);
 create table reading_token (reading int, n int, start int, end int, form text, lemma text, pos text, gcase text,
     number text, gender text, person text, tense text, mood text, voice text, vform text, degree text, enclitic text,
@@ -1752,6 +1820,7 @@ def main():
     if not stages:
         fail("no stage folders in " + a.content)
     glossary = read_glossary(*[os.path.join(d, "glossary.tsv") for d in stages], os.path.join(a.passages, "glossary.tsv"))
+    read_corrections(os.path.join(a.content, "analysis.tsv"))
     units = [read_unit(p) for d in stages for p in sorted(glob.glob(os.path.join(d, "[0-9]*.md")))]
     unit_n = {u["id"]: i for i, u in enumerate(units)}
     course = json.load(open(os.path.join(HERE, "curriculum.json"), encoding="utf8"))["units"]
@@ -1833,8 +1902,7 @@ def main():
     if any(c["unit"] in verse_units for c in chosen):
         if "hypotactic" not in allowed:
             fail("Stage 7 needs the scansion module, which profile %s does not have" % a.profile)
-        import scansion
-        published, lengths = scansion.load_published(a.sources_dir), scansion.load_lexicon(a.sources_dir)
+        scansion, published, lengths = scansion_data(a)
         for c in chosen:
             if c["unit"] not in verse_units:
                 continue
@@ -2029,6 +2097,9 @@ def main():
             db.execute("insert into credit values (?,?,?,?,?)", (n, m["title"], m["licence"], m["credit"], m["url"]))
             n += 1
 
+    for form, begins, _, used in CORRECTIONS:
+        if not used:
+            problems.append("analysis.tsv: no word %s in a sentence that begins '%s'" % (form, begins))
     if problems:
         for p in problems:
             print("PROBLEM", p, file=sys.stderr)
@@ -2043,7 +2114,8 @@ def main():
         "words": len(word_unit), "gap_words": gaps,
         "cards": sum(len(u["cards"]) for u in units), "paradigm_forms": total,
         "paradigm_forms_printed_in_grammar": attested, "paradigm_forms_not_found_in_grammar_text": missing,
-        "passages": {p["id"]: {"sentences": len(p["rows"]), "words": p["words"], "questions": p["questions"]} for p in readings},
+        "passages": {p["id"]: {"sentences": len(p["rows"]), "words": p["words"], "questions": p["questions"],
+                               "pack": p["pack"], "lines": p["lines"], "scanned": p["scanned"]} for p in readings},
         "modules": sorted(used_modules), "notes": notes, "gap_forms_left_out": sorted(forms_dropped),
         "links_by_rule": sorted(links_by_rule), "uses_marked": use_count, "links_taken_back": unlinked,
     }

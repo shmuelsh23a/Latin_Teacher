@@ -1,5 +1,6 @@
 # I hate and I love
 id: catullus-85
+pack: Catullus
 edition: perseus-dl/phi0472.phi001.perseus-lat2
 from: elegies.85.1
 to: elegies.85.2

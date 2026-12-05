@@ -461,17 +461,18 @@ private fun QuantityMark(mark: Char?, color: Color) {
 /**
  * A line of verse as syllables; those of one word stand close together. [marks] are drawn over them.
  * A grey syllable is elided. With [onTap], the syllables that count can be tapped. After the check, [right]
- * colours each mark and bars divide the feet.
+ * colours each mark and bars divide the feet. [part] keeps only the words that begin in it.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun VerseSyllables(
+internal fun VerseSyllables(
     text: String,
     line: VerseLine,
     marks: List<Char?>,
     highlight: Int? = null,
     right: List<Boolean?>? = null,
     bars: Boolean = false,
+    part: IntRange? = null,
     onTap: ((Int) -> Unit)? = null,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -479,15 +480,17 @@ private fun VerseSyllables(
     val barAt = if (bars) line.bars else emptySet()
     val words = ArrayList<MutableList<Int>>()
     for (i in pieces.indices) if (pieces[i].second || words.isEmpty()) words.add(mutableListOf(i)) else words.last().add(i)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+    if (part != null) words.retainAll { it[0] in part }       // the reader shows a line in two halves
+    val gap = if (part != null) 6.dp else 10.dp
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap),
         modifier = Modifier.testTag("verse-line")) {
         for (word in words) {
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.Bottom) {
+            Row(horizontalArrangement = Arrangement.spacedBy(if (part != null) 0.dp else 2.dp), verticalAlignment = Alignment.Bottom) {
                 for (i in word) {
                     val syllable = line.syllables[i]
                     if (i in barAt) {
                         Text("|", style = MaterialTheme.typography.titleLarge, color = scheme.primary,
-                            modifier = Modifier.padding(horizontal = 3.dp).testTag("bar-$i"))
+                            modifier = Modifier.padding(horizontal = if (part != null) 1.dp else 3.dp).testTag("bar-$i"))
                     }
                     val mark = marks.getOrNull(i)
                     val ok = right?.getOrNull(i)
@@ -504,7 +507,7 @@ private fun VerseSyllables(
                     }, pieces[i].first)
                     val chip = @Composable {
                         Column(horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 5.dp)) {
+                            modifier = Modifier.padding(horizontal = if (part != null) 2.dp else 6.dp, vertical = 5.dp)) {
                             QuantityMark(mark, markColor)
                             Text(pieces[i].first, style = MaterialTheme.typography.titleMedium,
                                 fontWeight = if (i == highlight) FontWeight.Bold else FontWeight.Normal,

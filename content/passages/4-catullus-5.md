@@ -1,5 +1,6 @@
 # Let us live
 id: catullus-5
+pack: Catullus
 edition: perseus-dl/phi0472.phi001.perseus-lat2
 from: lyrics.5.1
 to: lyrics.5.13

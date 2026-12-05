@@ -3,6 +3,7 @@ package org.latinteacher.app.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -42,7 +43,7 @@ import org.latinteacher.app.model.Passage
 import org.latinteacher.app.model.ReadingSentence
 import org.latinteacher.app.model.Token
 
-/** The read tab: the passages, in the order they open. */
+/** The read tab: the passages, author by author, each author's in the order they open. */
 @Composable
 fun LibraryScreen(vm: AppViewModel, content: Content) {
     val progress = vm.progress
@@ -50,7 +51,13 @@ fun LibraryScreen(vm: AppViewModel, content: Content) {
         TabTitle(stringResource(R.string.read_title))
         Text(stringResource(R.string.read_intro), style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
-        for (passage in content.passages) {
+        // an author's pack stands where its first passage does
+        val packs = content.passages.groupBy { it.pack }
+        for ((pack, passages) in packs) {
+          Text(pack, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+              color = MaterialTheme.colorScheme.primary,
+              modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 2.dp).testTag("pack-$pack"))
+          for (passage in passages) {
             val open = progress.unlocked(passage, content.units)
             val read = progress.timesRead(passage) > 0
             Column(
@@ -80,6 +87,7 @@ fun LibraryScreen(vm: AppViewModel, content: Content) {
                     modifier = Modifier.padding(top = 4.dp),
                 )
             }
+          }
         }
     }
 }
@@ -109,6 +117,7 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
     var selected by remember(passage.id) { mutableStateOf<Place?>(null) }
     val english = remember(passage.id) { mutableStateListOf<Int>() }   // the sentences whose English is shown
     var allEnglish by remember(passage.id) { mutableStateOf(false) }
+    var scanned by remember(passage.id) { mutableStateOf(false) }
     val token = selected?.let { place -> passage.sentences[place.sentence].tokens.firstOrNull { it.n == place.token } }
 
     Column(Modifier.fillMaxSize()) {
@@ -126,7 +135,19 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
                 Text(stringResource(R.string.reader_tap), style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(bottom = 14.dp))
 
-                if (passage.verse) {
+                if (passage.lines.isNotEmpty()) {
+                    Toggle(stringResource(if (scanned) R.string.hide_scansion else R.string.show_scansion), "scansion-toggle") {
+                        scanned = !scanned
+                        selected = null
+                    }
+                }
+                if (passage.verse && scanned) {
+                    Scansion(passage)
+                    EnglishToggle(allEnglish) { allEnglish = !allEnglish }
+                    if (allEnglish) {
+                        for (s in passage.sentences) English(s.translation)
+                    }
+                } else if (passage.verse) {
                     // a poem keeps its lines, whatever the sentences do
                     val lines = ArrayList<ArrayList<Piece>>()
                     for ((i, s) in passage.sentences.withIndex()) {
@@ -197,17 +218,51 @@ private fun Words(pieces: List<Piece>, selected: Place?, verse: Boolean = false,
     }
 }
 
+/**
+ * The poem line by line with its quantities marked and its feet divided. A line that takes a licence
+ * is printed plainly and said to be one.
+ */
+@Composable
+private fun Scansion(passage: Passage) {
+    Text(stringResource(R.string.scansion_key), style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(bottom = 10.dp))
+    for ((i, line) in passage.lines.withIndex()) {
+        val verse = line.verse
+        Column(Modifier.padding(vertical = 6.dp).testTag("scanned-$i")) {
+            if (verse != null) {
+                val marks = verse.syllables.map { if (!it.counted) null else if (it.long) 'L' else 'S' }
+                // the line is too long for a phone: it is broken at the end of a word, as near as may be
+                // to the middle of the third foot, where both metres commonly pause
+                val split = verse.halfway(line.text)
+                VerseSyllables(line.text, verse, marks, bars = true, part = 0 until split)
+                Box(Modifier.padding(start = 16.dp)) {
+                    VerseSyllables(line.text, verse, marks, bars = true, part = split..verse.syllables.lastIndex)
+                }
+            } else {
+                Text(line.text, fontSize = 18.sp, lineHeight = 24.sp)
+                Text(stringResource(R.string.scansion_licence), style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.outline)
+            }
+        }
+    }
+}
+
 @Composable
 private fun EnglishToggle(shown: Boolean, onToggle: () -> Unit) {
+    Toggle(stringResource(if (shown) R.string.hide_english else R.string.show_english), "english-toggle", onToggle)
+}
+
+@Composable
+private fun Toggle(text: String, tag: String, onToggle: () -> Unit) {
     Text(
-        stringResource(if (shown) R.string.hide_english else R.string.show_english),
+        text,
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
             .clickable(onClick = onToggle)
             .padding(horizontal = 3.dp, vertical = 6.dp)
-            .testTag("english-toggle"),
+            .testTag(tag),
     )
 }
 

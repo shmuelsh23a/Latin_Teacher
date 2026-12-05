@@ -146,6 +146,26 @@ data class VerseLine(val metre: String, val start: Int, val end: Int, val feet: 
     }
 
     /**
+     * The syllable at which the line is best broken in two: the beginning of the word that stands nearest
+     * the middle of the third foot. In a pentameter that is always the break between its halves.
+     */
+    fun halfway(text: String): Int {
+        val target = feet.take(2).sum() + 1
+        var heard = 0
+        var best = syllables.size
+        var distance = Int.MAX_VALUE
+        val starts = pieces(text)
+        for ((i, s) in syllables.withIndex()) {
+            if (i > 0 && starts[i].second && kotlin.math.abs(heard - target) < distance) {
+                best = i
+                distance = kotlin.math.abs(heard - target)
+            }
+            if (!s.elided) heard++
+        }
+        return best
+    }
+
+    /**
      * What is printed for each syllable, and whether it begins a word: its letters, with any punctuation
      * that stands beside them in [text], the sentence the line belongs to.
      */
@@ -182,7 +202,13 @@ data class ReadingSentence(val id: Int, val text: String, val translation: Strin
  */
 data class PassageQuestion(val n: Int, val text: String, val options: List<String>, val why: String, val sentences: List<Int>)
 
-/** A continuous passage to read: it opens when [unit] is finished. */
+/** A line of a verse passage as the edition prints it, with its scansion when the line passes every check. */
+data class ReadLine(val text: String, val verse: VerseLine?)
+
+/**
+ * A continuous passage to read: it opens when [unit] is finished. [pack] is the author it is listed under.
+ * [lines] are the lines of a verse passage in a metre the course teaches, for showing its scansion.
+ */
 data class Passage(
     val id: String,
     val n: Int,
@@ -194,6 +220,8 @@ data class Passage(
     val translator: String,
     val sentences: List<ReadingSentence>,
     val questions: List<PassageQuestion> = emptyList(),
+    val pack: String = "",
+    val lines: List<ReadLine> = emptyList(),
 ) {
     val words: Int get() = sentences.sumOf { it.tokens.size }
 }

@@ -5,6 +5,11 @@ from .. import ud
 
 MODULE = "lasla"
 
+#: LASLA begins the Aeneid with the four lines "Ille ego qui quondam ..." that the manuscripts of Virgil
+#: do not have and editions do not print; its first sentence runs on from them into "Arma virumque cano".
+#: The sentence is taken from the word given here, so that it is the one the editions print.
+BEGINS_AT = {"VerAen01-S-03-1": "arma"}
+
 
 def _ref(misc):
     m = re.search(r"CitationHierarchy=([^|]+)", misc)
@@ -36,6 +41,8 @@ def read(root):
                         attached = set(range(int(a) + 1, int(b) + 1))   # all but the first part
                         continue
                     if "." in c[0]:
+                        continue
+                    if not sent.tokens and BEGINS_AT.get(sent.sid, c[1]) != c[1]:
                         continue
                     t = ud.token(c[1], c[2], c[3], ud.feats(c[5]))
                     t.enclitic = int(c[0]) in attached

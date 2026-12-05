@@ -10,6 +10,7 @@ import org.latinteacher.app.model.Explanation
 import org.latinteacher.app.model.GapOption
 import org.latinteacher.app.model.Paradigm
 import org.latinteacher.app.model.ParadigmRow
+import org.latinteacher.app.model.ReadLine
 import org.latinteacher.app.model.Passage
 import org.latinteacher.app.model.PassageQuestion
 import org.latinteacher.app.model.ReadingSentence
@@ -90,7 +91,7 @@ object ContentLoader {
         val passages = db.query("select * from passage order by n").map {
             Passage(it.str("id"), it.int("n"), it.int("unit"), it.str("title"), it.str("citation"), it.str("intro"),
                 it.int("verse") != 0, it.str("translator"), readings[it.str("id")] ?: emptyList(),
-                questions[it.str("id")] ?: emptyList())
+                questions[it.str("id")] ?: emptyList(), it.str("pack"), lines(it.opt("lines")))
         }
         return Content(units, cards, paradigms, words, sentences, explanations, credits, passages)
     }
@@ -109,14 +110,23 @@ object ContentLoader {
     /** The lines of a sentence of verse, as the content database stores them; none for prose. */
     private fun verse(json: String?): List<VerseLine> {
         if (json == null) return emptyList()
+        return (Json.parse(json) as List<*>).map { verseLine(it as Map<*, *>) }
+    }
+
+    private fun verseLine(line: Map<*, *>) =
+        VerseLine(line["metre"] as String, (line["start"] as Number).toInt(), (line["end"] as Number).toInt(),
+            (line["feet"] as List<*>).map { (it as Number).toInt() },
+            (line["syllables"] as List<*>).map { s ->
+                s as List<*>
+                Syllable((s[0] as Number).toInt(), (s[1] as Number).toInt(), (s[2] as String)[0])
+            })
+
+    /** The lines of a verse passage; one without "metre" has no scansion that passes the checks. */
+    private fun lines(json: String?): List<ReadLine> {
+        if (json == null) return emptyList()
         return (Json.parse(json) as List<*>).map { line ->
             line as Map<*, *>
-            VerseLine(line["metre"] as String, (line["start"] as Number).toInt(), (line["end"] as Number).toInt(),
-                (line["feet"] as List<*>).map { (it as Number).toInt() },
-                (line["syllables"] as List<*>).map { s ->
-                    s as List<*>
-                    Syllable((s[0] as Number).toInt(), (s[1] as Number).toInt(), (s[2] as String)[0])
-                })
+            ReadLine(line["text"] as String, if (line["metre"] != null) verseLine(line) else null)
         }
     }
 
