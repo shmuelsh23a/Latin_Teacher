@@ -108,7 +108,7 @@ store asks for. They were not taken on a phone.
 | Requirement | State |
 |---|---|
 | Targets Android 16 (API level 36). Google has required this of new apps since 31 August 2026; the app targeted 35 | Done |
-| App bundle (`.aab`) built on every push | Done; see the note on CI below |
+| App bundle (`.aab`) built on every push | Done; the build on GitHub produced it for this version (artifact `latin-teacher-release-bundle`, unsigned until a key exists) |
 | Signed with your upload key when the key is in the repository's secrets | Done; tried here with a throwaway key, which was then deleted |
 | Permissions | None |
 | Adaptive icon with a themed (monochrome) layer | Done |
@@ -128,6 +128,7 @@ store asks for. They were not taken on a phone.
 | Content build | No problems reported; 52 units, 249 lessons, 2,924 sentences, 9 passages |
 | Release bundle | Builds; 8.8 MB |
 | Signing | Signed and verified with a throwaway key |
+| Build on GitHub | Passed: tests, debug APK and release bundle |
 
 ## Limits
 
