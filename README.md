@@ -22,11 +22,12 @@ authors.
   [4a, Stage 2 and two more exercise types](docs/reports/milestone-4a.md);
   [4b, Stage 3 and "what is this case doing here?"](docs/reports/milestone-4b.md);
   [4c, Stage 4, free translation, passage questions and the placement test](docs/reports/milestone-4c.md);
-  [5a, Stage 5, the subjunctive](docs/reports/milestone-5a.md).
+  [5a, Stage 5, the subjunctive](docs/reports/milestone-5a.md);
+  [5b, Stage 6, conditions, gerund and gerundive, supine](docs/reports/milestone-5b.md).
 
 ## Status
 
-Stages 1 to 5 of the course (45 units, 214 lessons, 2,427 real sentences) work
+Stages 1 to 6 of the course (48 units, 229 lessons, 2,771 real sentences) work
 end to end in the app, with four tabs: the path of units, a review of what is
 due (spaced repetition), five passages of continuous Latin to read, each with
 questions, and a reference with every grammar card, every table and a
@@ -37,11 +38,13 @@ Stage 3 the passive, the fourth and fifth declensions, relative clauses,
 questions, numerals, comparison and the locative; Stage 4 the participles, the
 ablative absolute, the infinitives and indirect statement, deponent verbs and
 the irregular verbs; Stage 5 the subjunctive and its main uses, from "let us"
-to purpose, result, *cum* clauses, reported questions and fear clauses.
+to purpose, result, *cum* clauses, reported questions and fear clauses;
+Stage 6 conditions, the gerund and gerundive, the supine and the rarer
+imperatives.
 Lessons use eight kinds of exercise, among them writing a
 translation of your own; a placement test lets a learner who has some Latin
-start further on. Stages 6 and 7 (conditions and the rest of the advanced
-syntax; verse) are still to come; see the milestones in the plan.
+start further on. Stage 7 (verse and how to scan it) is still to come; see
+the milestones in the plan.
 
 ## Install the app on a phone
 
