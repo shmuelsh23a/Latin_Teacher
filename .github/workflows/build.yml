@@ -51,12 +51,21 @@ jobs:
           UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
           UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
         run: |
-          if [ -n "$UPLOAD_KEYSTORE_BASE64" ]; then
+          signed=no
+          # the key is used for what is on main only, never for a pull request
+          if [ -n "$UPLOAD_KEYSTORE_BASE64" ] && [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
             echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
             export UPLOAD_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
+            signed=yes
           fi
           ./gradlew :app:bundleRelease
           rm -f "$RUNNER_TEMP/upload.jks"
+          if [ "$signed" = yes ]; then
+            jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep -q "jar verified"
+            echo "The bundle is signed with the upload key."
+          else
+            echo "The bundle is NOT signed: no upload key, or a pull request."
+          fi
 
       - uses: actions/upload-artifact@v5
         with:

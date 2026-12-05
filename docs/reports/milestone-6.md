@@ -21,6 +21,11 @@ no test had ever pictured the app in the dark. It is fixed.
 tests that run the real screens on a computer. That is the first step in
 the release guide, and the most important one.
 
+**An independent reading of the release work found 10 things wrong, none of
+them a crash.** The largest: the button that leaves a lesson had no spoken
+name, and the privacy policy's list of what is stored was incomplete. All
+are fixed; the points it could not settle are in the limits.
+
 ## What you need to decide or do
 
 | | What | Why it is yours |
@@ -28,7 +33,7 @@ the release guide, and the most important one.
 | 1 | Install the APK on a phone and use it | Nothing here can stand in for a device |
 | 2 | Choose the developer name and contact email shown on the store page | Google publishes both |
 | 3 | Make the repository public, or publish the privacy policy elsewhere | The listing must link to a page anyone can open |
-| 4 | Confirm the licence stated for the course's own writing (CC BY-NC-SA 4.0) | It is a statement made in your name; the sources' terms leave little choice |
+| 4 | Confirm the licence stated for the course's own writing (CC BY-NC-SA 4.0) | It is a statement made in your name, and the sources' terms pull two ways; see the limits |
 | 5 | Open a Play developer account (25 US dollars, identity check) | Your identity |
 | 6 | Make an upload key and add it to the repository's secrets | Only you may hold it |
 | 7 | Recruit 12 testers for a 14-day closed test | Google's rule for personal accounts created after 13 November 2023 |
@@ -47,9 +52,10 @@ What it found, and what else was changed:
 | Text invisible in dark mode | Headings and body text on every screen | The theme now sets the default text colour |
 | No headings | Every screen | Titles are marked as headings, so a screen reader can jump between them |
 | Grey text below the 4.5 : 1 contrast standard | Citations, hints, small print: 16 places | They use a darker colour; a test now checks 16 colour pairs in both themes |
-| Controls that said nothing | The search box, the translation box, empty table cells, the "open all units" switch | Each has a spoken name; the switch is read together with its label |
+| Controls that said nothing | The search box, the translation box, empty table cells, the "open all units" switch, the cross that leaves a lesson | Each has a spoken name; the switch is read together with its label; an empty cell says its row and column |
 | Right and wrong shown by colour alone | Answer buttons | A tick or a cross stands beside the answer, and a screen reader hears "the right answer" or "wrong" |
-| The verdict was not announced | Feedback after an answer | It is announced when it appears |
+| The verdict was not announced | Feedback after an answer | It is marked to be announced when it appears, and is read as one piece. Whether TalkBack does announce it needs a device |
+| A white flash on opening the app in dark mode | The window before the app draws | The window takes the app's dark background |
 | Tabs and answers did not say they were selected | Tab bar, reference sections, answer buttons | They report their state |
 | "Show the English" was 26 dp high | Reader | 48 dp |
 | Tab labels ran to the edge in large text | Tab bar | They grow with the system's text size up to 1.3 times |
@@ -113,6 +119,28 @@ store asks for. They were not taken on a phone.
 | Permissions | None |
 | Adaptive icon with a themed (monochrome) layer | Done |
 
+## Independent reading
+
+A second reader, given the changes and not my account of them, checked the
+code for faults and every claim in the policy, the listing and the release
+guide against the code. It found no crash, no fault in the build and no
+secret in the repository. What it found, and what was done:
+
+| Finding | Done |
+|---|---|
+| The cross that leaves a lesson had no spoken name, and the automatic check let it pass because the cross is a character | Named "Leave the lesson"; the check now refuses a name made of symbols only |
+| Two empty cells in one row of a table sounded the same, and the cell being filled was shown by its border alone | A cell says its row and column, and whether it is the one being filled |
+| The policy's list of what is stored left out the count of how often each sentence was shown and missed, the placement result and the settings | Listed, in the policy and in the app |
+| The policy did not say that Android may copy the record when a new phone is set up from an old one | Said |
+| The policy's only contact was the repository's issues, which nobody can open while the repository is private | The policy also names the contact email of the store page; the guide says it must be one you read |
+| The guide said the app has no native code; Jetpack Compose brings a small library (in 64-bit form, so the requirement is met) | Corrected |
+| The guide said every build is signed; builds for pull requests are not | Corrected; the key is now used for `main` only, and a signed bundle's signature is checked |
+| The listing said each card names the grammar sections it rests on; it is each unit | Corrected |
+| The listing and the app said all translations were AI-written; the Bible passages use the Douay-Rheims | Corrected |
+| Smaller slips: a count in the README, the key's password and the Mac form of a command in the guide, the version name to set before production, a misplaced comment in the code | Corrected |
+| The typed text of the search and translation boxes might not be read, because the boxes carried a description | They carry a visible label instead |
+| A screen reader would hear both "check mark" and "the right answer" | The tick is for the eye only |
+
 ## Other changes
 
 - "Vergil" in citations is now "Virgil", as everywhere else in the course.
@@ -134,6 +162,19 @@ store asks for. They were not taken on a phone.
 
 - **Not run on a real device.** In particular TalkBack was not used: the
   checks read what the app tells a screen reader, not how it sounds.
+  Whether the verdict is spoken by itself after an answer is the first
+  thing to listen for.
+- **Android 16 was checked by reading only.** The tests run the screens as
+  Android 15 would. The reader found nothing in the code that Android 16's
+  changes (edge-to-edge display, the back gesture) would break.
+- **The licence of the course's own writing is an open legal question.**
+  The app offers it under CC BY-NC-SA 4.0, because three sources are
+  NonCommercial-ShareAlike. Three others are ShareAlike without that
+  condition, and their licence does not allow adaptations to be made
+  NonCommercial. Whether a translation is an adaptation of the digital
+  edition, and not only of the ancient text, I cannot settle. For a free
+  app the practical risk is small; before any commercial use it needs
+  someone qualified. The release guide sets it out.
 - **Latin is not marked as Latin for the screen reader**, so a reader set to
   English will pronounce it as English.
 - **The scansion marks are drawn, not text.** A screen reader hears each

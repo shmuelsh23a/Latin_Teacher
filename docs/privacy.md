@@ -25,10 +25,19 @@ website, not this app.
 ## What is stored on your phone
 
 The app keeps a record of your progress so that it can continue where you
-stopped: which cards and lessons you have finished, your points and streak,
-the daily goal you chose, which words and forms are due for review, and
-which passages you have read. This record stays in the app's private storage
-on your phone. The app does not share it with anyone, and we never see it.
+stopped:
+
+- which cards and lessons you have finished, and which passages you have read;
+- your points, and the days on which you practised (your streak);
+- for each word and form you have met, how well you know it and when it is
+  due for review;
+- for each sentence, how often you were shown it and how often you got it
+  wrong;
+- the result of the placement test, if you took it;
+- your settings: the daily goal, and whether all units are open.
+
+This record stays in the app's private storage on your phone. The app does
+not share it with anyone, and we never see it.
 
 If you write a translation in an exercise, the app compares it with a model
 translation on the phone. Your text is not saved and not sent anywhere.
@@ -40,6 +49,9 @@ this app's progress record in the backup of your phone to your own Google
 account, so that it can be restored on a new phone. That backup is made by
 Android and held by Google under your account and Google's terms. We have no
 access to it. You can switch backup off in the phone's settings.
+
+In the same way, when you set up a new phone from an old one, Android may
+copy the record across directly.
 
 ## Deleting your data
 
@@ -61,4 +73,5 @@ will change with it.
 ## Contact
 
 Questions about this policy can be raised as an issue at
-<https://github.com/shmuelsh23a/latin_teacher/issues>.
+<https://github.com/shmuelsh23a/latin_teacher/issues>, or sent to the
+contact address shown on the app's page in Google Play.

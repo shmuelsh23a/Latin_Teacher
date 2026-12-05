@@ -19,7 +19,7 @@ The pictures are in [graphics/](graphics/). The steps are in
     Latin Teacher takes you from your first noun ending to reading Virgil. It works like the language apps you know, with short lessons, points and a daily streak, and it differs from them in two ways.
 
     IT TEACHES THE GRAMMAR
-    Every unit begins with short cards that explain a rule in plain English, with the full table of forms and examples. Then you practise it. When you get something wrong, the app tells you why: which case the word is in, what that case is doing, which rule applies. The explanations follow Allen and Greenough's New Latin Grammar, and each card names the sections it rests on.
+    Every unit begins with short cards that explain a rule in plain English, with the full table of forms and examples. Then you practise it. When you get something wrong, the app tells you why: which case the word is in, what that case is doing, which rule applies. The explanations follow Allen and Greenough's New Latin Grammar, and each unit names the sections it rests on.
 
     EVERY SENTENCE IS REAL LATIN
     Nothing is made up for the course. You practise on 2,924 sentences written by Seneca, Cicero, Ovid, Plautus, Virgil, Caesar, Pliny, Horace and others, and from the Latin Bible. Each one is printed as in its edition, with the place it comes from.
@@ -44,7 +44,7 @@ The pictures are in [graphics/](graphics/). The steps are in
     The app is free, with nothing to buy. It is built on openly licensed scholarship: the Perseus Digital Library, the Perseus and PROIEL treebanks, the LASLA corpus, Whitaker's Words, Allen and Greenough's grammar and the scansions of hypotactic.com. All of them are credited in the app, with their licences.
 
     A NOTE ON HOW IT WAS MADE
-    The translations and explanations were written with the help of an AI model and checked against the grammar and the annotated sources. They have not been reviewed by a teacher of Latin. If you find a mistake, please report it.
+    The translations and explanations were written with the help of an AI model and checked against the grammar and the annotated sources; the Bible passages use the Douay-Rheims translation. They have not been reviewed by a teacher of Latin. If you find a mistake, please report it.
 
 **App icon**: `graphics/icon-512.png` (512 × 512)
 
@@ -75,7 +75,10 @@ The pictures are in [graphics/](graphics/). The steps are in
 
 The privacy policy address only works for visitors if the repository is
 public. If it is private, publish `docs/privacy.md` somewhere public (GitHub
-Pages will do) and give that address instead.
+Pages will do) and give that address instead. The policy's contact section
+points at the repository's issues, which a visitor cannot open either while
+the repository is private: the contact email on the store page then has to
+serve, and the policy says so.
 
 ## App content declarations
 

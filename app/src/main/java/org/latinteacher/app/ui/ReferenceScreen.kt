@@ -82,9 +82,8 @@ fun ReferenceScreen(vm: AppViewModel, content: Content) {
             value = query,
             onValueChange = { query = it },
             singleLine = true,
-            placeholder = { Text(stringResource(R.string.search)) },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
-                .semantics { contentDescription = searchName }.testTag("search"),
+            label = { Text(searchName) },      // a label, not a description: a screen reader then still reads what was typed
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).testTag("search"),
         )
         when (section) {
             Section.GRAMMAR -> Grammar(vm, content, q)

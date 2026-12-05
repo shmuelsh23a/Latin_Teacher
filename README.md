@@ -85,7 +85,7 @@ later and the Android SDK (platform 36).
 ./gradlew :app:testDebugUnitTest
 ```
 
-runs the tests, including seven that play the app like a learner (a lesson in
+runs the tests, including thirteen that play the app like a learner (a lesson in
 every unit, a review five days later, every passage and its questions, the
 placement test, the dictionary) and save a picture of each screen to
 `app/build/outputs/screens/`. Each pictured screen is also checked for

@@ -1,6 +1,7 @@
 package org.latinteacher.app.ui
 
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -171,9 +172,14 @@ private fun Choice(
         },
     ) {
         // the verdict is not left to colour alone: a tick or a cross stands beside the answer
-        Text(label + when (right) { true -> "  ✓"; false -> "  ✗"; null -> "" },
-            style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Text(label, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface)
+            if (right != null) {
+                // for the eye; a screen reader hears the state instead
+                Text(if (right) "  ✓" else "  ✗", style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface,
+                    modifier = Modifier.clearAndSetSemantics { })
+            }
+        }
     }
 }
 
@@ -266,9 +272,9 @@ fun TranslateView(content: Content, ex: TranslateExercise, state: AnswerState, r
         value = state.typed,
         onValueChange = { state.typed = it },
         readOnly = !open,                 // kept as written, and still easy to read, beside the course's
-        placeholder = { Text(stringResource(R.string.translate_hint)) },
+        label = { Text(fieldName) },      // a label, not a description: a screen reader then still reads what was typed
         minLines = 2,
-        modifier = Modifier.fillMaxWidth().semantics { contentDescription = fieldName }.testTag("translation-input"),
+        modifier = Modifier.fillMaxWidth().testTag("translation-input"),
     )
     if (!open) {
         Text(stringResource(R.string.translate_reference), style = MaterialTheme.typography.labelLarge,

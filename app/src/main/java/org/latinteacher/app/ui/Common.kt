@@ -2,6 +2,7 @@ package org.latinteacher.app.ui
 
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,14 +43,14 @@ import org.latinteacher.app.model.Paradigm
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.Token
 
+/** Marks a title as a heading, so that a screen reader can move from one to the next. */
+fun Modifier.heading(): Modifier = semantics { heading() }
+
 /**
  * A Latin sentence whose words can be tapped for their meaning.
  * [highlight] marks one word; [gap] replaces one word with a blank.
  */
 @OptIn(ExperimentalLayoutApi::class)
-/** Marks a title as a heading, so that a screen reader can move from one to the next. */
-fun Modifier.heading(): Modifier = semantics { heading() }
-
 @Composable
 fun LatinSentence(
     content: Content,
@@ -171,7 +172,7 @@ fun ParadigmTable(
                     Box(Modifier.weight(1f)) {
                         if (key in blank) {
                             val isActive = active == key
-                            val emptyCell = stringResource(R.string.cd_empty_cell, row.label)
+                            val emptyCell = stringResource(R.string.cd_empty_cell, row.label, paradigm.cols.getOrElse(c) { "" })
                             Text(
                                 text = blank[key] ?: "      ",
                                 style = MaterialTheme.typography.bodyLarge,
@@ -184,7 +185,10 @@ fun ParadigmTable(
                                         RoundedCornerShape(6.dp))
                                     .clickable(enabled = onCell != null) { onCell?.invoke(r, c) }
                                     .padding(horizontal = 8.dp, vertical = 3.dp)
-                                    .semantics { if (blank[key] == null) contentDescription = emptyCell }
+                                    .semantics {
+                                        if (blank[key] == null) contentDescription = emptyCell
+                                        selected = isActive      // the cell being filled is not shown by its border alone
+                                    }
                                     .testTag("blank"),
                             )
                         } else {

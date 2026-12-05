@@ -1,8 +1,9 @@
 # Releasing Latin Teacher on Google Play
 
 What has to happen between this repository and a public listing, in order.
-The first two steps and the last three can only be done by you: they need
-your identity, your phone, your keys and your account.
+Every step is yours to do: they need your phone, your identity, your keys
+and your account. What the repository can prepare is prepared, and each step
+says where to find it.
 
 ## 1. Try it on a real phone
 
@@ -16,7 +17,13 @@ at, because tests cannot judge them:
 - the scansion view on your screen width;
 - TalkBack, if you can: switch it on in Settings, Accessibility, and go
   through one lesson;
-- dark mode and a large font size (Settings, Display).
+- dark mode and a large font size (Settings, Display);
+- with TalkBack, whether the verdict ("Correct", "Not quite") is spoken by
+  itself after you check an answer. The app marks it to be announced, but
+  only a device shows whether it is.
+
+The tests run the screens as Android 15 would; Android 16, which the app
+targets, has only been checked by reading the code.
 
 ## 2. Decide three things
 
@@ -27,10 +34,22 @@ at, because tests cannot judge them:
   private, the policy must be published somewhere else.
 - **The licence of the course's own writing.** The app says the
   translations and explanations are offered under CC BY-NC-SA 4.0. The
-  sources leave little choice: the PROIEL and LASLA analyses and the digital
-  Allen and Greenough are NonCommercial-ShareAlike, and what is built on
-  them must carry the same terms. If you disagree, the sentence is the
-  string `sources_course_text` in `app/src/main/res/values/strings.xml`.
+  reason: the PROIEL and LASLA analyses and the digital Allen and Greenough
+  are NonCommercial-ShareAlike, and what is built on them must carry the
+  same terms. This is not settled, and it is a legal question I cannot
+  answer for you. Three other sources (the Perseus texts, the Perseus
+  treebank and the scansions of hypotactic.com) are Attribution-ShareAlike
+  without the NonCommercial condition, and that licence does not allow
+  what is adapted from them to be given a NonCommercial licence. Whether a
+  translation of a Latin sentence is an adaptation of the digital edition
+  it was read in, and not just of the ancient text, is the open point.
+  Each source keeps its own licence in the app either way. If you want a
+  different statement, the sentence is the string `sources_course_text` in
+  `app/src/main/res/values/strings.xml`. For a free app the practical risk
+  is small; before any commercial use, ask someone qualified.
+- **A contact that works.** The privacy policy names the repository's
+  issues and the contact email on the store page. If the repository stays
+  private, only the email works, so it must be one you read.
 
 ## 3. Open a Play developer account
 
@@ -46,8 +65,10 @@ only you hold. On your own computer:
 keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-Keep `upload.jks` and its passwords somewhere safe, and never put them in
-the repository. Then, in the repository on GitHub, under Settings, Secrets
+A current `keytool` asks for one password only and uses it for the key as
+well: give that same password for both password secrets below. Keep
+`upload.jks` and the password somewhere safe, and never put them in the
+repository. Then, in the repository on GitHub, under Settings, Secrets
 and variables, Actions, add four secrets:
 
 | Secret | Value |
@@ -55,7 +76,7 @@ and variables, Actions, add four secrets:
 | `UPLOAD_KEYSTORE_BASE64` | the output of the command below |
 | `UPLOAD_KEYSTORE_PASSWORD` | the keystore password |
 | `UPLOAD_KEY_ALIAS` | `upload` |
-| `UPLOAD_KEY_PASSWORD` | the key password |
+| `UPLOAD_KEY_PASSWORD` | the key password (the same as the keystore password, unless you set another) |
 
 ```bash
 base64 -w0 upload.jks
@@ -63,10 +84,11 @@ base64 -w0 upload.jks
 
 On a Mac the command is `base64 -i upload.jks`.
 
-From then on every **Build** run on GitHub also produces a signed
-`latin-teacher-release-bundle` (an `.aab` file), which is what Play takes.
-Without the secrets the run still builds an unsigned bundle, to prove that
-the release build works.
+From then on every **Build** run for a push to `main`, or started by hand,
+also produces a signed `latin-teacher-release-bundle` (an `.aab` file),
+which is what Play takes, and checks the signature. Runs for pull requests,
+and all runs while the secrets are missing, build the bundle unsigned, to
+prove that the release build works. The run's log says which it was.
 
 ## 5. Create the app in the Play Console
 
@@ -86,6 +108,11 @@ installed. After 14 days the Console lets you apply for production access.
 
 ## 7. Production
 
+Before the build that goes to production, set the version in
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc1`
+now; make it `1.0`), and `versionCode` must be higher than in any earlier
+upload.
+
 Apply for production access, answer Google's questions about the test, and
 when access is granted promote the release to production. Review takes from
 a few hours to a few days.
@@ -96,7 +123,7 @@ a few hours to a few days.
 |---|---|
 | Targets Android 16 (API level 36), required of new apps since 31 August 2026 | Yes |
 | Android App Bundle | Built by CI (`bundleRelease`) |
-| 64-bit | Yes: the app has no native code |
+| 64-bit | Yes: the only native code is a small library of Jetpack Compose, which comes in 64-bit form |
 | Permissions | None requested |
 | Icon | Adaptive, with a monochrome layer for themed icons |
 | Version | `versionCode` must go up by one with every upload |

@@ -3,6 +3,8 @@ package org.latinteacher.app.ui
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -72,8 +74,11 @@ fun LessonScreen(vm: AppViewModel, content: Content, session: LessonSession) {
 
     Column(Modifier.fillMaxSize().imePadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 20.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { quitting = true }, modifier = Modifier.testTag("quit")) {
-                Text("✕", style = MaterialTheme.typography.titleLarge)
+            val leave = stringResource(R.string.cd_leave_lesson)
+            TextButton(onClick = { quitting = true },
+                modifier = Modifier.semantics { contentDescription = leave }.testTag("quit")) {
+                // the cross is a picture: the button is read by its name
+                Text("✕", style = MaterialTheme.typography.titleLarge, modifier = Modifier.clearAndSetSemantics { })
             }
             LinearProgressIndicator(
                 progress = { session.fraction },
@@ -344,7 +349,8 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
             .clip(RoundedCornerShape(14.dp))
             .background(container)
             .padding(14.dp)
-            .semantics { liveRegion = LiveRegionMode.Polite }      // a screen reader says the verdict as it appears
+            // read as one piece, and marked to be said by a screen reader as it appears
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
             .testTag(if (correct) "feedback-right" else "feedback-wrong")
     ) {
         Text(stringResource(if (correct) R.string.correct else R.string.not_quite), fontWeight = FontWeight.Bold,

@@ -122,7 +122,8 @@ class AppWalkthroughTest {
             if (w < least || h < least) faults.merge("$kind: smaller than $least dp", "$w x $h dp, $tag on $screen") { a, _ -> a }
             val said = node.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString(" ") { it.text } +
                 node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().joinToString(" ")
-            if (said.isBlank()) faults.merge("$kind: says nothing", "$tag on $screen") { a, _ -> a }
+            // a symbol alone, such as a cross, is no name
+            if (said.none { it.isLetterOrDigit() }) faults.merge("$kind: says nothing", "$tag on $screen") { a, _ -> a }
         }
         // one heading at least, so that a screen reader can jump to the top of the screen
         if (rule.onAllNodes(isHeading()).fetchSemanticsNodes().isEmpty()) {
