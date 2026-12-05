@@ -497,8 +497,8 @@ def form_key(t):
     the course drills."""
     lemma = bare(t["lemma"])
     if t["pos"] in ("noun", "propn", "adj", "det") or (t["pos"] == "pron" and (is_pronoun(lemma) or lemma in OTHER_PRONOUNS)):
-        if lemma in PERSONAL and t["gcase"] == "gen":
-            return None
+        if lemma in PERSONAL and t["gcase"] in ("gen", "voc"):
+            return None                                  # tu beside a name called to: a subject, whatever a source says
         if t["gcase"] in CASES and t["number"] in ("sg", "pl"):
             return "%s.%s" % (t["gcase"], t["number"])
         return None
@@ -1217,7 +1217,8 @@ ENDINGS = set("""a ae am ā ārum īs ās us ī ō um e ōrum ōs mus tis s t nt
     ar ēris ētur ēmur ēminī entur rī
     ūs uī ū uum ua eī ēī ē ērum ēbus
     ior ius iōris iōrī iōrem iōre iōrēs iōra iōrum iōribus issimus rimus limus
-    ns ntis ntī ntem nte ntēs ntium ntibus ntia isse""".split())
+    ns ntis ntī ntem nte ntēs ntium ntibus ntia isse
+    at āmus ātis ant er āris ātur āmur āminī antur r erim erīs erīmus erītis""".split())
 LABELS = [("nominative", ("case", "nom")), ("genitive", ("case", "gen")), ("dative", ("case", "dat")),
           ("accusative", ("case", "acc")), ("ablative", ("case", "abl")), ("vocative", ("case", "voc")),
           ("singular", ("number", "sg")), ("plural", ("number", "pl")),
@@ -1796,8 +1797,10 @@ def main():
                 continue
             i = places[int(nth or 1) - 1]
             t = c["aligned"][i][2]
-            if use.split(".")[0] not in CASES and use.split(".")[0] != "q" or use.split(".")[0] in CASES and t["gcase"] != use.split(".")[0]:
-                problems.append("uses.tsv: %s is not %s in: %s" % (word, use.split(".")[0], text))
+            group = use.split(".")[0]                      # a case, "q" for a question, "subj" for a subjunctive
+            if group not in CASES and group not in ("q", "subj") or group in CASES and t["gcase"] != group \
+                    or group == "subj" and t["mood"] != "subj":
+                problems.append("uses.tsv: %s is not %s in: %s" % (word, group, text))
             if unit_n[explained.get("use." + use, units[0]["id"])] > c["unit"]:
                 problems.append("uses.tsv: use.%s is taught after the unit of: %s" % (use, text))
             use_of[i] = use

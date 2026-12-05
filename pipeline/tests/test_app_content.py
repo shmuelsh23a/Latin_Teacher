@@ -128,15 +128,17 @@ class AppContentTest(unittest.TestCase):
         named = {key[4:]: (unit, label) for key, unit, label in
                  self.db.execute("select key, unit, label from explain where key like 'use.%'")}
         self.assertTrue(all(label for _, label in named.values()), "a use without a name to choose")
-        marked = self.db.execute("select t.use, t.gcase, s.unit, s.text from token t join sentence s on s.id = t.sentence "
-                                 "where t.use is not null").fetchall()
+        marked = self.db.execute("select t.use, t.gcase, s.unit, s.text, t.mood from token t join sentence s "
+                                 "on s.id = t.sentence where t.use is not null").fetchall()
         self.assertGreater(len(marked), 100)
         groups = {}
-        for use, gcase, unit, text in marked:
+        for use, gcase, unit, text, mood in marked:
             self.assertIn(use, named, text)
             self.assertLessEqual(named[use][0], unit, text)        # never asked before it is taught
             group = use.split(".")[0]
-            if group != "q":
+            if group == "subj":                                    # why a verb is in the subjunctive
+                self.assertEqual(mood, "subj", text)
+            elif group != "q":
                 self.assertEqual(gcase, group, text)
             groups.setdefault(group, set()).add(use)
         for group, uses in groups.items():                         # a question needs something else to choose
@@ -255,9 +257,11 @@ class AppContentTest(unittest.TestCase):
             if parts[0] in cases:
                 self.assertEqual((gcase, number), (parts[0], parts[1]), (form, key))
             elif parts[-1][:1] in "123" and parts[0] != "imp":
+                subjunctive = parts[0] == "subj"
+                first = parts[1] if subjunctive else parts[0]
                 self.assertEqual((person or "") + (number or ""), parts[-1], (form, key))
-                self.assertEqual(tense, parts[0] if parts[0] in tenses else "pres", (form, key))
-                self.assertEqual(mood, "ind", (form, key))
+                self.assertEqual(tense, first if first in tenses else "pres", (form, key))
+                self.assertEqual(mood, "subj" if subjunctive else "ind", (form, key))
 
     def test_review_items_name_forms_of_the_tables(self):
         cells = set()

@@ -1,0 +1,81 @@
+# Why a verb is in the subjunctive, marked by hand, for the exercise that asks the learner to name the reason.
+# sentence as shown | the word (word#2 for the second time it occurs) | the use, explained in explain.tsv as use.<name>
+mors placet: mortis via quaeratur,	quaeratur	subj.let
+Et loquatur et taceat et rideat!	loquatur	subj.let
+Et loquatur et taceat et rideat!	taceat	subj.let
+Et loquatur et taceat et rideat!	rideat	subj.let
+sed aliquando veniamus ad causam.	veniamus	subj.let
+Credamus illi; bono suo utatur.	Credamus	subj.let
+Credamus illi; bono suo utatur.	utatur	subj.let
+Cotidie cum vita paria faciamus.	faciamus	subj.let
+Taceas: quod iubeo id facias.	Taceas	subj.let
+Taceas: quod iubeo id facias.	facias	subj.let
+Nec vocemini magistri:	vocemini	subj.let
+sed des veniam bonus, oro.	des	subj.let
+speremus quae volumus, sed quod acciderit feramus;	speremus	subj.let
+speremus quae volumus, sed quod acciderit feramus;	feramus	subj.let
+Qui potest capere capiat.	capiat	subj.let
+Sit iam huius loci finis.	Sit	subj.let
+Revortamur intro, soror.	Revortamur	subj.let
+ipse de se loquatur.	loquatur	subj.let
+Bella gerant fortes,	gerant	subj.let
+Itaque habeatur et temporis ratio.	habeatur	subj.let
+Nec tu sis iniusta, Venus:	sis	subj.let
+Placeat homini, quicquid deo placuit;	Placeat	subj.let
+Agatur aliquid.	Agatur	subj.let
+ille habeat secum servetque sepulchro.	habeat	subj.let
+Qui nocet, noceat adhuc:	noceat	subj.let
+redeamus domum.	redeamus	subj.let
+Alius dicat: Fortasse non veniet.	dicat	subj.let
+Domine, ne statuas illis hoc peccatum.	statuas	subj.let
+Sed iam ad propositum revertamur.	revertamur	subj.let
+si nihil habebis, tamen scribas aliquid.	scribas	subj.let
+Et ne velitis dicere intra vos:	velitis	subj.let
+qui vult, accipiat aquam vitae, gratis.	accipiat	subj.let
+audiant illos.	audiant	subj.let
+Nihil tibi liceat, dum irasceris.	liceat	subj.let
+Sed iam ad reliqua pergamus.	pergamus	subj.let
+Nihil horum timeas quae passurus es.	timeas	subj.let
+O utinam venias,	venias	subj.wish
+saepe, ita me di iuvent!	iuvent	subj.wish
+servent hunc mihi fata diem!	servent	subj.wish
+Di dent quae velis.	dent	subj.wish
+Utinam, inquit, eodem animo regnum pati possim!	possim	subj.wish
+utinam modo agatur aliquid!	agatur	subj.wish
+eveniat nostris hostibus ille color!	eveniat	subj.wish
+atque utinam neges!	neges	subj.wish
+Absit a te, Domine:	Absit	subj.wish
+Di te ament, Philoxene.	ament	subj.wish
+Sed quicquid id est, utinam nox sit!	sit	subj.wish
+Male vale, male sit tibi.	sit	subj.wish
+Atque utinam concupiscas!	concupiscas	subj.wish
+Di melius faciant.	faciant	subj.wish
+Di te perdant.	perdant	subj.wish
+Unde hoc sciam?	sciam	subj.doubt
+Quid igitur faciam de Jesu, qui dicitur Christus?	faciam	subj.doubt
+egone haec patiar aut taceam?	patiar	subj.doubt
+egone haec patiar aut taceam?	taceam	subj.doubt
+hunc tu non ames?	ames	subj.doubt
+Quid faciam, domine?	faciam	subj.doubt
+Quid dicam vobis?	dicam	subj.doubt
+quid aliud scribam ad te,	scribam	subj.doubt
+Similem te illis facias oportet.	facias	subj.wanted
+Quintum fratrem meum fac diligas;	diligas	subj.wanted
+eos velim laudes.	laudes	subj.wanted
+Tu tamen censeo alios roges;	roges	subj.wanted
+Tu quoque idem facias volo;	facias	subj.wanted
+tua sum, tua dicar oportet;	dicar	subj.wanted
+facias licet; nemo prohibet.	facias	subj.wanted
+Necesse est ergo par sit.	sit	subj.wanted
+tu velim saepe ad nos scribas.	scribas	subj.wanted
+'uelim,' inquit, 'hoc mihi probes;	probes	subj.wanted
+Vultis dimittam vobis regem Judaeorum?	dimittam	subj.wanted
+unum etiam velim cogites.	cogites	subj.wanted
+aut vincatur oportet aut vincat.	vincatur	subj.wanted
+aut vincatur oportet aut vincat.	vincat	subj.wanted
+eos velim laudes.	velim	subj.soft
+si quid habes certius velim scire.	velim	subj.soft
+perire me malis malim modis.	malim	subj.soft
+tu velim saepe ad nos scribas.	velim	subj.soft
+'uelim,' inquit, 'hoc mihi probes;	uelim	subj.soft
+unum etiam velim cogites.	velim	subj.soft

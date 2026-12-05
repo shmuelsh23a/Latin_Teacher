@@ -129,6 +129,7 @@ fun question(ex: ParseExercise): String = when (ex.kind) {
     QuestionKind.USE -> {
         val group = ex.answer.substringBefore(".")
         if (group in Forms.CASES) stringResource(R.string.q_use_case, ex.token.form, caseName(group))
+        else if (group == "subj") stringResource(R.string.q_use_subjunctive, ex.token.form)
         else stringResource(R.string.q_use_question)
     }
 }

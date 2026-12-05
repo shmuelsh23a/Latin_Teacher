@@ -11,12 +11,13 @@ class ContentTest {
     private val content = TestContent.content
 
     @Test
-    fun stagesOneToFourAreComplete() {
-        assertEquals(41, content.units.size)
+    fun theStagesAreComplete() {
+        assertEquals(42, content.units.size)
         assertEquals(11, content.units.count { it.stage == 1 })
         assertEquals(13, content.units.count { it.stage == 2 })
         assertEquals(10, content.units.count { it.stage == 3 })
         assertEquals(7, content.units.count { it.stage == 4 })
+        assertEquals(1, content.units.count { it.stage == 5 })
         for (unit in content.units) {
             assertTrue("${unit.id} has cards", (content.cards[unit.n]?.size ?: 0) >= 3)
             assertTrue("${unit.id} has lessons", unit.lessons >= 3)

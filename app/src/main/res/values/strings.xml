@@ -79,6 +79,7 @@
     <string name="q_compound">What tense is **%1$s**, the two words together?</string>
     <string name="q_use_case">What is the %2$s **%1$s** doing here?</string>
     <string name="q_use_question">What answer does this question expect?</string>
+    <string name="q_use_subjunctive">Why is **%1$s** in the subjunctive?</string>
     <string name="q_find_antecedent">Tap the word that **%1$s** refers to</string>
     <string name="find_antecedent">A relative pronoun has the gender and number of the word it refers to; its case comes from its own clause.</string>
     <string name="compound_tense">%1$s passive</string>

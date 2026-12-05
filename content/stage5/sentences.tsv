@@ -1,0 +1,74 @@
+# Stage 5 practice sentences. Each line: edition in corpus/ | citation | text as in that edition | English (alternatives after ||)
+# The translations were written for this course; they are literal on purpose. See docs/reports/milestone-5a.md.
+perseus-dl/phi0474.phi055.perseus-lat2	1.161	Sed iam ad reliqua pergamus.	But now let us go on to the rest.||But let us now proceed to what remains.
+perseus-dl/phi0474.phi055.perseus-lat2	3.39	Sed iam ad propositum revertamur.	But now let us return to the subject.||But let us now go back to our theme.
+perseus-dl/phi0474.phi028.perseus-lat2	36.15	sed aliquando veniamus ad causam.	But let us come at last to the case.||But let us at length come to the case.
+perseus-dl/phi0474.phi057.perseus-lat2	7.1.9	redeamus domum.	Let us go back home.||Let us return home.
+perseus-dl/phi0119.phi004.perseus-lat2	5.2.1140	Revortamur intro, soror.	Let us go back inside, sister.||Let us return indoors, sister.
+perseus-dl/phi1017.phi015.perseus-lat2	17_18.101.7	Cotidie cum vita paria faciamus.	Let us balance our accounts with life every day.||Every day let us settle accounts with life.
+perseus-dl/phi0474.phi022.perseus-lat2	143	speremus quae volumus, sed quod acciderit feramus;	Let us hope for what we want, but let us bear whatever happens.||Let us hope for what we wish, but bear what befalls.
+vulgate/vulgate.LUK	16.29	audiant illos.	Let them listen to them.||Let them hear them.
+vulgate/vulgate.JHN	9.21	ipse de se loquatur.	Let him speak for himself.||Let him speak about himself.
+vulgate/vulgate.REV	22.11	Qui nocet, noceat adhuc:	Let him who does harm go on doing harm.||He who does harm, let him do harm still.
+vulgate/vulgate.REV	22.17	qui vult, accipiat aquam vitae, gratis.	Let him who wishes take the water of life, freely.||Whoever wishes, let him take the water of life for nothing.
+vulgate/vulgate.MAT	19.12	Qui potest capere capiat.	Let him who can take it, take it.||He who is able to receive it, let him receive it.
+vulgate/vulgate.MAT	8.13	Vade, et sicut credidisti, fiat tibi.	Go, and as you have believed, let it be done for you.||Go, and let it be done to you as you have believed.
+vulgate/vulgate.ACT	21.14	Domini voluntas fiat.	The Lord's will be done.||Let the will of the Lord be done.
+vulgate/vulgate.MAT	16.22	Absit a te, Domine:	Far be it from you, Lord.||May it be far from you, Lord.
+perseus-dl/phi0474.phi055.perseus-lat2	3.115	Sit iam huius loci finis.	Let this now be the end of this topic.||Let there now be an end of this subject.
+perseus-dl/phi1017.phi015.perseus-lat2	10.81.4	Itaque habeatur et temporis ratio.	And so let account be taken of time as well.||Therefore let the time also be taken into account.
+perseus-dl/phi1017.phi006.perseus-lat2	1031	mors placet: mortis via quaeratur,	Death is my choice: let a way of death be sought.||Death pleases me: let a way to die be looked for.
+perseus-dl/phi1017.phi015.perseus-lat2	19.117.25	Agatur aliquid.	Let something be done.||Let us get something done.
+perseus-dl/phi1017.phi015.perseus-lat2	3.26.3	Credamus illi; bono suo utatur.	Let us believe it; let it enjoy its own good.||Let us take its word; let it make use of its own advantage.
+perseus-dl/stoa0255.stoa010.perseus-lat2	3.35.1	Et loquatur et taceat et rideat!	Let him speak and be silent and laugh!||Let him both talk and keep quiet and laugh!
+perseus-dl/phi1017.phi009.perseus-lat2	693	me nulla vocet turba potentem.	Let no crowd call me powerful.||May no throng call me mighty.
+perseus-dl/phi1017.phi015.perseus-lat2	8.74.20	Placeat homini, quicquid deo placuit;	Let whatever has pleased God please man.||Whatever God has approved, let man approve.
+perseus-dl/phi0959.phi002.perseus-lat2	17.254	Bella gerant fortes,	Let the brave wage wars.||Let brave men fight wars.
+perseus-dl/phi0690.phi003.perseus-lat2	4.29	ille habeat secum servetque sepulchro.	Let him keep it with him and guard it in his tomb.||Let him have my love with him and keep it in the grave.
+perseus-dl/phi1017.phi015.perseus-lat2	2.13.14	Alius dicat: Fortasse non veniet.	Let another man say: Perhaps it will not come.||Let someone else say: Perhaps it will not happen.
+perseus-dl/phi0119.phi004.perseus-lat2	3.3.457	Di te ament, Philoxene.	May the gods love you, Philoxenus.||The gods bless you, Philoxenus.
+perseus-dl/phi0119.phi009.perseus-lat2	1.1.6b	Di dent quae velis.	May the gods give you what you want.||May the gods grant what you wish.
+perseus-dl/phi0119.phi009.perseus-lat2	1.1.23b	Di te perdant.	May the gods destroy you!||The gods confound you!
+perseus-dl/phi0119.phi004.perseus-lat2	4.3.626a	Di melius faciant.	May the gods do better!||May the gods make things better!
+perseus-dl/phi0474.phi057.perseus-lat2	1.16.1	saepe, ita me di iuvent!	Often, so help me the gods!||Often, as I hope the gods may help me!
+perseus-dl/phi0620.phi001.perseus-lat3	2.10.20	servent hunc mihi fata diem!	May the fates keep this day for me!||May the fates save that day for me!
+perseus-dl/phi0959.phi007.perseus-lat2	3.494	eveniat nostris hostibus ille color!	May that complexion fall to my enemies!||May that colour befall our enemies!
+perseus-dl/phi0119.phi008.perseus-lat2	4.4.588b	Male vale, male sit tibi.	Fare ill, and may it go ill with you.||Bad luck to you, and may things go badly for you.
+perseus-dl/phi0474.phi005.perseus-lat2	2.1.61	atque utinam neges!	And I wish you would deny it!||And would that you may deny it!
+perseus-dl/phi1318.phi001.perseus-lat1	2.17.29	Atque utinam concupiscas!	And I do wish you would long for it!||And would that you may desire it!
+perseus-dl/phi0474.phi057.perseus-lat2	3.15.6	utinam modo agatur aliquid!	I only wish something may be done!||If only something may be achieved!
+perseus-dl/phi1017.phi008.perseus-lat2	827	Sed quicquid id est, utinam nox sit!	But whatever it is, I wish it may be night!||But whatever it is, would that it be night!
+perseus-dl/phi0860.phi001.perseus-lat2	4.1.25	Utinam, inquit, eodem animo regnum pati possim!	I wish, he said, that I may be able to bear kingship with the same spirit!||Would that I may be able, he said, to endure the throne in the same spirit!
+perseus-dl/phi0959.phi002.perseus-lat2	19.115	O utinam venias,	O that you would come.||Oh, I wish you may come.
+vulgate/vulgate.ACT	22.10	Quid faciam, domine?	What am I to do, Lord?||What shall I do, Lord?
+vulgate/vulgate.MAT	27.22	Quid igitur faciam de Jesu, qui dicitur Christus?	What then am I to do with Jesus, who is called Christ?||What then shall I do about Jesus, who is called Christ?
+vulgate/vulgate.LUK	1.18	Unde hoc sciam?	How am I to know this?||From what shall I know this?
+vulgate/vulgate.1CO	11.22	Quid dicam vobis?	What am I to say to you?||What shall I say to you?
+perseus-dl/phi0474.phi057.perseus-lat2	1.17.11	quid aliud scribam ad te,	What else am I to write to you?||What else should I write to you?
+perseus-dl/phi0119.phi002.perseus-lat2	4.2.810	egone haec patiar aut taceam?	Am I to put up with this or keep quiet?||Am I to endure these things or be silent?
+perseus-dl/phi0474.phi057.perseus-lat2	4.19.2	hunc tu non ames?	Would you not love this man?||Are you not to love such a man?
+vulgate/vulgate.MRK	15.9	Vultis dimittam vobis regem Judaeorum?	Do you want me to release to you the king of the Jews?||Do you wish that I release the king of the Jews to you?
+perseus-dl/phi0474.phi057.perseus-lat2	1.12.4	tu velim saepe ad nos scribas.	I would like you to write to us often.||Please write to me often.
+perseus-dl/phi0474.phi057.perseus-lat2	4.5.2	eos velim laudes.	I would like you to praise them.||I should like you to compliment them.
+perseus-dl/phi0474.phi057.perseus-lat2	6.1.26	unum etiam velim cogites.	There is one more thing I would like you to consider.||I would like you to think about one thing more.
+perseus-dl/phi1348.abo012.perseus-lat2	51.2	'uelim,' inquit, 'hoc mihi probes;	I would like you, he said, to prove this to me.||I wish, he said, you would prove this to me.
+perseus-dl/phi0474.phi057.perseus-lat2	4.10.1	si quid habes certius velim scire.	If you have anything more certain, I would like to know it.||If you have any surer news, I should like to know.
+perseus-dl/phi0474.phi057.perseus-lat2	3.13.2	Quintum fratrem meum fac diligas;	See that you love my brother Quintus.||Be sure to be fond of my brother Quintus.
+perseus-dl/phi0119.phi004.perseus-lat2	4.9.990c	Taceas: quod iubeo id facias.	Be quiet: do what I order.||Keep quiet: do what I tell you.
+perseus-dl/phi0474.phi057.perseus-lat2	4.14.2	si nihil habebis, tamen scribas aliquid.	If you have nothing, write something all the same.||If you have no news, still write something.
+perseus-dl/phi1017.phi015.perseus-lat2	3.29.11	Similem te illis facias oportet.	You must make yourself like them.||You ought to make yourself similar to them.
+perseus-dl/phi1017.phi015.perseus-lat2	14.92.26	aut vincatur oportet aut vincat.	It must either be conquered or conquer.||It has to be either defeated or victorious.
+perseus-dl/phi0959.phi002.perseus-lat2	1.83	tua sum, tua dicar oportet;	I am yours, I must be called yours.||Yours I am, yours I ought to be called.
+perseus-dl/phi1017.phi015.perseus-lat2	7.66.15	Necesse est ergo par sit.	It must therefore be equal.||So it is necessarily equal.
+perseus-dl/phi0474.phi002.perseus-lat2	138.48	facias licet; nemo prohibet.	You may do it; no one forbids.||You are free to do it; nobody prevents you.
+perseus-dl/phi1318.phi001.perseus-lat1	6.9.2	Tu tamen censeo alios roges;	Still, I think you should ask others.||However, my advice is that you ask others.
+perseus-dl/phi1017.phi015.perseus-lat2	2.16.2	Tu quoque idem facias volo;	I want you to do the same too.||I wish you too to do the same.
+perseus-dl/phi0893.phi004.perseus-lat2	2.4.5	sed des veniam bonus, oro.	But be kind and grant pardon, I beg.||But be good and forgive me, I pray.
+vulgate/vulgate.ACT	7.59	Domine, ne statuas illis hoc peccatum.	Lord, do not hold this sin against them.||Lord, do not lay this sin to their charge.
+vulgate/vulgate.REV	2.10	Nihil horum timeas quae passurus es.	Fear none of the things that you are going to suffer.||Do not fear any of those things which you are about to suffer.
+perseus-dl/phi0660.phi001.perseus-lat2	3.11.13	Nec tu sis iniusta, Venus:	And do not you be unjust, Venus.||Nor be unfair, Venus.
+vulgate/vulgate.MAT	3.9	Et ne velitis dicere intra vos:	And do not think to say within yourselves.||And do not wish to say among yourselves.
+vulgate/vulgate.MAT	23.10	Nec vocemini magistri:	And do not be called teachers.||Nor be called masters.
+perseus-dl/stoa0255.stoa010.perseus-lat2	3.12.7	Nihil tibi liceat, dum irasceris.	Let nothing be allowed you while you are angry.||Let nothing be permitted to you as long as you are in a rage.
+perseus-dl/phi0119.phi004.perseus-lat2	3.3.490	perire me malis malim modis.	I would rather perish by an evil death.||I would prefer to die in a bad way.
+perseus-dl/phi0119.phi004.perseus-lat2	4.8.875	Nihil est quod malim.	There is nothing I would like better.||There is nothing that I would prefer.

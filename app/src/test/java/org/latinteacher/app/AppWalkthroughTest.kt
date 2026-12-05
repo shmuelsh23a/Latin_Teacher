@@ -438,7 +438,7 @@ class AppWalkthroughTest {
         rule.waitForIdle()
         val session = vm.session!!
         assertEquals(Activity.PLACEMENT, session.activity)
-        assertEquals(4 * LessonBuilder.PLACEMENT_QUESTIONS, session.total)
+        assertEquals(content.units.maxOf { it.stage } * LessonBuilder.PLACEMENT_QUESTIONS, session.total)
         var asked = 0
         var pictured = false
         while (vm.session != null) {
@@ -462,7 +462,7 @@ class AppWalkthroughTest {
             rule.onNodeWithTag("continue").performClick()
             rule.waitForIdle()
             asked++
-            assertTrue(asked < 40)
+            assertTrue(asked < 48)
         }
         // six right answers pass a stage; the third wrong one ends the test
         assertEquals(2 * LessonBuilder.PLACEMENT_PASS + 3, asked)
