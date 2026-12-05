@@ -93,6 +93,10 @@ class DivideTest(unittest.TestCase):
         self.assertEqual(self.divided("neque", ["ne", "que"], [0, 0]), ["ne", "que"])
         self.assertEqual(self.divided("aqua", ["a", "qua"], [0, 0]), ["a", "qua"])
 
+    def test_x_stays_with_the_vowel_before_it(self):
+        self.assertEqual(self.divided("saxa", ["sa", "xa"], [0, 0]), ["sax", "a"])
+        self.assertEqual(self.divided("exigua", ["ex", "i", "gu", "a"], [0, 0, 0, 0]), ["ex", "i", "gu", "a"])
+
     def test_words_are_not_run_together(self):
         self.assertEqual(self.divided("erat in", ["e", "rat", "in"], [0, 0, 1]), ["e", "rat", "in"])
 
@@ -156,6 +160,18 @@ class LinesTest(unittest.TestCase):
         self.assertEqual(shown[verse[1]["start"]:verse[1]["end"]], lines[1])
         self.assertEqual([shown[a:b] for a, b, _ in verse[1]["syllables"]][:3], ["E", "de", "re"])
         self.assertEqual(verse[1]["feet"], [3, 3, 1, 3, 3, 1])
+
+    def test_a_hidden_quantity_is_not_asked(self):
+        # sig- before gn: long by position, and the grammars differ about its vowel; lec-: lectus "bed" or "read"
+        text = "Morborum quoque te causas et signa docebo."
+        result, problems = self.scan(text)
+        self.assertEqual(problems, [])
+        self.assertEqual([c for a, b, c in result["syllables"] if text[a:b] == "sig"], ["G"])
+        text = "Hoc legat et lecto carmine doctus amet."
+        result, problems = self.scan(text)
+        self.assertEqual(problems, [])
+        self.assertEqual([c for a, b, c in result["syllables"] if text[a:b] == "lec"], ["G"])
+        self.assertEqual([c for a, b, c in result["syllables"] if text[a:b] == "doc"], ["P"])
 
     def test_a_dash_between_two_lines_ends_the_first(self):
         shown = "Altera das nostro victurum nomen amori — Ergo ades et longis versibus adde brevis!"

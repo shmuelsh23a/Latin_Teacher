@@ -114,13 +114,14 @@ data class Sentence(
 /**
  * One syllable of a line of verse: where it stands in the sentence's text, and what makes it long or short.
  * [code] is 'D' long by a diphthong, 'P' long by position, 'B' long by position with a long vowel as well,
+ * 'G' long by position where the length of the vowel is hidden or disputed (never asked),
  * 'L' long before a stop and l or r, 'N' long by its vowel, 'S' short, 'M' short before a stop and l or r,
  * 'E' elided, 'X' the last syllable of the line, which may be either.
  */
 data class Syllable(val start: Int, val end: Int, val code: Char) {
     val elided: Boolean get() = code == 'E'
     val last: Boolean get() = code == 'X'
-    val long: Boolean get() = code in "DPBLN"
+    val long: Boolean get() = code in "DPBGLN"
     /** Is the learner asked to mark it? Not when it is elided, and not the last of the line. */
     val counted: Boolean get() = !elided && !last
 }

@@ -223,7 +223,7 @@ def analyse(syllables):
         mute_liquid = (len(cluster_spoken) == 2 and cluster_spoken[0] in MUTES and cluster_spoken[1] in LIQUIDS)
         split_by_words = boundary_at is not None and 0 < len(cluster[:boundary_at].replace('h', '')) < len(cluster_spoken)
         out.append({'nucleus': nucleus, 'macron': macron, 'diphthong': nucleus in DIPHTHONGS,
-                    'weight': weight, 'mute_liquid': mute_liquid and not split_by_words,
+                    'weight': weight, 'cluster': cluster_spoken, 'mute_liquid': mute_liquid and not split_by_words,
                     'open_before_cluster': s['last'] and not coda and weight >= 2})
     return out
 
@@ -285,7 +285,9 @@ def scan(text, index, lex):
 
     result = {'metre', 'syllables': [[start, end, code]], 'feet': [...]} with code
     'D' long by a diphthong, 'P' long by position, 'B' long by position and its vowel is long as well,
-    'L' long before a stop and l or r (the poet's choice), 'N' long by its vowel alone, 'S' short,
+    'G' long by position, and whether the vowel is long as well is hidden or disputed (before gn, or a form
+    the word list knows both ways: lecto), 'L' long before a stop and l or r (the poet's choice),
+    'N' long by its vowel alone, 'S' short,
     'M' short before a stop and l or r, 'E' elided, 'X' the last syllable of the line, which may be either."""
     found = index.get(letters(text))
     if not found:
@@ -349,7 +351,7 @@ def scan(text, index, lex):
         if cands is None:
             problems.append('not in the word list: ' + word)
             continue
-        need, pos = [], 0
+        need, pos, hidden = [], 0, []
         for i in idxs:
             s, a = syllables[i], info[i]
             lt = letters(s['text'])
@@ -361,10 +363,18 @@ def scan(text, index, lex):
                     need.append((at, 'S'))
                 elif not (a['weight'] >= 2 and not a['open_before_cluster']):
                     need.append((at, 'L'))
+                elif codes[i] == 'P':
+                    hidden.append((i, at))
             pos += len(lt)
         ok = any(all(at < len(m) and m[at] == want for at, want in need) for m in cands if len(m) == len(word))
         if not ok:
             problems.append('the word list disagrees: ' + word)
+        # long by position, the vowel printed short: is it surely short? Allen & Greenough (§ 603.d) make
+        # every vowel before gn long, later grammars do not; and the list may know the form with a long vowel
+        fits = [m for m in cands if len(m) == len(word) and all(at < len(m) and m[at] == want for at, want in need)]
+        for i, at in hidden:
+            if info[i]['cluster'].startswith('gn') or any(m[at] == 'L' for m in fits):
+                codes[i] = 'G'
     spans = divide(text, spans, [s['word'] for s in syllables])
     result = {'metre': metre, 'syllables': [[a, b, c] for (a, b), c in zip(spans, codes)], 'feet': ft}
     return result, problems
@@ -373,7 +383,8 @@ def scan(text, index, lex):
 def divide(text, spans, words):
     """The syllables divided by sound, as the metre hears them: inside a word a single consonant goes with
     the vowel after it (po-te-rit, a-best: Allen & Greenough § 7.a), and of two consonants that are not a stop
-    and l or r the first goes with the vowel before (sig-na). The published division, like § 7.b, sometimes
+    and l or r the first goes with the vowel before (sig-na); x stays with the vowel before it (sax-a).
+    The published division, like § 7.b, sometimes
     follows the make-up of the word instead (pot-erit, ab-est). The quantities are not touched."""
     spans = [list(x) for x in spans]
     plain = strip_marks(text).lower()
@@ -386,6 +397,9 @@ def divide(text, spans, words):
             if not (len(two) > 1 and two[0] in 'iu' and two[1] in VOWELS and two[:2] not in ('ui',)):
                 spans[i][1] -= 1
                 spans[i + 1][0] -= 1
+        elif one[-1:] in VOWELS and len(two) > 1 and two[0] == 'x':
+            spans[i][1] += 1                 # x is two consonants, c and s: sax-a, like ex-i-gu-a
+            spans[i + 1][0] += 1
         elif one[-1:] in VOWELS and len(two) > 2 and two[0] in 'bcdfgklmnprst' and two[1] in 'bcdfgklmnprst' \
                 and not (two[0] in MUTES and two[1] in LIQUIDS) and two[:2] not in ('ch', 'ph', 'th', 'rh'):
             spans[i][1] += 1

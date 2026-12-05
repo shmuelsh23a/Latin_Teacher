@@ -23,11 +23,12 @@ authors.
   [4b, Stage 3 and "what is this case doing here?"](docs/reports/milestone-4b.md);
   [4c, Stage 4, free translation, passage questions and the placement test](docs/reports/milestone-4c.md);
   [5a, Stage 5, the subjunctive](docs/reports/milestone-5a.md);
-  [5b, Stage 6, conditions, gerund and gerundive, supine](docs/reports/milestone-5b.md).
+  [5b, Stage 6, conditions, gerund and gerundive, supine](docs/reports/milestone-5b.md);
+  [5c, Stage 7, verse and how to scan it](docs/reports/milestone-5c.md).
 
 ## Status
 
-Stages 1 to 6 of the course (48 units, 229 lessons, 2,771 real sentences) work
+All seven stages of the course (52 units, 249 lessons, 2,924 real sentences) work
 end to end in the app, with four tabs: the path of units, a review of what is
 due (spaced repetition), five passages of continuous Latin to read, each with
 questions, and a reference with every grammar card, every table and a
@@ -40,11 +41,13 @@ ablative absolute, the infinitives and indirect statement, deponent verbs and
 the irregular verbs; Stage 5 the subjunctive and its main uses, from "let us"
 to purpose, result, *cum* clauses, reported questions and fear clauses;
 Stage 6 conditions, the gerund and gerundive, the supine and the rarer
-imperatives.
-Lessons use eight kinds of exercise, among them writing a
-translation of your own; a placement test lets a learner who has some Latin
-start further on. Stage 7 (verse and how to scan it) is still to come; see
-the milestones in the plan.
+imperatives; Stage 7 verse: long and short syllables, the hexameter, the
+elegiac couplet and the forms the poets use.
+Lessons use ten kinds of exercise, among them writing a
+translation of your own and scanning a line of verse by tapping its
+syllables; a placement test lets a learner who has some Latin
+start further on. What is left is the release work; see the milestones in
+the plan.
 
 ## Install the app on a phone
 

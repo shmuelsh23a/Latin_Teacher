@@ -65,7 +65,7 @@ class ContentTest {
                 var end = line.start
                 for (syllable in line.syllables) {
                     assertTrue(s.text, syllable.start >= end && syllable.end > syllable.start && syllable.end <= line.end)
-                    assertTrue(s.text, syllable.code in "DPBLNSMEX")
+                    assertTrue(s.text, syllable.code in "DPBGLNSMEX")
                     end = syllable.end
                 }
                 val pieces = line.pieces(s.text)
