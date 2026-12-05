@@ -30,6 +30,7 @@ import org.junit.runner.RunWith
 import org.latinteacher.app.exercise.Exercise
 import org.latinteacher.app.exercise.FindExercise
 import org.latinteacher.app.exercise.FindKind
+import org.latinteacher.app.exercise.Forms
 import org.latinteacher.app.exercise.GapExercise
 import org.latinteacher.app.exercise.LessonBuilder
 import org.latinteacher.app.exercise.PassageExercise
@@ -305,6 +306,42 @@ class AppWalkthroughTest {
         rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-4"))
         rule.onNodeWithTag("stage-4").assertIsDisplayed()
         shot("13-path-stage4")
+    }
+
+    /**
+     * The questions that are new in Stage 5: indicative or subjunctive, the tense of a subjunctive, the
+     * verb in the subjunctive to be tapped, and why a verb is in the subjunctive, once for each unit.
+     */
+    @Test
+    fun theNewQuestionsOfStageFiveAreShown() {
+        waitForTag("path")
+        val vm = vm()
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        fun parse(kind: QuestionKind, answer: String = "", subjunctive: Boolean? = null): (Exercise) -> Boolean = {
+            it is ParseExercise && it.kind == kind && it.answer.startsWith(answer) &&
+                (subjunctive == null || Forms.subjunctive(it.token.formKey ?: "") == subjunctive)
+        }
+        val unit = vm.content!!.units.first { it.id == "5.01" }
+        rule.runOnUiThread { vm.open(Screen.Cards(unit.n)) }
+        rule.waitForIdle()
+        shot("18-stage5-card")
+        rule.runOnUiThread { vm.back() }
+        rule.waitForIdle()
+        val wanted = listOf(
+            Triple("mood", "5.01", parse(QuestionKind.VERB_FORM, "subj")),
+            Triple("why-main-clause", "5.01", parse(QuestionKind.USE, "subj.")),
+            Triple("find-subjunctive", "5.01", { ex: Exercise -> ex is FindExercise && ex.kind == FindKind.MOOD }),
+            Triple("tense", "5.02", parse(QuestionKind.TENSE, subjunctive = true)),
+            Triple("why-purpose-or-result", "5.02", parse(QuestionKind.USE, "subj.")),
+            Triple("why-cum", "5.03", parse(QuestionKind.USE, "subj.cum")),
+            Triple("why-reported-question", "5.04", parse(QuestionKind.USE, "subj.question")),
+        )
+        showQuestions(vm, "18-stage5", wanted, missed = setOf("why-purpose-or-result", "tense"))
+        rule.runOnUiThread { vm.tab(Screen.Path) }
+        waitForTag("path")
+        rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-5"))
+        rule.onNodeWithTag("stage-5").assertIsDisplayed()
+        shot("13-path-stage5")
     }
 
     /**
