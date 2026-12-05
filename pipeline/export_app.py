@@ -114,10 +114,34 @@ def load_tokens(src, sentence_id, glossary):
         t["lemma"] = ALIAS.get(t["lemma"], t["lemma"])
         if t["lemma"] == "dies" and t["number"] == "pl" and t["gender"] == "f":
             t["gender"] = "m"                                 # one source calls every dies feminine; in the plural it never is
+        t["tense"] = spelled_tense(t) or t["tense"]
         k = "%s/%s" % (t["lemma"], t["pos"])
         if k in glossary:
             t["lemma"] = SAME_WORD[k]
     return tokens
+
+
+ROOT_CUT = {"c1": "o", "c2": "eo", "c3": "o", "c3io": "io", "c4": "io"}
+
+
+def spelled_tense(t):
+    """'pres' or 'impf' for a regular subjunctive whose spelling is one and whose tag is the other
+    (a source calls audirem a present); None where the tag stands."""
+    if t["pos"] != "verb" or t["mood"] != "subj" or t["vform"] != "fin" or t["tense"] not in ("pres", "impf") \
+            or t["infl"] not in ROOT_CUT or not t["person"] or t["number"] not in ("sg", "pl"):
+        return None
+    passive = t["voice"] == "pass"
+    lemma, cut = plain(t["lemma"]), ROOT_CUT[t["infl"]] + ("r" if plain(t["lemma"]).endswith("r") else "")
+    if not lemma.endswith(cut):
+        return None
+    table = (PASSIVE if passive else CONJUGATIONS)[t["infl"]]
+    person = ("pass." if passive else "") + t["person"] + t["number"]
+    spelled = {tense: lemma[:-len(cut)] + table["subj.%s%s" % ("impf." if tense == "impf" else "", person)]
+               for tense in ("pres", "impf")}
+    other = "impf" if t["tense"] == "pres" else "pres"
+    if plain(t["form"]) == spelled[other] != spelled[t["tense"]]:
+        return other
+    return None
 
 
 def stable_id(edition, cite, text):
@@ -224,6 +248,8 @@ def align(text, tokens, glossary):
         if k > 1 and pw in glossary:          # neque annotated as ne + que: one word for the learner
             main = dict(main, lemma=pw, pos="cconj")
             enclitic = None
+        if k == 1 and pw == "ne" and "ne/word" in glossary:
+            main = dict(main, lemma=SAME_WORD["ne/word"])    # the word ne, not the ending -ne that asks a question
         out.append((start, end, main, enclitic))
         j += k
     return out if j == len(toks) else None

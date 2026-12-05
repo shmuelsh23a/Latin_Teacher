@@ -263,7 +263,7 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
                     lines += describe(content, first)
                     lines += stringResource(R.string.find_subject, tokens[ex.about!!].form)
                 }
-                FindKind.CASE, FindKind.TENSE -> lines += describe(content, first)
+                FindKind.CASE, FindKind.TENSE, FindKind.MOOD -> lines += describe(content, first)
                 FindKind.ANTECEDENT -> {
                     lines += describe(content, tokens[ex.about!!])
                     lines += describe(content, first)

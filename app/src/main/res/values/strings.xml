@@ -118,6 +118,7 @@
     <string name="q_find_subject">Tap the subject of **%1$s**</string>
     <string name="q_find_case">Tap a word in the %1$s</string>
     <string name="q_find_tense">Tap the verb in the %1$s</string>
+    <string name="q_find_subjunctive">Tap the verb in the subjunctive</string>
     <string name="q_pairs">Match each word with its meaning</string>
     <string name="check">Check</string>
     <string name="continue_">Continue</string>

@@ -3,7 +3,7 @@
 # "lemma/pos,pos" gives a meaning for one part of speech when two words share a lemma (hic "here", hic "this").
 hic/pron,det|hic, haec, hoc|this; he, she, it
 cum/sconj|cum|when; since; although
-ne/sconj|ne|so that ... not; lest
+ne/word,sconj|ne|not (ne timeas: "do not fear"); so that ... not, lest; ne ... quidem: not even
 absum|absum, abesse, afui|be away, be distant
 ad|ad (+ accusative)|to, towards
 aestimo|aestimo, aestimare, aestimavi, aestimatum|value, reckon

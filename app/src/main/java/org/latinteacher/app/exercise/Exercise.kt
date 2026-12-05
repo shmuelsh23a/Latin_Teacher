@@ -70,7 +70,7 @@ data class PairsExercise(
     val keys: Map<String, String> = emptyMap(),
 ) : Exercise
 
-enum class FindKind { AGREES, OBJECT, SUBJECT, CASE, TENSE, ANTECEDENT }
+enum class FindKind { AGREES, OBJECT, SUBJECT, CASE, TENSE, MOOD, ANTECEDENT }
 
 /**
  * The learner taps the word of the sentence that is asked for: the noun an adjective agrees with,

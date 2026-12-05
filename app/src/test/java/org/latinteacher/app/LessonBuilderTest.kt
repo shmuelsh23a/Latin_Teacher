@@ -148,14 +148,17 @@ class LessonBuilderTest {
             "4.03" to { it.kind == QuestionKind.INFINITIVE },
             "4.04" to { it.kind == QuestionKind.INFINITIVE && it.partner != null },
             "4.05" to { it.kind == QuestionKind.VOICE && it.answer == "dep" },
+            "5.01" to { it.kind == QuestionKind.VERB_FORM && it.answer == "subj" },
+            "5.01 why" to { it.kind == QuestionKind.USE && it.answer.startsWith("subj.") },
         )
         val lessons = HashMap<String, Int>()
         val asked = HashMap<String, Int>()
         everyLesson { unit, exercises ->
-            val id = content.units[unit].id
-            val isWanted = wanted[id] ?: return@everyLesson
-            lessons.merge(id, 1, Int::plus)
-            if (exercises.any { it is ParseExercise && isWanted(it) }) asked.merge(id, 1, Int::plus)
+            for ((id, isWanted) in wanted) {
+                if (id.substringBefore(" ") != content.units[unit].id) continue
+                lessons.merge(id, 1, Int::plus)
+                if (exercises.any { it is ParseExercise && isWanted(it) }) asked.merge(id, 1, Int::plus)
+            }
         }
         assertEquals(wanted.keys, lessons.keys)
         for ((id, n) in lessons) assertTrue("$id: asked in ${asked[id]} of $n lessons", (asked[id] ?: 0) * 10 >= n * 8)
@@ -318,6 +321,13 @@ class LessonBuilderTest {
                     FindKind.TENSE -> {
                         assertTrue(text, unitOf("tense." + ex.key!!) <= unit || ex.key == "pres")
                         assertTrue(text, tokens.all { (it.vform == "fin" && it.tense == ex.key) == (it.n in ex.answers) })
+                        assertTrue(text, tokens.none { it.mood == "subj" })
+                    }
+                    FindKind.MOOD -> {
+                        assertTrue(text, unitOf("subj.pres") <= unit)
+                        assertTrue(text, tokens.all { (it.vform == "fin" && it.mood == "subj") == (it.n in ex.answers) })
+                        assertTrue(text, tokens.any { it.vform == "fin" && it.mood == "ind" })
+                        for (n in ex.answers) assertTrue(text, unitOf(Forms.explainKey(tokens[n].formKey!!)) <= unit)
                     }
                     FindKind.ANTECEDENT -> {
                         val pronoun = tokens[ex.about!!]

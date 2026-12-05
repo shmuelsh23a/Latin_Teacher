@@ -142,6 +142,7 @@ fun findQuestion(ex: FindExercise): String = when (ex.kind) {
     FindKind.SUBJECT -> stringResource(R.string.q_find_subject, ex.sentence.tokens[ex.about!!].form)
     FindKind.CASE -> stringResource(R.string.q_find_case, caseName(ex.key!!))
     FindKind.TENSE -> stringResource(R.string.q_find_tense, tenseName(ex.key!!))
+    FindKind.MOOD -> stringResource(R.string.q_find_subjunctive)
     FindKind.ANTECEDENT -> stringResource(R.string.q_find_antecedent, ex.sentence.tokens[ex.about!!].form)
 }
 

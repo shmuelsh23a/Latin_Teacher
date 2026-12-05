@@ -394,11 +394,18 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         val finite = tokens.filter { it.pos == "verb" && it.vform == "fin" }
         val verbs = finite.filter { t -> usable(t) && Forms.person(t.formKey!!) != null }
         val byTense = verbs.groupBy { Forms.tense(it.formKey!!)!! }
-        if (byTense.size >= 2 && verbs.size == finite.size && tokens.none { it.link == "aux" }) {
+        val subjunctive = verbs.filter { Forms.subjunctive(it.formKey!!) }
+        val plain = verbs.size == finite.size && tokens.none { it.link == "aux" }
+        // "the imperfect" is the indicative: a sentence with a subjunctive is asked for its subjunctive instead
+        if (byTense.size >= 2 && plain && subjunctive.isEmpty()) {
             for ((tense, words) in byTense) {
                 candidates += FindExercise(s, FindKind.TENSE, null, tense, words.map { it.n }.toSet()) to
                     (2 + if ("tense.$tense" in focus) 5 else 0)
             }
+        }
+        if (plain && subjunctive.isNotEmpty() && subjunctive.size < verbs.size) {
+            candidates += FindExercise(s, FindKind.MOOD, null, "subj", subjunctive.map { it.n }.toSet()) to
+                (2 + if (subjunctive.any { Forms.explainKey(it.formKey!!) in focus }) 5 else 0)
         }
         return weighted(candidates)
     }
