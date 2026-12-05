@@ -1,0 +1,64 @@
+# Privacy policy for Latin Teacher
+
+Last updated: 5 December 2026
+
+Latin Teacher is an app for learning Latin. This page says what the app does
+with information about you. The short answer is that it collects none.
+
+## What the app collects
+
+Nothing. The app has no accounts, no advertising and no analytics. It does
+not ask for your name, your email address, your location, your contacts or
+any other personal information.
+
+## The internet
+
+The app does not use the internet. It does not hold the Android permission
+that would allow it to, so it cannot send anything anywhere. Every text,
+translation and explanation is inside the app when you install it.
+
+The one exception is a link. The screen "Sources and licences" lists the web
+addresses of the works the course is built on. If you tap one, your phone
+opens it in your web browser. From then on you are using the browser and the
+website, not this app.
+
+## What is stored on your phone
+
+The app keeps a record of your progress so that it can continue where you
+stopped: which cards and lessons you have finished, your points and streak,
+the daily goal you chose, which words and forms are due for review, and
+which passages you have read. This record stays in the app's private storage
+on your phone. The app does not share it with anyone, and we never see it.
+
+If you write a translation in an exercise, the app compares it with a model
+translation on the phone. Your text is not saved and not sent anywhere.
+
+## Android backup
+
+If you have switched on backup in your phone's settings, Android may include
+this app's progress record in the backup of your phone to your own Google
+account, so that it can be restored on a new phone. That backup is made by
+Android and held by Google under your account and Google's terms. We have no
+access to it. You can switch backup off in the phone's settings.
+
+## Deleting your data
+
+Uninstall the app, or clear its storage in the phone's settings under Apps,
+and the progress record is gone. There is nothing else to delete, because
+nothing is held anywhere else.
+
+## Children
+
+The app is a study aid for general audiences. It collects no information
+from anyone, children included.
+
+## Changes
+
+If a later version of the app handles information differently, this page
+will be changed before that version is released, and the date at the top
+will change with it.
+
+## Contact
+
+Questions about this policy can be raised as an issue at
+<https://github.com/shmuelsh23a/latin_teacher/issues>.

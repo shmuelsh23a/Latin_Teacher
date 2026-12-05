@@ -44,10 +44,10 @@ fun CardsScreen(content: Content, unit: CourseUnit, onDone: () -> Unit, onClose:
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 20.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onClose) { Text(stringResource(R.string.close)) }
-            Text(unit.title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.outline,
+            Text(unit.title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
             Text(stringResource(R.string.card_of, index + 1, cards.size), style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.outline)
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         val card = cards.getOrNull(index)
         if (card != null) {
@@ -56,7 +56,7 @@ fun CardsScreen(content: Content, unit: CourseUnit, onDone: () -> Unit, onClose:
                     CardBody(content, card)
                     if (index == cards.size - 1) {
                         Text(stringResource(R.string.grammar_reference, unit.refs), style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(top = 16.dp))
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 16.dp))
                     }
                 }
             }
@@ -78,7 +78,7 @@ fun CardsScreen(content: Content, unit: CourseUnit, onDone: () -> Unit, onClose:
 @Composable
 fun CardBody(content: Content, card: Card) {
     Text(card.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-        modifier = Modifier.padding(bottom = 8.dp).testTag("card-title"))
+        modifier = Modifier.padding(bottom = 8.dp).heading().testTag("card-title"))
     for (block in card.blocks) {
         when (block) {
             is Block.Para -> Text(markup(block.text), style = MaterialTheme.typography.bodyLarge, lineHeight = 24.sp,

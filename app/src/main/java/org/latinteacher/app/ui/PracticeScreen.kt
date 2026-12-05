@@ -113,7 +113,7 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
                         }
                     }
                     Text(pluralStringResource(R.plurals.missed_times, item.lapses, item.lapses),
-                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.outline)
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -151,11 +151,11 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
 @Composable
 fun TabTitle(text: String) {
     Text(text, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 4.dp))
+        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 4.dp).heading())
 }
 
 @Composable
 fun SectionTitle(text: String) {
     Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 4.dp))
+        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 4.dp).heading())
 }

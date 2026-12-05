@@ -1,5 +1,7 @@
 package org.latinteacher.app.ui
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,7 +38,8 @@ fun ProfileScreen(vm: AppViewModel, content: Content) {
             Text(stringResource(R.string.back))
         }
         Column(Modifier.padding(horizontal = 20.dp)) {
-            Text(stringResource(R.string.profile), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.profile), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
+                modifier = Modifier.heading())
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Stat(progress.totalXp.toString(), stringResource(R.string.stat_xp))
@@ -56,14 +59,15 @@ fun ProfileScreen(vm: AppViewModel, content: Content) {
             }
 
             Section(stringResource(R.string.settings))
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // the whole row is the switch: its label is read with it, and all of it can be tapped
+            Row(verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.toggleable(progress.unlockAll, role = Role.Switch) { vm.setUnlockAll(it) }.testTag("unlock-all")) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.unlock_all), style = MaterialTheme.typography.bodyLarge)
                     Text(stringResource(R.string.unlock_all_hint), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Switch(checked = progress.unlockAll, onCheckedChange = { vm.setUnlockAll(it) },
-                    modifier = Modifier.testTag("unlock-all"))
+                Switch(checked = progress.unlockAll, onCheckedChange = null)
             }
 
             Section(stringResource(R.string.placement_title))
@@ -75,15 +79,11 @@ fun ProfileScreen(vm: AppViewModel, content: Content) {
             Section(stringResource(R.string.about))
             Text(stringResource(R.string.about_text), style = MaterialTheme.typography.bodyMedium)
 
-            Section(stringResource(R.string.credits))
-            for (credit in content.credits) {
-                Column(Modifier.padding(vertical = 6.dp)) {
-                    Text(credit.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text(credit.credit, style = MaterialTheme.typography.bodySmall)
-                    Text(stringResource(R.string.licence, credit.licence), style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(credit.url, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
-                }
+            TextButton(onClick = { vm.open(Screen.Sources) }, modifier = Modifier.testTag("sources-open")) {
+                Text(stringResource(R.string.credits))
+            }
+            TextButton(onClick = { vm.open(Screen.Privacy) }, modifier = Modifier.testTag("privacy-open")) {
+                Text(stringResource(R.string.privacy))
             }
         }
     }
@@ -103,5 +103,5 @@ private fun Section(title: String) {
     Spacer(Modifier.height(20.dp))
     HorizontalDivider()
     Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
-        modifier = Modifier.padding(top = 14.dp, bottom = 8.dp))
+        modifier = Modifier.padding(top = 14.dp, bottom = 8.dp).heading())
 }

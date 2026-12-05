@@ -25,7 +25,11 @@ authors.
   [5a, Stage 5, the subjunctive](docs/reports/milestone-5a.md);
   [5b, Stage 6, conditions, gerund and gerundive, supine](docs/reports/milestone-5b.md);
   [5c, Stage 7, verse and how to scan it](docs/reports/milestone-5c.md);
-  [author packs: Virgil and Ovid in the Read tab](docs/reports/author-packs.md).
+  [author packs: Virgil and Ovid in the Read tab](docs/reports/author-packs.md);
+  [6, release work](docs/reports/milestone-6.md).
+- **[docs/store/](docs/store/release.md)** — what is needed to publish on
+  Google Play: the steps, the listing text and the graphics.
+- **[docs/privacy.md](docs/privacy.md)** — the privacy policy.
 
 ## Status
 
@@ -48,8 +52,14 @@ elegiac couplet and the forms the poets use.
 Lessons use ten kinds of exercise, among them writing a
 translation of your own and scanning a line of verse by tapping its
 syllables; a placement test lets a learner who has some Latin
-start further on. What is left is the release work; see the milestones in
-the plan.
+start further on. The app works in dark mode and with large text, and tells a
+screen reader what is on each screen.
+
+Version 1.0-rc1 is a release candidate: the release work of the plan is done,
+and what is left needs the owner of the app (a real phone, a Play developer
+account, a signing key, a closed test). See
+[docs/store/release.md](docs/store/release.md). The app has not yet run on a
+real device, and nobody who knows Latin has reviewed the content.
 
 ## Install the app on a phone
 
@@ -58,6 +68,10 @@ Every push builds a debug APK. On GitHub open **Actions**, pick the latest
 `app-debug.apk` on the phone, and allow installing from that source when
 Android asks. It needs Android 8.0 or later and works offline.
 
+The same run builds the bundle that Google Play takes,
+`latin-teacher-release-bundle`. It is signed only if an upload key is in the
+repository's secrets.
+
 ## Build it yourself
 
 ```bash
@@ -65,7 +79,7 @@ Android asks. It needs Android 8.0 or later and works offline.
 ```
 
 The APK is written to `app/build/outputs/apk/debug/`. This needs JDK 17 or
-later and the Android SDK (platform 35).
+later and the Android SDK (platform 36).
 
 ```bash
 ./gradlew :app:testDebugUnitTest
@@ -74,7 +88,10 @@ later and the Android SDK (platform 35).
 runs the tests, including seven that play the app like a learner (a lesson in
 every unit, a review five days later, every passage and its questions, the
 placement test, the dictionary) and save a picture of each screen to
-`app/build/outputs/screens/`.
+`app/build/outputs/screens/`. Each pictured screen is also checked for
+accessibility (size of what can be tapped, a spoken name for every control, a
+heading); the faults, if any, are listed in
+`app/build/outputs/accessibility.txt` and fail the build.
 
 ## Change the course content
 

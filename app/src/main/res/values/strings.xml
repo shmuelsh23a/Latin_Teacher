@@ -367,4 +367,24 @@
         <item quantity="other">You passed %1$d stages. Their units are open, in case you want to go back to one.</item>
     </plurals>
     <string name="placed_out">Passed in the placement test</string>
+    <string name="cd_empty_cell">Empty cell, %1$s</string>
+    <string name="cd_right_answer">the right answer</string>
+    <string name="cd_wrong_answer">wrong</string>
+    <string name="privacy">Privacy</string>
+    <string name="sources_intro">This course is built on the work of others. Each source is named here with the credit and the licence it asks for. Tap an address to open it in your browser.</string>
+    <string name="sources_works">The texts, the analyses and the grammar</string>
+    <string name="sources_changes">What was done to them</string>
+    <string name="sources_changes_text">The Latin is printed as in the editions named under each sentence. For the course the texts were cut into sentences, matched with the analyses of the treebanks and of the LASLA corpus, and chosen and put in order by the grammar they show. A few analyses were corrected, and long vowels were not marked. The scansion of the verse follows the published one and was checked again by rule.</string>
+    <string name="sources_course">This course\'s own writing</string>
+    <string name="sources_course_text">The translations, notes, questions and grammar explanations were written for this course with the help of an AI model, on the basis of Allen and Greenough\'s New Latin Grammar. They have not been reviewed by a teacher of Latin. Because some of the sources may only be shared for non-commercial use and under the same terms, the course content is offered under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 licence. The app is free, has no advertising and sells nothing.</string>
+    <string name="sources_software">Software</string>
+    <string name="sources_software_text">The app is written in Kotlin with Jetpack Compose and the AndroidX libraries, which are licensed under the Apache License 2.0.</string>
+    <string name="version_line">Version %1$s. %2$d units, %3$d sentences.</string>
+    <string name="privacy_summary">This app collects nothing about you. It has no accounts, no advertising and no analytics, and it does not use the internet: it has no permission to. Every text and explanation is inside the app.</string>
+    <string name="privacy_stored">What is kept on your phone</string>
+    <string name="privacy_stored_text">A record of your progress: the cards and lessons you have finished, your points and streak, your daily goal, the words and forms due for review, and the passages you have read. It stays in the app\'s private storage. A translation you write in an exercise is compared on the phone and is not saved.</string>
+    <string name="privacy_backup">Android backup</string>
+    <string name="privacy_backup_text">If backup is switched on in your phone\'s settings, Android may copy the progress record to your own Google account, so that it can be restored on a new phone. The makers of this app have no access to it.</string>
+    <string name="privacy_delete">Deleting it</string>
+    <string name="privacy_delete_text">Uninstall the app, or clear its storage in the phone\'s settings, and the record is gone. Nothing is held anywhere else. Tapping an address under Sources and licences opens your web browser, which is outside this app.</string>
 </resources>

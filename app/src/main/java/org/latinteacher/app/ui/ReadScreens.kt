@@ -1,5 +1,7 @@
 package org.latinteacher.app.ui
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -56,7 +58,7 @@ fun LibraryScreen(vm: AppViewModel, content: Content) {
         for ((pack, passages) in packs) {
           Text(pack, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
               color = MaterialTheme.colorScheme.primary,
-              modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 2.dp).testTag("pack-$pack"))
+              modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 2.dp).heading().testTag("pack-$pack"))
           for (passage in passages) {
             val open = progress.unlocked(passage, content.units)
             val read = progress.timesRead(passage) > 0
@@ -127,13 +129,13 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
             }
             Column(Modifier.padding(horizontal = 20.dp)) {
                 Text(passage.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-                    modifier = Modifier.testTag("passage-title"))
+                    modifier = Modifier.heading().testTag("passage-title"))
                 Text(passage.citation, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(markup(passage.intro), style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
                 Text(stringResource(R.string.reader_tap), style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(bottom = 14.dp))
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 14.dp))
 
                 if (passage.lines.isNotEmpty()) {
                     Toggle(stringResource(if (scanned) R.string.hide_scansion else R.string.show_scansion), "scansion-toggle") {
@@ -174,7 +176,7 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
                 Text(
                     text = if (passage.translator.isEmpty()) stringResource(R.string.translation_own)
                     else stringResource(R.string.translation_by, passage.translator),
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline,
+                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 14.dp),
                 )
             }
@@ -225,7 +227,7 @@ private fun Words(pieces: List<Piece>, selected: Place?, verse: Boolean = false,
 @Composable
 private fun Scansion(passage: Passage) {
     Text(stringResource(R.string.scansion_key), style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(bottom = 10.dp))
+        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 10.dp))
     for ((i, line) in passage.lines.withIndex()) {
         val verse = line.verse
         Column(Modifier.padding(vertical = 6.dp).testTag("scanned-$i")) {
@@ -241,7 +243,7 @@ private fun Scansion(passage: Passage) {
             } else {
                 Text(line.text, fontSize = 18.sp, lineHeight = 24.sp)
                 Text(stringResource(R.string.scansion_licence), style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.outline)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -254,16 +256,17 @@ private fun EnglishToggle(shown: Boolean, onToggle: () -> Unit) {
 
 @Composable
 private fun Toggle(text: String, tag: String, onToggle: () -> Unit) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier
+    Box(
+        Modifier
             .clip(RoundedCornerShape(6.dp))
-            .clickable(onClick = onToggle)
-            .padding(horizontal = 3.dp, vertical = 6.dp)
+            .clickable(role = Role.Button, onClick = onToggle)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 3.dp)
             .testTag(tag),
-    )
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    }
 }
 
 @Composable

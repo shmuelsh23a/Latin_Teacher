@@ -1,5 +1,7 @@
 package org.latinteacher.app.ui
 
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -115,7 +117,7 @@ class AnswerState(ex: Exercise) {
 @Composable
 private fun Prompt(text: String) {
     Text(markup(text), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold,
-        modifier = Modifier.padding(top = 4.dp, bottom = 16.dp).testTag("prompt"))
+        modifier = Modifier.padding(top = 4.dp, bottom = 16.dp).heading().testTag("prompt"))
 }
 
 @Composable
@@ -125,7 +127,7 @@ private fun Source(sentence: Sentence, translation: Boolean) {
             Text(sentence.translation, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Text(sentence.citation, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+        Text(sentence.citation, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -146,6 +148,11 @@ private fun Choice(
         selected -> scheme.primary
         else -> scheme.outline
     }
+    val verdict = when (right) {
+        true -> stringResource(R.string.cd_right_answer)
+        false -> stringResource(R.string.cd_wrong_answer)
+        null -> null
+    }
     val fill = when {
         right == true -> AnswerColors.rightContainer()
         right == false -> scheme.errorContainer
@@ -158,9 +165,14 @@ private fun Choice(
         shape = RoundedCornerShape(12.dp),
         color = fill,
         border = BorderStroke(if (selected || right != null) 2.dp else 1.dp, border),
-        modifier = modifier,
+        modifier = modifier.semantics {
+            this.selected = selected
+            verdict?.let { stateDescription = it }
+        },
     ) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface,
+        // the verdict is not left to colour alone: a tick or a cross stands beside the answer
+        Text(label + when (right) { true -> "  ✓"; false -> "  ✗"; null -> "" },
+            style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
     }
 }
@@ -249,13 +261,14 @@ fun TranslateView(content: Content, ex: TranslateExercise, state: AnswerState, r
     LatinSentence(content, ex.sentence)
     Source(ex.sentence, translation = false)
     val open = result == null && !state.comparing
+    val fieldName = stringResource(R.string.translate_hint)
     OutlinedTextField(
         value = state.typed,
         onValueChange = { state.typed = it },
         readOnly = !open,                 // kept as written, and still easy to read, beside the course's
         placeholder = { Text(stringResource(R.string.translate_hint)) },
         minLines = 2,
-        modifier = Modifier.fillMaxWidth().testTag("translation-input"),
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = fieldName }.testTag("translation-input"),
     )
     if (!open) {
         Text(stringResource(R.string.translate_reference), style = MaterialTheme.typography.labelLarge,
@@ -281,7 +294,7 @@ fun PassageView(content: Content, ex: PassageExercise, state: AnswerState, resul
         val sentence = Sentence(-s.id, ex.passage.unit, 0, s.text, s.translation, emptyList(), emptyList(), ex.passage.citation, s.tokens)
         LatinSentence(content, sentence, small = true, modifier = Modifier.padding(bottom = 10.dp))
     }
-    Text(ex.passage.citation, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline,
+    Text(ex.passage.citation, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(bottom = 14.dp))
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for ((n, option) in ex.options.withIndex()) {

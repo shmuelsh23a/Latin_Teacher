@@ -1,5 +1,9 @@
 package org.latinteacher.app
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -72,6 +76,17 @@ class AppWalkthroughTest {
         }
     }
 
+    /** The tour in large text sets the system's font size before the app starts. */
+    @get:Rule(order = 0)
+    val textSize = org.junit.rules.TestRule { base, description ->
+        object : org.junit.runners.model.Statement() {
+            override fun evaluate() {
+                org.robolectric.RuntimeEnvironment.setFontScale(if ("LargeText" in description.methodName) 1.5f else 1f)
+                base.evaluate()
+            }
+        }
+    }
+
     @get:Rule(order = 1)
     val rule = createAndroidComposeRule<MainActivity>()
 
@@ -83,6 +98,53 @@ class AppWalkthroughTest {
     private fun shot(name: String) {
         rule.waitForIdle()
         rule.onRoot().captureRoboImage("build/outputs/screens/$name.png")
+        audit(name)
+    }
+
+    /**
+     * The accessibility check, run on every screen that is pictured. Whatever can be tapped must be large
+     * enough to hit (48 dp; 24 dp for a word or a syllable inside a line of text, as WCAG 2.2 allows), and
+     * must say what it is to a screen reader.
+     */
+    private fun audit(screen: String) {
+        val density = rule.activity.resources.displayMetrics.density
+        for (node in rule.onAllNodes(hasClickAction()).fetchSemanticsNodes()) {
+            if (node.config.contains(SemanticsProperties.Disabled)) continue
+            val tag = node.config.getOrNull(SemanticsProperties.TestTag) ?: "(no tag)"
+            val kind = tag.substringBefore('-')
+            val box = node.touchBoundsInRoot
+            if (box.width <= 0f || box.height <= 0f) continue
+            // half scrolled off the screen: it is measured when it is wholly in view
+            if (node.boundsInRoot.width < node.size.width - 1 || node.boundsInRoot.height < node.size.height - 1) continue
+            val w = (box.width / density).toInt()
+            val h = (box.height / density).toInt()
+            val least = if (kind in INLINE) 24 else 48
+            if (w < least || h < least) faults.merge("$kind: smaller than $least dp", "$w x $h dp, $tag on $screen") { a, _ -> a }
+            val said = node.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString(" ") { it.text } +
+                node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().joinToString(" ")
+            if (said.isBlank()) faults.merge("$kind: says nothing", "$tag on $screen") { a, _ -> a }
+        }
+        // one heading at least, so that a screen reader can jump to the top of the screen
+        if (rule.onAllNodes(isHeading()).fetchSemanticsNodes().isEmpty()) {
+            faults.merge("no heading: " + screen.substringBefore('-') + "-" + screen.substringAfter('-').substringBefore('-'), screen) { a, _ -> a }
+        }
+    }
+
+    companion object {
+        /** What is tapped inside running text or a table, where a 48 dp target cannot be had. */
+        private val INLINE = setOf("word", "syl", "blank", "cell")
+        private val faults = java.util.TreeMap<String, String>()
+
+        @JvmStatic
+        @org.junit.AfterClass
+        fun everyScreenPassesTheAccessibilityCheck() {
+            val report = java.io.File("build/outputs/accessibility.txt")
+            report.parentFile.mkdirs()
+            report.writeText(faults.entries.joinToString("\n") { "${it.key} (${it.value})" } + "\n")
+            if (System.getProperty("a11y.strict", "true") == "true") {
+                assertTrue("accessibility faults:\n" + report.readText(), faults.isEmpty())
+            }
+        }
     }
 
     private fun vm(): AppViewModel {
@@ -156,6 +218,85 @@ class AppWalkthroughTest {
             }
         }
     }
+
+    /** The main screens, pictured under [name]: the path, a card, the tabs, a poem scanned, an exercise and its feedback. */
+    private fun tour(name: String) {
+        waitForTag("path")
+        val vm = vm()
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        shot("$name-path")
+        rule.onNodeWithTag("profile").performClick()
+        shot("$name-profile")
+        rule.onNodeWithTag("sources-open").performScrollTo().performClick()
+        rule.onNodeWithTag("sources-title").assertIsDisplayed()
+        for (i in vm.content!!.credits.indices) rule.onNodeWithTag("link-$i").assertExists()
+        shot("$name-sources")
+        rule.runOnUiThread { vm.back() }
+        rule.onNodeWithTag("privacy-open").performScrollTo().performClick()
+        rule.onNodeWithTag("privacy-title").assertIsDisplayed()
+        shot("$name-privacy")
+        rule.runOnUiThread { vm.back() }
+        rule.runOnUiThread { vm.back() }
+        rule.onNodeWithTag("tab-practice").performClick()
+        shot("$name-practice")
+        rule.onNodeWithTag("tab-library").performClick()
+        shot("$name-library")
+        rule.onNodeWithTag("passage-amores-1-1a").performScrollTo().performClick()
+        shot("$name-reader")
+        rule.onNodeWithTag("word-0-0").performScrollTo().performClick()
+        shot("$name-reader-word")
+        rule.onNodeWithTag("scansion-toggle").performScrollTo().performClick()
+        shot("$name-reader-scanned")
+        rule.runOnUiThread { vm.back() }
+        rule.onNodeWithTag("tab-reference").performClick()
+        shot("$name-reference")
+        rule.onNodeWithTag("section-tables").performClick()
+        shot("$name-tables")
+        rule.onNodeWithTag("tab-path").performClick()
+        rule.onNodeWithTag("unit-0").performClick()
+        shot("$name-unit")
+        rule.onNodeWithTag("learn").performClick()
+        shot("$name-card")
+        rule.runOnUiThread { vm.back() }
+        rule.onNodeWithTag("start-lesson").performScrollTo().performClick()
+        rule.waitForIdle()
+        var wrong = false
+        var steps = 0
+        val kinds = HashSet<String>()
+        while (vm.session != null) {
+            val ex = vm.session!!.current!!
+            val kind = ex::class.simpleName!!
+            if (kinds.add(kind)) shot("$name-exercise-$kind")
+            val miss = !wrong && (ex is ParseExercise || ex is GapExercise)
+            answer(ex, correctly = !miss)
+            if (ex !is PairsExercise) {
+                rule.onNodeWithTag("check").performClick()
+                if (miss) {
+                    wrong = true
+                    shot("$name-feedback-wrong")
+                } else if (kinds.add("right")) {
+                    shot("$name-feedback-right")
+                }
+            }
+            rule.onNodeWithTag("continue").performClick()
+            rule.waitForIdle()
+            assertTrue(++steps < 40)
+        }
+        shot("$name-lesson-done")
+    }
+
+    /** With the system's text at one and a half times its size, nothing is cut off and everything can still be reached. */
+    @Test
+    fun theMainScreensInLargeText() = tour("a11y-large")
+
+    @Test
+    @Config(qualifiers = "+night")
+    fun theMainScreensInTheDark() = tour("a11y-dark")
+
+    /** The same tour at 1080 by 1920 pixels, the shape the Play Store asks for in its pictures. */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-480dpi")
+    fun theMainScreensAtStoreSize() = tour("store")
 
     @Test
     fun aLearnerCanReadTheCardsAndFinishALesson() {

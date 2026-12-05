@@ -1,5 +1,9 @@
 package org.latinteacher.app.ui
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -67,18 +71,20 @@ fun ReferenceScreen(vm: AppViewModel, content: Content) {
                     modifier = Modifier
                         .clip(RoundedCornerShape(18.dp))
                         .background(if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                        .clickable { section = s }
+                        .selectable(selected, role = Role.Tab) { section = s }
                         .padding(horizontal = 14.dp, vertical = 8.dp)
                         .testTag("section-${s.name.lowercase()}"),
                 )
             }
         }
+        val searchName = stringResource(R.string.search)
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
             singleLine = true,
             placeholder = { Text(stringResource(R.string.search)) },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).testTag("search"),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
+                .semantics { contentDescription = searchName }.testTag("search"),
         )
         when (section) {
             Section.GRAMMAR -> Grammar(vm, content, q)
@@ -162,7 +168,7 @@ private fun Dictionary(vm: AppViewModel, content: Content, q: String) {
     LazyColumn(Modifier.fillMaxSize()) {
         item {
             Text(pluralStringResource(R.plurals.dictionary_count, words.size, words.size),
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline,
+                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp).testTag("dictionary-count"))
         }
         items(words, key = { it.lemma }) { word ->
@@ -239,7 +245,7 @@ fun RefCardScreen(vm: AppViewModel, content: Content, screen: Screen.RefCard) {
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             CardBody(content, card)
             Text(stringResource(R.string.grammar_reference, unit.refs), style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(top = 16.dp))
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 16.dp))
         }
     }
 }

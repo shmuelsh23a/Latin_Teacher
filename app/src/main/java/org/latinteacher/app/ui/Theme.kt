@@ -1,5 +1,7 @@
 package org.latinteacher.app.ui
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -7,7 +9,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val Light = lightColorScheme(
+internal val Light = lightColorScheme(
     primary = Color(0xFF8E2F23),
     onPrimary = Color.White,
     primaryContainer = Color(0xFFFFDAD3),
@@ -22,10 +24,10 @@ private val Light = lightColorScheme(
     onSurface = Color(0xFF221A17),
     surfaceVariant = Color(0xFFF3E4DD),
     onSurfaceVariant = Color(0xFF53433E),
-    outline = Color(0xFF85736D),
+    outline = Color(0xFF7A6862),         // dark enough to be read as text on the background (5:1)
 )
 
-private val Dark = darkColorScheme(
+internal val Dark = darkColorScheme(
     primary = Color(0xFFFFB4A6),
     onPrimary = Color(0xFF5A1009),
     primaryContainer = Color(0xFF73241A),
@@ -59,5 +61,9 @@ object AnswerColors {
 
 @Composable
 fun LatinTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Dark else Light, content = content)
+    val scheme = if (isSystemInDarkTheme()) Dark else Light
+    MaterialTheme(colorScheme = scheme) {
+        // Text that names no colour takes this one. Left to itself it would be black, in the dark theme too.
+        CompositionLocalProvider(LocalContentColor provides scheme.onBackground, content = content)
+    }
 }

@@ -1,0 +1,111 @@
+# Play Store listing
+
+Everything the Play Console asks for when the app is created, ready to paste.
+The pictures are in [graphics/](graphics/). The steps are in
+[release.md](release.md).
+
+## Main store listing
+
+**App name** (30 characters at most; this is 26)
+
+    Latin Teacher: Learn Latin
+
+**Short description** (80 at most; this is 76)
+
+    Learn Latin grammar properly, on real sentences from Roman authors. Offline.
+
+**Full description** (4,000 at most)
+
+    Latin Teacher takes you from your first noun ending to reading Virgil. It works like the language apps you know, with short lessons, points and a daily streak, and it differs from them in two ways.
+
+    IT TEACHES THE GRAMMAR
+    Every unit begins with short cards that explain a rule in plain English, with the full table of forms and examples. Then you practise it. When you get something wrong, the app tells you why: which case the word is in, what that case is doing, which rule applies. The explanations follow Allen and Greenough's New Latin Grammar, and each card names the sections it rests on.
+
+    EVERY SENTENCE IS REAL LATIN
+    Nothing is made up for the course. You practise on 2,924 sentences written by Seneca, Cicero, Ovid, Plautus, Virgil, Caesar, Pliny, Horace and others, and from the Latin Bible. Each one is printed as in its edition, with the place it comes from.
+
+    WHAT IS IN IT
+    • 52 units in seven stages: the cases and declensions, all six tenses, the passive, participles, the ablative absolute, indirect statement, the subjunctive and its uses, conditions, gerund and gerundive, and Latin verse
+    • 249 lessons with ten kinds of exercise: name the form, fill the gap, build the sentence, find the word, say what a case is doing, write your own translation, scan a line of verse
+    • 267 grammar cards and 195 tables of forms, all searchable in the Reference tab
+    • Nine passages of continuous Latin to read, from the Gospel of John to the opening of the Aeneid: tap any word for its meaning and its form, and answer questions on what you read
+    • Verse shown scanned, with long and short syllables marked and the feet divided
+    • A review tab that brings words and forms back just before you would forget them
+    • A dictionary of every word in the course
+    • A placement test, so that you can start further on if you already have some Latin
+
+    NO PENALTIES
+    There are no hearts or lives. A question you miss comes back later in the lesson until you get it right.
+
+    PRIVATE AND OFFLINE
+    The app works without the internet and has no permission to use it. There are no accounts, no advertising and no tracking. Your progress stays on your phone.
+
+    FREE
+    The app is free, with nothing to buy. It is built on openly licensed scholarship: the Perseus Digital Library, the Perseus and PROIEL treebanks, the LASLA corpus, Whitaker's Words, Allen and Greenough's grammar and the scansions of hypotactic.com. All of them are credited in the app, with their licences.
+
+    A NOTE ON HOW IT WAS MADE
+    The translations and explanations were written with the help of an AI model and checked against the grammar and the annotated sources. They have not been reviewed by a teacher of Latin. If you find a mistake, please report it.
+
+**App icon**: `graphics/icon-512.png` (512 × 512)
+
+**Feature graphic**: `graphics/feature-1024x500.png` (1,024 × 500)
+
+**Phone screenshots** (1,080 × 1,920 each; two to eight are allowed)
+
+1. `graphics/phone-1-path.png`: the path of units
+2. `graphics/phone-2-card.png`: a grammar card
+3. `graphics/phone-3-exercise.png`: an exercise
+4. `graphics/phone-4-feedback.png`: an answer explained
+5. `graphics/phone-5-reader.png`: a poem with a word looked up
+6. `graphics/phone-6-scanned.png`: the same poem scanned
+7. `graphics/phone-7-tables.png`: the tables of forms
+8. `graphics/phone-8-practice.png`: the review tab
+
+## Store settings
+
+| Field | Answer |
+|---|---|
+| App or game | App |
+| Category | Education |
+| Tags | Education, Language |
+| Free or paid | Free |
+| Contact email | yours: Play shows it publicly, so choose the address you want shown |
+| Website | https://github.com/shmuelsh23a/latin_teacher (optional) |
+| Privacy policy | https://github.com/shmuelsh23a/latin_teacher/blob/main/docs/privacy.md |
+
+The privacy policy address only works for visitors if the repository is
+public. If it is private, publish `docs/privacy.md` somewhere public (GitHub
+Pages will do) and give that address instead.
+
+## App content declarations
+
+| Declaration | Answer |
+|---|---|
+| Ads | No, the app contains no ads |
+| App access | All functionality is available without special access (no login) |
+| Target audience | 13 and over. Choosing an age group under 13 brings in Google's Families policy, which this listing has not been prepared for |
+| News app | No |
+| Health, financial, government features | None |
+| Data safety: does the app collect or share user data? | No |
+| Data safety: is data encrypted in transit? | Not applicable: nothing is sent |
+| Data safety: can users ask for data to be deleted? | Not applicable: nothing is collected. Progress is kept on the device only |
+
+**Content rating questionnaire** (category: Reference, News or Educational)
+
+| Question | Answer |
+|---|---|
+| Violence | No. The texts mention war and death, as Roman literature does, with no graphic description and no pictures |
+| Sexual content or nudity | No. Obscene passages were left out when the sentences were chosen |
+| Profanity or crude humour | No |
+| Controlled substances | No |
+| Gambling | No |
+| User-generated content, sharing of location, purchases | No |
+
+This should give the lowest rating (Everyone, PEGI 3). The rating is Google's
+to assign, from your answers.
+
+## What the pictures show, for the record
+
+The screenshots are produced by the test `theMainScreensAtStoreSize`, which
+runs the real app at 1,080 × 1,920 pixels without a device. They were not
+taken on a phone.

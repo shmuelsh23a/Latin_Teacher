@@ -1,5 +1,8 @@
 package org.latinteacher.app.ui
 
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -62,6 +65,8 @@ fun LatinApp(vm: AppViewModel) {
                                 Screen.Lesson -> vm.session?.let { LessonScreen(vm, content, it) }
                                 is Screen.LessonDone -> LessonDoneScreen(vm, content, screen)
                                 Screen.Profile -> ProfileScreen(vm, content)
+                                Screen.Sources -> SourcesScreen(vm, content)
+                                Screen.Privacy -> PrivacyScreen(vm)
                                 is Screen.Reader -> content.passages.firstOrNull { it.id == screen.passage }?.let {
                                     ReaderScreen(vm, content, it)
                                 }
@@ -88,6 +93,7 @@ private fun TabBar(current: Screen, due: Int, onTab: (Screen) -> Unit) {
         Screen.Library to stringResource(R.string.tab_read),
         Screen.Reference to stringResource(R.string.tab_reference),
     )
+    val fontScale = LocalDensity.current.fontScale
     Column {
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
         Row(Modifier.fillMaxWidth()) {
@@ -96,7 +102,7 @@ private fun TabBar(current: Screen, due: Int, onTab: (Screen) -> Unit) {
                 Column(
                     Modifier
                         .weight(1f)
-                        .clickable { onTab(screen) }
+                        .selectable(selected, role = Role.Tab) { onTab(screen) }
                         .padding(top = 6.dp, bottom = 10.dp)
                         .testTag("tab-" + screen.toString().lowercase()),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -111,6 +117,8 @@ private fun TabBar(current: Screen, due: Int, onTab: (Screen) -> Unit) {
                     Text(
                         label,
                         style = MaterialTheme.typography.labelLarge,
+                        // four labels share the width of the screen: they grow with the system's text size, but not past 1.3 times
+                        fontSize = MaterialTheme.typography.labelLarge.fontSize * (minOf(fontScale, 1.3f) / fontScale),
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                         color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,

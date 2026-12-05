@@ -1,5 +1,8 @@
 package org.latinteacher.app.ui
 
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -341,6 +344,7 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
             .clip(RoundedCornerShape(14.dp))
             .background(container)
             .padding(14.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite }      // a screen reader says the verdict as it appears
             .testTag(if (correct) "feedback-right" else "feedback-wrong")
     ) {
         Text(stringResource(if (correct) R.string.correct else R.string.not_quite), fontWeight = FontWeight.Bold,
@@ -376,7 +380,7 @@ fun LessonDoneScreen(vm: AppViewModel, content: Content, done: Screen.LessonDone
             Activity.PLACEMENT -> R.string.placement_title
         }
         Text(stringResource(headline), style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("done-title"))
+            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.heading().testTag("done-title"))
         if (done.label.isNotEmpty()) {
             Text(done.label, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))

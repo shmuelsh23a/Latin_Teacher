@@ -31,7 +31,7 @@ VERSE_STAGE = 7                              # its sentences are whole lines of 
 AUTHORS = {
     "Plautus, Titus Maccius": "Plautus", "Julius Caesar": "Caesar", "Catullus, C. Valerius": "Catullus",
     "Cicero, Marcus Tullius": "Cicero", "Propertius, Sextus": "Propertius",
-    "P. Vergilius Maro (Virgil)": "Vergil", "Seneca, Lucius Annaeus": "Seneca",
+    "P. Vergilius Maro (Virgil)": "Virgil", "Seneca, Lucius Annaeus": "Seneca",
     "Petronius Arbiter": "Petronius", "Pliny, the Younger": "Pliny the Younger",
     "Tacitus, Cornelius": "Tacitus", "Cato, Marcus Porcius": "Cato", "Biblia Sacra Vulgata": "Vulgate",
 }

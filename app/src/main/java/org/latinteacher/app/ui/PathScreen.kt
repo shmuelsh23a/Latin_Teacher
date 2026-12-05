@@ -47,7 +47,7 @@ fun PathScreen(vm: AppViewModel, content: Content) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f).heading())
             TextButton(onClick = { vm.open(Screen.Profile) }, modifier = Modifier.testTag("profile")) {
                 Text(stringResource(R.string.profile))
             }
@@ -86,7 +86,7 @@ fun PathScreen(vm: AppViewModel, content: Content) {
             }
             item {
                 Text(stringResource(R.string.more_to_come), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(20.dp))
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(20.dp))
             }
         }
     }

@@ -39,6 +39,9 @@ sealed interface Screen {
     /** [label]: the unit, table or passage that was finished; empty for a review. */
     data class LessonDone(val activity: Activity, val label: String, val xp: Int, val mistakes: Int) : Screen
     data object Profile : Screen
+    /** Where the texts and analyses come from, and under which licences. */
+    data object Sources : Screen
+    data object Privacy : Screen
     data class Reader(val passage: String) : Screen
     /** One grammar card, opened from the reference. */
     data class RefCard(val unit: Int, val card: Int) : Screen

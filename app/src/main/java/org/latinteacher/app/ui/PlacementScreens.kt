@@ -36,7 +36,7 @@ fun PlacementScreen(vm: AppViewModel, content: Content) {
             }
             Column(Modifier.padding(horizontal = 20.dp)) {
                 Text(stringResource(R.string.placement_title), style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold, modifier = Modifier.testTag("placement-title"))
+                    fontWeight = FontWeight.Bold, modifier = Modifier.heading().testTag("placement-title"))
                 Spacer(Modifier.height(12.dp))
                 if (next == null) {
                     Text(stringResource(R.string.placement_all_open), style = MaterialTheme.typography.bodyLarge)
@@ -68,7 +68,7 @@ fun PlacementDoneScreen(vm: AppViewModel, content: Content, done: Screen.Placeme
     Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.weight(1f))
         Text(stringResource(R.string.placement_done), style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("done-title"))
+            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.heading().testTag("done-title"))
         Text(stringResource(R.string.placement_score, done.right, done.asked), style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
         Spacer(Modifier.height(28.dp))

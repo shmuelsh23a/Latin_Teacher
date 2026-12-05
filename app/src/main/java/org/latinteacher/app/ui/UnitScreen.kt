@@ -41,7 +41,8 @@ fun UnitScreen(vm: AppViewModel, content: Content, unit: CourseUnit) {
         Column(Modifier.padding(horizontal = 20.dp)) {
             Text(stringResource(R.string.unit_number, unit.n + 1), style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary)
-            Text(unit.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(unit.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
+                modifier = Modifier.heading())
             Text(unit.summary, style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
             Spacer(Modifier.height(18.dp))
@@ -102,7 +103,7 @@ fun UnitScreen(vm: AppViewModel, content: Content, unit: CourseUnit) {
             }
             Spacer(Modifier.height(20.dp))
             Text(stringResource(R.string.grammar_reference, unit.refs), style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.outline)
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

@@ -14,18 +14,32 @@ val copyRobolectricSdk by tasks.registering(Copy::class) {
 
 android {
     namespace = "org.latinteacher.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "org.latinteacher.app"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 10
-        versionName = "0.10"
+        targetSdk = 36
+        versionCode = 11
+        versionName = "1.0-rc1"
+    }
+    // The upload key is yours alone and is never in the repository. The build signs the release when it is
+    // given one in the environment (docs/store/release.md); without it the release bundle is unsigned.
+    val uploadKeystore: String? = System.getenv("UPLOAD_KEYSTORE_FILE")
+    signingConfigs {
+        if (!uploadKeystore.isNullOrEmpty()) {
+            create("upload") {
+                storeFile = file(uploadKeystore)
+                storePassword = System.getenv("UPLOAD_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("UPLOAD_KEY_ALIAS")
+                keyPassword = System.getenv("UPLOAD_KEY_PASSWORD")
+            }
+        }
     }
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("upload")
         }
     }
     compileOptions {
@@ -49,6 +63,7 @@ android {
                 it.systemProperty("robolectric.offline", "true")
                 it.systemProperty("robolectric.dependency.dir", robolectricSdkDir.get().asFile.path)
                 it.systemProperty("roborazzi.test.record", "true")
+                it.systemProperty("a11y.strict", providers.gradleProperty("a11yStrict").getOrElse("true"))
                 it.maxHeapSize = "2g"
             }
         }
