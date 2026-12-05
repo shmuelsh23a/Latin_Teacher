@@ -52,8 +52,6 @@ si quis Deus ‘en ego’ dicat ‘iam faciam quod voltis:	dicat	cond.should
 Si copia detur, in populos veniam;	detur	cond.should
 hanc quoque etiam, si me appellet filiam, matrem vocem.	appellet	cond.should
 hanc quoque etiam, si me appellet filiam, matrem vocem.	vocem	subj.would
-‘accipe quod numquam reddas mihi’ si tibi dicam:	dicam	cond.should
-Si lubeat, faciam.	lubeat	cond.should
 aut, si omnes homines velint, obscura esse possunt?	velint	cond.should
 cetera de genere hoc longum est si dicere coner.	coner	cond.should
 vita, si uti scias, longa est.	scias	cond.should
@@ -122,7 +120,6 @@ certe, inquit ridens, nam nisi tu amisisses, numquam recepissem.	amisisses	cond.
 certe, inquit ridens, nam nisi tu amisisses, numquam recepissem.	recepissem	subj.would
 quod certe non fecisset si suum numerum naves haberent;	fecisset	subj.would
 Dedit enim mihi, quantum maximum potuit, daturus amplius, si potuisset.	potuisset	cond.past
-qui si inprobasset, cur ferri passus esset?	inprobasset	cond.past
 quasi non audiam, abibo.	audiam	subj.asif
 ita hos petunt, quasi honeste vixerint.	vixerint	subj.asif
 Addidit et lacrimas, tamquam mandasset et illas.	mandasset	subj.asif
@@ -132,7 +129,6 @@ dicit semper ex tempore, sed tamquam diu scripserit.	scripserit	subj.asif
 atque illa occidat inquit, dum imperet.	imperet	subj.provided
 atque illa occidat inquit, dum imperet.	occidat	subj.let
 dum ne sit in omnibus unus.	sit	subj.provided
-Modo redire in gratiam liceat”	liceat	subj.provided
 Hoc est discendi tempus.	discendi	gv.noun
 quae fuit igitur alia causa quaerendi?	quaerendi	gv.noun
 amor est mihi causa sequendi.	sequendi	gv.noun
@@ -222,7 +218,6 @@ iuveni parandum, seni utendum est.	parandum	gv.must
 iuveni parandum, seni utendum est.	utendum	gv.must
 Nunc mihi dicenda est regis fuga:	dicenda	gv.must
 Caesari omnia uno tempore erant agenda:	agenda	gv.must
-Filius hominis tradendus est in manus hominum:	tradendus	gv.must
 Quidam vero tunc incipiunt, cum desinendum est.	desinendum	gv.must
 Nulli enim nisi audituro dicendum est.	dicendum	gv.must
 Omnia itaque ad rationem revocanda sunt.	revocanda	gv.must
@@ -253,4 +248,7 @@ dicatur sane eiectus esse a me, dum modo eat in exsilium.	eat	subj.provided
 dicatur sane eiectus esse a me, dum modo eat in exsilium.	dicatur	subj.let
 est tanti ab omnibus vinci, dum a me fortuna vincatur,	vincatur	subj.provided
 Dummodo hac moriar manu.	moriar	subj.provided
-vivam modo, plura dolebis;	vivam	subj.provided
+si autem accepisti, quid gloriaris quasi non acceperis?	accepisti	cond.plain
+si autem accepisti, quid gloriaris quasi non acceperis?	acceperis	subj.asif
+aedes totae confulgebant tuae, quasi essent aureae.	essent	subj.asif
+Quasi vero forti viro vis possit adhiberi.	possit	subj.asif

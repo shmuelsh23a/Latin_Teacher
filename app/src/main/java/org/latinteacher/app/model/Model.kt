@@ -47,8 +47,14 @@ data class Word(
     /** The dictionary form alone: "video" from "video, videre". */
     val simple: String get() = headword.substringBefore(",").substringBefore(" (").trim()
 
-    /** The first meaning: "favour, grace" from "favour, grace; gratitude". */
-    val shortGloss: String get() = gloss.substringBefore(";").trim()
+    /** The first meaning: "favour, grace" from "favour, grace; gratitude". A ";" inside brackets does not end it. */
+    val shortGloss: String get() {
+        var depth = 0
+        for ((i, c) in gloss.withIndex()) {
+            if (c == '(') depth++ else if (c == ')') depth-- else if (c == ';' && depth == 0) return gloss.substring(0, i).trim()
+        }
+        return gloss.trim()
+    }
 }
 
 /** A wrong answer for a gap: another form of the same word, and the unit from which the learner knows it. */

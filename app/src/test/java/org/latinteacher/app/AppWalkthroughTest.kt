@@ -346,6 +346,46 @@ class AppWalkthroughTest {
     }
 
     /**
+     * The questions that are new in Stage 6: how a condition is meant, why the main clause of one is in
+     * the subjunctive, gerund or gerundive and what it is doing, the supine, and the two imperatives.
+     */
+    @Test
+    fun theNewQuestionsOfStageSixAreShown() {
+        waitForTag("path")
+        val vm = vm()
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        fun parse(kind: QuestionKind, answer: String = "", key: String = ""): (Exercise) -> Boolean = {
+            it is ParseExercise && it.kind == kind && it.answer.startsWith(answer) && (it.token.formKey ?: "").startsWith(key)
+        }
+        for ((id, name) in listOf("6.01" to "conditions", "6.02" to "gerund", "6.03" to "supine")) {
+            val unit = vm.content!!.units.first { it.id == id }
+            rule.runOnUiThread { vm.open(Screen.Cards(unit.n)) }
+            rule.waitForIdle()
+            shot("19-stage6-card-$name")
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+        }
+        val wanted = listOf(
+            Triple("condition", "6.01", parse(QuestionKind.USE, "cond.")),
+            Triple("condition-unreal", "6.01", parse(QuestionKind.USE, "cond.unreal")),
+            Triple("why-would", "6.01", parse(QuestionKind.USE, "subj.would")),
+            Triple("which-verbal", "6.02", parse(QuestionKind.VERBAL, "ger")),
+            Triple("gerundive-doing", "6.02", parse(QuestionKind.USE, "gv.must")),
+            Triple("gerund-doing", "6.02", parse(QuestionKind.USE, "gv.noun")),
+            Triple("supine", "6.03", parse(QuestionKind.VERBAL, "sup")),
+            Triple("deponent-order", "6.03", parse(QuestionKind.VERB_FORM, "imp", "imp.pass.")),
+            Triple("future-order", "6.03", parse(QuestionKind.VERB_FORM, "imp.fut")),
+        )
+        showQuestions(vm, "19-stage6", wanted, missed = setOf("condition-unreal", "which-verbal", "future-order"))
+        rule.runOnUiThread { vm.tab(Screen.Path) }
+        waitForTag("path")
+        rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-6"))
+        rule.onNodeWithTag("stage-6").assertIsDisplayed()
+        rule.onNodeWithText("Stage 6 · Conditions, gerund and supine").assertIsDisplayed()
+        shot("13-path-stage6")
+    }
+
+    /**
      * Finds each wanted question in a lesson of its unit, pictures it, answers it (wrongly for the
      * names in [missed], to show what a miss looks like) and pictures it again.
      */
