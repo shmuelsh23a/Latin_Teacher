@@ -341,6 +341,7 @@ class AppWalkthroughTest {
         waitForTag("path")
         rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-5"))
         rule.onNodeWithTag("stage-5").assertIsDisplayed()
+        rule.onNodeWithText("Stage 5 · The subjunctive").assertIsDisplayed()
         shot("13-path-stage5")
     }
 

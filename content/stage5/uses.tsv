@@ -11,7 +11,6 @@ Cotidie cum vita paria faciamus.	faciamus	subj.let
 Taceas: quod iubeo id facias.	Taceas	subj.let
 Taceas: quod iubeo id facias.	facias	subj.let
 Nec vocemini magistri:	vocemini	subj.let
-sed des veniam bonus, oro.	des	subj.let
 speremus quae volumus, sed quod acciderit feramus;	speremus	subj.let
 speremus quae volumus, sed quod acciderit feramus;	feramus	subj.let
 Qui potest capere capiat.	capiat	subj.let
@@ -26,10 +25,8 @@ Agatur aliquid.	Agatur	subj.let
 ille habeat secum servetque sepulchro.	habeat	subj.let
 Qui nocet, noceat adhuc:	noceat	subj.let
 redeamus domum.	redeamus	subj.let
-Alius dicat: Fortasse non veniet.	dicat	subj.let
 Domine, ne statuas illis hoc peccatum.	statuas	subj.let
 Sed iam ad propositum revertamur.	revertamur	subj.let
-si nihil habebis, tamen scribas aliquid.	scribas	subj.let
 Et ne velitis dicere intra vos:	velitis	subj.let
 qui vult, accipiat aquam vitae, gratis.	accipiat	subj.let
 audiant illos.	audiant	subj.let
@@ -51,7 +48,6 @@ Male vale, male sit tibi.	sit	subj.wish
 Atque utinam concupiscas!	concupiscas	subj.wish
 Di melius faciant.	faciant	subj.wish
 Di te perdant.	perdant	subj.wish
-Unde hoc sciam?	sciam	subj.doubt
 Quid igitur faciam de Jesu, qui dicitur Christus?	faciam	subj.doubt
 egone haec patiar aut taceam?	patiar	subj.doubt
 egone haec patiar aut taceam?	taceam	subj.doubt
@@ -92,10 +88,7 @@ quam vellem etiam nunc in provincia morari!	vellem	subj.soft
 vellem quidem liceret;	vellem	subj.soft
 nollem dixisse;	nollem	subj.soft
 sed vellem adesses.	vellem	subj.soft
-vellem quidem liceret;	liceret	subj.wanted
-sed vellem adesses.	adesses	subj.wanted
 Veniam ergo peterem?	peterem	subj.doubt
-Tibi daretur illa?	daretur	subj.doubt
 Magister bone, quid boni faciam ut habeam vitam aeternam?	faciam	subj.doubt
 Et ingressus intro, sedebat cum ministris, ut videret finem.	videret	subj.purpose
 Afferebant autem ad illum et infantes, ut eos tangeret.	tangeret	subj.purpose
@@ -109,7 +102,6 @@ Eamus et nos, ut moriamur cum eo.	moriamur	subj.purpose
 Haec locutus sum vobis, ut in me pacem habeatis.	habeatis	subj.purpose
 Domini, quid me oportet facere, ut salvus fiam?	fiam	subj.purpose
 Magister bone, quid boni faciam ut habeam vitam aeternam?	habeam	subj.purpose
-tene quod habes, ut nemo accipiat coronam tuam.	accipiat	subj.purpose
 Nolite judicare, ut non judicemini.	judicemini	subj.purpose
 afferte mihi denarium ut videam.	videam	subj.purpose
 Duo homines ascenderunt in templum ut orarent:	orarent	subj.purpose
@@ -118,12 +110,11 @@ Vos quoque, o cives, ait, Hoc sustinete, maius ne veniat malum.	veniat	subj.purp
 quae conligere nolo ne augeam maerorem;	augeam	subj.purpose
 ne diutius pendeas, palmam tulit;	pendeas	subj.purpose
 per eos ne causam diceret se eripuit.	diceret	subj.purpose
-tamen dabunt operam ut eliciant sententiam meam.	eliciant	subj.purpose
+tamen dabunt operam ut eliciant sententiam meam.	eliciant	subj.wanted
 Mel Atticum ut domi nasceretur, apes ab Athenis iussit afferri;	nasceretur	subj.purpose
 fingebat et metum quo magis concupisceret:	concupisceret	subj.purpose
 misimus qui pro vectura solveret.	solveret	subj.purpose
 qui intercurrerent, misimus tris principes civitatis.	intercurrerent	subj.purpose
-haec habui de amicitia quae dicerem;	dicerem	subj.purpose
 Et nunc spero me sic vivere, ut nemini iocus sim.	sim	subj.result
 spero, sic moriar, ut mortuus non erubescam.	erubescam	subj.result
 Tu autem tam laboriosus es, ut post te non respicias?	respicias	subj.result
@@ -163,11 +154,8 @@ atque hoc utinam a principio tibi placuisset:	placuisset	subj.wish
 hoc utinam caruissem munere semper!	caruissem	subj.wish
 fecissentque utinam!	fecissentque	subj.wish
 quam vellem Romae mansisses!	vellem	subj.soft
-quam vellem Romae mansisses!	mansisses	subj.wanted
 ac vellem te in tuum veterem gregem rettulisses.	vellem	subj.soft
-ac vellem te in tuum veterem gregem rettulisses.	rettulisses	subj.wanted
 sed haec mallem integra re tecum egissem,	mallem	subj.soft
-sed haec mallem integra re tecum egissem,	egissem	subj.wanted
 Ne feceris.	feceris	subj.let
 ne dixeris.	dixeris	subj.let
 sed hoc ne curaris;	curaris	subj.let
@@ -253,7 +241,6 @@ et rogaverunt eum ut signum de caelo ostenderet eis.	ostenderet	subj.wanted
 Rogabat autem illum quidam de pharisaeis ut manducaret cum illo.	manducaret	subj.wanted
 Et praecepit illis ne cui dicerent.	dicerent	subj.wanted
 Et ipse praecepit illi ut nemini diceret:	diceret	subj.wanted
-Vigilate, et orate ut non intretis in tentationem.	intretis	subj.wanted
 Vide ne me ludas.	ludas	subj.wanted
 Vide ne istud amplius facias, nunc tibi ignosco.	facias	subj.wanted
 Videte ne quis sciat.	sciat	subj.wanted
@@ -262,8 +249,6 @@ Itaque dabimus operam, ne quis sciat.	sciat	subj.wanted
 Vt ille te videat volo.	videat	subj.wanted
 Magister, volumus ut quodcumque petierimus, facias nobis.	facias	subj.wanted
 video quid dicas.	dicas	subj.question
-quid dicam nescio;	dicam	subj.question
-ad te quid scribam nescio.	scribam	subj.question
 quaeris quid hic agam.	agam	subj.question
 dici non potest quam invitus a vobis absim;	absim	subj.question
 et velim scire qui sit eius status.	sit	subj.question
@@ -281,10 +266,6 @@ Vtrum quid agatur non vides, an apud quos agatur?	agatur#1	subj.question
 Vtrum quid agatur non vides, an apud quos agatur?	agatur#2	subj.question
 quid placeat dic:	placeat	subj.question
 nunc ubi sit, quaeritis?	sit	subj.question
-Quid faciam, dubito;	faciam	subj.question
-Quaeris, ubi invenias?	invenias	subj.question
-me miseram, quid agam nescio.	agam	subj.question
-sed quid agam scio.	agam	subj.question
 Quid negoti sit rogas?	sit	subj.question
 nunc ego teneo, nunc scio quid hoc sit negoti.	sit	subj.question
 Dicas quid velis.	velis	subj.question
@@ -298,7 +279,6 @@ tum natos suos Interrogavit, an bove esset latior.	esset	subj.question
 Eius rei quae causa esset miratus ex ipsis quaesiit.	esset	subj.question
 'Qui sim, ex eo, quem ad te misi, cognosces.	sim	subj.question
 Nescitis quid petatis.	petatis	subj.question
-Non enim sciebat quid diceret:	diceret	subj.question
 nescitis enim quando tempus sit.	sit	subj.question
 et quaerebat videre Jesum, quis esset:	esset	subj.question
 ipse enim sciebat quid esset in homine.	esset	subj.question

@@ -10,7 +10,8 @@
     <string name="stage_2_name">More verbs, nouns and pronouns</string>
     <string name="stage_3_name">Building sentences</string>
     <string name="stage_4_name">Verbal nouns and adjectives</string>
-    <string name="more_to_come">More stages are on the way: the subjunctive comes next.</string>
+    <string name="stage_5_name">The subjunctive</string>
+    <string name="more_to_come">More stages are on the way: conditions, the gerund and gerundive come next.</string>
     <string name="streak_days">🔥 %1$d</string>
     <string name="streak_label">day streak</string>
     <string name="xp_today">Today: %1$d of %2$d XP</string>

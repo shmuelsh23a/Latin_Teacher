@@ -98,7 +98,8 @@ private fun stageName(stage: Int): String = stringResource(
         1 -> R.string.stage_1_name
         2 -> R.string.stage_2_name
         3 -> R.string.stage_3_name
-        else -> R.string.stage_4_name
+        4 -> R.string.stage_4_name
+        else -> R.string.stage_5_name
     }
 )
 
