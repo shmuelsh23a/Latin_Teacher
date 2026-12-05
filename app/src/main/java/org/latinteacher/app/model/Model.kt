@@ -107,7 +107,70 @@ data class Sentence(
     val tiles: List<String>,
     val citation: String,
     val tokens: List<Token>,
+    /** For verse: each line of the sentence with its syllables. Empty for prose. */
+    val verse: List<VerseLine> = emptyList(),
 )
+
+/**
+ * One syllable of a line of verse: where it stands in the sentence's text, and what makes it long or short.
+ * [code] is 'D' long by a diphthong, 'P' long by position, 'B' long by position with a long vowel as well,
+ * 'L' long before a stop and l or r, 'N' long by its vowel, 'S' short, 'M' short before a stop and l or r,
+ * 'E' elided, 'X' the last syllable of the line, which may be either.
+ */
+data class Syllable(val start: Int, val end: Int, val code: Char) {
+    val elided: Boolean get() = code == 'E'
+    val last: Boolean get() = code == 'X'
+    val long: Boolean get() = code in "DPBLN"
+    /** Is the learner asked to mark it? Not when it is elided, and not the last of the line. */
+    val counted: Boolean get() = !elided && !last
+}
+
+/** A line of verse inside a sentence: its metre, its place in the text, the size of each foot, its syllables. */
+data class VerseLine(val metre: String, val start: Int, val end: Int, val feet: List<Int>, val syllables: List<Syllable>) {
+    /** The syllable that begins each foot after the first: where a bar is drawn. */
+    val bars: Set<Int> get() {
+        val out = HashSet<Int>()
+        var foot = 0
+        var left = feet.firstOrNull() ?: return out
+        for ((i, s) in syllables.withIndex()) {
+            if (s.elided) continue
+            if (left == 0) {
+                foot++
+                left = feet.getOrNull(foot) ?: return out
+                out.add(i)
+            }
+            left--
+        }
+        return out
+    }
+
+    /**
+     * What is printed for each syllable, and whether it begins a word: its letters, with any punctuation
+     * that stands beside them in [text], the sentence the line belongs to.
+     */
+    fun pieces(text: String): List<Pair<String, Boolean>> = syllables.mapIndexed { i, s ->
+        val before = text.substring(if (i == 0) start else syllables[i - 1].end, s.start)
+        val after = text.substring(s.end, if (i == syllables.lastIndex) end else syllables[i + 1].start)
+        val lead = if (i == 0) before else if (' ' in before) before.substringAfterLast(' ') else ""
+        // "bello — veniam": the dash stays with the word before it; "fastus (experto": the bracket with the next;
+        // the last syllable takes all that ends the line: "amori —"
+        val trail = if (i == syllables.lastIndex) after else if (' ' in after) after.substringBeforeLast(' ') else after
+        (lead + text.substring(s.start, s.end) + trail) to (i == 0 || before.isNotEmpty())
+    }
+
+    /** The line divided into feet: "Tantae | molis e | rat Ro | manam | condere | gentem"; elided syllables in brackets. */
+    fun feetText(text: String): String {
+        val bars = bars
+        val out = StringBuilder()
+        for ((i, s) in syllables.withIndex()) {
+            val word = i == 0 || s.start != syllables[i - 1].end
+            if (i in bars) out.append(" | ") else if (word && i > 0) out.append(' ')
+            val letters = text.substring(s.start, s.end)
+            out.append(if (s.elided) "($letters)" else letters)
+        }
+        return out.toString()
+    }
+}
 
 /** A sentence of a reading passage. Its words carry the scholar's full analysis, and no exercise data. */
 data class ReadingSentence(val id: Int, val text: String, val translation: String, val tokens: List<Token>)

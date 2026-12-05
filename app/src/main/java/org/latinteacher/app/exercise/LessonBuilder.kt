@@ -79,6 +79,7 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             out.removeAt(out.indices.last { tiles > 1 || out[it] !is TilesExercise })
         }
         askAboutTheUnit(unit, own, out)
+        askAboutVerse(unit, out)
 
         val tables = ArrayList<TableExercise>()
         repeat(2) { table(unit, tables.map { it.paradigm.id }.toSet())?.let(tables::add) }
@@ -151,7 +152,60 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         is FindExercise -> ex.sentence
         is BuildExercise -> ex.sentence
         is TranslateExercise -> ex.sentence
+        is ScanExercise -> ex.sentence
+        is SyllableExercise -> ex.sentence
         else -> null
+    }
+
+    // ---------------------------------------------------------------- verse
+
+    /**
+     * Verse. A lesson of the unit that teaches long and short syllables has four questions on them; a lesson
+     * of a unit that teaches a metre has three lines to scan and one syllable; any later lesson on verse has
+     * one of each. Each takes the place of a question on a form, on the same sentence, so the lesson keeps
+     * its length. A lesson with no verse in it is left as it is.
+     */
+    private fun askAboutVerse(unit: Int, out: MutableList<Exercise>) {
+        if (out.none { sentenceOf(it)?.verse?.isNotEmpty() == true }) return
+        val focus = focus(unit)
+        var syllables = if (focus.any { it.startsWith("syll.") }) 4 else 1
+        var scans = if (focus.any { it.startsWith("scan.") }) 3 else 1
+        val free = out.indices.filter { i ->
+            out[i].let { it is ParseExercise || it is GapExercise || it is FindExercise || it is BuildExercise } &&
+                sentenceOf(out[i])!!.verse.isNotEmpty()
+        }.shuffled(random)
+        val scanned = HashSet<Int>()
+        val asked = HashSet<Int>()
+        for (i in free) {
+            if (scans == 0 && syllables == 0) break
+            val s = sentenceOf(out[i])!!
+            val ex = (if (scans > 0 && s.id !in scanned) scan(s, unit)?.also { scans--; scanned += s.id } else null)
+                ?: (if (syllables > 0 && s.id !in asked) syllable(s, unit)?.also { syllables--; asked += s.id } else null)
+                ?: continue
+            out[i] = ex
+        }
+    }
+
+    /** "Is this syllable short, or what makes it long?", once the unit on long and short syllables is reached. */
+    fun syllable(s: Sentence, unit: Int): SyllableExercise? {
+        if (s.verse.isEmpty() || unitOf("syll.pos") > unit) return null
+        val all = s.verse.flatMapIndexed { l, line ->
+            line.syllables.mapIndexedNotNull { i, syllable -> SYLLABLE_ANSWERS[syllable.code]?.let { Triple(l, i, it) } }
+        }
+        if (all.isEmpty()) return null
+        // the four answers come up about equally often, though most syllables are short or long by position
+        val (l, i, answers) = all.groupBy { it.third.first() }.values.toList().random(random).random(random)
+        return SyllableExercise(s, l, i, SYLLABLE_OPTIONS, answers)
+    }
+
+    /** "Scan the line", once its metre has been taught. In the unit on the pentameter it is mostly the pentameter. */
+    fun scan(s: Sentence, unit: Int): ScanExercise? {
+        val lines = s.verse.indices.filter { unitOf(if (s.verse[it].metre == "pentameter") "scan.pent" else "scan.hex") <= unit }
+        if (lines.isEmpty()) return null
+        val pentameters = lines.filter { s.verse[it].metre == "pentameter" }
+        val line = if (pentameters.isNotEmpty() && "scan.pent" in focus(unit) && random.nextInt(3) > 0) pentameters.random(random)
+            else lines.random(random)
+        return ScanExercise(s, line)
     }
 
     // ---------------------------------------------------------------- translate freely
@@ -188,10 +242,11 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             val unit = units[tries % units.size].n
             tries++
             val s = content.sentences.filter { it.unit == unit && it.id !in used }.randomOrNull(random) ?: continue
+            // of a line of verse the test asks what the stage teaches: its syllables and its scansion
             val ex = when (out.size % 3) {
                 0 -> parse(s, unit)
-                1 -> gap(s, unit) ?: parse(s, unit)
-                else -> name(s, unit) ?: find(s, unit) ?: parse(s, unit)
+                1 -> syllable(s, unit) ?: gap(s, unit) ?: parse(s, unit)
+                else -> scan(s, unit) ?: name(s, unit) ?: find(s, unit) ?: parse(s, unit)
             } ?: continue
             used += s.id
             out += ex
@@ -607,6 +662,11 @@ class LessonBuilder(private val content: Content, private val random: Random = R
         val VERBALS = listOf("ger", "gdv", "part", "sup")
         val PARTICIPLES = listOf("pres", "perf", "fut")
         val INFINITIVES = listOf("pres", "perf", "fut")
+        /** What can be said of a syllable: it is short, or long by a diphthong, by position, or by its vowel. */
+        val SYLLABLE_OPTIONS = listOf("short", "diph", "pos", "nat")
+        /** The right answers for each kind of syllable the content marks; the other kinds are not asked about. */
+        private val SYLLABLE_ANSWERS = mapOf('S' to setOf("short"), 'D' to setOf("diph"), 'P' to setOf("pos"),
+            'B' to setOf("pos", "nat"), 'N' to setOf("nat"))
         /** Verbs of which "active or passive?" is not a fair question. */
         private val NO_VOICE = setOf("sum", "possum", "fio")
         private val CASE_NAMES = mapOf(

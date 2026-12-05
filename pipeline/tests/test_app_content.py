@@ -35,6 +35,12 @@ class AppContentTest(unittest.TestCase):
         for m in json.loads(self.meta["report"])["modules"]:
             self.assertIn(self.modules[m]["title"], credited)
 
+    def test_a_citation_is_book_and_line(self):
+        # the corpus cites the Metamorphoses by book, story title and line: "6.Procne et Philomela..633"
+        self.assertEqual(self.one("select count(*) from sentence where citation like '%..%'"), 0)
+        self.assertEqual(self.one("select count(*) from sentence where citation glob '*Metamorphoses *[A-Za-z]*'"), 0)
+        self.assertGreater(self.one("select count(*) from sentence where citation glob '*Metamorphoses [0-9]*.[0-9]*'"), 30)
+
     def test_every_sentence_is_complete(self):
         self.assertEqual(self.one("select count(*) from sentence where translation = '' or citation = ''"), 0)
         self.assertEqual(self.one(

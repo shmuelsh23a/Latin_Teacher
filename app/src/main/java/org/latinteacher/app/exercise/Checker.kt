@@ -32,4 +32,10 @@ object Checker {
         ex.blanks.indices.all { filled.getOrNull(it) == ex.answer(ex.blanks[it]) }
 
     fun pair(ex: PairsExercise, latin: String, english: String): Boolean = ex.pairs[latin] == english
+
+    /** A scanned line: every syllable that counts is marked 'L' or 'S' as the line has it. */
+    fun scan(ex: ScanExercise, marks: List<Char?>): Boolean =
+        ex.verse.syllables.withIndex().all { (i, s) -> !s.counted || marks.getOrNull(i) == (if (s.long) 'L' else 'S') }
+
+    fun syllable(ex: SyllableExercise, picked: String?): Boolean = picked != null && picked in ex.answers
 }

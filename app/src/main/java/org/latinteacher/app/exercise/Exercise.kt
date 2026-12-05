@@ -5,6 +5,7 @@ import org.latinteacher.app.model.Passage
 import org.latinteacher.app.model.PassageQuestion
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.Token
+import org.latinteacher.app.model.VerseLine
 
 /**
  * What a parse question asks for. COMPOUND is the tense of a participle with a form of sum (missus est);
@@ -103,6 +104,29 @@ data class BuildExercise(
     val bank: List<String>,
     val traps: Map<String, Int>,
 ) : Exercise
+
+/**
+ * A line of verse is shown cut into syllables; the learner marks each one long or short.
+ * Elided syllables are not counted, and the last syllable of a line may be either: neither is marked.
+ */
+data class ScanExercise(val sentence: Sentence, val line: Int) : Exercise {
+    val verse: VerseLine get() = sentence.verse[line]
+}
+
+/**
+ * One syllable of a line of verse is marked; the learner says that it is short, or what makes it long.
+ * [options] and [answers] are "short", "diph", "pos", "nat". A syllable that is long by position and has a
+ * long vowel as well has two right answers.
+ */
+data class SyllableExercise(
+    val sentence: Sentence,
+    val line: Int,
+    val syllable: Int,
+    val options: List<String>,
+    val answers: Set<String>,
+) : Exercise {
+    val verse: VerseLine get() = sentence.verse[line]
+}
 
 data class CellRef(val row: Int, val col: Int)
 

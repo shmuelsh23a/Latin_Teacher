@@ -1,6 +1,7 @@
 package org.latinteacher.app.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -24,11 +26,18 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -42,11 +51,14 @@ import org.latinteacher.app.exercise.GapExercise
 import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.PassageExercise
+import org.latinteacher.app.exercise.ScanExercise
+import org.latinteacher.app.exercise.SyllableExercise
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.exercise.TranslateExercise
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.model.Sentence
+import org.latinteacher.app.model.VerseLine
 
 /** What the learner has entered for the exercise on screen. */
 class AnswerState(ex: Exercise) {
@@ -69,12 +81,16 @@ class AnswerState(ex: Exercise) {
     /** Pairs: the Latin words that were part of a wrong try. */
     val mistaken = HashSet<String>()
 
+    /** Scan: the mark put on each syllable of the line, 'L' long or 'S' short. */
+    val marks = mutableStateListOf<Char?>().apply { if (ex is ScanExercise) repeat(ex.verse.syllables.size) { add(null) } }
+
     /** Translate: what the learner wrote, and whether the course's translation is now shown beside it. */
     var typed by mutableStateOf("")
     var comparing by mutableStateOf(false)
 
     fun ready(ex: Exercise): Boolean = when (ex) {
-        is ParseExercise, is GapExercise, is FindExercise, is PassageExercise -> selected != null
+        is ParseExercise, is GapExercise, is FindExercise, is PassageExercise, is SyllableExercise -> selected != null
+        is ScanExercise -> ex.verse.syllables.withIndex().all { (i, s) -> !s.counted || marks[i] != null }
         is TranslateExercise -> typed.isNotBlank()
         is TilesExercise, is BuildExercise -> chosen.isNotEmpty()
         is TableExercise -> filled.all { it != null }
@@ -91,6 +107,8 @@ class AnswerState(ex: Exercise) {
         is PairsExercise -> true
         is TranslateExercise -> Checker.translation(ex.sentence, typed)
         is PassageExercise -> selected == ex.answer
+        is ScanExercise -> Checker.scan(ex, marks)
+        is SyllableExercise -> Checker.syllable(ex, selected)
     }
 }
 
@@ -422,6 +440,152 @@ fun PairsView(ex: PairsExercise, state: AnswerState) {
                     tryPair()
                 }
             }
+        }
+    }
+}
+
+/** The mark over a syllable: a line for long, a cup for short. Drawn, so that it needs no letter of any font. */
+@Composable
+private fun QuantityMark(mark: Char?, color: Color) {
+    Canvas(Modifier.size(width = 18.dp, height = 9.dp)) {
+        val w = 2.dp.toPx()
+        when (mark) {
+            'L' -> drawLine(color, Offset(w, size.height / 2), Offset(size.width - w, size.height / 2), strokeWidth = w, cap = StrokeCap.Round)
+            'S' -> drawArc(color, startAngle = 0f, sweepAngle = 180f, useCenter = false,
+                topLeft = Offset(3.dp.toPx(), -size.height * 0.7f), size = Size(size.width - 6.dp.toPx(), size.height * 1.5f),
+                style = Stroke(width = w, cap = StrokeCap.Round))
+        }
+    }
+}
+
+/**
+ * A line of verse as syllables; those of one word stand close together. [marks] are drawn over them.
+ * A grey syllable is elided. With [onTap], the syllables that count can be tapped. After the check, [right]
+ * colours each mark and bars divide the feet.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun VerseSyllables(
+    text: String,
+    line: VerseLine,
+    marks: List<Char?>,
+    highlight: Int? = null,
+    right: List<Boolean?>? = null,
+    bars: Boolean = false,
+    onTap: ((Int) -> Unit)? = null,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val pieces = line.pieces(text)
+    val barAt = if (bars) line.bars else emptySet()
+    val words = ArrayList<MutableList<Int>>()
+    for (i in pieces.indices) if (pieces[i].second || words.isEmpty()) words.add(mutableListOf(i)) else words.last().add(i)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.testTag("verse-line")) {
+        for (word in words) {
+            Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.Bottom) {
+                for (i in word) {
+                    val syllable = line.syllables[i]
+                    if (i in barAt) {
+                        Text("|", style = MaterialTheme.typography.titleLarge, color = scheme.primary,
+                            modifier = Modifier.padding(horizontal = 3.dp).testTag("bar-$i"))
+                    }
+                    val mark = marks.getOrNull(i)
+                    val ok = right?.getOrNull(i)
+                    val markColor = when (ok) {
+                        true -> AnswerColors.right()
+                        false -> scheme.error
+                        null -> scheme.primary
+                    }
+                    val described = stringResource(when {
+                        syllable.elided -> R.string.cd_syllable_elided
+                        mark == 'L' -> R.string.cd_syllable_long
+                        mark == 'S' -> R.string.cd_syllable_short
+                        else -> R.string.cd_syllable_plain
+                    }, pieces[i].first)
+                    val chip = @Composable {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 5.dp)) {
+                            QuantityMark(mark, markColor)
+                            Text(pieces[i].first, style = MaterialTheme.typography.titleMedium,
+                                fontWeight = if (i == highlight) FontWeight.Bold else FontWeight.Normal,
+                                color = when {
+                                    syllable.elided -> scheme.outline
+                                    i == highlight -> scheme.primary
+                                    else -> scheme.onSurface
+                                })
+                        }
+                    }
+                    val shape = RoundedCornerShape(8.dp)
+                    val modifier = Modifier.testTag("syl-$i").semantics { contentDescription = described }
+                    when {
+                        onTap != null && syllable.counted -> Surface(onClick = { onTap(i) }, shape = shape,
+                            color = if (mark != null) scheme.primaryContainer else Color.Transparent,
+                            border = BorderStroke(if (mark != null) 2.dp else 1.dp, if (mark != null) scheme.primary else scheme.outline),
+                            modifier = modifier) { chip() }
+                        i == highlight -> Surface(shape = shape, color = scheme.primaryContainer,
+                            border = BorderStroke(2.dp, scheme.primary), modifier = modifier) { chip() }
+                        ok == false -> Surface(shape = shape, color = scheme.errorContainer, modifier = modifier) { chip() }
+                        else -> Surface(shape = shape, color = Color.Transparent, modifier = modifier) { chip() }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The other lines of the sentence, printed plainly, so that a line of a couplet is seen with its partner. */
+@Composable
+private fun VerseContext(sentence: Sentence, line: Int, before: Boolean) {
+    for ((l, v) in sentence.verse.withIndex()) {
+        if (l == line || (l < line) != before) continue
+        Text(sentence.text.substring(v.start, v.end), style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp))
+    }
+}
+
+/** Scan the line: each syllable is tapped once for long and again for short. */
+@Composable
+fun ScanView(ex: ScanExercise, state: AnswerState, result: Boolean?) {
+    val line = ex.verse
+    Prompt(stringResource(if (line.metre == "pentameter") R.string.q_scan_pentameter else R.string.q_scan_hexameter))
+    VerseContext(ex.sentence, ex.line, before = true)
+    if (result == null) {
+        VerseSyllables(ex.sentence.text, line, state.marks) { i -> state.marks[i] = if (state.marks[i] == 'L') 'S' else 'L' }
+    } else {
+        // the line as it scans; a syllable the learner had wrong is marked in red
+        val truth = line.syllables.map { if (!it.counted) null else if (it.long) 'L' else 'S' }
+        VerseSyllables(ex.sentence.text, line, truth, bars = true,
+            right = truth.mapIndexed { i, t -> t?.let { it == state.marks.getOrNull(i) } })
+    }
+    VerseContext(ex.sentence, ex.line, before = false)
+    Text(stringResource(if (line.syllables.any { it.elided }) R.string.scan_note_elided else R.string.scan_note_last),
+        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 12.dp))
+    Source(ex.sentence, translation = true)
+}
+
+/** One syllable is marked: is it short, or what makes it long? */
+@Composable
+fun SyllableView(content: Content, ex: SyllableExercise, state: AnswerState, result: Boolean?) {
+    Prompt(stringResource(R.string.q_syllable))
+    VerseContext(ex.sentence, ex.line, before = true)
+    VerseSyllables(ex.sentence.text, ex.verse, emptyList(), highlight = ex.syllable)
+    VerseContext(ex.sentence, ex.line, before = false)
+    Source(ex.sentence, translation = true)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (option in ex.options) {
+            Choice(
+                label = content.explanations["syll.$option"]?.label ?: option,
+                selected = state.selected == option,
+                right = when {
+                    result == null -> null
+                    option in ex.answers -> true
+                    option == state.selected -> false
+                    else -> null
+                },
+                enabled = result == null,
+                modifier = Modifier.fillMaxWidth().testTag("option-$option"),
+            ) { state.selected = option }
         }
     }
 }

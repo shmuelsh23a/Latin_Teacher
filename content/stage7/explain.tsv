@@ -1,0 +1,7 @@
+# key | unit that teaches it | what is shown when the learner gets it wrong. An answer to choose has its name before " :: ".
+syll.short	7.01	Short :: A syllable is short when its vowel is short and two consonants do not follow it. A vowel before another vowel is short: tu-a, fi-du-ci-a. So are -que, -ne and -ve.
+syll.diph	7.01	Long: it has a diphthong :: A syllable with a diphthong is long. The diphthongs are ae, au and oe, and less often ei, eu and ui: cae-lum, cau-sa, foe-dus, cui.
+syll.pos	7.01	Long: two consonants follow the vowel :: A syllable is long by position when two consonants follow its vowel, in the same word or the next: con-ve-ni-unt fa-to. x counts as two; h does not count.
+syll.nat	7.01	Long: the vowel itself is long :: A syllable is long when its vowel is long, whatever follows. Many endings have a long vowel: domini, amo, manu, puellas, reges, dominos, and the ablative puella.
+scan.hex	7.02	A hexameter has six feet. Each of the first four is a dactyl (long, short, short) or a spondee (long, long); the fifth is a dactyl; the sixth is a long syllable and one more. An elided syllable is not counted.
+scan.pent	7.03	A pentameter has two halves. The first is two feet, dactyls or spondees, and one long syllable; the second is two dactyls and one syllable more. A word always ends at the break.

@@ -221,6 +221,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             is org.latinteacher.app.exercise.FindExercise -> ex.sentence.id
             is org.latinteacher.app.exercise.BuildExercise -> ex.sentence.id
             is org.latinteacher.app.exercise.TranslateExercise -> ex.sentence.id
+            is org.latinteacher.app.exercise.ScanExercise -> ex.sentence.id
+            is org.latinteacher.app.exercise.SyllableExercise -> ex.sentence.id
             else -> null
         }
         if (sentence != null) store.recordSentence(sentence, correct)

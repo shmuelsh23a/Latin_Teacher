@@ -36,6 +36,8 @@ import org.latinteacher.app.exercise.LessonBuilder
 import org.latinteacher.app.exercise.PassageExercise
 import org.latinteacher.app.exercise.TranslateExercise
 import org.latinteacher.app.exercise.QuestionKind
+import org.latinteacher.app.exercise.ScanExercise
+import org.latinteacher.app.exercise.SyllableExercise
 import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.TableExercise
@@ -137,6 +139,20 @@ class AppWalkthroughTest {
             is PassageExercise -> {
                 val pick = if (correctly) ex.answer else ex.options.first { it != ex.answer }
                 rule.onNodeWithTag("answer-${ex.options.indexOf(pick)}").performScrollTo().performClick()
+            }
+            is ScanExercise -> {
+                // once for long, twice for short; a wrong answer has the first syllable the other way
+                var first = true
+                for ((i, syllable) in ex.verse.syllables.withIndex()) {
+                    if (!syllable.counted) continue
+                    val long = if (first && !correctly) !syllable.long else syllable.long
+                    first = false
+                    repeat(if (long) 1 else 2) { rule.onNodeWithTag("syl-$i").performScrollTo().performClick() }
+                }
+            }
+            is SyllableExercise -> {
+                val pick = if (correctly) ex.answers.first() else ex.options.first { it !in ex.answers }
+                rule.onNodeWithTag("option-$pick").performScrollTo().performClick()
             }
         }
     }
@@ -385,6 +401,40 @@ class AppWalkthroughTest {
         shot("13-path-stage6")
     }
 
+    /** Stage 7: what makes a syllable long or short, and a hexameter and a pentameter to scan. */
+    @Test
+    fun theVerseQuestionsOfStageSevenAreShown() {
+        waitForTag("path")
+        val vm = vm()
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        for ((id, name) in listOf("7.01" to "syllables", "7.02" to "hexameter", "7.03" to "couplet", "7.04" to "poets")) {
+            val unit = vm.content!!.units.first { it.id == id }
+            rule.runOnUiThread { vm.open(Screen.Cards(unit.n)) }
+            rule.waitForIdle()
+            shot("20-stage7-card-$name")
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+        }
+        fun scan(metre: String, elision: Boolean = false): (Exercise) -> Boolean = {
+            it is ScanExercise && it.verse.metre == metre && (!elision || it.verse.syllables.any { s -> s.elided })
+        }
+        val wanted = listOf(
+            Triple("syllable", "7.01", { ex: Exercise -> ex is SyllableExercise && "pos" in ex.answers }),
+            Triple("syllable-short", "7.01", { ex: Exercise -> ex is SyllableExercise && "short" in ex.answers }),
+            Triple("scan-hexameter", "7.02", scan("hexameter")),
+            Triple("scan-elision", "7.02", scan("hexameter", elision = true)),
+            Triple("scan-pentameter", "7.03", scan("pentameter")),
+            Triple("scan-couplet", "7.03", { ex: Exercise -> ex is ScanExercise && ex.line == 0 && ex.sentence.verse.size == 2 }),
+        )
+        showQuestions(vm, "20-stage7", wanted, missed = setOf("syllable-short", "scan-elision", "scan-couplet"))
+        rule.runOnUiThread { vm.tab(Screen.Path) }
+        waitForTag("path")
+        rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-7"))
+        rule.onNodeWithTag("stage-7").assertIsDisplayed()
+        rule.onNodeWithText("Stage 7 · Verse").assertIsDisplayed()
+        shot("13-path-stage7")
+    }
+
     /**
      * Finds each wanted question in a lesson of its unit, pictures it, answers it (wrongly for the
      * names in [missed], to show what a miss looks like) and pictures it again.
@@ -526,7 +576,9 @@ class AppWalkthroughTest {
                 is ParseExercise -> ex.sentence
                 is GapExercise -> ex.sentence
                 is FindExercise -> ex.sentence
-                else -> throw AssertionError("not a one-tap question: $ex")
+                is ScanExercise -> ex.sentence
+                is SyllableExercise -> ex.sentence
+                else -> throw AssertionError("not a question on one sentence: $ex")
             }
             assertEquals(stage, content.units[sentence.unit].stage)
             if (stage == 3 && !pictured) {
@@ -540,7 +592,7 @@ class AppWalkthroughTest {
             rule.onNodeWithTag("continue").performClick()
             rule.waitForIdle()
             asked++
-            assertTrue(asked < 48)
+            assertTrue(asked < 56)
         }
         // six right answers pass a stage; the third wrong one ends the test
         assertEquals(2 * LessonBuilder.PLACEMENT_PASS + 3, asked)

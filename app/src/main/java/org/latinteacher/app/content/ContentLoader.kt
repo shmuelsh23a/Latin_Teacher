@@ -14,7 +14,9 @@ import org.latinteacher.app.model.Passage
 import org.latinteacher.app.model.PassageQuestion
 import org.latinteacher.app.model.ReadingSentence
 import org.latinteacher.app.model.Sentence
+import org.latinteacher.app.model.Syllable
 import org.latinteacher.app.model.Token
+import org.latinteacher.app.model.VerseLine
 import org.latinteacher.app.model.Word
 
 /** A database that can run a query: Android's SQLite in the app, JDBC in the tests. */
@@ -64,7 +66,7 @@ object ContentLoader {
             Sentence(s.int("id"), s.int("unit"), s.int("lesson"), s.str("text"), s.str("translation"),
                 (Json.parse(s.str("alternatives")) as List<*>).map { it as String },
                 (Json.parse(s.str("tiles")) as List<*>).map { it as String },
-                s.str("citation"), tokens[s.int("id")] ?: emptyList())
+                s.str("citation"), tokens[s.int("id")] ?: emptyList(), verse(s.opt("verse")))
         }
         val explanations = db.query("select * from explain").map {
             Explanation(it.str("key"), it.int("unit"), it.str("text"), it.opt("label"))
@@ -101,6 +103,20 @@ object ContentLoader {
             "table" -> Block.Table(b["id"] as String)
             "ex" -> Block.Example(b["la"] as String, b["en"] as String, b["cite"] as String, b["note"] as String)
             else -> error("unknown card block: ${b["t"]}")
+        }
+    }
+
+    /** The lines of a sentence of verse, as the content database stores them; none for prose. */
+    private fun verse(json: String?): List<VerseLine> {
+        if (json == null) return emptyList()
+        return (Json.parse(json) as List<*>).map { line ->
+            line as Map<*, *>
+            VerseLine(line["metre"] as String, (line["start"] as Number).toInt(), (line["end"] as Number).toInt(),
+                (line["feet"] as List<*>).map { (it as Number).toInt() },
+                (line["syllables"] as List<*>).map { s ->
+                    s as List<*>
+                    Syllable((s[0] as Number).toInt(), (s[1] as Number).toInt(), (s[2] as String)[0])
+                })
         }
     }
 

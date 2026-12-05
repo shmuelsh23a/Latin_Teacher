@@ -26,6 +26,7 @@ sys.path.insert(0, HERE)
 from latin.analysis import load_dictionary, load_modules     # noqa: E402
 
 VERSION = 2
+VERSE_STAGE = 7                              # its sentences are whole lines of verse, each with its scansion
 
 AUTHORS = {
     "Plautus, Titus Maccius": "Plautus", "Julius Caesar": "Caesar", "Catullus, C. Valerius": "Catullus",
@@ -217,6 +218,38 @@ def read_unit(path):
 
 QUOTES = "‘’'\"“”"
 WORD = re.compile(r"[^\W\d_]+")
+
+
+_LINES = {}
+
+
+def shown_cite(cite):
+    """A citation as the learner sees it. The Metamorphoses are cited in the corpus by book, the title of
+    the story and line, "6.Procne et Philomela..633"; the learner is shown book and line, "6.633"."""
+    m = re.match(r"^(\d+)\.([A-Z].*[A-Za-z]{3}.*)\.(\d+)$", cite)     # not Phaedrus "3.prologus.62"
+    return "%s.%s" % (m.group(1), m.group(3)) if m else cite
+
+
+def verse_lines(edition, cite_from, cite_to):
+    """The lines of verse from cite_from to cite_to as the corpus has them, or None if they are not lines."""
+    if edition not in _LINES:
+        source, _, name = edition.partition("/")
+        path = os.path.join(ROOT, "corpus", source, "lat", name + ".jsonl.gz")
+        refs, texts = [], {}
+        if os.path.exists(path):
+            with gzip.open(path, "rt", encoding="utf8") as f:
+                for line in f:
+                    if line.strip():
+                        r = json.loads(line)
+                        if r.get("kind") == "l":
+                            refs.append(r["ref"])
+                            texts[r["ref"]] = r["text"]
+        _LINES[edition] = (refs, texts)
+    refs, texts = _LINES[edition]
+    if cite_from not in texts or cite_to not in texts:
+        return None
+    i, j = refs.index(cite_from), refs.index(cite_to)
+    return [texts[r] for r in refs[i:j + 1]] if 0 <= j - i <= 1 else None
 
 
 def display(text):
@@ -1413,6 +1446,8 @@ def check_paradigms(units, W, ag_words):
             for r in p["rows"]:
                 for col, cell in zip(p["cols"], r["cells"]):
                     form = cell["form"]
+                    if "–" in form or "∪" in form:        # a pattern of long and short syllables, not a word
+                        continue
                     if form.startswith("-"):              # a table of bare endings
                         if form[1:] not in ENDINGS:
                             problems.append("%s: unknown ending %s" % (p["id"], form))
@@ -1429,7 +1464,8 @@ def check_paradigms(units, W, ag_words):
                         total += 1
                         continue
                     readings = W.analyse(strip_macrons(word)) + dem_readings(W, strip_macrons(word))
-                    if not any(reading_fits(x, want) for x in readings):
+                    if not any(reading_fits(x, want) for x in readings) and not (not want and word.lower() in ag_words):
+                        # a shortened form the dictionary does not make, such as nōsse, stands if the grammar prints it
                         problems.append("%s: %s is not %s according to the dictionary" % (p["id"], word, want))
                     total += 1
                     if word.lower() in ag_words:
@@ -1678,7 +1714,7 @@ create table card (unit int, n int, title text, body text, primary key (unit, n)
 create table paradigm (id text primary key, unit int, n int, title text, caption text, cols text, rows text);
 create table word (lemma text primary key, headword text, gloss text, unit int, pos text, proper int);  -- unit -1: only in the readings
 create table sentence (id integer primary key, unit int, lesson int, text text, translation text, alternatives text,
-    tiles text, citation text, module text, edition text);
+    tiles text, citation text, module text, edition text, verse text);
 create table token (sentence int, n int, start int, end int, form text, lemma text, pos text, gcase text, number text,
     gender text, person text, mood text, vform text, form_key text, enclitic text, role text, options text,
     tense text, voice text, degree text, item text, link text, link_to int, use text, primary key (sentence, n));
@@ -1787,9 +1823,28 @@ def main():
         title = TITLES.get(entry["id"], entry["title"])
         used_modules.update((r["module"], edition.split("/")[0]))
         chosen.append({"row": r, "text": shown, "english": english, "aligned": aligned, "id": stable_id(edition, cite, text),
-                       "citation": "%s, %s %s" % (author, title, cite), "unit": max(r["unit_grammar"], held_for)})
+                       "citation": "%s, %s %s" % (author, title, shown_cite(cite)),
+                       "unit": max(r["unit_grammar"], held_for)})
     if not chosen:
         fail("no sentences left in profile " + a.profile)
+
+    # Stage 7 is verse: each of its sentences is one or two whole lines, with a scansion that passes every check
+    verse_units = {i for i, u in enumerate(course[:len(units)]) if u["stage"] == VERSE_STAGE}
+    if any(c["unit"] in verse_units for c in chosen):
+        if "hypotactic" not in allowed:
+            fail("Stage 7 needs the scansion module, which profile %s does not have" % a.profile)
+        import scansion
+        published, lengths = scansion.load_published(a.sources_dir), scansion.load_lexicon(a.sources_dir)
+        for c in chosen:
+            if c["unit"] not in verse_units:
+                continue
+            lines = verse_lines(c["row"]["edition"], c["row"]["cite_from"], c["row"]["cite_to"])
+            verse, why = (None, ["not whole lines of verse"]) if lines is None else \
+                scansion.scan_text(c["text"], lines, published, lengths)
+            if why:
+                problems.append("scansion of %s: %s" % (c["text"], "; ".join(why)))
+            c["verse"] = verse
+        used_modules.add("hypotactic")
 
     proper = {"I"}
     for head, gloss in glossary.values():
@@ -1875,9 +1930,10 @@ def main():
                 problems.append("unlink.tsv: %s is not once in: %s (write word#2 for the second)" % (word, text))
                 continue
             no_link.add(places[int(nth or 1) - 1])
-        db.execute("insert into sentence values (?,?,?,?,?,?,?,?,?,?)",
+        db.execute("insert into sentence values (?,?,?,?,?,?,?,?,?,?,?)",
                    (sid, c["unit"], c["lesson"], c["text"], c["english"][0], json.dumps(c["english"][1:]),
-                    json.dumps(tiles(c["english"][0], proper)), c["citation"], c["row"]["module"], c["row"]["edition"]))
+                    json.dumps(tiles(c["english"][0], proper)), c["citation"], c["row"]["module"], c["row"]["edition"],
+                    json.dumps(c["verse"]) if c.get("verse") else None))
         for i, (s, e, t, enc, w) in enumerate(c["aligned"]):
             head = glossary[t["lemma"]][0]
             options = gap_options(t, w, head, W, problems, prints_u(c["row"]["edition"]), forms_dropped,

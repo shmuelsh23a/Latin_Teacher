@@ -43,6 +43,8 @@ import org.latinteacher.app.R
 import org.latinteacher.app.exercise.BuildExercise
 import org.latinteacher.app.exercise.Exercise
 import org.latinteacher.app.exercise.FindExercise
+import org.latinteacher.app.exercise.ScanExercise
+import org.latinteacher.app.exercise.SyllableExercise
 import org.latinteacher.app.exercise.FindKind
 import org.latinteacher.app.exercise.GapExercise
 import org.latinteacher.app.exercise.Grade
@@ -125,6 +127,8 @@ private fun ExerciseHost(
                 is TableExercise -> TableView(ex, answer, result)
                 is TranslateExercise -> TranslateView(content, ex, answer, result)
                 is PassageExercise -> PassageView(content, ex, answer, result)
+                is ScanExercise -> ScanView(ex, answer, result)
+                is SyllableExercise -> SyllableView(content, ex, answer, result)
             }
         }
         val r = result
@@ -176,7 +180,8 @@ private fun ExerciseHost(
                                 is FindExercise -> Grader.choice(ex.token, ok)
                                 is BuildExercise -> Grader.build(ex, answer.chosen.map { ex.bank[it] }, ok)
                                 is TableExercise -> Grader.table(ex, answer.filled.map { i -> i?.let { ex.bank[it] } })
-                                is PairsExercise, is TranslateExercise, is PassageExercise -> emptyList()
+                                is PairsExercise, is TranslateExercise, is PassageExercise,
+                                is ScanExercise, is SyllableExercise -> emptyList()
                             })
                         },
                         enabled = answer.ready(ex),
@@ -304,6 +309,28 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
         is PassageExercise -> {
             if (!correct) lines += stringResource(R.string.passage_answer, ex.answer)
             lines += ex.question.why
+        }
+        is ScanExercise -> {
+            lines += stringResource(R.string.scan_feet, ex.verse.feetText(ex.sentence.text))
+            lines += ex.sentence.citation
+            if (!correct) {
+                content.explanations[if (ex.verse.metre == "pentameter") "scan.pent" else "scan.hex"]?.let {
+                    lines += it.text
+                    linkUnit = minOf(it.unit, ex.sentence.unit)
+                }
+            }
+        }
+        is SyllableExercise -> {
+            val syllable = ex.verse.syllables[ex.syllable]
+            val labels = ex.answers.mapNotNull { content.explanations["syll.$it"]?.label }
+            lines += stringResource(R.string.syll_answer, ex.sentence.text.substring(syllable.start, syllable.end),
+                labels.joinToString(stringResource(R.string.syll_and)))
+            if (!correct) {
+                content.explanations["syll.${ex.answers.first()}"]?.let {
+                    lines += it.text
+                    linkUnit = minOf(it.unit, ex.sentence.unit)
+                }
+            }
         }
     }
     val container = if (correct) AnswerColors.rightContainer() else MaterialTheme.colorScheme.errorContainer

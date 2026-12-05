@@ -57,6 +57,10 @@
     {"id": "5.04", "stage": 5, "title": "Indirect commands and questions; fear clauses", "skills": [], "constructions": ["indirect-command", "indirect-question", "fear-clause", "ut-clause"], "grammar": [[563, 566], [573, 576]]},
     {"id": "6.01", "stage": 6, "title": "Conditional sentences", "skills": [], "constructions": ["conditional"], "grammar": [[511, 523]]},
     {"id": "6.02", "stage": 6, "title": "Gerund and gerundive", "skills": ["gerund", "gerundive"], "grammar": [[500, 507]]},
-    {"id": "6.03", "stage": 6, "title": "Supine; passive and future imperatives", "skills": ["supine", "imp.pass", "imp.fut"], "grammar": [[448, 450], [508, 510]]}
+    {"id": "6.03", "stage": 6, "title": "Supine; passive and future imperatives", "skills": ["supine", "imp.pass", "imp.fut"], "grammar": [[448, 450], [508, 510]]},
+    {"id": "7.01", "stage": 7, "title": "Long and short syllables", "skills": ["syllable"], "grammar": [[602, 606]]},
+    {"id": "7.02", "stage": 7, "title": "The hexameter", "skills": ["scan.hex"], "grammar": [[608, 612], [615, 615]]},
+    {"id": "7.03", "stage": 7, "title": "The elegiac couplet", "skills": ["scan.pent"], "grammar": [[616, 616]]},
+    {"id": "7.04", "stage": 7, "title": "The language of the poets", "skills": [], "grammar": []}
   ]
 }

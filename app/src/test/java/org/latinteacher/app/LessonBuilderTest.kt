@@ -15,6 +15,8 @@ import org.latinteacher.app.exercise.LessonBuilder
 import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.QuestionKind
+import org.latinteacher.app.exercise.ScanExercise
+import org.latinteacher.app.exercise.SyllableExercise
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.exercise.TranslateExercise
@@ -56,7 +58,7 @@ class LessonBuilderTest {
             }
         }
         assertEquals(setOf("ParseExercise", "GapExercise", "TilesExercise", "PairsExercise", "TableExercise",
-            "FindExercise", "BuildExercise", "TranslateExercise"), kinds)
+            "FindExercise", "BuildExercise", "TranslateExercise", "ScanExercise", "SyllableExercise"), kinds)
     }
 
     private fun sentenceOf(ex: Exercise): Sentence? = when (ex) {
@@ -66,7 +68,65 @@ class LessonBuilderTest {
         is FindExercise -> ex.sentence
         is BuildExercise -> ex.sentence
         is TranslateExercise -> ex.sentence
+        is ScanExercise -> ex.sentence
+        is SyllableExercise -> ex.sentence
         else -> null
+    }
+
+    /** Verse is asked about where it is taught, and nowhere before. */
+    @Test
+    fun lessonsOnVerseAskAboutSyllablesAndScansion() {
+        val quantity = unitOf("syll.pos")
+        val hexameter = unitOf("scan.hex")
+        val pentameter = unitOf("scan.pent")
+        val answers = HashMap<String, Int>()
+        var pentameters = 0
+        var hexameters = 0
+        everyLesson { unit, exercises ->
+            val syllables = exercises.filterIsInstance<SyllableExercise>()
+            val scans = exercises.filterIsInstance<ScanExercise>()
+            when {
+                unit < quantity -> assertTrue("unit $unit", syllables.isEmpty() && scans.isEmpty())
+                unit == quantity -> {
+                    assertTrue("unit $unit: ${syllables.size} syllables", syllables.size >= 3)
+                    assertTrue("unit $unit", scans.isEmpty())
+                }
+                unit == hexameter || unit == pentameter -> {
+                    assertTrue("unit $unit: ${scans.size} lines to scan", scans.size >= 2)
+                    assertTrue("unit $unit", syllables.isNotEmpty())
+                }
+                else -> assertTrue("unit $unit", scans.isNotEmpty() || syllables.isNotEmpty())
+            }
+            for (ex in syllables) {
+                val syllable = ex.verse.syllables[ex.syllable]
+                assertTrue(ex.sentence.text, syllable.counted)
+                assertEquals(LessonBuilder.SYLLABLE_OPTIONS, ex.options)
+                assertTrue(ex.answers.isNotEmpty() && ex.options.containsAll(ex.answers))
+                assertEquals(ex.sentence.text, syllable.long, "short" !in ex.answers)
+                for (answer in ex.answers) {
+                    answers.merge(answer, 1, Int::plus)
+                    assertTrue(Checker.syllable(ex, answer))
+                    assertTrue(content.explanations.getValue("syll.$answer").label != null)
+                }
+                assertFalse(Checker.syllable(ex, ex.options.first { it !in ex.answers }))
+                assertFalse(Checker.syllable(ex, null))
+            }
+            for (ex in scans) {
+                val line = ex.verse
+                if (line.metre == "pentameter") {
+                    assertTrue("unit $unit", unit >= pentameter)
+                    if (unit == pentameter) pentameters++
+                } else if (unit == pentameter) hexameters++
+                val right = line.syllables.map { if (!it.counted) null else if (it.long) 'L' else 'S' }
+                assertTrue(Checker.scan(ex, right))
+                val first = line.syllables.indexOfFirst { it.counted }
+                assertFalse(Checker.scan(ex, right.toMutableList().also { it[first] = if (it[first] == 'L') 'S' else 'L' }))
+                assertFalse(Checker.scan(ex, right.toMutableList().also { it[first] = null }))
+            }
+        }
+        for (option in LessonBuilder.SYLLABLE_OPTIONS) assertTrue("$option: ${answers[option]}", (answers[option] ?: 0) >= 20)
+        // in the unit on the couplet the new line is scanned more often than the old one
+        assertTrue("$pentameters pentameters, $hexameters hexameters", pentameters > hexameters && hexameters > 0)
     }
 
     @Test
@@ -107,7 +167,8 @@ class LessonBuilderTest {
                 val unitsInStage = content.units.count { it.stage == stage }
                 assertTrue("stage $stage: $perUnit", perUnit.size >= minOf(unitsInStage, questions.size) - 1)
                 for (ex in questions) {
-                    assertTrue(ex is ParseExercise || ex is GapExercise || ex is FindExercise)
+                    assertTrue(ex is ParseExercise || ex is GapExercise || ex is FindExercise ||
+                        ex is ScanExercise || ex is SyllableExercise)
                     if (ex is ParseExercise) assertTrue(ex.answer in ex.options)
                     if (ex is GapExercise) assertEquals(1, ex.options.count { it == ex.answer })
                 }

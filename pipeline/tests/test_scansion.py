@@ -67,6 +67,36 @@ class RulesTest(unittest.TestCase):
         self.assertFalse(S.analyse(s)[0]["mute_liquid"])
 
 
+class DivideTest(unittest.TestCase):
+    def spans(self, text, parts):
+        out, at = [], 0
+        for part in parts:
+            at = text.index(part, at)
+            out.append((at, at + len(part)))
+            at += len(part)
+        return out
+
+    def divided(self, text, parts, words):
+        return [text[a:b] for a, b in S.divide(text, self.spans(text, parts), words)]
+
+    def test_a_single_consonant_goes_with_the_next_vowel(self):
+        self.assertEqual(self.divided("poterit", ["pot", "e", "rit"], [0, 0, 0]), ["po", "te", "rit"])
+        self.assertEqual(self.divided("abest", ["ab", "est"], [0, 0]), ["a", "best"])
+        self.assertEqual(self.divided("tamen", ["tam", "en"], [0, 0]), ["ta", "men"])
+
+    def test_two_consonants_are_divided(self):
+        self.assertEqual(self.divided("signa", ["si", "gna"], [0, 0]), ["sig", "na"])
+        self.assertEqual(self.divided("disce", ["di", "sce"], [0, 0]), ["dis", "ce"])
+
+    def test_a_stop_with_l_or_r_and_qu_stay_together(self):
+        self.assertEqual(self.divided("patris", ["pa", "tris"], [0, 0]), ["pa", "tris"])
+        self.assertEqual(self.divided("neque", ["ne", "que"], [0, 0]), ["ne", "que"])
+        self.assertEqual(self.divided("aqua", ["a", "qua"], [0, 0]), ["a", "qua"])
+
+    def test_words_are_not_run_together(self):
+        self.assertEqual(self.divided("erat in", ["e", "rat", "in"], [0, 0, 1]), ["e", "rat", "in"])
+
+
 @unittest.skipUnless(HAVE, "scansion sources not downloaded")
 class LinesTest(unittest.TestCase):
     @classmethod
@@ -85,7 +115,7 @@ class LinesTest(unittest.TestCase):
     def test_the_first_line_of_the_aeneid(self):
         feet, codes = self.codes("Arma virumque cano, Troiae qui primus ab oris")
         self.assertEqual(feet, [3, 3, 2, 2, 3, 2])
-        self.assertEqual(codes, "PSSPSSNPDNNSSNX")
+        self.assertEqual(codes, "PSSPSSNBDNNSSNX")
 
     def test_elisions(self):
         feet, codes = self.codes("litora, multum ille et terris iactatus et alto")
@@ -103,6 +133,36 @@ class LinesTest(unittest.TestCase):
     def test_a_licence_is_refused(self):
         result, problems = self.scan("Italiam, fato profugus, Laviniaque venit")
         self.assertTrue(any(p.startswith("licence") for p in problems), problems)
+
+    def test_a_stop_with_l_or_r(self):
+        # la- in lacrimae is short before cr: 'M'; -ne- in tenebris is long before br: 'L'
+        feet, codes = self.codes("sunt lacrimae rerum et mentem mortalia tangunt.")
+        self.assertEqual(codes[:4], "PMSD")
+        feet, codes = self.codes("qualis enim caecis poterit color esse tenebris?")
+        self.assertEqual(codes[-2:], "LX")
+
+    def test_the_syllables_are_divided_by_sound(self):
+        text = "qualis enim caecis poterit color esse tenebris?"
+        result, problems = self.scan(text)
+        self.assertEqual(problems, [])
+        self.assertEqual([text[a:b] for a, b, _ in result["syllables"]][6:9], ["po", "te", "rit"])
+
+    def test_a_couplet_is_scanned_line_by_line(self):
+        shown = "Arma gravi numero violentaque bella parabam Edere, materia conveniente modis."
+        lines = ["Arma gravi numero violentaque bella parabam", "Edere, materia conveniente modis."]
+        verse, problems = S.scan_text(shown, lines, self.index, self.lex)
+        self.assertEqual(problems, [])
+        self.assertEqual([v["metre"] for v in verse], ["hexameter", "pentameter"])
+        self.assertEqual(shown[verse[1]["start"]:verse[1]["end"]], lines[1])
+        self.assertEqual([shown[a:b] for a, b, _ in verse[1]["syllables"]][:3], ["E", "de", "re"])
+        self.assertEqual(verse[1]["feet"], [3, 3, 1, 3, 3, 1])
+
+    def test_a_dash_between_two_lines_ends_the_first(self):
+        shown = "Altera das nostro victurum nomen amori — Ergo ades et longis versibus adde brevis!"
+        lines = ["Altera das nostro victurum nomen amori —", "Ergo ades et longis versibus adde brevis!"]
+        verse, problems = S.scan_text(shown, lines, self.index, self.lex)
+        self.assertEqual(problems, [])
+        self.assertEqual([shown[v["start"]:v["end"]] for v in verse], lines)
 
     def test_a_line_that_is_not_verse(self):
         self.assertIsNone(self.scan("Gallia est omnis divisa in partes tres")[0])

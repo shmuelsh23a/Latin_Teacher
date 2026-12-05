@@ -12,13 +12,14 @@ class ContentTest {
 
     @Test
     fun theStagesAreComplete() {
-        assertEquals(48, content.units.size)
+        assertEquals(52, content.units.size)
         assertEquals(11, content.units.count { it.stage == 1 })
         assertEquals(13, content.units.count { it.stage == 2 })
         assertEquals(10, content.units.count { it.stage == 3 })
         assertEquals(7, content.units.count { it.stage == 4 })
         assertEquals(4, content.units.count { it.stage == 5 })
         assertEquals(3, content.units.count { it.stage == 6 })
+        assertEquals(4, content.units.count { it.stage == 7 })
         for (unit in content.units) {
             assertTrue("${unit.id} has cards", (content.cards[unit.n]?.size ?: 0) >= 3)
             assertTrue("${unit.id} has lessons", unit.lessons >= 3)
@@ -26,6 +27,59 @@ class ContentTest {
                 assertTrue("${unit.id} lesson $lesson has sentences", content.lessonSentences(unit.n, lesson).size >= 4)
             }
         }
+    }
+
+    /** Stage 7 is verse: every sentence is one line or two, and each line has its feet and its syllables. */
+    @Test
+    fun everyLineOfVerseIsScanned() {
+        val verse = content.sentences.filter { content.units[it.unit].stage == 7 }
+        assertTrue(verse.size >= 150)
+        assertTrue(content.sentences.none { content.units[it.unit].stage < 7 && it.verse.isNotEmpty() })
+        var pentameters = 0
+        for (s in verse) {
+            assertTrue(s.text, s.verse.size in 1..2)
+            for (line in s.verse) {
+                val heard = line.syllables.filter { !it.elided }
+                assertEquals(s.text, heard.size, line.feet.sum())
+                assertEquals(s.text, 'X', line.syllables.last().code)
+                assertEquals(s.text, 1, line.syllables.count { it.last })
+                if (line.metre == "pentameter") {
+                    pentameters++
+                    assertEquals(s.text, 6, line.feet.size)
+                    assertEquals(s.text, listOf(1, 3, 3, 1), line.feet.drop(2))
+                } else {
+                    assertEquals(s.text, "hexameter", line.metre)
+                    assertEquals(s.text, 6, line.feet.size)
+                    assertEquals(s.text, listOf(3, 2), line.feet.drop(4))
+                }
+                // every foot begins with a long syllable, and short syllables come two together
+                var at = 0
+                for (size in line.feet) {
+                    val foot = heard.subList(at, at + size)
+                    at += size
+                    assertTrue(s.text, foot[0].long || foot[0].last)
+                    if (size == 3) assertTrue(s.text, !foot[1].long && !foot[2].long)
+                    if (size == 2) assertTrue(s.text, foot[1].long || foot[1].last)
+                }
+                // the syllables follow one another inside the line, and together they spell it
+                var end = line.start
+                for (syllable in line.syllables) {
+                    assertTrue(s.text, syllable.start >= end && syllable.end > syllable.start && syllable.end <= line.end)
+                    assertTrue(s.text, syllable.code in "DPBLNSMEX")
+                    end = syllable.end
+                }
+                val pieces = line.pieces(s.text)
+                val spelled = StringBuilder()
+                for ((label, word) in pieces) {
+                    if (word && spelled.isNotEmpty() && !spelled.endsWith("—") && !label.startsWith("—")) spelled.append(' ')
+                    spelled.append(label)
+                }
+                assertEquals(s.text.substring(line.start, line.end).replace(" ", ""), spelled.toString().replace(" ", ""))
+                assertEquals(s.text, line.feet.size - 1, line.bars.size)
+                assertEquals(s.text, line.feet.size - 1, line.feetText(s.text).count { it == '|' })
+            }
+        }
+        assertTrue(pentameters >= 40)
     }
 
     @Test

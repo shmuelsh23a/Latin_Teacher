@@ -284,8 +284,9 @@ def scan(text, index, lex):
     """(result, problems). result is None when the line has no usable scansion.
 
     result = {'metre', 'syllables': [[start, end, code]], 'feet': [...]} with code
-    'D' long by a diphthong, 'P' long by position, 'N' long by its vowel alone, 'S' short,
-    'E' elided, 'X' the last syllable of the line, which may be either."""
+    'D' long by a diphthong, 'P' long by position, 'B' long by position and its vowel is long as well,
+    'L' long before a stop and l or r (the poet's choice), 'N' long by its vowel alone, 'S' short,
+    'M' short before a stop and l or r, 'E' elided, 'X' the last syllable of the line, which may be either."""
     found = index.get(letters(text))
     if not found:
         return None, ['no published scansion']
@@ -321,7 +322,7 @@ def scan(text, index, lex):
         # a vowel that ends its word is not made long by the consonants that begin the next
         by_position = a['weight'] >= 2 and not a['open_before_cluster']
         if s['length'] == 'short':
-            codes.append('S')
+            codes.append('M' if a['mute_liquid'] and (by_position or a['open_before_cluster']) else 'S')
             if a['diphthong'] or a['macron']:
                 problems.append('short but long by nature: ' + s['text'])
             elif by_position and not a['mute_liquid']:
@@ -332,7 +333,7 @@ def scan(text, index, lex):
             if a['diphthong']:
                 codes.append('D')
             elif by_position:
-                codes.append('P')
+                codes.append(('N' if a['macron'] else 'L') if a['mute_liquid'] else 'B' if a['macron'] else 'P')
             elif a['macron']:
                 codes.append('N')
             else:
@@ -364,8 +365,69 @@ def scan(text, index, lex):
         ok = any(all(at < len(m) and m[at] == want for at, want in need) for m in cands if len(m) == len(word))
         if not ok:
             problems.append('the word list disagrees: ' + word)
+    spans = divide(text, spans, [s['word'] for s in syllables])
     result = {'metre': metre, 'syllables': [[a, b, c] for (a, b), c in zip(spans, codes)], 'feet': ft}
     return result, problems
+
+
+def divide(text, spans, words):
+    """The syllables divided by sound, as the metre hears them: inside a word a single consonant goes with
+    the vowel after it (po-te-rit, a-best: Allen & Greenough § 7.a), and of two consonants that are not a stop
+    and l or r the first goes with the vowel before (sig-na). The published division, like § 7.b, sometimes
+    follows the make-up of the word instead (pot-erit, ab-est). The quantities are not touched."""
+    spans = [list(x) for x in spans]
+    plain = strip_marks(text).lower()
+    for i in range(len(spans) - 1):
+        if words[i] != words[i + 1] or spans[i][1] != spans[i + 1][0]:
+            continue
+        one, two = plain[spans[i][0]:spans[i][1]], plain[spans[i + 1][0]:spans[i + 1][1]]
+        if len(one) >= 2 and one[-1] in 'bcdfgklmnprst' and one[-2] in VOWELS and two[:1] in VOWELS \
+                and not (one[-2] == 'u' and one[-3:-2] in ('q', 'g') and len(one) == 3):
+            if not (len(two) > 1 and two[0] in 'iu' and two[1] in VOWELS and two[:2] not in ('ui',)):
+                spans[i][1] -= 1
+                spans[i + 1][0] -= 1
+        elif one[-1:] in VOWELS and len(two) > 2 and two[0] in 'bcdfgklmnprst' and two[1] in 'bcdfgklmnprst' \
+                and not (two[0] in MUTES and two[1] in LIQUIDS) and two[:2] not in ('ch', 'ph', 'th', 'rh'):
+            spans[i][1] += 1
+            spans[i + 1][0] += 1
+    return [tuple(x) for x in spans]
+
+
+def scan_text(shown, lines, index, lex):
+    """The scansion of a sentence that is one or more whole verse lines, laid over the sentence as shown.
+
+    (verse, problems): verse = [{'metre', 'start', 'end', 'feet', 'syllables': [[start, end, code]]}], places in `shown`."""
+    at = [i for i, ch in enumerate(shown) if letters(ch)]
+    if letters(shown) != ''.join(letters(l) for l in lines):
+        return None, ['the sentence is not these whole lines']
+    verse, problems, base = [], [], 0
+    for line in lines:
+        result, p = scan(line, index, lex)
+        problems += p
+        if result is None:
+            return None, problems
+        here = [i for i, ch in enumerate(line) if letters(ch)]
+        order = {i: k for k, i in enumerate(here)}
+        syllables = []
+        for a, b, code in result['syllables']:
+            first, last = order[a], order[max(i for i in here if i < b)]
+            syllables.append([at[base + first], at[base + last] + 1, code])
+        verse.append({'metre': result['metre'], 'start': syllables[0][0], 'end': syllables[-1][1],
+                      'feet': result['feet'], 'syllables': syllables})
+        base += len(here)
+    # a line takes the punctuation beside it: all that stands before the space that divides two lines
+    for k, v in enumerate(verse):
+        if k == 0:
+            v['start'] = 0
+        if k == len(verse) - 1:
+            v['end'] = len(shown)
+        else:
+            gap = shown[v['end']:verse[k + 1]['start']]
+            # "amori — Ergo": a dash between two lines stays with the line it ends
+            cut = gap.rfind(' ') if ' ' in gap else len(gap)
+            verse[k + 1]['start'] = v['end'] + (cut + 1 if ' ' in gap else cut)
+            v['end'] += cut
+    return verse, problems
 
 
 if __name__ == '__main__':
