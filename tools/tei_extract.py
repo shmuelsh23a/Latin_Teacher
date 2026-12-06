@@ -41,8 +41,13 @@ def parse(path):
 
 
 def header_info(root):
-    """Best-effort title/author/editor from the TEI header."""
+    """Best-effort title/author/editor from the TEI header, and the availability statement, the terms
+    on which the publisher lets the text be passed on: they ask that it stay with the text."""
     info = {}
+    for el in root.iter():
+        if _local(el) == "availability":
+            info["availability"] = " ".join("".join(el.itertext()).split())
+            break
     for el in root.iter():
         name = _local(el)
         if name == "titleStmt":

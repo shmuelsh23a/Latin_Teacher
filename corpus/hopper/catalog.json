@@ -15,7 +15,8 @@
   "verse_lines": 24,
   "words": 127930,
   "file": "lat/2007.01.0081.jsonl.gz",
-  "perseus_dl_overlap": 0.992
+  "perseus_dl_overlap": 0.992,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0501",
@@ -33,7 +34,8 @@
   "verse_lines": 0,
   "words": 22185,
   "file": "lat/2008.01.0501.jsonl.gz",
-  "perseus_dl_overlap": 0.964
+  "perseus_dl_overlap": 0.964,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0503",
@@ -51,7 +53,8 @@
   "verse_lines": 0,
   "words": 7876,
   "file": "lat/2008.01.0503.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0502",
@@ -69,7 +72,8 @@
   "verse_lines": 0,
   "words": 53336,
   "file": "lat/2008.01.0502.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0552",
@@ -87,7 +91,8 @@
   "verse_lines": 0,
   "words": 46249,
   "file": "lat/2008.01.0552.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0127",
@@ -105,7 +110,8 @@
   "verse_lines": 0,
   "words": 2597,
   "file": "lat/1999.02.0127.jsonl.gz",
-  "perseus_dl_overlap": 0.002
+  "perseus_dl_overlap": 0.002,
+  "availability": ""
  },
  {
   "id": "2008.01.0615",
@@ -123,7 +129,8 @@
   "verse_lines": 0,
   "words": 4143,
   "file": "lat/2008.01.0615.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0604",
@@ -141,7 +148,8 @@
   "verse_lines": 140,
   "words": 852,
   "file": "lat/2008.01.0604.jsonl.gz",
-  "perseus_dl_overlap": 0.993
+  "perseus_dl_overlap": 0.993,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0605",
@@ -159,7 +167,8 @@
   "verse_lines": 192,
   "words": 1558,
   "file": "lat/2008.01.0605.jsonl.gz",
-  "perseus_dl_overlap": 0.994
+  "perseus_dl_overlap": 0.994,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0606",
@@ -177,7 +186,8 @@
   "verse_lines": 558,
   "words": 2635,
   "file": "lat/2008.01.0606.jsonl.gz",
-  "perseus_dl_overlap": 0.994
+  "perseus_dl_overlap": 0.994,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0607",
@@ -195,7 +205,8 @@
   "verse_lines": 103,
   "words": 741,
   "file": "lat/2008.01.0607.jsonl.gz",
-  "perseus_dl_overlap": 0.995
+  "perseus_dl_overlap": 0.995,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0603",
@@ -213,7 +224,8 @@
   "verse_lines": 42,
   "words": 386,
   "file": "lat/2008.01.0603.jsonl.gz",
-  "perseus_dl_overlap": 0.95
+  "perseus_dl_overlap": 0.95,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0608",
@@ -231,7 +243,8 @@
   "verse_lines": 32,
   "words": 250,
   "file": "lat/2008.01.0608.jsonl.gz",
-  "perseus_dl_overlap": 0.967
+  "perseus_dl_overlap": 0.967,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0609",
@@ -249,7 +262,8 @@
   "verse_lines": 445,
   "words": 2772,
   "file": "lat/2008.01.0609.jsonl.gz",
-  "perseus_dl_overlap": 0.985
+  "perseus_dl_overlap": 0.985,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0610",
@@ -267,7 +281,8 @@
   "verse_lines": 234,
   "words": 1287,
   "file": "lat/2008.01.0610.jsonl.gz",
-  "perseus_dl_overlap": 0.984
+  "perseus_dl_overlap": 0.984,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0611",
@@ -285,7 +300,8 @@
   "verse_lines": 64,
   "words": 491,
   "file": "lat/2008.01.0611.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0612",
@@ -303,7 +319,8 @@
   "verse_lines": 613,
   "words": 3836,
   "file": "lat/2008.01.0612.jsonl.gz",
-  "perseus_dl_overlap": 0.93
+  "perseus_dl_overlap": 0.93,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0613",
@@ -321,7 +338,8 @@
   "verse_lines": 1625,
   "words": 10769,
   "file": "lat/2008.01.0613.jsonl.gz",
-  "perseus_dl_overlap": 0.94
+  "perseus_dl_overlap": 0.94,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0626",
@@ -339,7 +357,8 @@
   "verse_lines": 28,
   "words": 171,
   "file": "lat/2008.01.0626.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0627",
@@ -357,7 +376,8 @@
   "verse_lines": 100,
   "words": 810,
   "file": "lat/2008.01.0627.jsonl.gz",
-  "perseus_dl_overlap": 0.983
+  "perseus_dl_overlap": 0.983,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0614",
@@ -375,7 +395,8 @@
   "verse_lines": 184,
   "words": 1208,
   "file": "lat/2008.01.0614.jsonl.gz",
-  "perseus_dl_overlap": 0.99
+  "perseus_dl_overlap": 0.99,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0616",
@@ -393,7 +414,8 @@
   "verse_lines": 91,
   "words": 1075,
   "file": "lat/2008.01.0616.jsonl.gz",
-  "perseus_dl_overlap": 0.992
+  "perseus_dl_overlap": 0.992,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0617",
@@ -411,7 +433,8 @@
   "verse_lines": 24,
   "words": 144,
   "file": "lat/2008.01.0617.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0618",
@@ -429,7 +452,8 @@
   "verse_lines": 231,
   "words": 1404,
   "file": "lat/2008.01.0618.jsonl.gz",
-  "perseus_dl_overlap": 0.889
+  "perseus_dl_overlap": 0.889,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0619",
@@ -447,7 +471,8 @@
   "verse_lines": 485,
   "words": 3263,
   "file": "lat/2008.01.0619.jsonl.gz",
-  "perseus_dl_overlap": 0.993
+  "perseus_dl_overlap": 0.993,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0620",
@@ -465,7 +490,8 @@
   "verse_lines": 42,
   "words": 211,
   "file": "lat/2008.01.0620.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0621",
@@ -483,7 +509,8 @@
   "verse_lines": 168,
   "words": 1046,
   "file": "lat/2008.01.0621.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0622",
@@ -501,7 +528,8 @@
   "verse_lines": 436,
   "words": 2599,
   "file": "lat/2008.01.0622.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0628",
@@ -519,7 +547,8 @@
   "verse_lines": 66,
   "words": 548,
   "file": "lat/2008.01.0628.jsonl.gz",
-  "perseus_dl_overlap": 0.983
+  "perseus_dl_overlap": 0.983,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0623",
@@ -537,7 +566,8 @@
   "verse_lines": 71,
   "words": 469,
   "file": "lat/2008.01.0623.jsonl.gz",
-  "perseus_dl_overlap": 0.963
+  "perseus_dl_overlap": 0.963,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0625",
@@ -555,7 +585,8 @@
   "verse_lines": 191,
   "words": 1497,
   "file": "lat/2008.01.0625.jsonl.gz",
-  "perseus_dl_overlap": 0.96
+  "perseus_dl_overlap": 0.96,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0624",
@@ -573,7 +604,8 @@
   "verse_lines": 31,
   "words": 187,
   "file": "lat/2008.01.0624.jsonl.gz",
-  "perseus_dl_overlap": 0.978
+  "perseus_dl_overlap": 0.978,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0135",
@@ -591,7 +623,8 @@
   "verse_lines": 75,
   "words": 77372,
   "file": "lat/1999.02.0135.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0121",
@@ -609,7 +642,8 @@
   "verse_lines": 890,
   "words": 24661,
   "file": "lat/1999.02.0121.jsonl.gz",
-  "perseus_dl_overlap": 0.886
+  "perseus_dl_overlap": 0.886,
+  "availability": ""
  },
  {
   "id": "2008.01.0678",
@@ -627,7 +661,8 @@
   "verse_lines": 889,
   "words": 24718,
   "file": "lat/2008.01.0678.jsonl.gz",
-  "perseus_dl_overlap": 0.993
+  "perseus_dl_overlap": 0.993,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0682",
@@ -645,7 +680,8 @@
   "verse_lines": 0,
   "words": 1928,
   "file": "lat/2008.01.0682.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0677",
@@ -663,7 +699,8 @@
   "verse_lines": 0,
   "words": 6031,
   "file": "lat/2008.01.0677.jsonl.gz",
-  "perseus_dl_overlap": 0.94
+  "perseus_dl_overlap": 0.94,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0681",
@@ -681,7 +718,8 @@
   "verse_lines": 0,
   "words": 1391,
   "file": "lat/2008.01.0681.jsonl.gz",
-  "perseus_dl_overlap": 0.989
+  "perseus_dl_overlap": 0.989,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0680",
@@ -699,7 +737,8 @@
   "verse_lines": 0,
   "words": 2947,
   "file": "lat/2008.01.0680.jsonl.gz",
-  "perseus_dl_overlap": 0.984
+  "perseus_dl_overlap": 0.984,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0679",
@@ -717,7 +756,8 @@
   "verse_lines": 0,
   "words": 559,
   "file": "lat/2008.01.0679.jsonl.gz",
-  "perseus_dl_overlap": 0.962
+  "perseus_dl_overlap": 0.962,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0075",
@@ -735,7 +775,8 @@
   "verse_lines": 0,
   "words": 32296,
   "file": "lat/1999.02.0075.jsonl.gz",
-  "perseus_dl_overlap": 0.993
+  "perseus_dl_overlap": 0.993,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0002",
@@ -753,7 +794,8 @@
   "verse_lines": 0,
   "words": 51295,
   "file": "lat/1999.02.0002.jsonl.gz",
-  "perseus_dl_overlap": 0.996
+  "perseus_dl_overlap": 0.996,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0003",
@@ -771,7 +813,8 @@
   "verse_lines": 2291,
   "words": 12857,
   "file": "lat/1999.02.0003.jsonl.gz",
-  "perseus_dl_overlap": 0.996
+  "perseus_dl_overlap": 0.996,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0141",
@@ -789,7 +832,8 @@
   "verse_lines": 0,
   "words": 102660,
   "file": "lat/1999.02.0141.jsonl.gz",
-  "perseus_dl_overlap": 0.996
+  "perseus_dl_overlap": 0.996,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from National Library of Medicine History of Medicine Division. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0086",
@@ -807,7 +851,8 @@
   "verse_lines": 0,
   "words": 102374,
   "file": "lat/2007.01.0086.jsonl.gz",
-  "perseus_dl_overlap": 0.983
+  "perseus_dl_overlap": 0.983,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0088",
@@ -825,7 +870,8 @@
   "verse_lines": 0,
   "words": 103906,
   "file": "lat/2007.01.0088.jsonl.gz",
-  "perseus_dl_overlap": 0.988
+  "perseus_dl_overlap": 0.988,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0087",
@@ -843,7 +889,8 @@
   "verse_lines": 0,
   "words": 13434,
   "file": "lat/2007.01.0087.jsonl.gz",
-  "perseus_dl_overlap": 0.023
+  "perseus_dl_overlap": 0.023,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0032",
@@ -861,7 +908,8 @@
   "verse_lines": 0,
   "words": 4865,
   "file": "lat/2007.01.0032.jsonl.gz",
-  "perseus_dl_overlap": 0.99
+  "perseus_dl_overlap": 0.99,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0544",
@@ -879,7 +927,8 @@
   "verse_lines": 10,
   "words": 25105,
   "file": "lat/2008.01.0544.jsonl.gz",
-  "perseus_dl_overlap": 0.981
+  "perseus_dl_overlap": 0.981,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0040",
@@ -897,7 +946,8 @@
   "verse_lines": 5,
   "words": 9341,
   "file": "lat/2007.01.0040.jsonl.gz",
-  "perseus_dl_overlap": 0.987
+  "perseus_dl_overlap": 0.987,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0034",
@@ -915,7 +965,8 @@
   "verse_lines": 280,
   "words": 28231,
   "file": "lat/2007.01.0034.jsonl.gz",
-  "perseus_dl_overlap": 0.993
+  "perseus_dl_overlap": 0.993,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0042",
@@ -933,7 +984,8 @@
   "verse_lines": 279,
   "words": 27550,
   "file": "lat/2007.01.0042.jsonl.gz",
-  "perseus_dl_overlap": 0.994
+  "perseus_dl_overlap": 0.994,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0035",
@@ -951,7 +1003,8 @@
   "verse_lines": 8,
   "words": 5552,
   "file": "lat/2007.01.0035.jsonl.gz",
-  "perseus_dl_overlap": 0.983
+  "perseus_dl_overlap": 0.983,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0036",
@@ -969,7 +1022,8 @@
   "verse_lines": 28,
   "words": 50012,
   "file": "lat/2007.01.0036.jsonl.gz",
-  "perseus_dl_overlap": 0.935
+  "perseus_dl_overlap": 0.935,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0683",
@@ -987,7 +1041,8 @@
   "verse_lines": 0,
   "words": 33150,
   "file": "lat/2008.01.0683.jsonl.gz",
-  "perseus_dl_overlap": 0.772
+  "perseus_dl_overlap": 0.772,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0030",
@@ -1005,7 +1060,8 @@
   "verse_lines": 2,
   "words": 18246,
   "file": "lat/2007.01.0030.jsonl.gz",
-  "perseus_dl_overlap": 0.001
+  "perseus_dl_overlap": 0.001,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0037",
@@ -1023,7 +1079,8 @@
   "verse_lines": 162,
   "words": 35762,
   "file": "lat/2007.01.0037.jsonl.gz",
-  "perseus_dl_overlap": 0.994
+  "perseus_dl_overlap": 0.994,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0047",
@@ -1041,7 +1098,8 @@
   "verse_lines": 41,
   "words": 33880,
   "file": "lat/2007.01.0047.jsonl.gz",
-  "perseus_dl_overlap": 0.989
+  "perseus_dl_overlap": 0.989,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0049",
@@ -1059,7 +1117,8 @@
   "verse_lines": 0,
   "words": 4433,
   "file": "lat/2007.01.0049.jsonl.gz",
-  "perseus_dl_overlap": 0.003
+  "perseus_dl_overlap": 0.003,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0543",
@@ -1077,7 +1136,8 @@
   "verse_lines": 2,
   "words": 1583,
   "file": "lat/2008.01.0543.jsonl.gz",
-  "perseus_dl_overlap": 0.951
+  "perseus_dl_overlap": 0.951,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0120",
@@ -1095,7 +1155,8 @@
   "verse_lines": 85,
   "words": 61871,
   "file": "lat/1999.02.0120.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0542",
@@ -1113,7 +1174,8 @@
   "verse_lines": 0,
   "words": 9850,
   "file": "lat/2008.01.0542.jsonl.gz",
-  "perseus_dl_overlap": 0.91
+  "perseus_dl_overlap": 0.91,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0031",
@@ -1131,7 +1193,8 @@
   "verse_lines": 18,
   "words": 21830,
   "file": "lat/2007.01.0031.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0038",
@@ -1149,7 +1212,8 @@
   "verse_lines": 23,
   "words": 8261,
   "file": "lat/2007.01.0038.jsonl.gz",
-  "perseus_dl_overlap": 0.99
+  "perseus_dl_overlap": 0.99,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0009",
@@ -1167,7 +1231,8 @@
   "verse_lines": 41,
   "words": 118252,
   "file": "lat/1999.02.0009.jsonl.gz",
-  "perseus_dl_overlap": 0.959
+  "perseus_dl_overlap": 0.959,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0007",
@@ -1185,7 +1250,8 @@
   "verse_lines": 2,
   "words": 9616,
   "file": "lat/1999.02.0007.jsonl.gz",
-  "perseus_dl_overlap": 0.979
+  "perseus_dl_overlap": 0.979,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0017",
@@ -1203,7 +1269,8 @@
   "verse_lines": 7,
   "words": 18673,
   "file": "lat/1999.02.0017.jsonl.gz",
-  "perseus_dl_overlap": 0.967
+  "perseus_dl_overlap": 0.967,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0008",
@@ -1221,7 +1288,8 @@
   "verse_lines": 61,
   "words": 127799,
   "file": "lat/1999.02.0008.jsonl.gz",
-  "perseus_dl_overlap": 0.918
+  "perseus_dl_overlap": 0.918,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0033",
@@ -1239,7 +1307,8 @@
   "verse_lines": 7,
   "words": 17998,
   "file": "lat/2007.01.0033.jsonl.gz",
-  "perseus_dl_overlap": 0.986
+  "perseus_dl_overlap": 0.986,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0014",
@@ -1266,7 +1335,8 @@
   "verse_lines": 0,
   "words": 4328,
   "file": "lat/1999.02.0014.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0012",
@@ -1287,7 +1357,8 @@
   "verse_lines": 0,
   "words": 5818,
   "file": "lat/1999.02.0012.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0011",
@@ -1311,7 +1382,8 @@
   "verse_lines": 0,
   "words": 10513,
   "file": "lat/1999.02.0011.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0013",
@@ -1338,7 +1410,8 @@
   "verse_lines": 0,
   "words": 8645,
   "file": "lat/1999.02.0013.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0010",
@@ -1363,7 +1436,8 @@
   "verse_lines": 0,
   "words": 13204,
   "file": "lat/1999.02.0010.jsonl.gz",
-  "perseus_dl_overlap": 0.987
+  "perseus_dl_overlap": 0.987,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0015",
@@ -1388,7 +1462,8 @@
   "verse_lines": 0,
   "words": 3436,
   "file": "lat/1999.02.0015.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0545",
@@ -1406,7 +1481,8 @@
   "verse_lines": 10,
   "words": 18491,
   "file": "lat/2008.01.0545.jsonl.gz",
-  "perseus_dl_overlap": 0.97
+  "perseus_dl_overlap": 0.97,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0045",
@@ -1424,7 +1500,8 @@
   "verse_lines": 0,
   "words": 4657,
   "file": "lat/2007.01.0045.jsonl.gz",
-  "perseus_dl_overlap": 0.917
+  "perseus_dl_overlap": 0.917,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0046",
@@ -1442,7 +1519,8 @@
   "verse_lines": 0,
   "words": 897,
   "file": "lat/2007.01.0046.jsonl.gz",
-  "perseus_dl_overlap": 0.041
+  "perseus_dl_overlap": 0.041,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0676",
@@ -1460,7 +1538,8 @@
   "verse_lines": 0,
   "words": 4363,
   "file": "lat/2008.01.0676.jsonl.gz",
-  "perseus_dl_overlap": 0.799
+  "perseus_dl_overlap": 0.799,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0546",
@@ -1478,7 +1557,8 @@
   "verse_lines": 5,
   "words": 6858,
   "file": "lat/2008.01.0546.jsonl.gz",
-  "perseus_dl_overlap": 0.918
+  "perseus_dl_overlap": 0.918,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0044",
@@ -1496,7 +1576,8 @@
   "verse_lines": 293,
   "words": 57369,
   "file": "lat/2007.01.0044.jsonl.gz",
-  "perseus_dl_overlap": 0.79
+  "perseus_dl_overlap": 0.79,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0016",
@@ -1514,7 +1595,8 @@
   "verse_lines": 0,
   "words": 4343,
   "file": "lat/1999.02.0016.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0693",
@@ -1532,7 +1614,8 @@
   "verse_lines": 1423,
   "words": 8446,
   "file": "lat/2008.01.0693.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0698",
@@ -1550,7 +1633,8 @@
   "verse_lines": 526,
   "words": 3165,
   "file": "lat/2008.01.0698.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0690",
@@ -1568,7 +1652,8 @@
   "verse_lines": 665,
   "words": 4033,
   "file": "lat/2008.01.0690.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0684",
@@ -1586,7 +1671,8 @@
   "verse_lines": 1254,
   "words": 7583,
   "file": "lat/2008.01.0684.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0685",
@@ -1604,7 +1690,8 @@
   "verse_lines": 1171,
   "words": 6974,
   "file": "lat/2008.01.0685.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0691",
@@ -1622,7 +1709,8 @@
   "verse_lines": 363,
   "words": 2187,
   "file": "lat/2008.01.0691.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0686",
@@ -1640,7 +1728,8 @@
   "verse_lines": 135,
   "words": 548,
   "file": "lat/2008.01.0686.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0689",
@@ -1658,7 +1747,8 @@
   "verse_lines": 1191,
   "words": 7183,
   "file": "lat/2008.01.0689.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0697",
@@ -1676,7 +1766,8 @@
   "verse_lines": 952,
   "words": 5730,
   "file": "lat/2008.01.0697.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0695",
@@ -1694,7 +1785,8 @@
   "verse_lines": 656,
   "words": 3963,
   "file": "lat/2008.01.0695.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0687",
@@ -1712,7 +1804,8 @@
   "verse_lines": 686,
   "words": 4159,
   "file": "lat/2008.01.0687.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0696",
@@ -1730,7 +1823,8 @@
   "verse_lines": 229,
   "words": 1382,
   "file": "lat/2008.01.0696.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0692",
@@ -1748,7 +1842,8 @@
   "verse_lines": 360,
   "words": 2151,
   "file": "lat/2008.01.0692.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0694",
@@ -1766,7 +1861,8 @@
   "verse_lines": 279,
   "words": 1702,
   "file": "lat/2008.01.0694.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0504",
@@ -1784,7 +1880,8 @@
   "verse_lines": 0,
   "words": 37552,
   "file": "lat/2008.01.0504.jsonl.gz",
-  "perseus_dl_overlap": 0.991
+  "perseus_dl_overlap": 0.991,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Tufts University. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0505",
@@ -1802,7 +1899,8 @@
   "verse_lines": 0,
   "words": 41329,
   "file": "lat/2008.01.0505.jsonl.gz",
-  "perseus_dl_overlap": 0.995
+  "perseus_dl_overlap": 0.995,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Tufts University. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0058",
@@ -1820,7 +1918,8 @@
   "verse_lines": 5594,
   "words": 37171,
   "file": "lat/2007.01.0058.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0070",
@@ -1838,7 +1937,8 @@
   "verse_lines": 168,
   "words": 20610,
   "file": "lat/2007.01.0070.jsonl.gz",
-  "perseus_dl_overlap": 0.024
+  "perseus_dl_overlap": 0.024,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0496",
@@ -1856,7 +1956,8 @@
   "verse_lines": 0,
   "words": 26338,
   "file": "lat/2008.01.0496.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Tufts University. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0071",
@@ -1874,7 +1975,8 @@
   "verse_lines": 759,
   "words": 113756,
   "file": "lat/2007.01.0071.jsonl.gz",
-  "perseus_dl_overlap": 0.901
+  "perseus_dl_overlap": 0.901,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0073",
@@ -1892,7 +1994,8 @@
   "verse_lines": 0,
   "words": 3469,
   "file": "lat/2007.01.0073.jsonl.gz",
-  "perseus_dl_overlap": 0.001
+  "perseus_dl_overlap": 0.001,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0129",
@@ -1910,7 +2013,8 @@
   "verse_lines": 0,
   "words": 26595,
   "file": "lat/1999.02.0129.jsonl.gz",
-  "perseus_dl_overlap": 0.0
+  "perseus_dl_overlap": 0.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0024",
@@ -1928,7 +2032,8 @@
   "verse_lines": 3034,
   "words": 13292,
   "file": "lat/1999.02.0024.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0062",
@@ -1946,7 +2051,8 @@
   "verse_lines": 2112,
   "words": 14201,
   "file": "lat/1999.02.0062.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Fund for the Improvement of Postsecondary Education. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0064",
@@ -1964,7 +2070,8 @@
   "verse_lines": 476,
   "words": 3090,
   "file": "lat/1999.02.0064.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0537",
@@ -1982,7 +2089,8 @@
   "verse_lines": 76,
   "words": 313,
   "file": "lat/2008.01.0537.jsonl.gz",
-  "perseus_dl_overlap": 0.776
+  "perseus_dl_overlap": 0.776,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0538",
@@ -2000,7 +2108,8 @@
   "verse_lines": 625,
   "words": 3006,
   "file": "lat/2008.01.0538.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0539",
@@ -2018,7 +2127,8 @@
   "verse_lines": 1491,
   "words": 9899,
   "file": "lat/2008.01.0539.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0566",
@@ -2036,7 +2146,8 @@
   "verse_lines": 0,
   "words": 43827,
   "file": "lat/2008.01.0566.jsonl.gz",
-  "perseus_dl_overlap": 0.996
+  "perseus_dl_overlap": 0.996,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0093",
@@ -2054,7 +2165,8 @@
   "verse_lines": 738,
   "words": 24903,
   "file": "lat/2007.01.0093.jsonl.gz",
-  "perseus_dl_overlap": 0.993
+  "perseus_dl_overlap": 0.993,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Tufts University. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0060",
@@ -2162,7 +2274,8 @@
   "verse_lines": 0,
   "words": 13173,
   "file": "lat/1999.02.0182.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0196",
@@ -2180,7 +2293,8 @@
   "verse_lines": 0,
   "words": 42815,
   "file": "lat/1999.02.0196.jsonl.gz",
-  "perseus_dl_overlap": 0.013
+  "perseus_dl_overlap": 0.013,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0189",
@@ -2198,7 +2312,8 @@
   "verse_lines": 0,
   "words": 4064,
   "file": "lat/1999.02.0189.jsonl.gz",
-  "perseus_dl_overlap": 0.0
+  "perseus_dl_overlap": 0.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0176",
@@ -2219,7 +2334,8 @@
   "verse_lines": 0,
   "words": 23294,
   "file": "lat/1999.02.0176.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0190",
@@ -2237,7 +2353,8 @@
   "verse_lines": 0,
   "words": 50240,
   "file": "lat/1999.02.0190.jsonl.gz",
-  "perseus_dl_overlap": 0.008
+  "perseus_dl_overlap": 0.008,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0183",
@@ -2255,7 +2372,8 @@
   "verse_lines": 0,
   "words": 3221,
   "file": "lat/1999.02.0183.jsonl.gz",
-  "perseus_dl_overlap": 0.007
+  "perseus_dl_overlap": 0.007,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0177",
@@ -2276,7 +2394,8 @@
   "verse_lines": 0,
   "words": 26529,
   "file": "lat/1999.02.0177.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0191",
@@ -2294,7 +2413,8 @@
   "verse_lines": 0,
   "words": 46436,
   "file": "lat/1999.02.0191.jsonl.gz",
-  "perseus_dl_overlap": 0.006
+  "perseus_dl_overlap": 0.006,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0184",
@@ -2312,7 +2432,8 @@
   "verse_lines": 0,
   "words": 5707,
   "file": "lat/1999.02.0184.jsonl.gz",
-  "perseus_dl_overlap": 0.005
+  "perseus_dl_overlap": 0.005,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0178",
@@ -2335,7 +2456,8 @@
   "verse_lines": 0,
   "words": 57340,
   "file": "lat/1999.02.0178.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0192",
@@ -2353,7 +2475,8 @@
   "verse_lines": 0,
   "words": 103564,
   "file": "lat/1999.02.0192.jsonl.gz",
-  "perseus_dl_overlap": 0.009
+  "perseus_dl_overlap": 0.009,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0185",
@@ -2371,7 +2494,8 @@
   "verse_lines": 0,
   "words": 1559,
   "file": "lat/1999.02.0185.jsonl.gz",
-  "perseus_dl_overlap": 0.0
+  "perseus_dl_overlap": 0.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0179",
@@ -2392,7 +2516,8 @@
   "verse_lines": 0,
   "words": 29494,
   "file": "lat/1999.02.0179.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0193",
@@ -2410,7 +2535,8 @@
   "verse_lines": 0,
   "words": 66031,
   "file": "lat/1999.02.0193.jsonl.gz",
-  "perseus_dl_overlap": 0.009
+  "perseus_dl_overlap": 0.009,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0186",
@@ -2428,7 +2554,8 @@
   "verse_lines": 0,
   "words": 1600,
   "file": "lat/1999.02.0186.jsonl.gz",
-  "perseus_dl_overlap": 0.005
+  "perseus_dl_overlap": 0.005,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0180",
@@ -2449,7 +2576,8 @@
   "verse_lines": 0,
   "words": 24384,
   "file": "lat/1999.02.0180.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0194",
@@ -2467,7 +2595,8 @@
   "verse_lines": 0,
   "words": 53954,
   "file": "lat/1999.02.0194.jsonl.gz",
-  "perseus_dl_overlap": 0.008
+  "perseus_dl_overlap": 0.008,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0187",
@@ -2485,7 +2614,8 @@
   "verse_lines": 0,
   "words": 5821,
   "file": "lat/1999.02.0187.jsonl.gz",
-  "perseus_dl_overlap": 0.0
+  "perseus_dl_overlap": 0.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0181",
@@ -2506,7 +2636,8 @@
   "verse_lines": 0,
   "words": 18382,
   "file": "lat/1999.02.0181.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0195",
@@ -2524,7 +2655,8 @@
   "verse_lines": 0,
   "words": 54362,
   "file": "lat/1999.02.0195.jsonl.gz",
-  "perseus_dl_overlap": 0.009
+  "perseus_dl_overlap": 0.009,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0188",
@@ -2542,7 +2674,8 @@
   "verse_lines": 0,
   "words": 4702,
   "file": "lat/1999.02.0188.jsonl.gz",
-  "perseus_dl_overlap": 0.0
+  "perseus_dl_overlap": 0.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0169",
@@ -2591,7 +2724,8 @@
   "verse_lines": 0,
   "words": 163151,
   "file": "lat/1999.02.0169.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0212",
@@ -2609,7 +2743,8 @@
   "verse_lines": 0,
   "words": 24846,
   "file": "lat/1999.02.0212.jsonl.gz",
-  "perseus_dl_overlap": 0.012
+  "perseus_dl_overlap": 0.012,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0199",
@@ -2632,7 +2767,8 @@
   "verse_lines": 0,
   "words": 36916,
   "file": "lat/1999.02.0199.jsonl.gz",
-  "perseus_dl_overlap": 0.97
+  "perseus_dl_overlap": 0.97,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0160",
@@ -2656,7 +2792,8 @@
   "verse_lines": 0,
   "words": 88362,
   "file": "lat/1999.02.0160.jsonl.gz",
-  "perseus_dl_overlap": 0.986
+  "perseus_dl_overlap": 0.986,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0200",
@@ -2679,7 +2816,8 @@
   "verse_lines": 0,
   "words": 33154,
   "file": "lat/1999.02.0200.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0161",
@@ -2703,7 +2841,8 @@
   "verse_lines": 0,
   "words": 76071,
   "file": "lat/1999.02.0161.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0170",
@@ -2742,7 +2881,8 @@
   "verse_lines": 0,
   "words": 155214,
   "file": "lat/1999.02.0170.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0171",
@@ -2760,7 +2900,8 @@
   "verse_lines": 0,
   "words": 4801,
   "file": "lat/1999.02.0171.jsonl.gz",
-  "perseus_dl_overlap": 0.01
+  "perseus_dl_overlap": 0.01,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0204",
@@ -2785,7 +2926,8 @@
   "verse_lines": 0,
   "words": 47185,
   "file": "lat/1999.02.0204.jsonl.gz",
-  "perseus_dl_overlap": 0.931
+  "perseus_dl_overlap": 0.931,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0205",
@@ -2808,7 +2950,8 @@
   "verse_lines": 0,
   "words": 36331,
   "file": "lat/1999.02.0205.jsonl.gz",
-  "perseus_dl_overlap": 0.951
+  "perseus_dl_overlap": 0.951,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0162",
@@ -2832,7 +2975,8 @@
   "verse_lines": 0,
   "words": 76740,
   "file": "lat/1999.02.0162.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0206",
@@ -2857,7 +3001,8 @@
   "verse_lines": 0,
   "words": 48159,
   "file": "lat/1999.02.0206.jsonl.gz",
-  "perseus_dl_overlap": 0.898
+  "perseus_dl_overlap": 0.898,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0201",
@@ -2880,7 +3025,8 @@
   "verse_lines": 0,
   "words": 38430,
   "file": "lat/1999.02.0201.jsonl.gz",
-  "perseus_dl_overlap": 0.97
+  "perseus_dl_overlap": 0.97,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0207",
@@ -2907,7 +3053,8 @@
   "verse_lines": 0,
   "words": 53036,
   "file": "lat/1999.02.0207.jsonl.gz",
-  "perseus_dl_overlap": 0.918
+  "perseus_dl_overlap": 0.918,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0172",
@@ -2942,7 +3089,8 @@
   "verse_lines": 0,
   "words": 108366,
   "file": "lat/1999.02.0172.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0173",
@@ -2960,7 +3108,8 @@
   "verse_lines": 0,
   "words": 8113,
   "file": "lat/1999.02.0173.jsonl.gz",
-  "perseus_dl_overlap": 0.013
+  "perseus_dl_overlap": 0.013,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0208",
@@ -2985,7 +3134,8 @@
   "verse_lines": 0,
   "words": 42815,
   "file": "lat/1999.02.0208.jsonl.gz",
-  "perseus_dl_overlap": 0.927
+  "perseus_dl_overlap": 0.927,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0209",
@@ -3008,7 +3158,8 @@
   "verse_lines": 0,
   "words": 33981,
   "file": "lat/1999.02.0209.jsonl.gz",
-  "perseus_dl_overlap": 0.923
+  "perseus_dl_overlap": 0.923,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0174",
@@ -3031,7 +3182,8 @@
   "verse_lines": 0,
   "words": 29850,
   "file": "lat/1999.02.0174.jsonl.gz",
-  "perseus_dl_overlap": 0.993
+  "perseus_dl_overlap": 0.993,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0175",
@@ -3049,7 +3201,8 @@
   "verse_lines": 0,
   "words": 3484,
   "file": "lat/1999.02.0175.jsonl.gz",
-  "perseus_dl_overlap": 0.009
+  "perseus_dl_overlap": 0.009,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0210",
@@ -3074,7 +3227,8 @@
   "verse_lines": 0,
   "words": 41794,
   "file": "lat/1999.02.0210.jsonl.gz",
-  "perseus_dl_overlap": 0.905
+  "perseus_dl_overlap": 0.905,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0140",
@@ -3103,7 +3257,8 @@
   "verse_lines": 0,
   "words": 56771,
   "file": "lat/1999.02.0140.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0213",
@@ -3121,7 +3276,8 @@
   "verse_lines": 0,
   "words": 5274,
   "file": "lat/1999.02.0213.jsonl.gz",
-  "perseus_dl_overlap": 0.012
+  "perseus_dl_overlap": 0.012,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0211",
@@ -3146,7 +3302,8 @@
   "verse_lines": 0,
   "words": 34119,
   "file": "lat/1999.02.0211.jsonl.gz",
-  "perseus_dl_overlap": 0.939
+  "perseus_dl_overlap": 0.939,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0202",
@@ -3171,7 +3328,8 @@
   "verse_lines": 0,
   "words": 44838,
   "file": "lat/1999.02.0202.jsonl.gz",
-  "perseus_dl_overlap": 0.957
+  "perseus_dl_overlap": 0.957,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0163",
@@ -3195,7 +3353,8 @@
   "verse_lines": 0,
   "words": 70768,
   "file": "lat/1999.02.0163.jsonl.gz",
-  "perseus_dl_overlap": 0.984
+  "perseus_dl_overlap": 0.984,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0156",
@@ -3230,7 +3389,8 @@
   "verse_lines": 0,
   "words": 48222,
   "file": "lat/1999.02.0156.jsonl.gz",
-  "perseus_dl_overlap": 0.953
+  "perseus_dl_overlap": 0.953,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0143",
@@ -3248,7 +3408,8 @@
   "verse_lines": 0,
   "words": 11672,
   "file": "lat/1999.02.0143.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0146",
@@ -3266,7 +3427,8 @@
   "verse_lines": 0,
   "words": 1035,
   "file": "lat/1999.02.0146.jsonl.gz",
-  "perseus_dl_overlap": 0.001
+  "perseus_dl_overlap": 0.001,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0133",
@@ -3284,7 +3446,8 @@
   "verse_lines": 8044,
   "words": 50937,
   "file": "lat/1999.02.0133.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0130",
@@ -3302,7 +3465,8 @@
   "verse_lines": 1490,
   "words": 48728,
   "file": "lat/1999.02.0130.jsonl.gz",
-  "perseus_dl_overlap": 0.986
+  "perseus_dl_overlap": 0.986,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0506",
@@ -3320,7 +3484,8 @@
   "verse_lines": 9463,
   "words": 56372,
   "file": "lat/2008.01.0506.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Tufts University. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0569",
@@ -3338,7 +3503,8 @@
   "verse_lines": 0,
   "words": 11607,
   "file": "lat/2008.01.0569.jsonl.gz",
-  "perseus_dl_overlap": 0.996
+  "perseus_dl_overlap": 0.996,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0136",
@@ -3382,7 +3548,8 @@
   "verse_lines": 1,
   "words": 28199,
   "file": "lat/1999.02.0136.jsonl.gz",
-  "perseus_dl_overlap": 0.986
+  "perseus_dl_overlap": 0.986,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0068",
@@ -3406,7 +3573,8 @@
   "verse_lines": 2458,
   "words": 15626,
   "file": "lat/1999.02.0068.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Fund for the Improvement of Postsecondary Education. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0493",
@@ -3424,7 +3592,8 @@
   "verse_lines": 3193,
   "words": 20747,
   "file": "lat/2008.01.0493.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Fund for the Improvement of Postsecondary Education. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0547",
@@ -3442,7 +3611,8 @@
   "verse_lines": 4958,
   "words": 31205,
   "file": "lat/2008.01.0547.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0548",
@@ -3460,7 +3630,8 @@
   "verse_lines": 627,
   "words": 3930,
   "file": "lat/2008.01.0548.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0029",
@@ -3478,7 +3649,8 @@
   "verse_lines": 11959,
   "words": 77852,
   "file": "lat/1999.02.0029.jsonl.gz",
-  "perseus_dl_overlap": 0.996
+  "perseus_dl_overlap": 0.996,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0492",
@@ -3496,7 +3668,8 @@
   "verse_lines": 3520,
   "words": 22794,
   "file": "lat/2008.01.0492.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Fund for the Improvement of Postsecondary Education. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0497",
@@ -3514,7 +3687,8 @@
   "verse_lines": 650,
   "words": 4457,
   "file": "lat/2008.01.0497.jsonl.gz",
-  "perseus_dl_overlap": 0.994
+  "perseus_dl_overlap": 0.994,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Tufts University. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0001",
@@ -3536,7 +3710,8 @@
   "verse_lines": 881,
   "words": 32755,
   "file": "lat/2007.01.0001.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0118",
@@ -3554,7 +3729,8 @@
   "verse_lines": 1941,
   "words": 10974,
   "file": "lat/1999.02.0118.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0030",
@@ -3572,7 +3748,8 @@
   "verse_lines": 1402,
   "words": 9244,
   "file": "lat/1999.02.0030.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0031",
@@ -3590,7 +3767,8 @@
   "verse_lines": 1162,
   "words": 7497,
   "file": "lat/1999.02.0031.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0032",
@@ -3608,7 +3786,8 @@
   "verse_lines": 1019,
   "words": 6498,
   "file": "lat/1999.02.0032.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0033",
@@ -3626,7 +3805,8 @@
   "verse_lines": 1545,
   "words": 9134,
   "file": "lat/1999.02.0033.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0034",
@@ -3644,7 +3824,8 @@
   "verse_lines": 1235,
   "words": 8205,
   "file": "lat/1999.02.0034.jsonl.gz",
-  "perseus_dl_overlap": 0.995
+  "perseus_dl_overlap": 0.995,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0035",
@@ -3662,7 +3843,8 @@
   "verse_lines": 1276,
   "words": 7176,
   "file": "lat/1999.02.0035.jsonl.gz",
-  "perseus_dl_overlap": 0.988
+  "perseus_dl_overlap": 0.988,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0036",
@@ -3680,7 +3862,8 @@
   "verse_lines": 839,
   "words": 4865,
   "file": "lat/1999.02.0036.jsonl.gz",
-  "perseus_dl_overlap": 0.992
+  "perseus_dl_overlap": 0.992,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0037",
@@ -3698,7 +3881,8 @@
   "verse_lines": 988,
   "words": 5648,
   "file": "lat/1999.02.0037.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0038",
@@ -3716,7 +3900,8 @@
   "verse_lines": 1065,
   "words": 5923,
   "file": "lat/1999.02.0038.jsonl.gz",
-  "perseus_dl_overlap": 0.994
+  "perseus_dl_overlap": 0.994,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0039",
@@ -3734,7 +3919,8 @@
   "verse_lines": 1446,
   "words": 8841,
   "file": "lat/1999.02.0039.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0040",
@@ -3752,7 +3938,8 @@
   "verse_lines": 1384,
   "words": 7813,
   "file": "lat/1999.02.0040.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0041",
@@ -3770,7 +3957,8 @@
   "verse_lines": 1926,
   "words": 11705,
   "file": "lat/1999.02.0041.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0042",
@@ -3788,7 +3976,8 @@
   "verse_lines": 1560,
   "words": 8777,
   "file": "lat/1999.02.0042.jsonl.gz",
-  "perseus_dl_overlap": 0.995
+  "perseus_dl_overlap": 0.995,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0043",
@@ -3806,7 +3995,8 @@
   "verse_lines": 1260,
   "words": 7124,
   "file": "lat/1999.02.0043.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0044",
@@ -3824,7 +4014,8 @@
   "verse_lines": 1775,
   "words": 10103,
   "file": "lat/1999.02.0044.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0045",
@@ -3842,7 +4033,8 @@
   "verse_lines": 1733,
   "words": 10196,
   "file": "lat/1999.02.0045.jsonl.gz",
-  "perseus_dl_overlap": 0.989
+  "perseus_dl_overlap": 0.989,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0046",
@@ -3860,7 +4052,8 @@
   "verse_lines": 1850,
   "words": 10967,
   "file": "lat/1999.02.0046.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0047",
@@ -3878,7 +4071,8 @@
   "verse_lines": 946,
   "words": 5778,
   "file": "lat/1999.02.0047.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0048",
@@ -3896,7 +4090,8 @@
   "verse_lines": 1461,
   "words": 9222,
   "file": "lat/1999.02.0048.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0049",
@@ -3914,7 +4109,8 @@
   "verse_lines": 1177,
   "words": 7692,
   "file": "lat/1999.02.0049.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0138",
@@ -3932,7 +4128,8 @@
   "verse_lines": 0,
   "words": 394878,
   "file": "lat/1999.02.0138.jsonl.gz",
-  "perseus_dl_overlap": 0.96
+  "perseus_dl_overlap": 0.96,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0139",
@@ -3950,7 +4147,8 @@
   "verse_lines": 37,
   "words": 67540,
   "file": "lat/1999.02.0139.jsonl.gz",
-  "perseus_dl_overlap": 0.939
+  "perseus_dl_overlap": 0.939,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0066",
@@ -3981,7 +4179,8 @@
   "verse_lines": 134,
   "words": 25249,
   "file": "lat/2008.01.0494.jsonl.gz",
-  "perseus_dl_overlap": 0.992
+  "perseus_dl_overlap": 0.992,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0555",
@@ -3999,7 +4198,8 @@
   "verse_lines": 1152,
   "words": 7407,
   "file": "lat/2008.01.0555.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0554",
@@ -4017,7 +4217,8 @@
   "verse_lines": 1745,
   "words": 7360,
   "file": "lat/2008.01.0554.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0558",
@@ -4035,7 +4236,8 @@
   "verse_lines": 1944,
   "words": 12020,
   "file": "lat/2008.01.0558.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0560",
@@ -4053,7 +4255,8 @@
   "verse_lines": 193,
   "words": 1224,
   "file": "lat/2008.01.0560.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0561",
@@ -4071,7 +4274,8 @@
   "verse_lines": 34,
   "words": 135,
   "file": "lat/2008.01.0561.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0556",
@@ -4089,7 +4293,8 @@
   "verse_lines": 1029,
   "words": 6391,
   "file": "lat/2008.01.0556.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0559",
@@ -4107,7 +4312,8 @@
   "verse_lines": 3762,
   "words": 17569,
   "file": "lat/2008.01.0559.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0553",
@@ -4125,7 +4331,8 @@
   "verse_lines": 45,
   "words": 234,
   "file": "lat/2008.01.0553.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0557",
@@ -4143,7 +4350,8 @@
   "verse_lines": 983,
   "words": 6005,
   "file": "lat/2008.01.0557.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0059",
@@ -4166,7 +4374,8 @@
   "verse_lines": 4,
   "words": 45546,
   "file": "lat/2007.01.0059.jsonl.gz",
-  "perseus_dl_overlap": 0.972
+  "perseus_dl_overlap": 0.972,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0068",
@@ -4188,7 +4397,8 @@
   "verse_lines": 14,
   "words": 40695,
   "file": "lat/2007.01.0068.jsonl.gz",
-  "perseus_dl_overlap": 0.989
+  "perseus_dl_overlap": 0.989,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0062",
@@ -4210,7 +4420,8 @@
   "verse_lines": 9,
   "words": 41479,
   "file": "lat/2007.01.0062.jsonl.gz",
-  "perseus_dl_overlap": 0.98
+  "perseus_dl_overlap": 0.98,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0065",
@@ -4232,7 +4443,8 @@
   "verse_lines": 192,
   "words": 45537,
   "file": "lat/2007.01.0065.jsonl.gz",
-  "perseus_dl_overlap": 0.961
+  "perseus_dl_overlap": 0.961,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0536",
@@ -4250,7 +4462,8 @@
   "verse_lines": 0,
   "words": 74201,
   "file": "lat/2008.01.0536.jsonl.gz",
-  "perseus_dl_overlap": 0.994
+  "perseus_dl_overlap": 0.994,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0002",
@@ -4272,7 +4485,8 @@
   "verse_lines": 0,
   "words": 10679,
   "file": "lat/2008.01.0002.jsonl.gz",
-  "perseus_dl_overlap": 0.996
+  "perseus_dl_overlap": 0.996,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0026",
@@ -4290,7 +4504,8 @@
   "verse_lines": 0,
   "words": 352,
   "file": "lat/2007.01.0026.jsonl.gz",
-  "perseus_dl_overlap": 0.0
+  "perseus_dl_overlap": 0.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0025",
@@ -4308,7 +4523,8 @@
   "verse_lines": 0,
   "words": 240,
   "file": "lat/2007.01.0025.jsonl.gz",
-  "perseus_dl_overlap": 0.0
+  "perseus_dl_overlap": 0.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0024",
@@ -4330,7 +4546,8 @@
   "verse_lines": 0,
   "words": 3528,
   "file": "lat/2007.01.0024.jsonl.gz",
-  "perseus_dl_overlap": 0.004
+  "perseus_dl_overlap": 0.004,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0123",
@@ -4348,7 +4565,8 @@
   "verse_lines": 0,
   "words": 10655,
   "file": "lat/1999.02.0123.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0125",
@@ -4366,7 +4584,8 @@
   "verse_lines": 0,
   "words": 21222,
   "file": "lat/1999.02.0125.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0508",
@@ -4397,7 +4616,8 @@
   "verse_lines": 0,
   "words": 35825,
   "file": "lat/2008.01.0508.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Tufts University. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0509",
@@ -4425,7 +4645,8 @@
   "verse_lines": 0,
   "words": 38040,
   "file": "lat/2008.01.0509.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Tufts University. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0510",
@@ -4453,7 +4674,8 @@
   "verse_lines": 0,
   "words": 34246,
   "file": "lat/2008.01.0510.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Tufts University. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0563",
@@ -4471,7 +4693,8 @@
   "verse_lines": 0,
   "words": 66041,
   "file": "lat/2008.01.0563.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0564",
@@ -4489,7 +4712,8 @@
   "verse_lines": 0,
   "words": 21119,
   "file": "lat/2008.01.0564.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0565",
@@ -4507,7 +4731,8 @@
   "verse_lines": 0,
   "words": 135,
   "file": "lat/2008.01.0565.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0562",
@@ -4525,7 +4750,8 @@
   "verse_lines": 4,
   "words": 10285,
   "file": "lat/2008.01.0562.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0080",
@@ -4543,7 +4769,8 @@
   "verse_lines": 191,
   "words": 119798,
   "file": "lat/2007.01.0080.jsonl.gz",
-  "perseus_dl_overlap": 0.988
+  "perseus_dl_overlap": 0.988,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0002",
@@ -4561,7 +4788,8 @@
   "verse_lines": 1057,
   "words": 5433,
   "file": "lat/2007.01.0002.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0028",
@@ -4579,7 +4807,8 @@
   "verse_lines": 100,
   "words": 3085,
   "file": "lat/2007.01.0028.jsonl.gz",
-  "perseus_dl_overlap": 0.922
+  "perseus_dl_overlap": 0.922,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Annenberg CPB/Project. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0023",
@@ -4597,7 +4826,8 @@
   "verse_lines": 5,
   "words": 45610,
   "file": "lat/2007.01.0023.jsonl.gz",
-  "perseus_dl_overlap": 0.98
+  "perseus_dl_overlap": 0.98,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0016",
@@ -4615,7 +4845,8 @@
   "verse_lines": 0,
   "words": 6183,
   "file": "lat/2007.01.0016.jsonl.gz",
-  "perseus_dl_overlap": 0.978
+  "perseus_dl_overlap": 0.978,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0015",
@@ -4633,7 +4864,8 @@
   "verse_lines": 2,
   "words": 8350,
   "file": "lat/2007.01.0015.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0017",
@@ -4651,7 +4883,8 @@
   "verse_lines": 0,
   "words": 6765,
   "file": "lat/2007.01.0017.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0018",
@@ -4669,7 +4902,8 @@
   "verse_lines": 2,
   "words": 8240,
   "file": "lat/2007.01.0018.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0019",
@@ -4687,7 +4921,8 @@
   "verse_lines": 0,
   "words": 5670,
   "file": "lat/2007.01.0019.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0013",
@@ -4705,7 +4940,8 @@
   "verse_lines": 0,
   "words": 5285,
   "file": "lat/2007.01.0013.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0014",
@@ -4723,7 +4959,8 @@
   "verse_lines": 10,
   "words": 22389,
   "file": "lat/2007.01.0014.jsonl.gz",
-  "perseus_dl_overlap": 0.978
+  "perseus_dl_overlap": 0.978,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0020",
@@ -4741,7 +4978,8 @@
   "verse_lines": 1,
   "words": 1961,
   "file": "lat/2007.01.0020.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0012",
@@ -4759,7 +4997,8 @@
   "verse_lines": 10,
   "words": 4092,
   "file": "lat/2007.01.0012.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0021",
@@ -4777,7 +5016,8 @@
   "verse_lines": 2,
   "words": 7555,
   "file": "lat/2007.01.0021.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0022",
@@ -4795,7 +5035,8 @@
   "verse_lines": 4,
   "words": 7288,
   "file": "lat/2007.01.0022.jsonl.gz",
-  "perseus_dl_overlap": 0.981
+  "perseus_dl_overlap": 0.981,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0003",
@@ -4813,7 +5054,8 @@
   "verse_lines": 1386,
   "words": 7461,
   "file": "lat/2007.01.0003.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0004",
@@ -4831,7 +5073,8 @@
   "verse_lines": 2028,
   "words": 11099,
   "file": "lat/2007.01.0004.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0005",
@@ -4849,7 +5092,8 @@
   "verse_lines": 1062,
   "words": 5527,
   "file": "lat/2007.01.0005.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0006",
@@ -4867,7 +5111,8 @@
   "verse_lines": 1015,
   "words": 5076,
   "file": "lat/2007.01.0006.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0007",
@@ -4885,7 +5130,8 @@
   "verse_lines": 1091,
   "words": 5766,
   "file": "lat/2007.01.0007.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0008",
@@ -4903,7 +5149,8 @@
   "verse_lines": 1290,
   "words": 6980,
   "file": "lat/2007.01.0008.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0009",
@@ -4921,7 +5168,8 @@
   "verse_lines": 670,
   "words": 4052,
   "file": "lat/2007.01.0009.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0010",
@@ -4939,7 +5187,8 @@
   "verse_lines": 1160,
   "words": 6147,
   "file": "lat/2007.01.0010.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0011",
@@ -4957,7 +5206,8 @@
   "verse_lines": 1213,
   "words": 6664,
   "file": "lat/2007.01.0011.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0053",
@@ -4975,7 +5225,8 @@
   "verse_lines": 37,
   "words": 289097,
   "file": "lat/1999.02.0053.jsonl.gz",
-  "perseus_dl_overlap": 0.023
+  "perseus_dl_overlap": 0.023,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0091",
@@ -4993,7 +5244,8 @@
   "verse_lines": 0,
   "words": 29508,
   "file": "lat/2007.01.0091.jsonl.gz",
-  "perseus_dl_overlap": 0.02
+  "perseus_dl_overlap": 0.02,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0092",
@@ -5011,7 +5263,8 @@
   "verse_lines": 7,
   "words": 54078,
   "file": "lat/2007.01.0092.jsonl.gz",
-  "perseus_dl_overlap": 0.017
+  "perseus_dl_overlap": 0.017,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0549",
@@ -5029,7 +5282,8 @@
   "verse_lines": 552,
   "words": 48198,
   "file": "lat/2008.01.0549.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0550",
@@ -5047,7 +5301,8 @@
   "verse_lines": 405,
   "words": 12666,
   "file": "lat/2008.01.0550.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0551",
@@ -5065,7 +5320,8 @@
   "verse_lines": 3676,
   "words": 22437,
   "file": "lat/2008.01.0551.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0674",
@@ -5083,7 +5339,8 @@
   "verse_lines": 12203,
   "words": 76291,
   "file": "lat/2008.01.0674.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0500",
@@ -5101,7 +5358,8 @@
   "verse_lines": 1125,
   "words": 7204,
   "file": "lat/2008.01.0500.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0499",
@@ -5119,7 +5377,8 @@
   "verse_lines": 3903,
   "words": 25073,
   "file": "lat/2008.01.0499.jsonl.gz",
-  "perseus_dl_overlap": 0.991
+  "perseus_dl_overlap": 0.991,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0498",
@@ -5137,7 +5396,8 @@
   "verse_lines": 9731,
   "words": 62504,
   "file": "lat/2008.01.0498.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0061",
@@ -5168,7 +5428,8 @@
   "verse_lines": 91,
   "words": 70685,
   "file": "lat/1999.02.0061.jsonl.gz",
-  "perseus_dl_overlap": 0.988
+  "perseus_dl_overlap": 0.988,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Fund for the Improvement of Postsecondary Education. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0070",
@@ -5190,7 +5451,8 @@
   "verse_lines": 40,
   "words": 256,
   "file": "lat/1999.02.0070.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": ""
  },
  {
   "id": "1999.02.0077",
@@ -5208,7 +5470,8 @@
   "verse_lines": 0,
   "words": 88882,
   "file": "lat/1999.02.0077.jsonl.gz",
-  "perseus_dl_overlap": 0.995
+  "perseus_dl_overlap": 0.995,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0090",
@@ -5226,7 +5489,8 @@
   "verse_lines": 0,
   "words": 5513,
   "file": "lat/2007.01.0090.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0084",
@@ -5244,7 +5508,8 @@
   "verse_lines": 0,
   "words": 6740,
   "file": "lat/1999.02.0084.jsonl.gz",
-  "perseus_dl_overlap": 0.921
+  "perseus_dl_overlap": 0.921,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2007.01.0089",
@@ -5262,7 +5527,8 @@
   "verse_lines": 0,
   "words": 9301,
   "file": "lat/2007.01.0089.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0079",
@@ -5280,7 +5546,8 @@
   "verse_lines": 0,
   "words": 51465,
   "file": "lat/1999.02.0079.jsonl.gz",
-  "perseus_dl_overlap": 0.991
+  "perseus_dl_overlap": 0.991,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0086",
@@ -5298,7 +5565,8 @@
   "verse_lines": 1403,
   "words": 9143,
   "file": "lat/1999.02.0086.jsonl.gz",
-  "perseus_dl_overlap": 0.949
+  "perseus_dl_overlap": 0.949,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from NSF, NEH: Digital Libraries Initiative, Phase 2. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0087",
@@ -5316,7 +5584,8 @@
   "verse_lines": 1449,
   "words": 8983,
   "file": "lat/1999.02.0087.jsonl.gz",
-  "perseus_dl_overlap": 0.987
+  "perseus_dl_overlap": 0.987,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from NSF, NEH: Digital Libraries Initiative, Phase 2. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0088",
@@ -5334,7 +5603,8 @@
   "verse_lines": 1570,
   "words": 9965,
   "file": "lat/1999.02.0088.jsonl.gz",
-  "perseus_dl_overlap": 0.994
+  "perseus_dl_overlap": 0.994,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from NSF, NEH: Digital Libraries Initiative, Phase 2. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0089",
@@ -5352,7 +5622,8 @@
   "verse_lines": 1528,
   "words": 10141,
   "file": "lat/1999.02.0089.jsonl.gz",
-  "perseus_dl_overlap": 0.973
+  "perseus_dl_overlap": 0.973,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from NSF, NEH: Digital Libraries Initiative, Phase 2. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0090",
@@ -5370,7 +5641,8 @@
   "verse_lines": 1055,
   "words": 8568,
   "file": "lat/1999.02.0090.jsonl.gz",
-  "perseus_dl_overlap": 0.994
+  "perseus_dl_overlap": 0.994,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from NSF, NEH: Digital Libraries Initiative, Phase 2. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0091",
@@ -5388,7 +5660,8 @@
   "verse_lines": 1545,
   "words": 9914,
   "file": "lat/1999.02.0091.jsonl.gz",
-  "perseus_dl_overlap": 0.997
+  "perseus_dl_overlap": 0.997,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from NSF, NEH: Digital Libraries Initiative, Phase 2. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0570",
@@ -5406,7 +5679,8 @@
   "verse_lines": 0,
   "words": 19970,
   "file": "lat/2008.01.0570.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0571",
@@ -5424,7 +5698,8 @@
   "verse_lines": 0,
   "words": 6364,
   "file": "lat/2008.01.0571.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0507",
@@ -5442,7 +5717,8 @@
   "verse_lines": 1933,
   "words": 12353,
   "file": "lat/2008.01.0507.jsonl.gz",
-  "perseus_dl_overlap": 0.999
+  "perseus_dl_overlap": 0.999,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Tufts University. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "2008.01.0675",
@@ -5460,7 +5736,8 @@
   "verse_lines": 0,
   "words": 79510,
   "file": "lat/2008.01.0675.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The Mellon Foundation. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0055",
@@ -5478,7 +5755,8 @@
   "verse_lines": 9842,
   "words": 63345,
   "file": "lat/1999.02.0055.jsonl.gz",
-  "perseus_dl_overlap": 0.998
+  "perseus_dl_overlap": 0.998,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0056",
@@ -5496,7 +5774,8 @@
   "verse_lines": 828,
   "words": 5615,
   "file": "lat/1999.02.0056.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0059",
@@ -5514,7 +5793,8 @@
   "verse_lines": 2183,
   "words": 14152,
   "file": "lat/1999.02.0059.jsonl.gz",
-  "perseus_dl_overlap": 1.0
+  "perseus_dl_overlap": 1.0,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from The National Endowment for the Humanities. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  },
  {
   "id": "1999.02.0072",
@@ -5532,6 +5812,7 @@
   "verse_lines": 17,
   "words": 57665,
   "file": "lat/1999.02.0072.jsonl.gz",
-  "perseus_dl_overlap": 0.98
+  "perseus_dl_overlap": 0.98,
+  "availability": "This text may be freely distributed, subject to the following restrictions: You credit Perseus, as follows, whenever you use the document: Text provided by Perseus Digital Library, with funding from Fund for the Improvement of Postsecondary Education. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. You leave this availability statement intact. You use it for non-commercial purposes only. You offer Perseus any modifications you make."
  }
 ]

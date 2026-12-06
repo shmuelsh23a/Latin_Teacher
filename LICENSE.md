@@ -1,0 +1,90 @@
+# Licence
+
+This repository holds four kinds of thing, and each has its own terms.
+
+| Part | Where | Licence |
+|---|---|---|
+| The software | `app/` (except `app/src/main/assets/content.db`), `pipeline/`, `tools/`, the build files | MIT, below |
+| The course | `content/`, and the course's own writing inside `app/src/main/assets/content.db`: grammar explanations, translations, notes, questions, dictionary entries | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| The documents | `README.md`, `docs/` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Texts and data made by others | `corpus/`, and what comes from them inside `content.db` | Each keeps its own licence: see "The work of others" |
+
+In short: you may copy, fork, study and change all of it, and share your
+version, as long as you give credit, do not use the course or the texts
+commercially, and share what you build on the course under the same terms.
+
+## The software: MIT
+
+Copyright (c) 2026 Shmuel Shmuel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The Gradle wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is the work
+of the Gradle authors under the Apache License 2.0.
+
+## The course and the documents: CC BY-NC-SA 4.0
+
+Copyright (c) 2026 Shmuel Shmuel
+
+The course and the documents are offered under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International licence. The full text
+is at <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>.
+
+You may copy and adapt them for any non-commercial purpose, teaching and
+research included, if you:
+
+- give credit: "Cicero: Learn Latin, conceived and directed by Shmuel Shmuel;
+  the course written by Claude, an AI model made by Anthropic", with a link
+  to this repository;
+- say what you changed;
+- share your version under the same licence.
+
+The course was written by an AI model to a person's direction. Where the law
+of a country gives no copyright in such writing, these terms ask no more of
+you there than the law does.
+
+## The work of others
+
+Nothing here changes the terms of the sources. Each is credited in the app
+under "Sources and licences"; `pipeline/modules.json` lists them with the
+exact version used, and every row of the sentence bank records which sources
+its text and its analysis came from.
+
+| Source | What is taken from it | Licence | Credit |
+|---|---|---|---|
+| [Perseus Digital Library, canonical-latinLit](https://github.com/PerseusDL/canonical-latinLit) | Latin texts and English translations: `corpus/perseus-dl/`, and the sentences quoted from them | CC BY-SA 4.0 | Text provided by the Perseus Digital Library, Tufts University. |
+| [Perseus Hopper](https://www.perseus.tufts.edu/hopper/) | Latin texts downloaded from the website: `corpus/hopper/` | Free to distribute for non-commercial purposes, with the availability statement of each text kept: see `corpus/hopper/catalog.json` and `corpus/README.md` | Text provided by Perseus Digital Library, with the funding named in each text's statement. Original version available for viewing and download at http://www.perseus.tufts.edu/hopper/. |
+| [open-bibles](https://github.com/seven1m/open-bibles) | Clementine Vulgate and Douay-Rheims Bible (1899 American Edition): `corpus/vulgate/` | Public domain | Clementine Vulgate; Douay-Rheims Bible, 1899 American Edition. |
+| [Ancient Greek and Latin Dependency Treebank 2.1](https://github.com/PerseusDL/treebank_data) | Analysis of words and sentences | CC BY-SA 3.0 US | Syntactic annotation from the Perseus Latin Dependency Treebank. |
+| [PROIEL treebank, Latin](https://github.com/UniversalDependencies/UD_Latin-PROIEL) | Analysis of words and sentences | CC BY-NC-SA 3.0 | Syntactic annotation from the PROIEL treebank, University of Oslo. |
+| [LASLA corpus, LiLa-linked release](https://github.com/CIRCSE/LASLA) | Dictionary forms and analysis of words | CC BY-NC-SA 4.0 | Lemmatisation and morphological analysis from the LASLA corpus, Université de Liège, linked by the LiLa project. |
+| [Whitaker's WORDS](https://github.com/mk270/whitakers-words) | Dictionary and tables of endings, used to check forms | Free for any use (William Whitaker's licence) | Dictionary data from WORDS by William Whitaker. |
+| [Allen and Greenough's New Latin Grammar](https://github.com/alpheios-project/grammar-allen-greenough) | The grammar the course follows; its worked examples | CC BY-NC-SA 3.0 US for the digital edition; the 1903 book is in the public domain | Allen and Greenough's New Latin Grammar, digitized by the Perseus Project, edited by Dickinson College Commentaries and the Alpheios Project. |
+| [Greek and Roman Verse, hypotactic.com](https://hypotactic.com/) | Scansion of the lines of verse | CC BY-SA 4.0 | Scansion of the verse by David Chamberlain, hypotactic.com. |
+
+The files in `corpus/` were converted from the publishers' XML to plain text
+with citations; they carry the licence of their source. The data of the
+treebanks, of LASLA, of Whitaker's WORDS and of Allen and Greenough is not in
+this repository: `pipeline/fetch_sources.sh` downloads it. What the app holds
+from them is the analysis of the sentences it uses.
+
+Because PROIEL, LASLA and the digital Allen and Greenough allow
+non-commercial use only, and the Hopper texts likewise, **the app and its
+content database as a whole may not be used commercially**, whatever the
+licence of the software alone.

@@ -32,7 +32,10 @@ targets, has only been checked by reading the code.
 - **Whether the repository is public.** The privacy policy link in the
   listing points at `docs/privacy.md` in it. If the repository stays
   private, the policy must be published somewhere else.
-- **The licence of the course's own writing.** The app says the
+- **The licence of the course's own writing.** The terms of every part of
+  the repository are set out in [LICENSE.md](../../LICENSE.md): the software
+  under MIT, the course under CC BY-NC-SA 4.0, each source under its own
+  licence. The app says the
   translations and explanations are offered under CC BY-NC-SA 4.0. The
   reason: the PROIEL and LASLA analyses and the digital Allen and Greenough
   are NonCommercial-ShareAlike, and what is built on them must carry the

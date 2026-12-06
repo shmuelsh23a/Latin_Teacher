@@ -84,7 +84,10 @@ def build_hopper(catalog_path, raw_dir, out_dir):
             entry["status"] = "not downloaded"
             catalog.append(entry)
             continue
-        units = T.extract_units(T.parse(src))
+        root = T.parse(src)
+        units = T.extract_units(root)
+        # the terms of each text, word for word: Perseus asks that the statement be left intact
+        entry["availability"] = T.header_info(root).get("availability", "")
         entry["category"] = hopper_category(e, units)
         entry.update(stats(units))
         entry["file"] = "lat/%s.jsonl.gz" % doc_id

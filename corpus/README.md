@@ -123,8 +123,14 @@ Postsecondary Education, the National Library of Medicine):
 > intact. You use it for non-commercial purposes only. You offer Perseus any
 > modifications you make.
 
-So the `hopper/` files may not be used commercially. Three of them (including
-the *Res Gestae*) carry no statement at all; treat them the same way.
+So the `hopper/` files may not be used commercially. Three of them (the
+*Res Gestae*, Boethius and Sulpicia) carry no statement at all; treat them
+the same way.
+
+The statement asks to be left intact. The files here are conversions and do
+not hold the XML header it stood in, so the statement of each text is kept,
+word for word, in `hopper/catalog.json` under `availability` (empty for the
+three texts that have none). `tools/build_corpus.py` writes it there.
 
 **`vulgate/`** — The Clementine Latin Vulgate and the Douay-Rheims Bible (1899
 American edition) are in the public domain. Files taken from

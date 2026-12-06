@@ -131,5 +131,13 @@ The first two are only needed once. The export stops with a list of problems
 if a table form is not accepted by the dictionary, a sentence is not in the
 bank, or a word has no glossary entry.
 
+## Licence
+
+Free to use, copy and change for non-commercial purposes, teaching and
+research included. The software is under the MIT licence; the course and
+the documents are under CC BY-NC-SA 4.0; the texts and data of others keep
+their own licences. The whole is in [LICENSE.md](LICENSE.md).
+
 Texts are provided by the [Perseus Digital Library](https://www.perseus.tufts.edu/hopper/),
-Tufts University. See [corpus/README.md](corpus/README.md) for licences.
+Tufts University. See [corpus/README.md](corpus/README.md) for the licences
+of the corpus.
