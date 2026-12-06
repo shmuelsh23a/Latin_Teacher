@@ -219,9 +219,10 @@ class AppContentTest(unittest.TestCase):
         rows = self.db.execute("select id, pack, verse, lines, module from passage order by n").fetchall()
         packs = [r[1] for r in rows]
         self.assertTrue(all(packs), packs)
-        # the passages of one pack stand together
-        runs = [p for i, p in enumerate(packs) if i == 0 or packs[i - 1] != p]
-        self.assertEqual(len(runs), len(set(runs)), runs)
+        # passages stand in the order of the course; the Read tab shows a pack once, where its
+        # first passage stands, with its passages in that order
+        units = [r[0] for r in self.db.execute("select unit from passage order by n")]
+        self.assertEqual(units, sorted(units))
         scanned = 0
         for pid, _, verse, lines, modules in rows:
             if lines is None:

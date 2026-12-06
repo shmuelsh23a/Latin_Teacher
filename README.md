@@ -38,7 +38,8 @@ of others, credited in the app under "Sources and licences" and in
   [5b, Stage 6, conditions, gerund and gerundive, supine](docs/reports/milestone-5b.md);
   [5c, Stage 7, verse and how to scan it](docs/reports/milestone-5c.md);
   [author packs: Virgil and Ovid in the Read tab](docs/reports/author-packs.md);
-  [6, release work](docs/reports/milestone-6.md).
+  [6, release work](docs/reports/milestone-6.md);
+  [roadmap R1, passages for Stages 2 to 6](docs/reports/roadmap-r1.md).
 - **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an
   LLM to adapt this project into an app for another language.
 - **[docs/store/](docs/store/release.md)** — what is needed to publish on
@@ -49,8 +50,9 @@ of others, credited in the app under "Sources and licences" and in
 
 All seven stages of the course (52 units, 249 lessons, 2,924 real sentences) work
 end to end in the app, with four tabs: the path of units, a review of what is
-due (spaced repetition), nine passages of continuous Latin to read, grouped by
-author and each with questions (the verse ones can be shown scanned), and a
+due (spaced repetition), 22 passages of continuous Latin to read, which open
+one by one along the course from Stage 1 to Stage 7, grouped by author and each
+with notes and questions (the verse ones can be shown scanned), and a
 reference with every grammar card, every table and a
 dictionary. Stage 1 covers the first two declensions, the cases and the
 present tense; Stage 2 the third and fourth conjugations, the third
@@ -69,7 +71,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc2 is a release candidate: the release work of the plan is done,
+Version 1.0-rc3 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). The app has not yet run on a

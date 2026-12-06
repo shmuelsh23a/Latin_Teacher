@@ -93,11 +93,10 @@ class ContentTest {
         assertTrue(content.passages.all { it.pack.isNotBlank() })
         val packs = content.passages.map { it.pack }.distinct()
         assertTrue(packs.toString(), packs.containsAll(listOf("The Vulgate", "Caesar", "Catullus", "Virgil", "Ovid")))
-        // the passages of a pack stand together, and no pack opens before the one above it
-        assertEquals(packs, content.passages.map { it.pack }.fold(ArrayList<String>()) { seen, p ->
-            if (seen.lastOrNull() != p) seen.add(p)
-            seen
-        })
+        // passages stand in the order of the course, so a pack (which the Read tab shows once,
+        // where its first passage stands) lists its own in that order too
+        assertEquals(content.passages.map { it.unit }.sorted(), content.passages.map { it.unit })
+        assertEquals(content.passages.map { it.n }.sorted(), content.passages.map { it.n })
         assertTrue(content.passages.filter { !it.verse }.all { it.lines.isEmpty() })
         val scanned = content.passages.filter { it.lines.isNotEmpty() }
         assertTrue(scanned.map { it.id }.containsAll(listOf("catullus-85", "aeneid-1-proem", "aeneid-1-juno", "amores-1-1a", "amores-1-1b")))

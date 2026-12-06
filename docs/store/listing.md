@@ -28,7 +28,7 @@ The pictures are in [graphics/](graphics/). The steps are in
     • 52 units in seven stages: the cases and declensions, all six tenses, the passive, participles, the ablative absolute, indirect statement, the subjunctive and its uses, conditions, gerund and gerundive, and Latin verse
     • 249 lessons with ten kinds of exercise: name the form, fill the gap, build the sentence, find the word, say what a case is doing, write your own translation, scan a line of verse
     • 267 grammar cards and 195 tables of forms, all searchable in the Reference tab
-    • Nine passages of continuous Latin to read, from the Gospel of John to the opening of the Aeneid: tap any word for its meaning and its form, and answer questions on what you read
+    • 22 passages of continuous Latin to read, from the Gospels and Caesar to Cicero and the opening of the Aeneid, which open one by one as you go through the course: tap any word for its meaning and its form, and answer questions on what you read
     • Verse shown scanned, with long and short syllables marked and the feet divided
     • A review tab that brings words and forms back just before you would forget them
     • A dictionary of every word in the course

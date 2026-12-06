@@ -8,3 +8,12 @@ tempora|Cingere litorea flaventia tempora myrto|lemma=tempus2
 tempe|tua sunt Heliconia tempe|pos=noun, gcase=nom, number=pl, gender=n
 # si qua fata sinant: the adverb qua, "in any way" (the a is long in the line), not the pronoun.
 qua|Urbs antiqua fuit, Tyrii tenuere coloni|lemma=qua, pos=adv, gcase=, number=, gender=
+# quae ... loquor: "the things which I speak": neuter plural; the source has feminine.
+quae|quae ergo ego loquor|gender=n
+# si quis audierit ... et non custodierit: the two verbs stand side by side in the same tense; the source
+# calls the first future perfect and the second perfect subjunctive (the forms are the same).
+custodierit|Et si quis audierit verba mea|tense=futp, mood=ind
+# horum fuga ... incitabat: fuga is the subject; the source has ablative.
+fuga|horum fuga navium onerariarum|gcase=nom
+# Tollenda ... suspicio et coniectura: the gerundive agrees with suspicio; the source has neuter plural.
+Tollenda|Tollenda ex animo suspicio et coniectura|number=sg, gender=f
