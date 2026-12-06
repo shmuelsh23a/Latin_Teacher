@@ -20,7 +20,7 @@ need nothing later than their own stage.
 
 ## What was added
 
-Thirteen passages, 1,067 words of Latin, with 228 notes and 71 questions.
+Thirteen passages, 1,067 words of Latin, with 291 notes and 71 questions.
 The Read tab now holds 22 passages, which open one by one along the course.
 
 | After unit | Passage | Words | What it shows |
@@ -71,7 +71,7 @@ passage unsuitable for a general audience.
 - The content build accepts all 22 passages with no problem reported: every
   sentence is in the bank once, the rows together are exactly what the
   edition prints between the two citations, the Bible translations equal
-  the corpus word for word, and every word has a glossary entry (213 new
+  the corpus word for word, and every word has a glossary entry (225 new
   entries).
 - Four words of the new passages have a correction to the source's analysis
   in `content/analysis.tsv` (a gender, a case, a tense, a number).
