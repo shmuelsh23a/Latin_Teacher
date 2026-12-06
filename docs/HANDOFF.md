@@ -4,6 +4,80 @@ Written 2026-12-06 for whoever picks the project up next, a person or an AI
 session starting from a fresh clone. Read this, then
 [PLAN.md](PLAN.md), sections 8 (roadmap) and 10 (the owner's decisions).
 
+## Start here: the next session runs on the owner's computer
+
+Until now every session ran on a rented machine in the cloud, with no
+phone. The next one is to run on the owner's own computer. That changes
+what can be done, and it is the reason for the order of work below.
+
+**What a local session has that the others did not: a phone, or an
+emulator.** The app has never run on one. That is the largest unknown in
+the project, and roadmap items R6 and R7 wait for it too.
+
+**What is in the repository:** everything needed to build and test the
+app, the whole course as written, every report, and this file. A clone is
+under 200 MB.
+
+**What is not, and has to be made again on the new machine:**
+
+| | Needed for | How |
+|---|---|---|
+| JDK 17 or later, Android SDK (platform 36, build-tools 35.0.0, platform-tools) | building and testing the app, `adb` | section 3; Android Studio brings all of it |
+| Python 3 with `lxml` and `pytest` | changing the course, the pipeline tests | `pip install lxml pytest` |
+| The sources (1.1 GB) and the sentence bank (160 MB) | changing the course only | section 3, "The course" |
+| The two Gemma model files (6.3 GB) | repeating the tutor study only | `studies/tutor/README.md` |
+
+Nothing else was left behind on the cloud machines: no notes, no
+unpushed work.
+
+**First steps, in this order:**
+
+1. Clone, then prove the machine: `./gradlew :app:testDebugUnitTest
+   :app:assembleDebug` (69 tests, about five minutes) and `python3 -m
+   unittest discover -s pipeline/tests`. Both should pass before anything
+   is changed. The long Gradle options in earlier notes
+   (`--max-workers=2`, the `repository.max.tentatives` settings) were for
+   the cloud machine's network and are not needed here.
+2. **Put the app on a phone.** With a phone in developer mode on USB, or
+   an emulator running:
+
+   ```bash
+   adb install -r app/build/outputs/apk/debug/app-debug.apk
+   ```
+
+   The package is `org.latinteacher.app`; it needs Android 8 or later. If
+   no phone is at hand, an emulator with an Android 16 image is the next
+   best thing, and the first run on Android 16 of any kind.
+3. **Use it, and write down what is found** in a report,
+   `docs/reports/device-1.md`. What to look at, because no test could
+   judge it:
+   - the first launch: the placement test, the first lesson, the path;
+   - the translation exercise with the keyboard open;
+   - scrolling in long cards and reading passages; fifteen lines of verse
+     on a narrow screen (the fables keep their lines and long ones wrap);
+   - the scansion exercise: small targets side by side, under a thumb;
+   - the streak card with a large font size ("2 freezes in hand" may wrap);
+   - dark mode; a large font size; the screen turned on its side;
+   - leaving the app in the middle of a lesson and coming back; a restart
+     of the phone; whether progress and the streak are kept;
+   - TalkBack through one lesson: whether the verdict ("Correct", "Not
+     quite") is spoken by itself, and how the Latin is pronounced (this is
+     what R6 needs to know);
+   - how long the first start takes and how large the app is on the phone.
+4. Mend what the phone shows to be broken. Expect something: 69 tests on
+   a computer are not a phone.
+5. Then R6 and R7 (section 7), each of which needed the device.
+
+When this is done, the first of the "two things never done" below can be
+struck out, in this file, in the README and in `docs/store/release.md`.
+Until a person has used the app on a phone, do not strike it out: an
+emulator is worth saying, and saying as such.
+
+**Rules that matter more on a personal computer:** nothing from the
+machine goes into the repository: no user name, no home path, no email
+address, no key. `local.properties` is git-ignored and stays so. See the
+working rules in section 2.
+
 ## 1. Where things stand
 
 - **Version 1.0-rc7** (versionCode 17), a release candidate. The course has
@@ -52,6 +126,8 @@ They are binding and are listed in full in PLAN.md, section 10. In short:
 10. Credits: "Conceived and directed by Shmuel Shmuel. The app, the course
     and its translations were written by Claude, an AI model made by
     Anthropic."
+11. No AI tutor in the app for now (decided 2026-12-06, after the
+    experiment).
 
 Working rules the owner set along the way:
 
@@ -244,12 +320,18 @@ From the roadmap (PLAN.md, section 8), none started. Both want a phone:
 | R6 | Latin marked as Latin for screen readers | Wants a test on a device first |
 | R7 | Code shrinking (R8) | Needs a device to test the result |
 
-Two studies, written up in PLAN.md and not decided: the Latin read aloud,
-and a tutor that runs on the phone. The tutor's first experiment has been
-run ([reports/tutor-experiment.md](reports/tutor-experiment.md); the
-cases, answers and grades are in `studies/tutor/`): the smaller model is
-not good enough, the larger one is worth a second experiment on a real
-phone for the translation exercise only, and the owner decides.
+Before either of them: the first run on a phone, as set out at the top of
+this file.
+
+Two studies are written up in PLAN.md:
+
+- **The Latin read aloud**: not decided. It also needs a phone, to hear
+  what voices it has.
+- **A tutor that runs on the phone**: decided on 2026-12-06, left out for
+  now (PLAN.md, decision 13). The experiment is in
+  [reports/tutor-experiment.md](reports/tutor-experiment.md), with its
+  cases, answers and grades in `studies/tutor/`. Do not build any of it
+  unless the owner asks again.
 
 Smaller things left open:
 
@@ -257,13 +339,15 @@ Smaller things left open:
   rules.
 - The tutor study read 80 lesson sentences closely and found faults in the
   analysis or translation of six of them. Three are corrected; the report
-  lists the rest (*eadem* and *suis*, *improbius*, *quae*). The other lesson sentences have
-  not been read in that way.
+  lists the rest (*eadem* and *suis*, *improbius*, *quae*). The other
+  lesson sentences have not been read in that way.
 - The pipeline's `commercial` profile is kept but no longer worked on.
 
 ## 8. What only the owner can do
 
-- Install the debug APK on a phone and try it. This is the largest unknown.
+- Use the app on a phone for a few days. A local session can install it
+  and look for faults, but whether the course is pleasant to learn from is
+  for a person to say. This is the largest unknown.
 - Make the repository public, then, if wanted, add a ruleset on `main` that
   forbids deletion and force pushes. "Require a pull request" would also
   block direct pushes from a working session.

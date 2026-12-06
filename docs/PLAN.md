@@ -539,7 +539,10 @@ answered, offline. Nothing is decided; this is what was found on 2026-12-06.
   larger model (a 3.7 GB download, and too much memory for a phone with
   6 GB). Before that is built it needs a second experiment: more cases,
   among them translations that are half right, on a real phone, with Gemini
-  Nano beside it. Whether to go on is the owner's decision.
+  Nano beside it.
+- **Decided on 2026-12-06 (decision 13): the tutor is left out for now.**
+  Nothing of it is in the app. The study stays in `studies/tutor/` for the
+  day the question is asked again.
 
 Sources for the two studies, read on 2026-12-06: the model cards of
 [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm)
@@ -588,3 +591,4 @@ Made on 2026-12-04.
 | 10 | Will the app be sold? (2026-12-06) | Probably never: it stays free, for study. The non-commercial sources may therefore be relied on, and no work goes into the `commercial` profile. The sources stay separate modules all the same (decision 3), since that costs nothing now. |
 | 11 | The name (2026-12-06) | Cicero; in the store "Cicero: Learn Latin". The repository and the package name `org.latinteacher.app` keep the old name. |
 | 12 | The credits (2026-12-06) | "Conceived and directed by Shmuel Shmuel. The app, the course and its translations were written by Claude, an AI model made by Anthropic." In the app (Sources and licences), the README and the store description. |
+| 13 | An AI tutor in the app? (2026-12-06) | Not for now. The experiment (section 8, "Under study: a tutor that runs on the phone") showed the smaller model is not good enough and the larger one only promising for one task. Nothing is built; the item is not on the roadmap. |
