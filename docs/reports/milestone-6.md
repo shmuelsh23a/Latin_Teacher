@@ -193,7 +193,9 @@ secret in the repository. What it found, and what was done:
 
 ## Next
 
-Nothing further is planned. The open items from earlier milestones are
-unchanged: passages for Stages 2 to 6, a fourth Stage 6 unit (impersonal
-verbs, reported speech), spaced review of constructions and scansion, and a
-streak freeze.
+The milestones of the plan are closed. What could follow is listed in the
+plan's [roadmap](../PLAN.md#roadmap-after-the-release-candidate): passages
+for Stages 2 to 6, a fourth Stage 6 unit (impersonal verbs, reported
+speech), spaced review of constructions and scansion, Cicero and Phaedrus
+packs, a streak freeze, and two items under study, the Latin read aloud and
+a tutor that runs on the phone.

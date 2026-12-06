@@ -4,7 +4,9 @@ An Android app to learn and practise Latin: Duolingo-style lessons that teach
 the grammar explicitly and use real sentences and passages from classical
 authors.
 
-- **[docs/PLAN.md](docs/PLAN.md)** — the plan for the app. Start here.
+- **[docs/PLAN.md](docs/PLAN.md)** — the plan for the app. Start here. What
+  comes after the first release is in its section 8, "Roadmap after the
+  release candidate".
 - **[corpus/](corpus/README.md)** — the Latin texts: about 7 million words by
   56 authors from the Perseus Digital Library, plus the Vulgate Bible, with
   English translations.

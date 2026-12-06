@@ -375,6 +375,102 @@ the free version has enough authentic, hand-checked sentences for every unit
 (628 in Stage 1 and 6,761 in Stage 2 with one glossed word each); the four
 case units of Stage 1 are the thinnest.
 
+### Roadmap after the release candidate
+
+Added on 2026-12-06. Version 1.0-rc1 closes the milestones above. What
+follows is in the order I would take it; nothing here is started.
+
+**First: what the phone shows.** The app has never run on a device. Whatever
+the first days of use turn up comes before anything below.
+
+| # | Item | What it is | Why | Size |
+|---|---|---|---|---|
+| R1 | **Passages for Stages 2 to 6** | Two or three passages of continuous Latin after each stage, with notes and questions, chosen so that they need only the grammar taught so far. | The nine passages stand after Stages 1 and 7. The middle of the course, where most of the grammar is learnt, has nothing continuous to read. | Large: each passage is chosen, translated, annotated and read a second time. |
+| R2 | **A fourth unit in Stage 6** | Impersonal verbs (*licet*, *oportet*, *pudet*) and subordinate clauses in reported speech. | The plan named both for Stage 6; they are not taught. | Medium: one unit with its cards, sentences and questions. |
+| R3 | **Review of constructions and scansion** | The Practise tab brings back "what is this case doing?", "why is this verb subjunctive?" and scanning a line, as it does words and forms. | What is reviewed now is vocabulary and morphology only; syntax, once passed, never returns. | Medium: the scheduler exists; the items and their exercises are new. |
+| R4 | **Cicero and Phaedrus packs** | Two more author packs in the Read tab: a speech or letter of Cicero in pieces, and fables of Phaedrus (iambic senarii, a metre the course does not teach, so shown unscanned). | Named in the plan beside Virgil and Ovid. Phaedrus is the easiest real verse there is; Cicero is what most learners are aiming at. | Medium each. |
+| R5 | **Streak freeze** | A missed day does not break the streak if a freeze is in hand; one is earned every so many days. | In the plan since the first version (section 2); a broken streak is the commonest reason people stop. | Small. |
+| R6 | **Latin marked as Latin** | Each piece of Latin on screen carries its language, so that a screen reader does not pronounce it as English. | Found in the accessibility pass. Android has no Latin voice of its own on most phones, so what is gained has to be heard on a device first. | Small, after a device test. |
+| R7 | **Code shrinking** | R8 switched on for the release build. | A smaller download. The course is most of the size, so the gain is modest. | Small, but needs a device to test the result. |
+
+#### Under study: the Latin read aloud
+
+A button on a sentence or a line of verse that speaks it, and speaks it
+again. Nothing is decided; this is what was found on 2026-12-06.
+
+- **The texts must first carry their vowel lengths.** Classical pronunciation
+  and its stress depend on which vowels are long, and the sentences are
+  printed without macrons (section 4). The one free engine that knows Latin,
+  eSpeak NG, says so itself: it needs long vowels marked. Marking them means
+  joining each word's lemma and form to a dictionary that gives quantities.
+  That is a job for the pipeline, and it is worth having for its own sake:
+  the course could then print macrons everywhere.
+- **No engine can be assumed on the phone.** Android's own speech has no
+  Latin voice that can be relied on offline. The choices are: eSpeak NG
+  (small, rule-based, sounds like a machine, GPL version 3); the Latin voice
+  of Meta's MMS (a neural voice, CC BY-NC 4.0, so a non-commercial module
+  like PROIEL; as far as I know it was trained on readings of the Bible, so
+  expect church pronunciation, not the restored classical one); or sound
+  files made when the content is built and shipped as a pack, which needs
+  no engine in the app.
+- **Sound made at build time is the likely route.** About 3,000 sentences of
+  a few seconds each come to 10 to 25 MB compressed, more than the app is
+  now, so it would be a pack the learner chooses to download or a larger
+  install.
+- **Nobody can check it but a listener.** I cannot hear. The first step is a
+  page of twenty sentences in each candidate voice for the owner to listen
+  to; if none is good enough, the item is dropped, since a wrong
+  pronunciation taught confidently is worse than none.
+
+#### Under study: a tutor that runs on the phone
+
+A learner asks "why is this ablative?" or "is my translation right?" and is
+answered, offline. Nothing is decided; this is what was found on 2026-12-06.
+
+- **What a phone can run.** Models of two to four gigabytes. Google's Gemma 4
+  comes in two sizes for phones: E2B (a 2.6 GB file, about 0.7 to 1.7 GB of
+  memory, about 50 tokens a second on a 2026 flagship, which is some 35
+  words) and E4B (3.7 GB, up to 3.3 GB of memory, about 20 tokens a second). Those figures are from the top
+  phone of the year; a mid-range phone is slower, and a phone with 6 GB of
+  memory will struggle with the larger one.
+- **Two ways to get one.** (a) Gemini Nano, the same family, is built into
+  recent flagships (by developers' accounts Pixel 9 and later, Galaxy S26
+  and others; Google says 140 million devices) and an app reaches it through ML Kit at no cost in
+  download. The interface is in beta, and most phones do not have it.
+  (b) Ship Gemma with the app (Apache 2.0 licence): it then works on any
+  phone with enough memory, at the price of a download some 300 times the
+  size of the app.
+- **Is it large enough? Not as a Latin authority.** Published tests of far
+  larger models on Latin find them weaker on questions of skill than on
+  facts, and I found no test of a model this small on Latin grammar. A model
+  of this size asked cold to parse a sentence of Seneca will sometimes be
+  wrong and sound sure. That is the fault this course was built to avoid
+  (decision 7).
+- **It may be large enough as a voice for what the app already knows.** For
+  every word of every sentence the app holds the lemma, the form, the
+  syntactic role, the translation and the grammar card. A model handed those
+  facts and asked to put them in words, to answer a follow-up from them, or
+  to compare the learner's translation with the course's, has a far easier
+  task: it reads English and does not need to know Latin. Whether a 2 to
+  4 GB model does that reliably is a question of measurement, not opinion.
+- **The first step is an experiment, on a computer, with no change to the
+  app.** Run both sizes over a few hundred real cases from the course
+  (explain this wrong answer; is this translation acceptable; answer this
+  question about the sentence), with and without the stored analysis, and
+  score the answers against what the course knows. The outcome decides
+  whether the item is built, for which tasks, and with which model. The
+  task with most to gain is the free translation exercise, which today can
+  only show the course's translation beside the learner's.
+
+Sources for the two studies, read on 2026-12-06: the model cards of
+[Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm)
+and [E4B](https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm);
+Google's [On-device inference](https://android-developers.googleblog.com/2026/07/android-on-device-inference.html)
+and [ML Kit Prompt API](https://developers.google.com/ml-kit/genai/prompt/android);
+[RespondeoQA](https://arxiv.org/html/2604.20738), a Latin benchmark;
+[eSpeak NG's Latin rules](https://rust-digger.code-maven.com/src/espeak-rs-sys-0.1.1/espeak-ng/dictsource/la_rules);
+[MMS text-to-speech](https://huggingface.co/facebook/mms-tts).
+
 ## 9. Licensing
 
 - The Perseus data release is under Creative Commons Attribution-ShareAlike
