@@ -215,9 +215,9 @@ that on a mid-range phone. Nothing was measured on a phone.
 ## Faults in the course, found on the way
 
 Reading the answers beside the course's facts showed places where the
-course is wrong. Four are corrected in the content that goes with this
-report (the version number is unchanged); the rest are listed for the next
-session.
+course is wrong. Those in three sentences are corrected in the content
+that goes with this report (the version number is unchanged); the rest are
+listed for the next session.
 
 Corrected:
 

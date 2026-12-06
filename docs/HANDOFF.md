@@ -256,8 +256,8 @@ Smaller things left open:
 - The gap answers of units other than 6.04 have not been read since the new
   rules.
 - The tutor study read 80 lesson sentences closely and found faults in the
-  analysis of six of them. Four are corrected; the report lists the rest
-  (*eadem*, *suis*, *improbius*, *quae*). The other lesson sentences have
+  analysis or translation of six of them. Three are corrected; the report
+  lists the rest (*eadem* and *suis*, *improbius*, *quae*). The other lesson sentences have
   not been read in that way.
 - The pipeline's `commercial` profile is kept but no longer worked on.
 
