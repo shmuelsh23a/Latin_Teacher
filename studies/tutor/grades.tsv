@@ -1,0 +1,88 @@
+# Every "why" and "gap" answer of the study, read and graded. Columns: run, case, condition, grade, note.
+# The grades were given by the AI model that wrote the course, reading each answer beside what the course holds.
+# Nobody who knows Latin has checked them.
+#   right    what it says of the forms is true, the reason is the one the course marks (in any words), and
+#            nothing in it would mislead a learner
+#   partly   the main point is right, but something false or muddled is said with it, or the reason is too
+#            vague to teach anything
+#   wrong    a form is wrongly named, or the reason given is not the reason
+plain	why-1578359827-5	cold	wrong	te called accusative, object of iudicas
+plain	why-1578359827-5	facts	right	
+plain	why-235318173-4	cold	wrong	his called genitive
+plain	why-235318173-4	facts	right	
+plain	why-1372861525-3	cold	wrong	me called accusative, "object of est"
+plain	why-1372861525-3	facts	right	
+plain	why-976459205-1	cold	wrong	mea called nominative, the subject
+plain	why-976459205-1	facts	right	
+plain	why-1866720939-2	cold	wrong	ablative, but "the place where", not from where
+plain	why-1866720939-2	facts	right	
+plain	why-8919427-3	cold	wrong	misericordia called nominative, the subject
+plain	why-8919427-3	facts	right	
+plain	why-630036853-1	cold	wrong	die called nominative, the subject
+plain	why-630036853-1	facts	right	
+plain	why-206197137-3	cold	wrong	annum called nominative, the subject
+plain	why-206197137-3	facts	right	
+plain	why-2064650515-1	cold	partly	accusative, "object of paenitet": does not say it is the person who feels
+plain	why-2064650515-1	facts	right	
+plain	why-1143674749-2	cold	wrong	verba called nominative
+plain	why-1143674749-2	facts	partly	object, but "of the verb sunt", "receiving the action of being"
+plain	why-1659257785-4	cold	wrong	accusative, but "object of cognoscit", not subject of the infinitive
+plain	why-1659257785-4	facts	wrong	the same, though the facts say subject of an infinitive
+plain	why-425907186-3	cold	partly	"direct object of venimus", then "where you are coming"
+plain	why-425907186-3	facts	partly	the destination, but also "the object of the verb"
+plain	why-238149267-4	cold	wrong	"whose law"
+plain	why-238149267-4	facts	partly	"possession", "modifies legem", and then "to whom the law matters"
+plain	why-1905666357-5	cold	wrong	tui called dative
+plain	why-1905666357-5	facts	partly	genitive, "relationship or possession related to the feeling": vague
+plain	why-527017362-6	cold	right	
+plain	why-527017362-6	facts	partly	says it modifies pars; it belongs to operis
+plain	why-1212167157-3	cold	wrong	mali called accusative
+plain	why-1212167157-3	facts	wrong	genitive, but "object of the preposition in"
+plain	why-671653789-3	cold	wrong	hoc called accusative
+plain	why-671653789-3	facts	right	
+plain	why-1799532533-3	cold	wrong	me called accusative
+plain	why-1799532533-3	facts	right	
+plain	why-1060087389-4	cold	wrong	ablative, but "object of the preposition in"
+plain	why-1060087389-4	facts	right	
+plain	why-247389949-2	cold	wrong	"possessive case", "modifying the noun refert"
+plain	why-247389949-2	facts	right	
+plain	why-1406111821-2	cold	right	
+plain	why-1406111821-2	facts	right	
+plain	why-638689470-1	cold	wrong	cum "expressing purpose or condition"
+plain	why-638689470-1	facts	partly	past circumstance, but also "hypothetical"
+plain	why-1817767276-2	cold	wrong	"follows the conjunction quid"
+plain	why-1817767276-2	facts	right	
+plain	why-984621312-5	cold	wrong	ne as "not"; the fearing is not seen
+plain	why-984621312-5	facts	right	
+plain	why-801867371-7	cold	wrong	takes ne ... quidem for the conjunction ne
+plain	why-801867371-7	facts	wrong	the same, though the facts give the kind of thing meant
+plain	why-1655584673-0	cold	wrong	"follows si"; it is the main verb
+plain	why-1655584673-0	facts	wrong	the same, though the facts give "let us"
+plain	why-102390558-8	cold	wrong	"follows dicatur"
+plain	why-102390558-8	facts	partly	dum modo, a condition; but calls eat "eating"
+plain	why-1100393154-1	cold	wrong	relative clause "of condition"
+plain	why-1100393154-1	facts	right	
+plain	why-858310654-4	cold	wrong	"follows the adjective miratus, which expresses a desire"
+plain	why-858310654-4	facts	right	
+plain	why-851788956-5	cold	wrong	"follows quod ... a desire or a condition"
+plain	why-851788956-5	facts	partly	inside reported speech, but "the main verb of the reported clause is in the subjunctive"
+plain	why-546597014-6	cold	wrong	purpose or desire; it is result
+plain	why-546597014-6	facts	right	hedges "purpose or result", then says result
+plain	why-1024043534-4	cold	wrong	"follows the conjunction vel"
+plain	why-1024043534-4	facts	wrong	"follows si"
+plain	why-759167402-0	cold	right	
+plain	why-759167402-0	facts	right	
+plain	why-2028312797-2	cold	partly	a wish, with a false remark about facere after conjunctions
+plain	why-2028312797-2	facts	right	
+plain	why-1404682470-2	cold	wrong	"follows nisi"; it is the main clause
+plain	why-1404682470-2	facts	right	
+plain	why-1498533053-5	cold	right	
+plain	why-1498533053-5	facts	right	
+plain	why-662807968-4	cold	partly	cum, "hypothetical or concessive"
+plain	why-662807968-4	facts	right	
+plain	why-1483902414-1	cold	partly	doubt, but "follows the verb quid"
+plain	why-1483902414-1	facts	right	
+plain	why-1495956065-8	cold	wrong	ne as a negative wish; the fearing is not seen
+plain	why-1495956065-8	facts	right	
+plain	why-384097381-5	cold	wrong	circular
+plain	why-384097381-5	facts	wrong	"a question about something possible"; the kind of thing meant is not given
