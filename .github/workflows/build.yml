@@ -30,6 +30,10 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
+      # Every extra can be left out of a build (docs/PLAN.md, section 8): the app must compile without them.
+      - name: The app builds without its extras
+        run: ./gradlew :app:compileDebugKotlin -Pfeatures=none
+
       # Unit tests, then the headless walk through every unit, which also saves the screenshots.
       - name: App tests
         run: ./gradlew :app:testDebugUnitTest

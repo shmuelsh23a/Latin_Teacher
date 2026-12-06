@@ -42,7 +42,8 @@ of others, credited in the app under "Sources and licences" and in
   [roadmap R1, passages for Stages 2 to 6](docs/reports/roadmap-r1.md);
   [roadmap R2, unit 6.04](docs/reports/roadmap-r2.md);
   [roadmap R3, review of constructions and scansion](docs/reports/roadmap-r3.md);
-  [roadmap R4, Cicero and Phaedrus in the Read tab](docs/reports/roadmap-r4.md).
+  [roadmap R4, Cicero and Phaedrus in the Read tab](docs/reports/roadmap-r4.md);
+  [roadmap R5, the streak freeze](docs/reports/roadmap-r5.md).
 - **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
   where it stands, how to set up, the method, the traps, what is next.
 - **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an
@@ -76,7 +77,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc6 is a release candidate: the release work of the plan is done,
+Version 1.0-rc7 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). The app has not yet run on a

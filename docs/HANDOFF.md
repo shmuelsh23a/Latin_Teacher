@@ -6,7 +6,7 @@ session starting from a fresh clone. Read this, then
 
 ## 1. Where things stand
 
-- **Version 1.0-rc6** (versionCode 16), a release candidate. The course has
+- **Version 1.0-rc7** (versionCode 17), a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
@@ -15,8 +15,9 @@ session starting from a fresh clone. Read this, then
   was green at the last push. It runs the pipeline tests and the app tests
   and builds a debug APK and a release bundle on every push.
 - Roadmap items R1 (passages for Stages 2 to 6), R2 (unit 6.04), R3
-  (review of constructions and scansion) and R4 (Cicero and Phaedrus in the
-  Read tab) are done; each has a report in [reports/](reports/).
+  (review of constructions and scansion), R4 (Cicero and Phaedrus in the
+  Read tab) and R5 (the streak freeze) are done; each has a report in
+  [reports/](reports/).
 - The licence is in [LICENSE.md](../LICENSE.md): software MIT, course and
   documents CC BY-NC-SA 4.0, every source under its own terms.
 - The repository is private. Making it public is the owner's step.
@@ -24,7 +25,7 @@ session starting from a fresh clone. Read this, then
 **Two things have never been done, and every report must go on saying so:**
 
 1. The app has not run on a real phone. It is tested on the JVM with
-   Robolectric: thirteen tests play it like a learner and picture each
+   Robolectric: fourteen tests play it like a learner and picture each
    screen.
 2. Nobody who knows Latin has reviewed the course. The second readings were
    done by other instances of the same AI model that wrote it.
@@ -221,17 +222,25 @@ and every surprise of the last one.
   `SINGULAR_ONLY`) keep out forms that are right or are not Latin. They were
   applied to the whole course, but only the gap answers of unit 6.04 have
   been read by anyone.
+- **Extras and the build flag.** The streak freeze is the first feature
+  built as the plan's section 8 asks ("every extra is a module"). Its name
+  is in the list `allFeatures` in `app/build.gradle.kts`;
+  `./gradlew :app:testDebugUnitTest -Pfeatures=none` builds and tests the
+  app without it. Its code is in the package `extras`; the core reaches it
+  only through `extras/Extras.kt`. A new extra goes the same way: a name in
+  the list, a `BuildConfig` field, a line in `Extras`, and a walkthrough
+  test that sets the flag both ways. The freeze stores nothing: it is
+  counted from the days of practice each time it is shown.
 - Review keys: `w:` a word, `f:` a form, `u:` a use of a case or of the
   subjunctive, `s:` verse. Constructions get up to three of the ten places
   in a review; a switch on the profile screen turns them off.
 
 ## 7. What comes next
 
-From the roadmap (PLAN.md, section 8), none started:
+From the roadmap (PLAN.md, section 8), none started. Both want a phone:
 
 | | Item | Note |
 |---|---|---|
-| R5 | Streak freeze | Behind a build flag (decision 9) |
 | R6 | Latin marked as Latin for screen readers | Wants a test on a device first |
 | R7 | Code shrinking (R8) | Needs a device to test the result |
 

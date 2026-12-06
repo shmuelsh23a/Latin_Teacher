@@ -18,6 +18,10 @@ data class ProgressSnapshot(
     val placed: Int = 0,
     /** Whether the review brings back constructions and scansion as well as words and forms. */
     val reviewConstructions: Boolean = true,
+    /** How the streak is counted: days in a row, unless an extra has attached another rule. */
+    val streakRule: StreakRule = Streak.plain,
+    /** The learner's switch for the streak freeze, where the build has it. */
+    val streakFreeze: Boolean = true,
 ) {
     /** What the review keeps: everything remembered, or only the words and forms. */
     val reviewItems: Collection<ReviewItem>
@@ -27,7 +31,8 @@ data class ProgressSnapshot(
     val lessonsCompleted: Int get() = lessonsDone.values.sum()
 
     fun xpOn(day: LocalDate): Int = days[day] ?: 0
-    fun streak(today: LocalDate): Int = Streak.length(days.filterValues { it > 0 }.keys, today)
+    fun streakState(today: LocalDate): StreakState = streakRule(days.filterValues { it > 0 }.keys, today)
+    fun streak(today: LocalDate): Int = streakState(today).length
 
     fun times(unit: Int, lesson: Int): Int = lessonsDone[unit to lesson] ?: 0
     fun lessonsDoneIn(unit: CourseUnit): Int = (0 until unit.lessons).count { times(unit.n, it) > 0 }

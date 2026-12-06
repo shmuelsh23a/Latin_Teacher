@@ -22,6 +22,7 @@ import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.progress.ProgressSnapshot
 import org.latinteacher.app.progress.ProgressStore
+import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.progress.Streak
 import org.latinteacher.app.srs.Scheduler
 import java.time.LocalDate
@@ -132,6 +133,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         passagesRead = store.passagesRead(),
         placed = store.setting("placed", "0").toIntOrNull() ?: 0,
         reviewConstructions = store.setting("review_constructions", "1") == "1",
+        streakRule = Extras.streakRule(store.setting("streak_freeze", "1") == "1"),
+        streakFreeze = store.setting("streak_freeze", "1") == "1",
     )
 
     fun open(screen: Screen) {
@@ -345,6 +348,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun setReviewConstructions(on: Boolean) {
         store.setSetting("review_constructions", if (on) "1" else "0")
+        progress = readProgress()
+    }
+
+    /**
+     * Whether a freeze may pass over a missed day. Nothing is stored for the freezes themselves: they are
+     * counted from the days of practice, so the streak is whole again whichever way the switch stands.
+     */
+    fun setStreakFreeze(on: Boolean) {
+        store.setSetting("streak_freeze", if (on) "1" else "0")
         progress = readProgress()
     }
 

@@ -46,6 +46,8 @@ import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
+import org.latinteacher.app.extras.Extras
+import org.latinteacher.app.progress.ProgressStore
 import org.latinteacher.app.ui.AppViewModel
 import org.latinteacher.app.ui.Screen
 import org.robolectric.RobolectricTestRunner
@@ -801,6 +803,72 @@ class AppWalkthroughTest {
             assertTrue("the session does not end", steps < 40)
         }
         return steps
+    }
+
+    @Test
+    fun aFreezeKeepsTheStreakAndTheAppIsWholeWithoutIt() {
+        waitForTag("path")
+        val vm = vm()
+        val day = LocalDate.of(2026, 12, 20)
+        /** Earns something on each of these days, as lessons would have, and has the app read its record again. */
+        fun practised(days: Iterable<LocalDate>) {
+            val store = ProgressStore(rule.activity.application)
+            for (d in days) store.addXp(10, d)
+            store.close()
+            rule.runOnUiThread { vm.setStreakFreeze(vm.progress.streakFreeze) }
+            rule.waitForIdle()
+        }
+        val had = Extras.streakFreeze
+        try {
+            Extras.streakFreeze = true
+            // a week of practice earns a freeze, and the streak card says so
+            rule.runOnUiThread { vm.clock = { day.minusDays(2) } }
+            practised((3L..9L).map { day.minusDays(it) })
+            rule.onNodeWithTag("streak").assertTextContains("7", substring = true)
+            rule.onNodeWithTag("streak-freezes").assertTextEquals("1 freeze in hand")
+            shot("32-streak-freeze-in-hand")
+            // a day is missed, the next is not: the streak has gone on, and the freeze is spent
+            practised(listOf(day.minusDays(1)))
+            rule.runOnUiThread { vm.clock = { day } }
+            rule.waitForIdle()
+            rule.onNodeWithTag("streak").assertTextContains("8", substring = true)
+            rule.onAllNodesWithTag("streak-freezes").assertCountEquals(0)
+            rule.onNodeWithTag("profile").performClick()
+            rule.onNodeWithTag("streak-freeze").performScrollTo().assertIsDisplayed()
+            rule.onNodeWithTag("streak-freeze-now", useUnmergedTree = true)
+                .assertTextContains("You have 0 freezes in hand. The last one was used on", substring = true)
+            shot("32-streak-freeze-profile")
+            // switched off, the streak is days in a row again; switched on, nothing has been lost
+            rule.onNodeWithTag("streak-freeze").performClick()
+            rule.waitForIdle()
+            assertFalse(vm.progress.streakFreeze)
+            assertEquals(1, vm.progress.streak(day))
+            rule.onAllNodesWithTag("streak-freeze-now", useUnmergedTree = true).assertCountEquals(0)
+            rule.onNodeWithTag("streak-freeze").performClick()
+            rule.waitForIdle()
+            assertEquals(8, vm.progress.streak(day))
+
+            // a build without the extra: days in a row, no switch, nothing about freezes anywhere
+            Extras.streakFreeze = false
+            rule.runOnUiThread { vm.setStreakFreeze(true) }
+            rule.waitForIdle()
+            assertEquals(1, vm.progress.streak(day))
+            rule.onAllNodesWithTag("streak-freeze").assertCountEquals(0)
+            rule.onNodeWithTag("review-constructions").assertExists()
+            shot("32-profile-without-extras")
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+            rule.onNodeWithTag("streak").assertTextContains("1", substring = true)
+            rule.onAllNodesWithTag("streak-freezes").assertCountEquals(0)
+            // and a week in a row earns nothing there
+            practised((0L..0L).map { day.minusDays(it) })
+            rule.runOnUiThread { vm.clock = { day.plusDays(6) } }
+            practised((1L..6L).map { day.plusDays(it) })
+            rule.onNodeWithTag("streak").assertTextContains("8", substring = true)
+            rule.onAllNodesWithTag("streak-freezes").assertCountEquals(0)
+        } finally {
+            Extras.streakFreeze = had
+        }
     }
 
     @Test

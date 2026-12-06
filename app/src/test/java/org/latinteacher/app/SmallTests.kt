@@ -11,7 +11,9 @@ import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.model.CourseUnit
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.progress.ProgressSnapshot
+import org.latinteacher.app.extras.StreakFreeze
 import org.latinteacher.app.progress.Streak
+import org.latinteacher.app.progress.StreakState
 import java.time.LocalDate
 
 class SmallTests {
@@ -69,6 +71,56 @@ class SmallTests {
         assertEquals(0, Streak.length(setOf(today.minusDays(2)), today))
         assertEquals(15, Streak.lessonXp(firstTime = true, mistakes = 0))
         assertEquals(5, Streak.lessonXp(firstTime = false, mistakes = 2))
+    }
+
+    @Test
+    fun aFreezeIsEarnedInAWeekAndPassesOverAMissedDay() {
+        val today = LocalDate.of(2026, 12, 20)
+        fun days(vararg ago: Int) = ago.map { today.minusDays(it.toLong()) }.toSet()
+        fun run(from: Int, to: Int) = (to..from).map { today.minusDays(it.toLong()) }.toSet()     // from days ago to days ago
+
+        // six days in a row: no freeze yet; the seventh earns one
+        assertEquals(StreakState(6), StreakFreeze.state(run(6, 1), today))
+        assertEquals(StreakState(7, freezes = 1), StreakFreeze.state(run(7, 1), today))
+        // a missed day spends it: the streak lives, and the day is not counted in it
+        val missed = run(9, 3) + days(1)
+        assertEquals(StreakState(8, 0, days(2)), StreakFreeze.state(missed, today))
+        assertEquals(1, Streak.length(missed, today))
+        // with none in hand a missed day ends the streak, and what a freeze passed over before is forgotten
+        assertEquals(StreakState(1), StreakFreeze.state(run(9, 3) + days(0), today))
+        assertEquals(StreakState(1), StreakFreeze.state(run(12, 6) + days(4, 1), today))
+        // never more than two in hand, however long the streak
+        assertEquals(StreakState(40, freezes = StreakFreeze.MOST), StreakFreeze.state(run(40, 1), today))
+        // two missed days running take both; a third ends it
+        assertEquals(StreakState(14, 0, days(2, 1)), StreakFreeze.state(run(16, 3), today))
+        assertEquals(StreakState(0), StreakFreeze.state(run(17, 4), today))
+        // today is not held against the learner before the day is over, and counts once something is earned
+        assertEquals(StreakState(7, 1), StreakFreeze.state(run(7, 1), today))
+        assertEquals(StreakState(8, 1), StreakFreeze.state(run(7, 0), today))
+        assertEquals(StreakState(0), StreakFreeze.state(emptySet(), today))
+        // a spent freeze is earned again by the next seven days of practice
+        assertEquals(StreakState(15, 1, days(8)), StreakFreeze.state(run(16, 9) + run(7, 1), today))
+    }
+
+    @Test
+    fun withoutAFreezeUsedTheStreakIsTheNumberItAlwaysWas() {
+        // the stored days are the same with the rule and without it: on any history in which the streak
+        // in hand used no freeze, both count the same; where one was used, the freeze's count is the longer
+        val today = LocalDate.of(2026, 12, 20)
+        val random = java.util.Random(7)
+        var used = 0
+        repeat(2000) {
+            val days = (0..random.nextInt(60)).filter { random.nextInt(10) < 8 }.map { today.minusDays(it.toLong()) }.toSet()
+            val plain = Streak.length(days, today)
+            val state = StreakFreeze.state(days, today)
+            if (state.frozen.isEmpty()) assertEquals(days.toString(), plain, state.length)
+            else { used++; assertTrue(days.toString(), state.length > plain) }
+            assertTrue(state.freezes in 0..StreakFreeze.MOST)
+            assertTrue(state.frozen.none { it in days } && state.frozen.all { it.isBefore(today) })
+            // switched off, or left out of the build, the rule is the plain one
+            assertEquals(StreakState(plain), Streak.plain(days, today))
+        }
+        assertTrue("some of the histories used a freeze: $used", used > 200)
     }
 
     @Test

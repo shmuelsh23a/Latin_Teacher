@@ -2,8 +2,20 @@ package org.latinteacher.app.progress
 
 import java.time.LocalDate
 
+/**
+ * What the streak card shows. [freezes] (missed days that can still be passed over) and [frozen]
+ * (the days of this streak that were) stay empty unless a rule that allows them is attached.
+ */
+data class StreakState(val length: Int, val freezes: Int = 0, val frozen: Set<LocalDate> = emptySet())
+
+/** How a streak is counted from the days on which something was earned. An extra may attach a rule of its own. */
+typealias StreakRule = (daysWithXp: Set<LocalDate>, today: LocalDate) -> StreakState
+
 /** Streak arithmetic, kept apart from storage so it can be tested. */
 object Streak {
+    /** The rule of the core: days in a row, and a missed day ends the streak. */
+    val plain: StreakRule = { days, today -> StreakState(length(days, today)) }
+
     /**
      * The number of days in a row, ending today or yesterday, on which something was earned.
      * A streak is still alive today before the first lesson of the day.

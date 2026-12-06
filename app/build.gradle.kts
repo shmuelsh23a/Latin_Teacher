@@ -12,6 +12,14 @@ val copyRobolectricSdk by tasks.registering(Copy::class) {
     into(robolectricSdkDir)
 }
 
+// The extras this build has, by name (docs/PLAN.md, section 8: every extra is a module).
+// -Pfeatures=none builds the app without any; -Pfeatures=a,b with those only.
+val allFeatures = listOf("streakFreeze")
+val features = providers.gradleProperty("features").orNull
+    ?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() && it != "none" }
+    ?.onEach { require(it in allFeatures) { "unknown feature $it: the features are $allFeatures" } }
+    ?: allFeatures
+
 android {
     namespace = "org.latinteacher.app"
     compileSdk = 36
@@ -20,8 +28,9 @@ android {
         applicationId = "org.latinteacher.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 16
-        versionName = "1.0-rc6"
+        versionCode = 17
+        versionName = "1.0-rc7"
+        buildConfigField("boolean", "STREAK_FREEZE", ("streakFreeze" in features).toString())
     }
     // The upload key is yours alone and is never in the repository. The build signs the release when it is
     // given one in the environment (docs/store/release.md); without it the release bundle is unsigned.
@@ -51,6 +60,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     androidResources {
         noCompress += "db"

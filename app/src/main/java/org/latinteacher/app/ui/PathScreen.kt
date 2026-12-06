@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -118,10 +119,17 @@ fun DayBar(progress: ProgressSnapshot, today: LocalDate) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.width(92.dp)) {
-            Text(stringResource(R.string.streak_days, progress.streak(today)), fontWeight = FontWeight.Bold,
+            val streak = progress.streakState(today)
+            Text(stringResource(R.string.streak_days, streak.length), fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.testTag("streak"))
             Text(stringResource(R.string.streak_label), style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer)
+            if (streak.freezes > 0) {
+                // only a rule that an extra attached ever gives a freeze
+                Text(pluralStringResource(R.plurals.streak_freezes, streak.freezes, streak.freezes),
+                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.testTag("streak-freezes"))
+            }
         }
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.xp_today, xp, progress.dailyGoal), style = MaterialTheme.typography.labelMedium,
