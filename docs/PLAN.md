@@ -383,15 +383,41 @@ follows is in the order I would take it; nothing here is started.
 **First: what the phone shows.** The app has never run on a device. Whatever
 the first days of use turn up comes before anything below.
 
-| # | Item | What it is | Why | Size |
-|---|---|---|---|---|
-| R1 | **Passages for Stages 2 to 6** | Two or three passages of continuous Latin after each stage, with notes and questions, chosen so that they need only the grammar taught so far. | The nine passages stand after Stages 1 and 7. The middle of the course, where most of the grammar is learnt, has nothing continuous to read. | Large: each passage is chosen, translated, annotated and read a second time. |
-| R2 | **A fourth unit in Stage 6** | Impersonal verbs (*licet*, *oportet*, *pudet*) and subordinate clauses in reported speech. | The plan named both for Stage 6; they are not taught. | Medium: one unit with its cards, sentences and questions. |
-| R3 | **Review of constructions and scansion** | The Practise tab brings back "what is this case doing?", "why is this verb subjunctive?" and scanning a line, as it does words and forms. | What is reviewed now is vocabulary and morphology only; syntax, once passed, never returns. | Medium: the scheduler exists; the items and their exercises are new. |
-| R4 | **Cicero and Phaedrus packs** | Two more author packs in the Read tab: a speech or letter of Cicero in pieces, and fables of Phaedrus (iambic senarii, a metre the course does not teach, so shown unscanned). | Named in the plan beside Virgil and Ovid. Phaedrus is the easiest real verse there is; Cicero is what most learners are aiming at. | Medium each. |
-| R5 | **Streak freeze** | A missed day does not break the streak if a freeze is in hand; one is earned every so many days. | In the plan since the first version (section 2); a broken streak is the commonest reason people stop. | Small. |
-| R6 | **Latin marked as Latin** | Each piece of Latin on screen carries its language, so that a screen reader does not pronounce it as English. | Found in the accessibility pass. Android has no Latin voice of its own on most phones, so what is gained has to be heard on a device first. | Small, after a device test. |
-| R7 | **Code shrinking** | R8 switched on for the release build. | A smaller download. The course is most of the size, so the gain is modest. | Small, but needs a device to test the result. |
+**Every extra is a module (decision 9).** The core is the course as it
+stands in 1.0: the path of units, lessons, review of words and forms, the
+reader, the reference. Everything added after it is built so that the app
+works without it:
+
+- **It can be left out of a build.** A feature has a name in one list in the
+  build, and its content sits in its own folder or its own pack. A build
+  without it compiles, passes its tests and has no dead button.
+- **The core does not know it.** The core offers a place where a feature may
+  attach (a pack in the Read tab, a kind of review item, a button on a
+  sentence, a second opinion on a translation) and works the same when
+  nothing is attached. No core screen imports a feature's code.
+- **The learner can switch it off**, where it changes how the app behaves,
+  and the progress record stays valid either way: what a feature stores is
+  kept apart from the core's record and may be ignored or deleted.
+- **Its sources are modules too**, as in section 4: a feature that rests on
+  a non-commercial source drops out of the `commercial` profile with it.
+- **Tests run both ways**: the walk through the app is run with all features
+  and with none.
+- **Anything large stays out of the base install.** Sound files or a
+  language model come as a separate pack. How a pack reaches the phone has
+  to be settled before the first such feature is built, because the app has
+  no permission to use the internet and says so in its privacy policy.
+
+The table's last column says how each item meets this.
+
+| # | Item | What it is | Why | Size | As a module |
+|---|---|---|---|---|---|
+| R1 | **Passages for Stages 2 to 6** | Two or three passages of continuous Latin after each stage, with notes and questions, chosen so that they need only the grammar taught so far. | The nine passages stand after Stages 1 and 7. The middle of the course, where most of the grammar is learnt, has nothing continuous to read. | Large: each passage is chosen, translated, annotated and read a second time. | Passage packs, as now: a passage is a file with the unit it follows; the path and the lessons never refer to it. |
+| R2 | **A fourth unit in Stage 6** | Impersonal verbs (*licet*, *oportet*, *pudet*) and subordinate clauses in reported speech. | The plan named both for Stage 6; they are not taught. | Medium: one unit with its cards, sentences and questions. | Part of the course, not an extra. A unit is a folder of content; the build takes the units it finds. |
+| R3 | **Review of constructions and scansion** | The Practise tab brings back "what is this case doing?", "why is this verb subjunctive?" and scanning a line, as it does words and forms. | What is reviewed now is vocabulary and morphology only; syntax, once passed, never returns. | Medium: the scheduler exists; the items and their exercises are new. | New kinds of review item, registered with the scheduler. Without them the Practise tab is as it is now. A switch in Profile. |
+| R4 | **Cicero and Phaedrus packs** | Two more author packs in the Read tab: a speech or letter of Cicero in pieces, and fables of Phaedrus (iambic senarii, a metre the course does not teach, so shown unscanned). | Named in the plan beside Virgil and Ovid. Phaedrus is the easiest real verse there is; Cicero is what most learners are aiming at. | Medium each. | Passage packs: each is a group of files; removing them removes the pack from the Read tab. |
+| R5 | **Streak freeze** | A missed day does not break the streak if a freeze is in hand; one is earned every so many days. | In the plan since the first version (section 2); a broken streak is the commonest reason people stop. | Small. | One rule beside the streak count, behind a build flag; the stored days are unchanged, so the streak is the same number without it on any day no freeze was used. |
+| R6 | **Latin marked as Latin** | Each piece of Latin on screen carries its language, so that a screen reader does not pronounce it as English. | Found in the accessibility pass. Android has no Latin voice of its own on most phones, so what is gained has to be heard on a device first. | Small, after a device test. | Not a feature: a property of the text on screen. |
+| R7 | **Code shrinking** | R8 switched on for the release build. | A smaller download. The course is most of the size, so the gain is modest. | Small, but needs a device to test the result. | Not a feature: a build setting. |
 
 #### Under study: the Latin read aloud
 
@@ -417,6 +443,8 @@ again. Nothing is decided; this is what was found on 2026-12-06.
   a few seconds each come to 10 to 25 MB compressed, more than the app is
   now, so it would be a pack the learner chooses to download or a larger
   install.
+- **As a module:** a sound pack and a play button that appears only when
+  the pack is on the phone. Without the pack no screen changes.
 - **Nobody can check it but a listener.** I cannot hear. The first step is a
   page of twenty sentences in each candidate voice for the owner to listen
   to; if none is good enough, the item is dropped, since a wrong
@@ -453,6 +481,10 @@ answered, offline. Nothing is decided; this is what was found on 2026-12-06.
   to compare the learner's translation with the course's, has a far easier
   task: it reads English and does not need to know Latin. Whether a 2 to
   4 GB model does that reliably is a question of measurement, not opinion.
+- **As a module:** the core asks "is there a tutor?" in two places, after a
+  wrong answer and in the translation exercise. With none, both behave as
+  they do today. The tutor, its model and anything it stores are a separate
+  part that the base app is built and tested without.
 - **The first step is an experiment, on a computer, with no change to the
   app.** Run both sizes over a few hundred real cases from the course
   (explain this wrong answer; is this translation acceptable; answer this
@@ -505,3 +537,4 @@ Made on 2026-12-04.
 | 6 | Sentence translations | AI-written and checked, except where a human translation already matches (Vulgate, grammar examples). |
 | 7 | Who reviews lesson content? | Nobody. Content is grounded on validated grammars and hand-annotated data instead (section 4). |
 | 8 | Online features | None in version 1. |
+| 9 | How are features added after version 1? (2026-12-06) | As modules: the app must build, pass its tests and work without any of them. See the roadmap in section 8. |
