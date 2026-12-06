@@ -1,0 +1,254 @@
+# Handoff: where the work stands and how to carry on
+
+Written 2026-12-06 for whoever picks the project up next, a person or an AI
+session starting from a fresh clone. Read this, then
+[PLAN.md](PLAN.md), sections 8 (roadmap) and 10 (the owner's decisions).
+
+## 1. Where things stand
+
+- **Version 1.0-rc5** (versionCode 15), a release candidate. The course has
+  7 stages, 53 units, 254 lessons, 3,029 real sentences and 22 reading
+  passages. The store name is "Cicero: Learn Latin"; the repository, the
+  package (`org.latinteacher.app`) and the CI artifact names keep the older
+  name "Latin Teacher".
+- Everything is on `main`. The build on GitHub (`.github/workflows/build.yml`)
+  was green at the last push. It runs the pipeline tests and the app tests
+  and builds a debug APK and a release bundle on every push.
+- Roadmap items R1 (passages for Stages 2 to 6), R2 (unit 6.04) and R3
+  (review of constructions and scansion) are done; each has a report in
+  [reports/](reports/).
+- The licence is in [LICENSE.md](../LICENSE.md): software MIT, course and
+  documents CC BY-NC-SA 4.0, every source under its own terms.
+- The repository is private. Making it public is the owner's step.
+
+**Two things have never been done, and every report must go on saying so:**
+
+1. The app has not run on a real phone. It is tested on the JVM with
+   Robolectric: thirteen tests play it like a learner and picture each
+   screen.
+2. Nobody who knows Latin has reviewed the course. The second readings were
+   done by other instances of the same AI model that wrote it.
+
+## 2. The owner's decisions
+
+They are binding and are listed in full in PLAN.md, section 10. In short:
+
+1. Authentic Latin only: every sentence is quoted from an ancient author or
+   the Vulgate, with its citation. No made-up Latin.
+2. No hearts or lives. A missed item comes back in the same lesson.
+3. The app is free and stays free, for study. The sources are kept as
+   separate modules all the same (`pipeline/modules.json`), so that the
+   non-commercial ones could be dropped.
+4. Classical authors plus the Vulgate.
+5. English first; all interface text is in `strings.xml` so that it can be
+   translated.
+6. Translations are written by the AI and checked.
+7. No human reviewer. The grammar is grounded on Allen & Greenough's New
+   Latin Grammar, which the cards cite by section. Wheelock's Latin is under
+   copyright: it may be consulted as a check, never quoted.
+8. Offline only. No account, no network permission, no analytics.
+9. Every extra feature is a module: the app must work without it.
+10. Credits: "Conceived and directed by Shmuel Shmuel. The app, the course
+    and its translations were written by Claude, an AI model made by
+    Anthropic."
+
+Working rules the owner set along the way:
+
+- Push to `main`; no pull request unless asked. Never rewrite history or
+  force-push without being asked.
+- Never commit a signing key or any secret. The release key comes only from
+  GitHub secrets, and never on a pull request.
+- No personal data in the repository beyond the credit name: no email
+  address, no contact details.
+- When fetching from Perseus or any other site: one request at a time, about
+  one a second, a plain descriptive User-Agent with no personal details.
+- Say plainly what was not checked. Do not report a thing as verified unless
+  it was.
+
+## 3. Setting up a fresh machine
+
+The app can be built and tested from a clone alone: the course database
+`app/src/main/assets/content.db` is committed. The sentence bank and the
+sources are needed only to change the course.
+
+### The app
+
+Needs JDK 17 or later (CI uses 21) and the Android SDK: platform 36,
+build-tools 35.0.0. With the command-line tools installed:
+
+```bash
+sdkmanager "platforms;android-36" "build-tools;35.0.0" "platform-tools"
+```
+
+Point Gradle at the SDK with `ANDROID_HOME` or a `local.properties` file
+holding `sdk.dir=...` (git-ignored). Then:
+
+```bash
+./gradlew :app:testDebugUnitTest :app:assembleDebug
+```
+
+The tests take about five minutes. Failures are easiest to read in
+`app/build/test-results/testDebugUnitTest/*.xml`; pictures of every screen
+are written to `app/build/outputs/screens/`, accessibility faults to
+`app/build/outputs/accessibility.txt`. Once the Gradle caches are filled,
+`--offline` saves time.
+
+### The course
+
+```bash
+bash pipeline/fetch_sources.sh /path/to/sources
+```
+
+downloads the treebanks, LASLA, Whitaker's WORDS, Allen & Greenough, the
+published scansion and a word list, each at the commit recorded in
+`pipeline/modules.json`. Keep the folder outside the repository.
+
+```bash
+python3 pipeline/build.py /path/to/sources corpus --out build
+```
+
+builds the sentence bank `build/content-free.sqlite` (about 160 MB, three
+minutes, git-ignored) from the corpus and `pipeline/curriculum.json`.
+
+```bash
+python3 pipeline/export_app.py build /path/to/sources --report build/app-content-report.json > export.log 2>&1
+```
+
+builds `content.db` from the bank and `content/`. Read the log: a line with
+`PROBLEM` is a fault in the content; a line beginning `export_app:` or a
+Python traceback means the old `content.db` was left in place. Do not run it
+while Gradle is testing: the tests read the same file.
+
+```bash
+cd pipeline && LATIN_SOURCES=/path/to/sources python3 -m pytest -q tests
+```
+
+runs the pipeline tests (67). Without `LATIN_SOURCES` those that need the
+sources skip themselves, which is what CI does.
+
+```bash
+python3 pipeline/show_unit.py 6.04 > unit.txt
+```
+
+prints what the app shows a learner for every word of a unit: dictionary
+entry, gloss, form, role, links, marked use, and the wrong answers of the
+gap exercise. See section 5.
+
+## 4. How the course is written
+
+One folder per stage, `content/stageN/`:
+
+| File | What it holds | Format |
+|---|---|---|
+| `N.MM.md` | The cards and tables of a unit | `# id Title`, `summary:`, `refs:` (sections of Allen & Greenough); `## Card: name`, prose, `- ` items, `[table key]`, `[ex] Latin` with a `note:` line; `## Paradigm: key \| title \| subtitle` with rows `\| label \| form :: meaning \|` |
+| `sentences.tsv` | The chosen sentences | edition \| citation \| text \| English, alternatives after `\|\|` \| optionally the unit to hold the sentence in |
+| `glossary.tsv` | Dictionary entries | `key\|headword\|gloss`; the key is `lemma`, `lemma/pos`, or `lemma+other` for an alias |
+| `explain.tsv` | Answers to "what is this word doing?" | key, unit, `Label :: explanation`, tab-separated |
+| `uses.tsv` | Which word of which sentence has which use | sentence \| word, or `word#n` for the n-th \| use |
+| `unlink.tsv` | Takes away a wrong "goes with" between two words | sentence \| word \| why |
+| `nogap.tsv` | Takes single wrong answers out of the gap exercise | sentence \| word \| forms, comma-separated, or `*` for no gap at all \| why |
+
+`content/analysis.tsv` corrects the sources' analysis of single words
+(`form|how the sentence begins|field=value, ...`). `content/passages/` holds
+the reading passages; copy the form of an existing one.
+
+The existing units are the best guide to the format. To add a unit, read
+[reports/roadmap-r2.md](reports/roadmap-r2.md), which records every step
+and every surprise of the last one.
+
+## 5. The method that proved necessary
+
+- **Choose sentences by hand.** Search the bank for the construction, read
+  the candidates, keep short ones that make sense alone. Translate each
+  yourself.
+- **Read the grammar before writing the card.** Each section of Allen &
+  Greenough named in `refs:` was read in the source first.
+- **Print what the app shows and read all of it** (`show_unit.py`). The
+  content build checks that things exist and fit together; it cannot see
+  that *libros* is shown as "free" instead of "books", that an adjective is
+  said to go with the wrong noun, or that a "wrong" answer is right. In unit
+  6.04 this reading found a dozen such faults.
+- **Have it read again by someone who has not seen your reasoning.** For an
+  AI session: fresh agents given the files and the grammar, not your
+  conclusions. One reads the cards against Allen & Greenough; others read
+  the sentences with the printout. Their findings are advice to weigh, and
+  they have found real errors every time.
+- **Write a report** in `docs/reports/` with a section "What was not
+  checked".
+
+## 6. Traps
+
+- A sentence should stand in only one unit. Before adding one, search the
+  `sentences.tsv` of every stage for it. In R2 two chosen sentences turned
+  out to be lesson sentences of earlier units and were taken out by hand.
+- Abbreviations such as "L." cannot be lined up with the sources' analysis.
+  Avoid sentences that have them.
+- Every `[ex]` example on a card must be a lesson sentence of that unit.
+  Every form in a table must be known to the dictionary or printed in the
+  grammar (`LEXICON_FORMS` in `export_app.py` holds the exceptions).
+- Unit 6.04 has no grammar tag of its own in `curriculum.json`
+  (`"skills": []`). Its sentences are held in place by the fifth field of
+  `sentences.tsv`. A new tag would re-grade the whole bank and move
+  sentences between earlier lessons.
+- **Stored progress is keyed by the number of the unit.** A unit put in the
+  middle of the course moves every later unit up by one. Nobody has the app
+  yet. After a release this needs a migration.
+- Several tests draw lessons by chance. A change that alters the order of
+  chance can bring out an old fault, or a test that only passed by luck. Two
+  such were found and fixed in R2; expect more.
+- The gap exercise offers other forms of the same word as wrong answers.
+  Rules in `export_app.py` (`NO_PERSONAL_PASSIVE`, `NO_PASSIVE`,
+  `SINGULAR_ONLY`) keep out forms that are right or are not Latin. They were
+  applied to the whole course, but only the gap answers of unit 6.04 have
+  been read by anyone.
+- Review keys: `w:` a word, `f:` a form, `u:` a use of a case or of the
+  subjunctive, `s:` verse. Constructions get up to three of the ten places
+  in a review; a switch on the profile screen turns them off.
+
+## 7. What comes next
+
+From the roadmap (PLAN.md, section 8), none started:
+
+| | Item | Note |
+|---|---|---|
+| R4 | Cicero and Phaedrus packs in the Read tab | Phaedrus is in a metre the course does not teach, so shown unscanned |
+| R5 | Streak freeze | Behind a build flag (decision 9) |
+| R6 | Latin marked as Latin for screen readers | Wants a test on a device first |
+| R7 | Code shrinking (R8) | Needs a device to test the result |
+
+Two studies, written up in PLAN.md and not decided: the Latin read aloud,
+and a tutor that runs on the phone.
+
+Smaller things left open:
+
+- The gap answers of units other than 6.04 have not been read since the new
+  rules.
+- The pipeline's `commercial` profile is kept but no longer worked on.
+
+## 8. What only the owner can do
+
+- Install the debug APK on a phone and try it. This is the largest unknown.
+- Make the repository public, then, if wanted, add a ruleset on `main` that
+  forbids deletion and force pushes. "Require a pull request" would also
+  block direct pushes from a working session.
+- Confirm the licence of the software. MIT was a default choice; GPL-3.0
+  would oblige forks to stay open, and is a change to one section of
+  LICENSE.md.
+- For Google Play: a developer account, a developer name and contact
+  address, an upload key in the repository's secrets, a closed test. The
+  steps are in [store/release.md](store/release.md). Search the store for
+  other apps called "Cicero" first, and decide whether the package name
+  stays.
+
+Questions left open, for the owner to weigh:
+
+- The course is offered under CC BY-NC-SA, and some of what it quotes comes
+  from sources under CC BY-SA. LICENSE.md keeps each source under its own
+  terms, which is the careful reading; whether the two fit together in one
+  database has not been checked by a lawyer.
+- The Perseus Hopper statement asks that modifications be offered back to
+  Perseus. The texts in `corpus/hopper/` were converted from their XML to
+  plain text. A short note to Perseus would settle it.
+- Every commit message carries a link to the working session that made it.
+  The links open only for the owner. Removing them would mean rewriting
+  history, so they were left.

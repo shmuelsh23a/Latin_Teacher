@@ -39,7 +39,11 @@ of others, credited in the app under "Sources and licences" and in
   [5c, Stage 7, verse and how to scan it](docs/reports/milestone-5c.md);
   [author packs: Virgil and Ovid in the Read tab](docs/reports/author-packs.md);
   [6, release work](docs/reports/milestone-6.md);
-  [roadmap R1, passages for Stages 2 to 6](docs/reports/roadmap-r1.md).
+  [roadmap R1, passages for Stages 2 to 6](docs/reports/roadmap-r1.md);
+  [roadmap R2, unit 6.04](docs/reports/roadmap-r2.md);
+  [roadmap R3, review of constructions and scansion](docs/reports/roadmap-r3.md).
+- **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
+  where it stands, how to set up, the method, the traps, what is next.
 - **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an
   LLM to adapt this project into an app for another language.
 - **[docs/store/](docs/store/release.md)** — what is needed to publish on
