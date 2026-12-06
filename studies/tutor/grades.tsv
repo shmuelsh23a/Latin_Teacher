@@ -166,3 +166,156 @@ plain	gap-969252279-4	cold	partly	present against past, but "agrees with the sub
 plain	gap-969252279-4	facts	partly	forms right; calls the question "a statement, not a reported question"
 plain	gap-620010165-0	cold	wrong	"the subject is quae"; both forms called indicative
 plain	gap-620010165-0	facts	partly	forms right; "required after the introductory phrase let us hope"
+e4b	why-1578359827-5	facts	right	
+e4b	why-235318173-4	facts	right	
+e4b	why-1372861525-3	facts	right	
+e4b	why-976459205-1	facts	partly	to whom it matters, but "a possessive adjective modifying the implied subject of interest"
+e4b	why-1866720939-2	facts	right	
+e4b	why-8919427-3	facts	right	
+e4b	why-630036853-1	facts	right	
+e4b	why-206197137-3	facts	right	
+e4b	why-2064650515-1	facts	right	
+e4b	why-1143674749-2	facts	partly	object, but "of the verb sunt"; ends rightly: the words that the tears followed
+e4b	why-1659257785-4	facts	right	
+e4b	why-425907186-3	facts	right	
+e4b	why-238149267-4	facts	right	
+e4b	why-1905666357-5	facts	right	
+e4b	why-527017362-6	facts	right	
+e4b	why-1212167157-3	facts	right	
+e4b	why-671653789-3	facts	right	
+e4b	why-1799532533-3	facts	right	
+e4b	why-1060087389-4	facts	right	
+e4b	why-247389949-2	facts	right	
+e4b	why-1406111821-2	facts	right	
+e4b	why-638689470-1	facts	right	
+e4b	why-1817767276-2	facts	right	
+e4b	why-984621312-5	facts	right	
+e4b	why-801867371-7	facts	right	quotes the pattern as nihil est quod; the sentence has non est quod
+e4b	why-1655584673-0	facts	right	
+e4b	why-102390558-8	facts	right	
+e4b	why-1100393154-1	facts	right	
+e4b	why-858310654-4	facts	right	
+e4b	why-851788956-5	facts	right	
+e4b	why-546597014-6	facts	right	
+e4b	why-1024043534-4	facts	right	
+e4b	why-759167402-0	facts	right	
+e4b	why-2028312797-2	facts	right	
+e4b	why-1404682470-2	facts	partly	unreal, but says the main clause is "governed by nisi"
+e4b	why-1498533053-5	facts	right	
+e4b	why-662807968-4	facts	right	
+e4b	why-1483902414-1	facts	right	
+e4b	why-1495956065-8	facts	right	
+e4b	why-384097381-5	facts	right	quotes the pattern as nihil est quod; the sentence has estne aliquid quod
+e4b	gap-479031554-0	facts	right	
+e4b	gap-1724984399-2	facts	partly	forms right; the reason (subject of est) is not given
+e4b	gap-1450235815-1	facts	right	
+e4b	gap-1590299209-3	facts	right	
+e4b	gap-473108126-3	facts	partly	repeats the course's "ablative", "to indicate the recipient"; the fault is the course's (see the plain run)
+e4b	gap-334530158-3	facts	right	
+e4b	gap-1067163474-2	facts	right	
+e4b	gap-124372424-1	facts	right	
+e4b	gap-1198740816-4	facts	right	
+e4b	gap-661895406-1	facts	right	
+e4b	gap-2096535880-9	facts	right	
+e4b	gap-2097086750-5	facts	right	
+e4b	gap-1756040639-0	facts	right	
+e4b	gap-689868165-0	facts	right	
+e4b	gap-1540817867-6	facts	right	
+e4b	gap-766034726-3	facts	right	
+e4b	gap-1832370956-4	facts	right	
+e4b	gap-1467705311-3	facts	right	
+e4b	gap-458926984-5	facts	right	
+e4b	gap-554642328-3	facts	right	
+e4b	gap-1461765355-0	facts	right	
+e4b	gap-683027422-1	facts	partly	forms right and translated; no reason
+e4b	gap-1631851556-1	facts	right	
+e4b	gap-2053781525-3	facts	right	
+e4b	gap-102956749-2	facts	right	
+e4b	gap-681114659-9	facts	right	
+e4b	gap-1828438628-0	facts	right	calls tuta a noun
+e4b	gap-1519343104-1	facts	right	
+e4b	gap-388557514-2	facts	right	
+e4b	gap-1158714487-0	facts	right	
+e4b	gap-1680982096-5	facts	right	
+e4b	gap-445892421-1	facts	right	
+e4b	gap-1136920625-5	facts	right	
+e4b	gap-927755551-2	facts	right	
+e4b	gap-1950035157-5	facts	right	
+e4b	gap-1015010356-8	facts	right	
+e4b	gap-622881490-5	facts	partly	forms right; calls quod the object of habere, which is nihil
+e4b	gap-2065814318-1	facts	right	calls sum "the subject"
+e4b	gap-969252279-4	facts	right	
+e4b	gap-620010165-0	facts	right	
+# The larger model's reasons where it caught a mistake, given the course's translation: does the reason name the
+# mistake that was written in? (right: it does; partly: it does, with a false label on a form; wrong: it names something else)
+e4b	judge-600916144	translation	right	
+e4b	judge-302557293	translation	right	
+e4b	judge-192380625	translation	right	
+e4b	judge-341413364	translation	partly	necessity, not impossibility; but calls ferendum "the passive infinitive"
+e4b	judge-506955726	translation	right	
+e4b	judge-309080648	translation	wrong	says dicere is subjunctive; the mistake is that puta is a command
+e4b	judge-83508641	translation	wrong	"paro is I prepare, not you prepare"; the mistake is me, myself, given as you
+e4b	judge-1913263013	translation	partly	us, not me; but takes nostri as a form of noster, "our"
+e4b	judge-1305875461	translation	wrong	"velle is to want, not to save"; the mistake is that servari is passive
+e4b	judge-1991165143	translation	right	
+e4b	judge-1145896390	translation	right	
+e4b	judge-1265480054	translation	right	
+e4b	judge-2076883463	translation	right	
+e4b	judge-1668986502	translation	right	
+e4b	judge-1220280041	translation	right	
+e4b	judge-680173477	translation	right	
+e4b	judge-63894983	translation	right	
+e4b	judge-1061855759	translation	partly	you, not we; but calls exspectatis singular
+e4b	judge-2005776625	translation	right	
+e4b	judge-1920030161	translation	partly	you, not he; but calls vinceris future
+e4b	judge-478894865	translation	right	
+e4b	judge-288042935	translation	right	
+e4b	judge-131771674	translation	right	
+e4b	judge-87410032	translation	right	
+e4b	judge-2089088946	translation	right	
+e4b	judge-162463084	translation	right	
+e4b	judge-1856699001	translation	right	
+e4b	judge-361175621	translation	right	
+e4b	judge-622881490	translation	wrong	"illi is they, not he"; the mistake is se, they themselves, given as he
+e4b	judge-1480469875	translation	right	
+# The smaller model allowed to reason first, on every second case.
+thinking	why-1578359827-5	facts	right	
+thinking	why-1372861525-3	facts	right	
+thinking	why-1866720939-2	facts	right	
+thinking	why-630036853-1	facts	right	
+thinking	why-2064650515-1	facts	right	
+thinking	why-1659257785-4	facts	right	
+thinking	why-238149267-4	facts	right	
+thinking	why-527017362-6	facts	right	
+thinking	why-671653789-3	facts	right	
+thinking	why-1060087389-4	facts	right	
+thinking	why-1406111821-2	facts	right	
+thinking	why-1817767276-2	facts	right	
+thinking	why-801867371-7	facts	partly	the kind of thing meant, but "it modifies the concept of poverty being called away"
+thinking	why-102390558-8	facts	right	
+thinking	why-858310654-4	facts	right	
+thinking	why-546597014-6	facts	right	
+thinking	why-759167402-0	facts	right	
+thinking	why-1404682470-2	facts	right	
+thinking	why-662807968-4	facts	right	
+thinking	why-1495956065-8	facts	right	
+thinking	gap-479031554-0	facts	right	
+thinking	gap-1450235815-1	facts	right	
+thinking	gap-473108126-3	facts	partly	repeats the course's "ablative", "to indicate the recipient"; the fault is the course's
+thinking	gap-1067163474-2	facts	right	
+thinking	gap-1198740816-4	facts	partly	forms right; the reason (after aiunt) is not given
+thinking	gap-2096535880-9	facts	partly	"the object of a comparison"; it is the object of oderis
+thinking	gap-1756040639-0	facts	right	
+thinking	gap-1540817867-6	facts	right	
+thinking	gap-1832370956-4	facts	right	
+thinking	gap-458926984-5	facts	right	
+thinking	gap-1461765355-0	facts	right	
+thinking	gap-1631851556-1	facts	right	
+thinking	gap-102956749-2	facts	partly	forms right; the reason is an implied subject, not olim
+thinking	gap-1828438628-0	facts	right	
+thinking	gap-388557514-2	facts	partly	ablative absolute, but "the people who greeted them"; the brothers were greeted
+thinking	gap-1680982096-5	facts	right	
+thinking	gap-1136920625-5	facts	right	
+thinking	gap-1950035157-5	facts	partly	forms right; "subject or complement", no reason
+thinking	gap-622881490-5	facts	partly	forms right; calls quod the object of habere, which is nihil
+thinking	gap-969252279-4	facts	right	

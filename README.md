@@ -43,7 +43,8 @@ of others, credited in the app under "Sources and licences" and in
   [roadmap R2, unit 6.04](docs/reports/roadmap-r2.md);
   [roadmap R3, review of constructions and scansion](docs/reports/roadmap-r3.md);
   [roadmap R4, Cicero and Phaedrus in the Read tab](docs/reports/roadmap-r4.md);
-  [roadmap R5, the streak freeze](docs/reports/roadmap-r5.md).
+  [roadmap R5, the streak freeze](docs/reports/roadmap-r5.md);
+  [the tutor study: can a model on the phone answer a learner?](docs/reports/tutor-experiment.md).
 - **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
   where it stands, how to set up, the method, the traps, what is next.
 - **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an

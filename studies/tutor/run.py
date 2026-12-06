@@ -10,7 +10,7 @@ Each case is asked afresh (no memory of the others), with the sampling fixed so 
   compare      (translation cases only) with the course's translation, and asked to name the difference in
                meaning first and give the verdict last
 
-usage: run.py MODEL.litertlm [--name NAME] [--thinking] [--conditions a,b] [--every N] [--only N] [--threads N]
+usage: run.py MODEL.litertlm [--name NAME] [--thinking] [--conditions a,b] [--tasks why,gap] [--every N] [--only N] [--threads N]
 Needs the package litert-lm (pip install litert-lm). Answers go to answers.jsonl beside this file, or to
 answers-NAME.jsonl; a run that was stopped carries on where it left off, and a condition added later is filled in.
 --thinking lets the model reason before it answers; --every N takes every Nth case.
@@ -52,6 +52,7 @@ def main():
     name = args[args.index("--name") + 1] if "--name" in args else None
     wanted = args[args.index("--conditions") + 1].split(",") if "--conditions" in args else None
     every = int(args[args.index("--every") + 1]) if "--every" in args else 1
+    tasks = args[args.index("--tasks") + 1].split(",") if "--tasks" in args else None
     cases = json.load(open(os.path.join(HERE, "cases.json"), encoding="utf-8"))[::every]
     if only:
         step = max(1, len(cases) // only)
@@ -66,6 +67,8 @@ def main():
     print("model loaded in %.1f s" % (time.time() - t0), flush=True)
     with open(path, "a", encoding="utf-8") as out:
         for i, case in enumerate(cases):
+            if tasks and case["task"] not in tasks:
+                continue
             for condition, system, user in prompts(case):
                 if (case["id"], condition) in done or (wanted and condition not in wanted):
                     continue

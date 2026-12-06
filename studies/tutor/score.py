@@ -118,8 +118,15 @@ def main():
                 for cond in ("cold", "facts"):
                     rows = [a for a in by[(task, cond)] if kind is None or cases[a["id"]]["kind"] == kind]
                     count = collections.Counter(g.get((run, a["id"], cond), ("ungraded",))[0] for a in rows)
-                    print("  %-4s %-5s %-6s %s" % (task, kind or "", cond, "; ".join(
-                        "%s %s" % (k, pct(count[k], len(rows))) for k in ("right", "partly", "wrong", "ungraded") if count[k])))
+                    if rows and set(count) != {"ungraded"}:
+                        print("  %-4s %-5s %-6s %s" % (task, kind or "", cond, "; ".join(
+                            "%s %s" % (k, pct(count[k], len(rows))) for k in ("right", "partly", "wrong", "ungraded") if count[k])))
+        for cond in ("cold", "translation", "compare", "facts"):
+            rows = [g[(run, a["id"], cond)][0] for a in by[("judge", cond)] if (run, a["id"], cond) in g]
+            if rows:
+                count = collections.Counter(rows)
+                print("  judge, the reason given for a mistake caught, %s: %s" % (cond, "; ".join(
+                    "%s %s" % (k, pct(count[k], len(rows))) for k in ("right", "partly", "wrong") if count[k])))
 
 
 if __name__ == "__main__":

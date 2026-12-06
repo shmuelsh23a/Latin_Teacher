@@ -14,12 +14,17 @@ again.
 | `cases.json` | the cases: question, the facts the app holds, and the answer the course knows |
 | `run.py` | puts the cases to a model and writes down its answers |
 | `answers.jsonl` | Gemma 4 E2B, answering at once |
-| `answers-e4b.jsonl` | Gemma 4 E4B, answering at once |
+| `answers-e4b.jsonl` | Gemma 4 E4B, answering at once (asked cold on every second case only) |
 | `answers-thinking.jsonl` | Gemma 4 E2B, allowed to reason first, on every second case |
 | `score.py` | scores what a program can score, and counts the grades |
 | `grades.tsv` | every explanation that was read, with its grade and the reason |
+| `grades-second.tsv` | the same answers graded again by a second reader |
 
-`cases.json` was drawn from the content database of version 1.0-rc7.
+`cases.json` was drawn from the content database of version 1.0-rc7 as it
+stood before the corrections the study led to (three sentences changed; the
+report lists them). Drawn again from today's database the cases are the
+same but for those sentences, so `make_cases.py` should not be run over the
+`cases.json` that these answers belong to.
 
 ## Running it again
 
@@ -40,11 +45,19 @@ venv/bin/python run.py gemma-4-E2B-it.litertlm
 ```
 
 ```bash
-venv/bin/python run.py gemma-4-E4B-it.litertlm --name e4b
+venv/bin/python run.py gemma-4-E4B-it.litertlm --name e4b --conditions facts,translation,compare
 ```
 
 ```bash
-venv/bin/python run.py gemma-4-E2B-it.litertlm --name thinking --thinking --every 2 --conditions facts,compare
+venv/bin/python run.py gemma-4-E4B-it.litertlm --name e4b --every 2 --conditions cold
+```
+
+```bash
+venv/bin/python run.py gemma-4-E2B-it.litertlm --name thinking --thinking --every 2 --tasks why,gap --conditions facts
+```
+
+```bash
+venv/bin/python run.py gemma-4-E2B-it.litertlm --name thinking --thinking --every 2 --tasks judge --conditions translation
 ```
 
 ```bash

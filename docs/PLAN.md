@@ -513,14 +513,33 @@ answered, offline. Nothing is decided; this is what was found on 2026-12-06.
   wrong answer and in the translation exercise. With none, both behave as
   they do today. The tutor, its model and anything it stores are a separate
   part that the base app is built and tested without.
-- **The first step is an experiment, on a computer, with no change to the
-  app.** Run both sizes over a few hundred real cases from the course
-  (explain this wrong answer; is this translation acceptable; answer this
-  question about the sentence), with and without the stored analysis, and
-  score the answers against what the course knows. The outcome decides
-  whether the item is built, for which tasks, and with which model. The
-  task with most to gain is the free translation exercise, which today can
-  only show the course's translation beside the learner's.
+- **The first step was an experiment, on a computer, with no change to the
+  app.** It was run on 2026-12-06 with both sizes on 140 real cases
+  (explain this case or subjunctive; explain this wrong gap answer; is this
+  translation acceptable), with and without the stored analysis:
+  [reports/tutor-experiment.md](reports/tutor-experiment.md). What it
+  found:
+  - Asked cold, neither size can be trusted: the smaller one names the
+    right case of a word 7 times in 20.
+  - With the stored analysis the smaller one (E2B) still says something
+    false in one explanation in three. It is not good enough for any task.
+  - With the stored analysis the larger one (E4B) gave 73 right
+    explanations in 80 and no wrong one; the other 7 added something false
+    to a right point, always something the stored analysis does not hold
+    (which verb a word depends on, what it agrees with).
+  - Judging a translation, the larger one, given only the course's
+    translation, was right 55 times in 60 and let no mistake through. The
+    smaller one rejects nearly everything. Giving the larger one more to
+    read made it worse.
+  - The reading also showed faults in the course's own analysis; those
+    found are in the report.
+- **Where that leaves the item.** Not on the roadmap. A tutor on the
+  smaller model should not be built. The one use that adds something the
+  app cannot already do is a second opinion on a free translation, from the
+  larger model (a 3.7 GB download, and too much memory for a phone with
+  6 GB). Before that is built it needs a second experiment: more cases,
+  among them translations that are half right, on a real phone, with Gemini
+  Nano beside it. Whether to go on is the owner's decision.
 
 Sources for the two studies, read on 2026-12-06: the model cards of
 [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm)

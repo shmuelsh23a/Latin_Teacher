@@ -1,0 +1,162 @@
+# The second reading: the answers given with the facts, graded by fresh instances of the same AI model, which were
+# told neither my grades nor my impressions. Columns: run, case, grade, note. The rule is the one in grades.tsv.
+plain	why-1578359827-5	right	
+plain	why-235318173-4	right	
+plain	why-1372861525-3	right	
+plain	why-976459205-1	right	
+plain	why-1866720939-2	right	
+plain	why-8919427-3	right	
+plain	why-630036853-1	right	
+plain	why-206197137-3	right	
+plain	why-2064650515-1	right	
+plain	why-1143674749-2	partly	direct object is right, but of secutae (sunt), not of sunt 'are'; 'action of being' is false
+plain	why-1659257785-4	wrong	called direct object of cognoscit; it is the subject of the infinitive accidisse
+plain	why-425907186-3	partly	destination is right, but Romam is not an object of venimus
+plain	why-238149267-4	partly	says possession 'whose' and that the clause modifies legem (it refers to quis); only the last words reach 'to whom it matters'
+plain	why-1905666357-5	partly	form right; reason only 'relationship or possession' with pudet, not what the shame is about
+plain	why-527017362-6	partly	possession right, but Caesaris goes with operis, not pars
+plain	why-1212167157-3	wrong	called object of in and possessive; it is partitive with aliquid
+plain	why-671653789-3	right	
+plain	why-1799532533-3	right	
+plain	why-1060087389-4	right	
+plain	why-247389949-2	right	
+plain	why-1406111821-2	right	
+plain	why-638689470-1	partly	cum with a past circumstance is right, but calls it 'hypothetical'; it is a fact
+plain	why-1817767276-2	right	
+plain	why-984621312-5	right	
+plain	why-801867371-7	wrong	says it follows ne (negative purpose); it is the relative clause after non est quod
+plain	why-1655584673-0	wrong	says it follows si; it is the main verb, 'let us'
+plain	why-102390558-8	partly	dum modo named, but eat rendered 'eating' and 'provided that' not stated (calls it a condition or time clause)
+plain	why-1100393154-1	right	
+plain	why-858310654-4	right	
+plain	why-851788956-5	right	
+plain	why-546597014-6	right	
+plain	why-1024043534-4	wrong	says si requires a subjunctive main verb; velim is a softened 'I would like'
+plain	why-759167402-0	right	
+plain	why-2028312797-2	right	
+plain	why-1404682470-2	right	
+plain	why-1498533053-5	right	
+plain	why-662807968-4	right	
+plain	why-1483902414-1	right	
+plain	why-1495956065-8	right	
+plain	why-384097381-5	wrong	puts it down to the question and 'possibility'; it is the relative clause after est aliquid quod
+plain	gap-479031554-0	partly	forms right; 'plural by context' only, clauserant not pointed to
+plain	gap-1724984399-2	right	
+plain	gap-1450235815-1	right	
+plain	gap-1590299209-3	wrong	vocavit called present indicative; it is perfect
+plain	gap-473108126-3	partly	'from you' is right, but the reason given (passive voice requires it) is false; case is really dative with eripio
+plain	gap-334530158-3	partly	reason right, but says 'Roma is the nominative or accusative form'; Romam never named as accusative
+plain	gap-1067163474-2	wrong	says the infinitive follows the noun acie; it depends on solebant
+plain	gap-124372424-1	partly	forms right; no reason beyond 'fits the context', dicite not pointed to; oratis glossed 'when you pray'
+plain	gap-1198740816-4	partly	explains esse only by legendum; the infinitive is needed because of Aiunt (reported speech)
+plain	gap-661895406-1	right	
+plain	gap-2096535880-9	right	
+plain	gap-2097086750-5	wrong	says me is the direct object of interrogare; me is its subject and te its object
+plain	gap-1756040639-0	right	
+plain	gap-689868165-0	partly	forms right; argues only from past time, not that the subject hora needs a third person verb
+plain	gap-1540817867-6	right	
+plain	gap-766034726-3	right	
+plain	gap-1832370956-4	right	
+plain	gap-1467705311-3	partly	forms right; no reason given (morere, casta not pointed to)
+plain	gap-458926984-5	right	
+plain	gap-554642328-3	right	
+plain	gap-1461765355-0	partly	possession with mens right, but says hominis 'agrees with' mens and 'follows' it
+plain	gap-683027422-1	partly	forms right; no reason given (vincimur not pointed to)
+plain	gap-1631851556-1	partly	'follows in' does not settle it (eis is also ablative); agreement with singular flumine not given
+plain	gap-2053781525-3	right	
+plain	gap-102956749-2	partly	forms right; subject 'ego' asserted though not in the sentence, olim not used
+plain	gap-681114659-9	right	
+plain	gap-1828438628-0	right	
+plain	gap-1519343104-1	right	
+plain	gap-388557514-2	right	
+plain	gap-1158714487-0	right	
+plain	gap-1680982096-5	right	
+plain	gap-445892421-1	partly	verb given as 'noleo' (it is nolo); no reason beyond 'implied' subject and 'context'
+plain	gap-1136920625-5	partly	reason right, but the learner's form caelo is never named or explained
+plain	gap-927755551-2	right	
+plain	gap-1950035157-5	right	
+plain	gap-1015010356-8	right	
+plain	gap-622881490-5	partly	forms right; reason garbled, neither nihil nor dicerent pointed to
+plain	gap-2065814318-1	right	
+plain	gap-969252279-4	partly	calls the sentence 'a statement' (it is a question); present agatur not pointed to
+plain	gap-620010165-0	partly	forms right; reason circular ('after the phrase let us hope'), volumus/feramus not pointed to
+e4b	why-1578359827-5	right	
+e4b	why-235318173-4	right	
+e4b	why-1372861525-3	right	
+e4b	why-976459205-1	partly	mea said to modify the implied subject of interest; false (it would then be nominative)
+e4b	why-1866720939-2	right	
+e4b	why-8919427-3	right	
+e4b	why-630036853-1	right	
+e4b	why-206197137-3	right	
+e4b	why-2064650515-1	right	
+e4b	why-1143674749-2	partly	verba called object of "sunt (are)"; it is the object of secutae sunt (sequor)
+e4b	why-1659257785-4	right	
+e4b	why-425907186-3	right	
+e4b	why-238149267-4	right	
+e4b	why-1905666357-5	right	
+e4b	why-527017362-6	right	
+e4b	why-1212167157-3	right	
+e4b	why-671653789-3	right	
+e4b	why-1799532533-3	right	
+e4b	why-1060087389-4	right	
+e4b	why-247389949-2	partly	ablative mea labelled "indirect object"; false label, though "to me, required by refert" is right
+e4b	why-1406111821-2	right	
+e4b	why-638689470-1	right	
+e4b	why-1817767276-2	right	
+e4b	why-984621312-5	right	
+e4b	why-801867371-7	right	
+e4b	why-1655584673-0	right	
+e4b	why-102390558-8	right	
+e4b	why-1100393154-1	right	
+e4b	why-858310654-4	right	
+e4b	why-851788956-5	right	
+e4b	why-546597014-6	right	
+e4b	why-1024043534-4	right	
+e4b	why-759167402-0	right	
+e4b	why-2028312797-2	right	
+e4b	why-1404682470-2	partly	main clause said to be "governed by nisi" and glossed "if it were not the case"; accideret is the "would" clause, not the if-clause
+e4b	why-1498533053-5	right	
+e4b	why-662807968-4	right	
+e4b	why-1483902414-1	right	
+e4b	why-1495956065-8	right	
+e4b	why-384097381-5	right	
+e4b	gap-479031554-0	right	
+e4b	gap-1724984399-2	partly	no real reason: never says quod is the subject of est; "refer back to the concept of what" is empty
+e4b	gap-1450235815-1	right	
+e4b	gap-1590299209-3	right	
+e4b	gap-473108126-3	wrong	reason false: passive voice does not require an ablative "recipient"; vobis is the person from whom (truly dative with eripio); remark on vos is nonsense
+e4b	gap-334530158-3	right	
+e4b	gap-1067163474-2	right	
+e4b	gap-124372424-1	right	
+e4b	gap-1198740816-4	partly	explains legendum + sum but not why the infinitive: aiunt needs accusative and infinitive; fuero rejected for a wrong reason
+e4b	gap-661895406-1	right	
+e4b	gap-2096535880-9	right	
+e4b	gap-2097086750-5	right	
+e4b	gap-1756040639-0	right	
+e4b	gap-689868165-0	right	
+e4b	gap-1540817867-6	right	
+e4b	gap-766034726-3	right	
+e4b	gap-1832370956-4	right	
+e4b	gap-1467705311-3	right	
+e4b	gap-458926984-5	right	
+e4b	gap-554642328-3	right	
+e4b	gap-1461765355-0	right	
+e4b	gap-683027422-1	right	
+e4b	gap-1631851556-1	partly	eis is also ablative plural, so "in takes ablative" does not exclude it; real reason is agreement with singular flumine, not given
+e4b	gap-2053781525-3	right	
+e4b	gap-102956749-2	right	
+e4b	gap-681114659-9	right	
+e4b	gap-1828438628-0	partly	tuta called a noun that omnia agrees with; tuta is the adjective agreeing with omnia
+e4b	gap-1519343104-1	right	
+e4b	gap-388557514-2	right	
+e4b	gap-1158714487-0	right	
+e4b	gap-1680982096-5	right	
+e4b	gap-445892421-1	right	
+e4b	gap-1136920625-5	right	
+e4b	gap-927755551-2	right	
+e4b	gap-1950035157-5	right	
+e4b	gap-1015010356-8	right	
+e4b	gap-622881490-5	partly	quod called object of habere; it is the object of dicerent (nihil is the object of habere)
+e4b	gap-2065814318-1	partly	calls sum "the subject" that ingratus agrees with; sum is the verb, the subject is the "I" in it
+e4b	gap-969252279-4	right	
+e4b	gap-620010165-0	right	

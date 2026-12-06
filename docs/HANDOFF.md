@@ -245,12 +245,20 @@ From the roadmap (PLAN.md, section 8), none started. Both want a phone:
 | R7 | Code shrinking (R8) | Needs a device to test the result |
 
 Two studies, written up in PLAN.md and not decided: the Latin read aloud,
-and a tutor that runs on the phone.
+and a tutor that runs on the phone. The tutor's first experiment has been
+run ([reports/tutor-experiment.md](reports/tutor-experiment.md); the
+cases, answers and grades are in `studies/tutor/`): the smaller model is
+not good enough, the larger one is worth a second experiment on a real
+phone for the translation exercise only, and the owner decides.
 
 Smaller things left open:
 
 - The gap answers of units other than 6.04 have not been read since the new
   rules.
+- The tutor study read 80 lesson sentences closely and found faults in the
+  analysis of six of them. Four are corrected; the report lists the rest
+  (*eadem*, *suis*, *improbius*, *quae*). The other lesson sentences have
+  not been read in that way.
 - The pipeline's `commercial` profile is kept but no longer worked on.
 
 ## 8. What only the owner can do
