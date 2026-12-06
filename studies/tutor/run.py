@@ -7,9 +7,13 @@ Each case is asked afresh (no memory of the others), with the sampling fixed so 
   facts        with everything the app holds about the sentence: translation, and for every word its dictionary
                entry, form, role and marked use
 
-usage: run.py MODEL.litertlm [--only N] [--threads N] [--thinking]
-Needs the package litert-lm (pip install litert-lm). Answers go to answers.jsonl beside this file (or
-answers-thinking.jsonl); a run that was stopped carries on where it left off.
+  compare      (translation cases only) with the course's translation, and asked to name the difference in
+               meaning first and give the verdict last
+
+usage: run.py MODEL.litertlm [--name NAME] [--thinking] [--conditions a,b] [--every N] [--only N] [--threads N]
+Needs the package litert-lm (pip install litert-lm). Answers go to answers.jsonl beside this file, or to
+answers-NAME.jsonl; a run that was stopped carries on where it left off, and a condition added later is filled in.
+--thinking lets the model reason before it answers; --every N takes every Nth case.
 """
 import json, os, sys, time
 import litert_lm as L
@@ -29,6 +33,13 @@ def prompts(case):
     if case["task"] == "judge":
         out.append(("translation", TUTOR + GROUNDED,
                     "Sentence: %s\nCourse translation: %s\n\n%s" % (case["sentence"], case["translation"], q)))
+        out.append(("compare", TUTOR + GROUNDED,
+                    "Sentence: %s\nCourse translation: %s\nLearner's translation: %s\n\n"
+                    "Does the learner's translation say the same thing as the course translation? A difference of "
+                    "wording does not matter. A difference in who does what, in tense, in number, in a negative or in "
+                    "the meaning of a word does. First say in one sentence what the difference in meaning is, or that "
+                    "there is none. Then end with a line \"Verdict: acceptable\" or \"Verdict: not acceptable\"."
+                    % (case["sentence"], case["translation"], case["learner"])))
     out.append(("facts", TUTOR + GROUNDED, "%s\n\nWhat the app knows about the sentence:\n%s" % (q, case["facts"])))
     return out
 
@@ -38,11 +49,14 @@ def main():
     thinking = "--thinking" in args
     only = int(args[args.index("--only") + 1]) if "--only" in args else None
     threads = int(args[args.index("--threads") + 1]) if "--threads" in args else 4
-    cases = json.load(open(os.path.join(HERE, "cases.json"), encoding="utf-8"))
+    name = args[args.index("--name") + 1] if "--name" in args else None
+    wanted = args[args.index("--conditions") + 1].split(",") if "--conditions" in args else None
+    every = int(args[args.index("--every") + 1]) if "--every" in args else 1
+    cases = json.load(open(os.path.join(HERE, "cases.json"), encoding="utf-8"))[::every]
     if only:
         step = max(1, len(cases) // only)
         cases = cases[::step][:only]
-    path = os.path.join(HERE, "answers-thinking.jsonl" if thinking else "answers.jsonl")
+    path = os.path.join(HERE, "answers-%s.jsonl" % name if name else "answers.jsonl")
     done = set()
     if os.path.exists(path):
         done = {(r["id"], r["condition"]) for r in map(json.loads, open(path, encoding="utf-8"))}
@@ -53,7 +67,7 @@ def main():
     with open(path, "a", encoding="utf-8") as out:
         for i, case in enumerate(cases):
             for condition, system, user in prompts(case):
-                if (case["id"], condition) in done:
+                if (case["id"], condition) in done or (wanted and condition not in wanted):
                     continue
                 t = time.time()
                 conv = engine.create_conversation(

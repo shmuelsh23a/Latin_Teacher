@@ -86,3 +86,83 @@ plain	why-1495956065-8	cold	wrong	ne as a negative wish; the fearing is not seen
 plain	why-1495956065-8	facts	right	
 plain	why-384097381-5	cold	wrong	circular
 plain	why-384097381-5	facts	wrong	"a question about something possible"; the kind of thing meant is not given
+plain	gap-479031554-0	cold	partly	plural subject, but calls detrectabat "present or perfect"
+plain	gap-479031554-0	facts	right	
+plain	gap-1724984399-2	cold	partly	no case named; quorum called a possessive pronoun
+plain	gap-1724984399-2	facts	right	
+plain	gap-1450235815-1	cold	right	
+plain	gap-1450235815-1	facts	right	
+plain	gap-1590299209-3	cold	wrong	"vocaverat is not a valid conjugation"
+plain	gap-1590299209-3	facts	wrong	calls vocavit present, though the facts say perfect
+plain	gap-473108126-3	cold	right	says dative, which is what Allen & Greenough 381 teaches with eripio; the course has ablative here
+plain	gap-473108126-3	facts	partly	repeats the course's "ablative"; the reason it adds is empty. The fault is the course's
+plain	gap-334530158-3	cold	wrong	argues that Romam, the wrong answer, is right
+plain	gap-334530158-3	facts	partly	ablative of the place left, but calls Roma "nominative or accusative" in the same breath
+plain	gap-1067163474-2	cold	wrong	"the verb needs to be in the accusative case"
+plain	gap-1067163474-2	facts	partly	forms right; says the infinitive follows acie, not solebant
+plain	gap-124372424-1	cold	wrong	every form misnamed
+plain	gap-124372424-1	facts	right	
+plain	gap-1198740816-4	cold	wrong	esse called present indicative
+plain	gap-1198740816-4	facts	partly	forms right; the reason (after aiunt) is not given
+plain	gap-661895406-1	cold	wrong	hic taken as "here", hi called singular
+plain	gap-661895406-1	facts	right	
+plain	gap-2096535880-9	cold	wrong	"object of the preposition quam"; mors "nominative or accusative"
+plain	gap-2096535880-9	facts	right	loosely worded
+plain	gap-2097086750-5	cold	right	
+plain	gap-2097086750-5	facts	partly	forms right; reasons from me being the object, which it is not
+plain	gap-1756040639-0	cold	wrong	"the verb manus (to hear)"
+plain	gap-1756040639-0	facts	right	
+plain	gap-689868165-0	cold	right	
+plain	gap-689868165-0	facts	right	
+plain	gap-1540817867-6	cold	partly	third against first person, but calls simus indicative
+plain	gap-1540817867-6	facts	right	
+plain	gap-766034726-3	cold	wrong	ingenium "treated as plural"; movemur "first-person singular"
+plain	gap-766034726-3	facts	right	
+plain	gap-1832370956-4	cold	partly	no case named; quo "relative pronoun or adverb"
+plain	gap-1832370956-4	facts	right	
+plain	gap-1467705311-3	cold	wrong	es taken for a form of morere
+plain	gap-1467705311-3	facts	partly	forms right; no reason
+plain	gap-458926984-5	cold	wrong	vetat called subjunctive "after the conjunction quoque"
+plain	gap-458926984-5	facts	right	
+plain	gap-554642328-3	cold	partly	subject of quaerit, but calls neminis dative
+plain	gap-554642328-3	facts	right	
+plain	gap-1461765355-0	cold	partly	genitive, but calls homine dative
+plain	gap-1461765355-0	facts	partly	forms right; says hominis "agrees with mens"
+plain	gap-683027422-1	cold	partly	first person plural, but "we are the ones who will be indulged"
+plain	gap-683027422-1	facts	partly	forms right; no reason
+plain	gap-1631851556-1	cold	wrong	eo taken for a form of esse
+plain	gap-1631851556-1	facts	right	
+plain	gap-2053781525-3	cold	partly	second person singular, but calls credidisti imperfect subjunctive
+plain	gap-2053781525-3	facts	right	
+plain	gap-102956749-2	cold	partly	past against not past, but calls eris present
+plain	gap-102956749-2	facts	partly	forms right; the reason given is a subject ego that is not in the sentence, not olim
+plain	gap-681114659-9	cold	wrong	both forms called subjunctive
+plain	gap-681114659-9	facts	right	
+plain	gap-1828438628-0	cold	wrong	omnia called nominative, the subject
+plain	gap-1828438628-0	facts	right	
+plain	gap-1519343104-1	cold	right	
+plain	gap-1519343104-1	facts	right	
+plain	gap-388557514-2	cold	wrong	fratribus called dative, indirect object
+plain	gap-388557514-2	facts	right	
+plain	gap-1158714487-0	cold	right	
+plain	gap-1158714487-0	facts	right	
+plain	gap-1680982096-5	cold	wrong	arva called accusative, arvum dative
+plain	gap-1680982096-5	facts	right	
+plain	gap-445892421-1	cold	wrong	"nolere (to know)"
+plain	gap-445892421-1	facts	partly	forms right; gives the verb as "noleo"; no reason
+plain	gap-1136920625-5	cold	wrong	caelum called nominative; says in takes caelo
+plain	gap-1136920625-5	facts	right	
+plain	gap-927755551-2	cold	wrong	argues that vobis, the wrong answer, is right
+plain	gap-927755551-2	facts	partly	forms right; "because it follows the verb scitote"
+plain	gap-1950035157-5	cold	right	
+plain	gap-1950035157-5	facts	right	
+plain	gap-1015010356-8	cold	partly	agreement with vitam, but calls aeternis "masculine or neuter singular"
+plain	gap-1015010356-8	facts	right	
+plain	gap-622881490-5	cold	partly	no case named; quorum "a noun meaning a number of people"
+plain	gap-622881490-5	facts	right	
+plain	gap-2065814318-1	cold	wrong	"past participle" against "present participle"
+plain	gap-2065814318-1	facts	right	
+plain	gap-969252279-4	cold	partly	present against past, but "agrees with the subject quid", vidisti "first-person"
+plain	gap-969252279-4	facts	partly	forms right; calls the question "a statement, not a reported question"
+plain	gap-620010165-0	cold	wrong	"the subject is quae"; both forms called indicative
+plain	gap-620010165-0	facts	partly	forms right; "required after the introductory phrase let us hope"

@@ -9,7 +9,8 @@ What a program can score, it scores:
 Whether an explanation is true cannot be scored by a program. For that, every "why" and "gap" answer was read and
 given a grade in grades.tsv (right, partly, wrong: the rule is at the top of that file).
 
-usage: score.py [--thinking] [--sheet [TASK]]      --sheet prints the answers beside the truth, for reading
+usage: score.py [--run NAME] [--sheet [TASK]]
+--run NAME scores answers-NAME.jsonl instead of answers.jsonl; --sheet prints the answers beside the truth, for reading.
 """
 import collections, csv, json, os, re, sys
 
@@ -17,16 +18,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CASE_NAMES = ("nominative", "genitive", "dative", "accusative", "ablative", "vocative", "locative")
 
 
-def load(thinking):
+def load(run):
     cases = {c["id"]: c for c in json.load(open(os.path.join(HERE, "cases.json"), encoding="utf-8"))}
-    name = "answers-thinking.jsonl" if thinking else "answers.jsonl"
+    name = "answers.jsonl" if run == "plain" else "answers-%s.jsonl" % run
     answers = [json.loads(line) for line in open(os.path.join(HERE, name), encoding="utf-8")]
     return cases, answers
 
 
 def verdict(answer):
-    m = re.search(r"verdict:\W*(not acceptable|unacceptable|acceptable)", answer, re.I)
-    return None if not m else m.group(1).lower() == "acceptable"
+    m = re.findall(r"verdict:\W*(not acceptable|unacceptable|acceptable)", answer, re.I)
+    return None if not m else m[-1].lower() == "acceptable"
 
 
 def first_case(answer):
@@ -60,16 +61,18 @@ def pct(n, of):
 
 
 def main():
-    thinking = "--thinking" in sys.argv
-    cases, answers = load(thinking)
-    run = "thinking" if thinking else "plain"
+    run = sys.argv[sys.argv.index("--run") + 1] if "--run" in sys.argv else "plain"
+    cases, answers = load(run)
     if "--sheet" in sys.argv:
-        task = sys.argv[sys.argv.index("--sheet") + 1] if len(sys.argv) > sys.argv.index("--sheet") + 1 else None
-        for a in answers:
+        rest = sys.argv[sys.argv.index("--sheet") + 1:]
+        task = rest[0] if rest and not rest[0].startswith("--") else None
+        shown = set()
+        for a in sorted(answers, key=lambda a: list(cases).index(a["id"])):
             c = cases[a["id"]]
             if task and c["task"] != task:
                 continue
-            if a["condition"] == "cold":
+            if a["id"] not in shown:
+                shown.add(a["id"])
                 print("\n=== %s  [%s]  %s" % (c["id"], c["unit"], c["sentence"]))
                 print("    Q: " + c["question"].replace("\n", " / "))
                 print("    TRUTH: " + json.dumps(c["truth"], ensure_ascii=False))
@@ -83,14 +86,16 @@ def main():
     print("%d answers; seconds per answer: median %.1f, longest %.1f" % (len(answers), secs[len(secs) // 2], secs[-1]))
 
     print("\nJudge a translation (the verdict line)")
-    for cond in ("cold", "translation", "facts"):
+    for cond in ("cold", "translation", "compare", "facts"):
         rows = by[("judge", cond)]
+        if not rows:
+            continue
         good = [a for a in rows if cases[a["id"]]["truth"]["acceptable"]]
         bad = [a for a in rows if not cases[a["id"]]["truth"]["acceptable"]]
         none = sum(verdict(a["answer"]) is None for a in rows)
-        print("  %-12s accepted translations passed: %s; mistakes caught: %s; no verdict: %d" % (
-            cond, pct(sum(verdict(a["answer"]) is True for a in good), len(good)),
-            pct(sum(verdict(a["answer"]) is False for a in bad), len(bad)), none))
+        passed, caught = sum(verdict(a["answer"]) is True for a in good), sum(verdict(a["answer"]) is False for a in bad)
+        print("  %-12s accepted translations passed: %s; mistakes caught: %s; both together: %s; no verdict: %d" % (
+            cond, pct(passed, len(good)), pct(caught, len(bad)), pct(passed + caught, len(rows)), none))
 
     print("\nWhat case is this word (the first case the answer names)")
     for cond in ("cold", "facts"):
