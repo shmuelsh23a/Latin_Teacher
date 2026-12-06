@@ -8,6 +8,12 @@ An Android app to learn and practise Latin: Duolingo-style lessons that teach
 the grammar explicitly and use real sentences and passages from classical
 authors.
 
+Conceived and directed by Shmuel Shmuel. The app, the course and its
+translations were written by Claude, an AI model made by Anthropic, working
+to that direction. The texts, analyses and grammar it rests on are the work
+of others, credited in the app under "Sources and licences" and in
+[docs/PLAN.md](docs/PLAN.md), section 4.
+
 - **[docs/PLAN.md](docs/PLAN.md)** — the plan for the app. Start here. What
   comes after the first release is in its section 8, "Roadmap after the
   release candidate".
@@ -33,6 +39,8 @@ authors.
   [5c, Stage 7, verse and how to scan it](docs/reports/milestone-5c.md);
   [author packs: Virgil and Ovid in the Read tab](docs/reports/author-packs.md);
   [6, release work](docs/reports/milestone-6.md).
+- **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an
+  LLM to adapt this project into an app for another language.
 - **[docs/store/](docs/store/release.md)** — what is needed to publish on
   Google Play: the steps, the listing text and the graphics.
 - **[docs/privacy.md](docs/privacy.md)** — the privacy policy.

@@ -568,3 +568,4 @@ Made on 2026-12-04.
 | 9 | How are features added after version 1? (2026-12-06) | As modules: the app must build, pass its tests and work without any of them. See the roadmap in section 8. |
 | 10 | Will the app be sold? (2026-12-06) | Probably never: it stays free, for study. The non-commercial sources may therefore be relied on, and no work goes into the `commercial` profile. The sources stay separate modules all the same (decision 3), since that costs nothing now. |
 | 11 | The name (2026-12-06) | Cicero; in the store "Cicero: Learn Latin". The repository and the package name `org.latinteacher.app` keep the old name. |
+| 12 | The credits (2026-12-06) | "Conceived and directed by Shmuel Shmuel. The app, the course and its translations were written by Claude, an AI model made by Anthropic." In the app (Sources and licences), the README and the store description. |

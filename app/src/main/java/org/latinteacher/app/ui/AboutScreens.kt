@@ -42,6 +42,9 @@ fun SourcesScreen(vm: AppViewModel, content: Content) {
         Column(Modifier.padding(horizontal = 20.dp)) {
             Text(stringResource(R.string.credits), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                 modifier = Modifier.heading().testTag("sources-title"))
+            Part(stringResource(R.string.sources_makers))
+            Paragraph(stringResource(R.string.sources_makers_text), Modifier.testTag("makers"))
+
             Paragraph(stringResource(R.string.sources_intro))
 
             Part(stringResource(R.string.sources_works))
@@ -111,6 +114,6 @@ private fun Part(title: String) {
 }
 
 @Composable
-private fun Paragraph(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
+private fun Paragraph(text: String, modifier: Modifier = Modifier) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, modifier = modifier.padding(top = 6.dp))
 }

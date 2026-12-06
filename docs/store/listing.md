@@ -44,7 +44,7 @@ The pictures are in [graphics/](graphics/). The steps are in
     The app is free, with nothing to buy. It is built on openly licensed scholarship: the Perseus Digital Library, the Perseus and PROIEL treebanks, the LASLA corpus, Whitaker's Words, Allen and Greenough's grammar and the scansions of hypotactic.com. All of them are credited in the app, with their licences.
 
     A NOTE ON HOW IT WAS MADE
-    The translations and explanations were written with the help of an AI model and checked against the grammar and the annotated sources; the Bible passages use the Douay-Rheims translation. They have not been reviewed by a teacher of Latin. If you find a mistake, please report it.
+    Cicero was conceived and directed by Shmuel Shmuel. The app, the translations and the explanations were written by Claude, an AI model made by Anthropic, and checked against the grammar and the annotated sources; the Bible passages use the Douay-Rheims translation. They have not been reviewed by a teacher of Latin. If you find a mistake, please report it.
 
 **App icon**: `graphics/icon-512.png` (512 × 512)
 

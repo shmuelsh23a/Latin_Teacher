@@ -230,6 +230,7 @@ class AppWalkthroughTest {
         shot("$name-profile")
         rule.onNodeWithTag("sources-open").performScrollTo().performClick()
         rule.onNodeWithTag("sources-title").assertIsDisplayed()
+        rule.onNodeWithTag("makers").assertIsDisplayed()
         for (i in vm.content!!.credits.indices) rule.onNodeWithTag("link-$i").assertExists()
         shot("$name-sources")
         rule.runOnUiThread { vm.back() }
