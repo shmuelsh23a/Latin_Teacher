@@ -403,9 +403,35 @@ works without it:
 - **Tests run both ways**: the walk through the app is run with all features
   and with none.
 - **Anything large stays out of the base install.** Sound files or a
-  language model come as a separate pack. How a pack reaches the phone has
-  to be settled before the first such feature is built, because the app has
-  no permission to use the internet and says so in its privacy policy.
+  language model come as a separate pack, delivered by Google Play as set
+  out below.
+
+**How a pack reaches the phone.** Checked on 2026-12-06 against Google's
+documentation and against the manifests of the Play libraries themselves.
+The app keeps its promise in every case: it never gets the permission to
+use the internet, because Google Play does the downloading, not the app.
+
+| Way | How it works | What it adds to the app | Limit | Fits |
+|---|---|---|---|---|
+| **Install-time asset pack** | Comes with the app when it is installed; read like any bundled file. No download step, nothing for the learner to do. | Nothing: no library, no permission. | 1.5 GB a pack; 4 GB with the app | A pack every learner gets, such as more passages. Not optional for the learner, only for the build. |
+| **On-demand feature module** | The learner asks for it in the app; Google Play installs it as a further piece of the app, code and files together. | The feature-delivery library; no permission. | 500 MB a module | **Sound**, and any feature of ordinary size. The closest match to "a module the app works without". |
+| **On-demand or fast-follow asset pack** (the same for an "AI pack") | Google Play downloads a file pack after install or when the app asks. | The asset-delivery library, which brings five permissions with it: to run a foreground service (two), to keep the phone awake, to see whether there is a network, and to start after a reboot. Not the internet permission. | 1.5 GB a pack; 30 GB together | Files too large for a feature module. |
+
+What follows from it:
+
+- **Sound can be an on-demand feature module** and the app still asks for no
+  permission at all. The privacy policy gains one sentence: an optional pack
+  is fetched by Google Play, under Google's terms, when the learner asks.
+- **A language model does not fit in one pack.** The smaller Gemma 4 is
+  2.6 GB and a pack holds 1.5 GB. Shipping it would mean cutting the file in
+  two and joining it on the phone, and it would bring the five permissions
+  above. The model already built into recent phones (Gemini Nano) needs no
+  pack at all. That weighs for trying the built-in model first.
+- **None of this works for an app installed from a file**, as the test APK
+  from GitHub is. Without Google Play there is nobody to deliver a pack. The
+  rule that the app works without its extras covers this: a test build
+  either carries a pack inside it or goes without.
+- Packs can be tried on the closed testing track before release.
 
 The table's last column says how each item meets this.
 
@@ -538,3 +564,4 @@ Made on 2026-12-04.
 | 7 | Who reviews lesson content? | Nobody. Content is grounded on validated grammars and hand-annotated data instead (section 4). |
 | 8 | Online features | None in version 1. |
 | 9 | How are features added after version 1? (2026-12-06) | As modules: the app must build, pass its tests and work without any of them. See the roadmap in section 8. |
+| 10 | Will the app be sold? (2026-12-06) | Probably never: it stays free, for study. The non-commercial sources may therefore be relied on, and no work goes into the `commercial` profile. The sources stay separate modules all the same (decision 3), since that costs nothing now. |
