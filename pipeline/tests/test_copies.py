@@ -1,8 +1,12 @@
 """A sentence that two sources hold: which copy the bank keeps, and which one a reading passage shows."""
 import os, sqlite3, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from latin import analysis as A
 from latin.model import Sentence, Token
+try:                                # the readers of the sources need lxml, which the build on GitHub does not install
+    from latin import analysis as A
+    import export_app as E
+except ImportError:
+    A = E = None
 
 
 def verb(form, lemma):
@@ -13,6 +17,7 @@ def noun(form, lemma, case="nom"):
     return Token(form, lemma, "noun", case=case, number="sg")
 
 
+@unittest.skipIf(A is None, "the source readers cannot be loaded here")
 class HiddenCopyTest(unittest.TestCase):
     """load_sentences keeps the first copy of a sentence. Where that copy has a word its source left
     without analysis, a later source's analysed copy is handed back too, so that it can be kept to read."""
@@ -54,13 +59,9 @@ class HiddenCopyTest(unittest.TestCase):
         self.assertEqual(hidden, [(bad, good)])
 
 
+@unittest.skipIf(E is None, "the source readers cannot be loaded here")
 class FirstSourceTest(unittest.TestCase):
     """export_app.first_source: of two copies of one printed sentence, the one a passage shows."""
-
-    @classmethod
-    def setUpClass(cls):
-        import export_app
-        cls.E = export_app
 
     def bank(self, copies):
         db = sqlite3.connect(":memory:")
@@ -74,7 +75,7 @@ class FirstSourceTest(unittest.TestCase):
 
     def chosen(self, copies, latin):
         db, rows = self.bank(copies)
-        return [r["module"] for r in self.E.first_source(db, rows, latin, {})]
+        return [r["module"] for r in E.first_source(db, rows, latin, {})]
 
     def test_the_source_read_first_wins(self):
         copies = [("lasla", ["lupus", "uenit"]), ("perseus-treebank", ["lupus", "uenit"])]

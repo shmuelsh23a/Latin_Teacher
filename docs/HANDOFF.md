@@ -124,7 +124,9 @@ cd pipeline && LATIN_SOURCES=/path/to/sources python3 -m pytest -q tests
 ```
 
 runs the pipeline tests (76). Without `LATIN_SOURCES` those that need the
-sources skip themselves, which is what CI does.
+sources skip themselves, which is what CI does. CI also has no `lxml`: a
+test that loads the source readers (`latin.analysis`, `export_app`) must
+skip itself when the import fails, as `tests/test_copies.py` does.
 
 ```bash
 python3 pipeline/show_unit.py 6.04 > unit.txt

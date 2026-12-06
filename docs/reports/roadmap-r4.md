@@ -107,6 +107,17 @@ no older dictionary entry changed (117 were added).
   answers every passage's questions. The content test now also names the
   two packs.
 
+## A fault GitHub's build found
+
+The first push failed on GitHub at the pipeline tests, which had passed
+here. The new test file loads the readers of the sources, and they need
+`lxml`, which the build on GitHub does not install: its pipeline step is
+meant to run with nothing but Python. The eight tests of that file now skip
+themselves where the readers cannot be loaded, as the tests that need the
+sources already do. So on GitHub those eight are not run; the check on the
+two packs in the shipped database is. The suite was then run here both
+ways, with `lxml` (76 pass) and with it hidden (49 pass, 27 skip).
+
 ## Independent reading
 
 Two fresh instances of the same AI model read the passages, one the five of
