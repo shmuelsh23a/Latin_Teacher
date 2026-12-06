@@ -253,7 +253,7 @@ dextera|dextra, -ae f.|right hand
 fictilis|fictilis, -e|made of clay
 fulmen|fulmen, fulminis n.|thunderbolt, lightning
 frons|frons, frondis f.|leafy branch, leaves
-orno|orno, ornare, ornavi, ornatum|adorn, deck
+orno|orno, ornare, ornavi, ornatum|adorn, deck; honour
 capitolium|Capitolium, -i n.|the Capitol, a hill of Rome with the temple of Jupiter
 gemma|gemma, -ae f.|jewel, gem
 pasco|pasco, pascere, pavi, pastum|feed, pasture
@@ -291,7 +291,7 @@ maximus/propn|Maximus, -i m.|Maximus, a Roman family name
 proauus|proavus, -i m.|great-grandfather
 solum/adv|solum|only (non solum ... sed etiam: not only ... but also)
 afranius|Afranius, -i m.|Afranius, one of Pompey's generals
-beneficiarius|beneficiarius, -i m.|a soldier who owes his general a favour
+beneficiarius|beneficiarius, -i m.|a soldier granted a privilege by his general
 castellum|castellum, -i n.|fort, redoubt
 cilicensis|Ciliciensis, -e|of Cilicia, in Asia Minor
 circiter|circiter|about, around
@@ -337,10 +337,10 @@ municipium|municipium, -i n.|a town with its own government
 picenum|Picenum, -i n.|Picenum, a region of Italy on the Adriatic
 pisaurum|Pisaurum, -i n.|Pisaurum, a town on the Adriatic, now Pesaro
 praetor|praetor, praetoris m.|praetor, a senior Roman magistrate
-thermus|Thermus, -i m.|Thermus, a Roman praetor
+thermus|Thermus, -i m.|Thermus, an officer on Pompey's side (Caesar calls him praetor)
 u|V|5 (quinque)
-xiii|XIII|13 (tredecim)
-aliquanto|aliquanto|by a good deal, somewhat
+xiii|XIII|13 (tredecim); with legio, thirteenth (tertia decima)
+aliquanto|aliquanto|by some amount, somewhat
 amplus|amplus, -a, -um|large, great, distinguished
 athenienses|Athenienses, -ium m. pl.|the Athenians
 celebro|celebro, celebrare, celebravi, celebratum|make famous, celebrate
@@ -387,7 +387,7 @@ scapha|scapha, -ae f.|ship's boat
 tardo|tardo, tardare, tardavi, tardatum|slow down, hinder
 terror|terror, terroris m.|terror, panic
 uarus|Varus, -i m.|Attius Varus, an officer on Pompey's side
-uesper|vesper, vesperi m.|evening
+uesper|vesper, vesperi (ablative vespere) m.|evening
 calamitas|calamitas, calamitatis f.|disaster, ruin
 coarguo|coarguo, coarguere, coargui|prove, show to be guilty
 cupiditas|cupiditas, cupiditatis f.|desire, eagerness
@@ -427,7 +427,7 @@ antequam|antequam|before
 aquosus|aquosus, -a, -um|watery, wet
 aro|aro, arare, aravi, aratum|plough
 coepio|coepi, coepisse, coeptum|began (used in the perfect tenses)
-comedo|comedo, comedere, comedi, comesum|eat up
+comedo|comedo, comedere, comedi, comesum (or comestum)|eat up
 crassus|crassus, -a, -um|thick, heavy
 daps|daps, dapis f.|sacrificial feast
 depurgo|depurgo, depurgare|clean out
@@ -439,13 +439,13 @@ flo|flo, flare, flavi, flatum|blow
 fodio|fodio, fodere, fodi, fossum|dig
 herba|herba, -ae f.|plant, grass; herba mala: weed
 interputo|interputo, interputare|prune here and there
-irrigiuus|inrigivus, -a, -um|watered, irrigated
+irrigiuus|inrigivus, -a, -um|irrigated
 luna|luna, -ae f.|moon
 obduresco|obduresco, obdurescere, obdurui|grow hard
 posterius|posterius; postremum|later; (superlative) last
 pratum|pratum, -i n.|meadow
 primum|primum|first
-profano|profano, profanare, profanavi, profanatum|offer before a shrine
+profano|profano, profanare, profanavi, profanatum|offer (to a god)
 radicitus|radicitus|by the roots
 resarcio|resarcio, resarcire, resarsi, resartum|mend, repair
 scando|scando, scandere|climb
@@ -459,3 +459,4 @@ uernum|vernum, -i n.|springtime; verno: in spring
 uinea|vinea, -ae f.|vineyard
 uirga|virga, -ae f.|twig, shoot
 uitis|vitis, vitis f.|vine
+appello2|appello, appellere, appuli, appulsum|drive to; bring (a boat) to land

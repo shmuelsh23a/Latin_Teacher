@@ -17,3 +17,9 @@ custodierit|Et si quis audierit verba mea|tense=futp, mood=ind
 fuga|horum fuga navium onerariarum|gcase=nom
 # Tollenda ... suspicio et coniectura: the gerundive agrees with suspicio; the source has neuter plural.
 Tollenda|Tollenda ex animo suspicio et coniectura|number=sg, gender=f
+# scaphas ad litus adpulsas: appello, appellere "bring to land", not appello, appellare "call".
+adpulsas|pollicetur magistrisque imperat navium|lemma=appello2
+# cohortatur suos: "his men", the possessive suus used as a noun; the source files it under the pronoun.
+suos|His rebus cognitis Marcius Rufus|lemma=suus
+# ficus "fig tree" is feminine, as eas in the same sentence shows; the source has masculine.
+ficos|ficos interputato et in vinea|gender=f

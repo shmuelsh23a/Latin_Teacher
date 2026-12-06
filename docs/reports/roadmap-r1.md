@@ -20,7 +20,7 @@ need nothing later than their own stage.
 
 ## What was added
 
-Thirteen passages, 1,067 words of Latin, with 291 notes and 71 questions.
+Thirteen passages, 1,067 words of Latin, with 296 notes and 71 questions.
 The Read tab now holds 22 passages, which open one by one along the course.
 
 | After unit | Passage | Words | What it shows |
@@ -71,10 +71,10 @@ passage unsuitable for a general audience.
 - The content build accepts all 22 passages with no problem reported: every
   sentence is in the bank once, the rows together are exactly what the
   edition prints between the two citations, the Bible translations equal
-  the corpus word for word, and every word has a glossary entry (225 new
+  the corpus word for word, and every word has a glossary entry (226 new
   entries).
-- Four words of the new passages have a correction to the source's analysis
-  in `content/analysis.tsv` (a gender, a case, a tense, a number).
+- Seven words of the new passages have a correction to the source's analysis
+  in `content/analysis.tsv`.
 - Pipeline tests: 66 pass. App tests: all pass, among them the one that
   opens every passage, taps its words and answers its questions; the
   accessibility check reports no fault.
@@ -85,7 +85,54 @@ passage unsuitable for a general audience.
 
 ## Independent reading
 
-See the section added below once the second reading is done.
+Two fresh agents, each given the passage files, the glossary and the tools
+to print the bank's analysis, and not told what I thought of the passages,
+read them word by word: one took Stages 2 to 4, the other Stages 5 and 6.
+Neither found a mistranslated sentence or a question whose marked answer is
+wrong or whose wrong answer could be defended. They found 9 errors,
+about 15 doubts and some 30 small improvements. All errors were corrected;
+every doubt was either corrected or written into a note as a doubt.
+
+Errors, all corrected:
+
+- **Words that showed the wrong dictionary entry when tapped.** *adpulsas*
+  ("brought to land", from *appello, appellere*) showed "call, name" (from
+  *appello, appellare*); *suos* ("his men") showed the pronoun *se*;
+  *ubi* meaning "when" showed only "where"; *dum* meaning "so long as"
+  showed only "while". The first reading had not looked at this; after the
+  second found it I printed what the app shows for every word of all
+  thirteen passages and read it through. No further case turned up.
+- **Wrong statements in four introductions**: the coins in Ovid are given
+  by people to one another, not to Janus; Caesar 1.12 has more ablatives
+  absolute than the three I had counted (it now says "several", since one
+  of them can be read another way); Cato 50 has twelve future imperatives
+  where I had written eleven; the Caesar passage of Stage 5 shows three
+  uses of the subjunctive, not "every use this stage has taught".
+- An overstatement about John 12 (these words close the public teaching;
+  they are not the last words spoken in public) and one glossary form
+  (*comestum* beside *comesum*).
+
+Doubts, and what was done:
+
+- *invenit* in Matthew 10:39 can be present or perfect; the note now says
+  so.
+- The first sentences of Cato 50 can be divided in two ways. The
+  translation follows the punctuation of this edition; a note gives the
+  other reading.
+- *profanata* in Cato: the note no longer derives the word from "before
+  the shrine" and says only that it is a word of ritual for offering food
+  to a god.
+- Three statements I could not support were removed or softened: that Ovid
+  coined *Martigena*, that later statues of Jupiter held a golden
+  thunderbolt, and that Seneca's essay on anger dates from "about AD 45"
+  (now "in the 40s").
+- Thermus is called praetor by Caesar but was probably not one that year;
+  the glossary now says so.
+- *sinistro cornu obiecerat* in Caesar 3.88 may be dative rather than
+  ablative; the note gives both.
+
+Three more corrections to the sources' analysis came out of the reading
+(seven in all for these passages).
 
 ## What was not checked
 
