@@ -5,9 +5,14 @@ import org.latinteacher.app.model.Sentence
 /** Decides whether an answer is right. */
 object Checker {
 
-    /** Lower case, no punctuation, single spaces: so tiles compare with a written translation. */
+    /**
+     * Lower case, no punctuation, single spaces: so tiles compare with a written translation.
+     * An apostrophe inside a word stays (don't); one at the edge of a word is a quotation mark and goes.
+     */
     fun normalise(s: String): String =
-        s.lowercase().replace(Regex("[^\\p{L}\\p{N}' -]"), " ").trim().replace(Regex("\\s+"), " ")
+        s.lowercase().replace(Regex("[^\\p{L}\\p{N}' -]"), " ")
+            .replace(Regex("(?<![\\p{L}\\p{N}])'|'(?![\\p{L}\\p{N}])"), " ")
+            .trim().replace(Regex("\\s+"), " ")
 
     fun tiles(ex: TilesExercise, chosen: List<String>): Boolean = translation(ex.sentence, chosen.joinToString(" "))
 

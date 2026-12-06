@@ -1516,9 +1516,12 @@ def grammar_words(sources):
 def tiles(translation, proper):
     out = []
     for i, w in enumerate(translation.split()):
-        w = w.strip(".,;:!?\"")
-        if not w:
-            continue
+        w = w.lstrip("'")                                     # an opening quotation mark, not an apostrophe
+        if len(w) > 1 and w.endswith("'") and w[-2] in ".,;:!?":
+            w = w[:-1]                                        # a closing one, after the stop: go.' (soldiers' keeps its own)
+        w = w.strip(".,;:!?\"()\u2014\u2013\u201c\u201d")
+        if not any(ch.isalnum() for ch in w):
+            continue                                          # a dash standing alone is not a word to place
         if i == 0 and w != "I" and w not in proper:
             w = w[:1].lower() + w[1:]
         out.append(w)

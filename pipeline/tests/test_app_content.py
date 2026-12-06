@@ -215,6 +215,12 @@ class AppContentTest(unittest.TestCase):
                 f"where r.passage = '{pid}' and t.line_start = 1")
             self.assertGreaterEqual(lines, 2 if verse else 1, pid)
 
+    def test_every_tile_is_a_word(self):
+        # a tile that is only a dash or a quotation mark gives a screen reader nothing to say
+        for sid, tiles in self.db.execute("select id, tiles from sentence"):
+            for w in json.loads(tiles):
+                self.assertTrue(w[:1].isalnum() and w[-1:].isalnum(), (sid, w))
+
     def test_passages_stand_in_packs_and_verse_lines_are_scanned(self):
         rows = self.db.execute("select id, pack, verse, lines, module from passage order by n").fetchall()
         packs = [r[1] for r in rows]

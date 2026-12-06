@@ -75,13 +75,30 @@ passage unsuitable for a general audience.
   entries).
 - Seven words of the new passages have a correction to the source's analysis
   in `content/analysis.tsv`.
-- Pipeline tests: 66 pass. App tests: all pass, among them the one that
+- Pipeline tests: 67 pass. App tests: all pass, among them the one that
   opens every passage, taps its words and answers its questions; the
   accessibility check reports no fault.
 - The test that required the passages of one author to stand next to one
   another in the file order was replaced: passages now stand in the order
   of the course, and the Read tab shows each author once, where their first
   passage stands.
+
+## A fault GitHub's build found
+
+The first two pushes of this work failed on GitHub although the same tests
+passed here. The cause was older than this work: one Stage 4 translation
+contained a dash standing alone, and the dash could be drawn, by chance, as
+one of the spare word tiles of another exercise. A tile that is only a dash
+gives a screen reader nothing to say, and the accessibility check added in
+milestone 6 refuses it. Which spare tiles are drawn is random, so the fault
+showed in one run and not in another.
+
+Fixed in three places: the translation now uses a colon; the content build
+no longer makes a tile out of a dash, a bracket or a quotation mark; and
+the answer checker ignores quotation marks at the edge of a word, so a
+sentence with quoted speech can still be built from its tiles. A new
+pipeline test requires every tile to begin and end with a letter or a
+digit (67 pipeline tests now).
 
 ## Independent reading
 
