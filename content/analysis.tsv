@@ -103,3 +103,10 @@ mores|O tempora, o mores|gcase=acc
 quae|luce sunt clariora nobis|gcase=acc
 factum|verum ego hoc quod iam pridem|gcase=acc
 boni|si te iam, Catilina, comprehendi|lemma=boni, pos=noun
+# found by the tutor study (docs/reports/tutor-experiment.md). eripere aliquid alicui: the person a thing is taken
+# from is in the dative (A&G 381); the source has the ablative.
+vobis|an ne nummi vobis eriperentur timebatis|gcase=dat
+# poeta is masculine.
+poetam|Timui ego, ne me poetam vocaret|gender=m
+# se stands for the men who speak.
+se|dicebant se illi nihil habere quod dicerent|number=pl
