@@ -131,6 +131,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         items = store.items(),
         passagesRead = store.passagesRead(),
         placed = store.setting("placed", "0").toIntOrNull() ?: 0,
+        reviewConstructions = store.setting("review_constructions", "1") == "1",
     )
 
     fun open(screen: Screen) {
@@ -178,8 +179,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun startReview(anyway: Boolean = false) {
         val c = content ?: return
         val today = clock().toEpochDay()
-        var items = progress.items.values.filter { it.due <= today }.sortedBy { scheduler.strength(it, today) }
-        if (items.isEmpty() && anyway) items = progress.items.values.sortedBy { scheduler.strength(it, today) }
+        var items = progress.reviewItems.filter { it.due <= today }.sortedBy { scheduler.strength(it, today) }
+        if (items.isEmpty() && anyway) items = progress.reviewItems.sortedBy { scheduler.strength(it, today) }
         val unit = maxOf(progress.reached, 0)
         val exercises = ReviewBuilder(c).build(items, unit, store.sentencesSeen())
         if (exercises.isEmpty()) return
@@ -335,6 +336,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setUnlockAll(on: Boolean) {
         store.setSetting("unlock_all", if (on) "1" else "0")
+        progress = readProgress()
+    }
+
+    /**
+     * Whether the review asks about constructions and scansion. Switched off, they are still remembered
+     * from the lessons and are only left out of the review, so nothing is lost by switching it on again.
+     */
+    fun setReviewConstructions(on: Boolean) {
+        store.setSetting("review_constructions", if (on) "1" else "0")
         progress = readProgress()
     }
 

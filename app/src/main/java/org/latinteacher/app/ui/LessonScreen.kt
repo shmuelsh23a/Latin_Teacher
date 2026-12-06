@@ -188,8 +188,9 @@ private fun ExerciseHost(
                                 is FindExercise -> Grader.choice(ex.token, ok)
                                 is BuildExercise -> Grader.build(ex, answer.chosen.map { ex.bank[it] }, ok)
                                 is TableExercise -> Grader.table(ex, answer.filled.map { i -> i?.let { ex.bank[it] } })
-                                is PairsExercise, is TranslateExercise, is PassageExercise,
-                                is ScanExercise, is SyllableExercise -> emptyList()
+                                is ScanExercise -> Grader.scan(ex, ok)
+                                is SyllableExercise -> Grader.syllable(ex, ok)
+                                is PairsExercise, is TranslateExercise, is PassageExercise -> emptyList()
                             })
                         },
                         enabled = answer.ready(ex),

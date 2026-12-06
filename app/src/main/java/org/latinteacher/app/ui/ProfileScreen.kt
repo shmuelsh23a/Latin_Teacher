@@ -69,6 +69,17 @@ fun ProfileScreen(vm: AppViewModel, content: Content) {
                 }
                 Switch(checked = progress.unlockAll, onCheckedChange = null)
             }
+            Row(verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(top = 12.dp)
+                    .toggleable(progress.reviewConstructions, role = Role.Switch) { vm.setReviewConstructions(it) }
+                    .testTag("review-constructions")) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.review_constructions), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.review_constructions_hint), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = progress.reviewConstructions, onCheckedChange = null)
+            }
 
             Section(stringResource(R.string.placement_title))
             Text(stringResource(R.string.placement_offer_text), style = MaterialTheme.typography.bodyMedium)

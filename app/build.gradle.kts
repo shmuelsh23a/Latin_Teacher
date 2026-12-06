@@ -20,8 +20,8 @@ android {
         applicationId = "org.latinteacher.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 14
-        versionName = "1.0-rc4"
+        versionCode = 15
+        versionName = "1.0-rc5"
     }
     // The upload key is yours alone and is never in the repository. The build signs the release when it is
     // given one in the environment (docs/store/release.md); without it the release bundle is unsigned.

@@ -126,6 +126,8 @@ data class SyllableExercise(
     val answers: Set<String>,
 ) : Exercise {
     val verse: VerseLine get() = sentence.verse[line]
+    /** The rule the question is about: the first of its right answers, in the order of the options. */
+    val rule: String get() = options.first { it in answers }
 }
 
 data class CellRef(val row: Int, val col: Int)

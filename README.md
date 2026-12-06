@@ -50,7 +50,7 @@ of others, credited in the app under "Sources and licences" and in
 
 All seven stages of the course (53 units, 254 lessons, 3,029 real sentences) work
 end to end in the app, with four tabs: the path of units, a review of what is
-due (spaced repetition), 22 passages of continuous Latin to read, which open
+due (spaced repetition of words, forms, constructions and scansion), 22 passages of continuous Latin to read, which open
 one by one along the course from Stage 1 to Stage 7, grouped by author and each
 with notes and questions (the verse ones can be shown scanned), and a
 reference with every grammar card, every table and a
@@ -71,7 +71,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc4 is a release candidate: the release work of the plan is done,
+Version 1.0-rc5 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). The app has not yet run on a

@@ -8,11 +8,14 @@ import org.latinteacher.app.srs.ReviewItem
 import kotlin.random.Random
 
 /**
- * Makes a review session: exercises on the words and forms that are due.
+ * Makes a review session: exercises on the words, forms and constructions that are due.
  *
  * A form is asked in a real sentence that contains it, the sentence the learner
  * has seen least; where no sentence has it, in its table. Words come back as
- * pairs and as sentences to translate.
+ * pairs and as sentences to translate. A construction (what a case or a subjunctive
+ * is doing, a line to scan, a syllable to explain) is asked in a sentence where it
+ * is marked. Constructions are an extra kind of item: a session made without them
+ * is the session of words and forms.
  */
 class ReviewBuilder(private val content: Content, private val random: Random = Random.Default) {
     private val lessons = LessonBuilder(content, random)
@@ -24,14 +27,18 @@ class ReviewBuilder(private val content: Content, private val random: Random = R
      */
     fun build(items: List<ReviewItem>, unit: Int, seen: Map<Int, Int> = emptyMap(), size: Int = SIZE): List<Exercise> {
         val used = HashSet<Int>()
+        // the constructions choose their sentences first: far fewer sentences have a marked use than have a given word
+        val constructions = items.filter { it.isConstruction }.take(size)
+            .mapNotNull { if (it.isUse) useExercise(it.name, unit, seen, used) else verseExercise(it.name, unit, seen, used) }
         val words = wordExercises(items.filter { it.isWord }.mapNotNull { content.words[it.name] }, unit, seen, used, size)
-        val forms = formExercises(items.filter { !it.isWord && !it.isUse }.map { it.name }, unit, seen, used, size) +
-            items.filter { it.isUse }.mapNotNull { useExercise(it.name, unit, seen, used) }
-        // forms take what the words leave, and the words always get a few places
-        val wordCount = minOf(words.size, maxOf(WORD_PLACES, size - forms.size))
-        val formCount = minOf(forms.size, size - wordCount)
+        val forms = formExercises(items.filter { it.isForm }.map { it.name }, unit, seen, used, size)
+        // the words always get a few places and so do the constructions; forms take what they leave
+        val constructionCount = minOf(constructions.size, maxOf(CONSTRUCTION_PLACES, size - words.size - forms.size))
+        val wordCount = minOf(words.size, maxOf(WORD_PLACES, size - constructionCount - forms.size))
+        val formCount = minOf(forms.size, size - constructionCount - wordCount)
         val (boards, others) = words.take(wordCount).partition { it is PairsExercise }
-        return boards.take(1) + (boards.drop(1) + others + forms.take(formCount)).shuffled(random)
+        return boards.take(1) +
+            (boards.drop(1) + others + forms.take(formCount) + constructions.take(constructionCount)).shuffled(random)
     }
 
     private fun least(candidates: List<Sentence>, seen: Map<Int, Int>): Sentence? =
@@ -113,6 +120,19 @@ class ReviewBuilder(private val content: Content, private val random: Random = R
         return null
     }
 
+    /** A line to scan in the metre named (scan.hex, scan.pent), or a syllable to explain by the rule named (syll.pos). */
+    private fun verseExercise(name: String, unit: Int, seen: Map<Int, Int>, used: MutableSet<Int>): Exercise? {
+        val candidates = content.sentences.filter { s -> s.unit <= unit && s.id !in used && s.verse.isNotEmpty() }
+        val what = name.substringAfter(".")
+        for (sentence in candidates.shuffled(random).sortedBy { seen[it.id] ?: 0 }.take(8)) {
+            val ex = (if (name.startsWith("scan.")) lessons.scan(sentence, unit, what) else lessons.syllable(sentence, unit, what))
+                ?: continue
+            used.add(sentence.id)
+            return ex
+        }
+        return null
+    }
+
     private fun inTable(item: String, unit: Int): Exercise? {
         val (p, cells) = content.paradigms.values.map { it to cellsOf(it, unit, setOf(item)) }
             .filter { it.second.isNotEmpty() }
@@ -135,5 +155,6 @@ class ReviewBuilder(private val content: Content, private val random: Random = R
         const val SIZE = 10
         const val MAX_BOARDS = 2
         const val WORD_PLACES = 4
+        const val CONSTRUCTION_PLACES = 3
     }
 }

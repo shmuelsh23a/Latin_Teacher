@@ -38,7 +38,7 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
     val progress = vm.progress
     val today = vm.clock()
     val due = progress.due(today)
-    val items = progress.items.values
+    val items = progress.reviewItems
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp).testTag("practice")) {
         TabTitle(stringResource(R.string.practise_title))
         DayBar(progress, today)
@@ -60,7 +60,9 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
                     Text(pluralStringResource(R.plurals.review_due, due.size, due.size),
                         style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = ink,
                         modifier = Modifier.padding(top = 4.dp).testTag("review-due"))
-                    Text(stringResource(R.string.review_due_detail, due.count { it.isWord }, due.count { !it.isWord }),
+                    Text(if (progress.reviewConstructions) stringResource(R.string.review_due_detail_all,
+                            due.count { it.isWord }, due.count { it.isForm }, due.count { it.isConstruction })
+                        else stringResource(R.string.review_due_detail, due.count { it.isWord }, due.count { it.isForm }),
                         style = MaterialTheme.typography.bodyMedium, color = ink)
                     Spacer(Modifier.height(12.dp))
                     Button(onClick = { vm.startReview() }, modifier = Modifier.fillMaxWidth().testTag("start-review")) {
@@ -86,11 +88,13 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
                 }
             }
             if (items.isNotEmpty()) {
-                Text(stringResource(R.string.review_keeping, items.count { it.isWord }, items.count { !it.isWord }),
+                Text(if (progress.reviewConstructions) stringResource(R.string.review_keeping_all,
+                        items.count { it.isWord }, items.count { it.isForm }, items.count { it.isConstruction })
+                    else stringResource(R.string.review_keeping, items.count { it.isWord }, items.count { it.isForm }),
                     style = MaterialTheme.typography.bodySmall, color = ink, modifier = Modifier.padding(top = 10.dp))
             }
         }
-        Text(stringResource(R.string.review_intro), style = MaterialTheme.typography.bodySmall,
+        Text(stringResource(if (progress.reviewConstructions) R.string.review_intro_all else R.string.review_intro), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp))
 
         val hardest = items.filter { it.lapses > 0 }.sortedWith(compareByDescending<ReviewItem> { it.lapses }.thenBy { it.key }).take(5)
@@ -107,6 +111,9 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
                             val label = when {
                                 item.isWord -> item.name
                                 item.isUse -> content.explanations["use." + item.name]?.label ?: item.name
+                                item.name == "scan.hex" -> stringResource(R.string.review_scan_hex)
+                                item.name == "scan.pent" -> stringResource(R.string.review_scan_pent)
+                                item.isVerse -> stringResource(R.string.review_syllable, content.explanations[item.name]?.label ?: item.name)
                                 else -> itemLabel(item.name)
                             }
                             Text(label, style = MaterialTheme.typography.bodyLarge)

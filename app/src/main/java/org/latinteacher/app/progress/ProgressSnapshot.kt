@@ -16,7 +16,13 @@ data class ProgressSnapshot(
     val passagesRead: Map<String, Int> = emptyMap(),
     /** How many units, counted from the first, a placement test has opened: the learner knew them already. */
     val placed: Int = 0,
+    /** Whether the review brings back constructions and scansion as well as words and forms. */
+    val reviewConstructions: Boolean = true,
 ) {
+    /** What the review keeps: everything remembered, or only the words and forms. */
+    val reviewItems: Collection<ReviewItem>
+        get() = if (reviewConstructions) items.values else items.values.filter { !it.isConstruction }
+
     val totalXp: Int get() = days.values.sum()
     val lessonsCompleted: Int get() = lessonsDone.values.sum()
 
@@ -47,10 +53,10 @@ data class ProgressSnapshot(
     fun timesRead(passage: Passage): Int = passagesRead[passage.id] ?: 0
 
     /** What the review would ask today. */
-    fun due(today: LocalDate): List<ReviewItem> = items.values.filter { it.due <= today.toEpochDay() }
+    fun due(today: LocalDate): List<ReviewItem> = reviewItems.filter { it.due <= today.toEpochDay() }
 
     /** The first day on which something comes up for review, or null when nothing is waiting. */
-    fun nextDue(): LocalDate? = items.values.minOfOrNull { it.due }?.let(LocalDate::ofEpochDay)
+    fun nextDue(): LocalDate? = reviewItems.minOfOrNull { it.due }?.let(LocalDate::ofEpochDay)
 
     /** The first lesson of the unit not yet done, or null when all are. */
     fun nextLesson(unit: CourseUnit): Int? = (0 until unit.lessons).firstOrNull { times(unit.n, it) == 0 }

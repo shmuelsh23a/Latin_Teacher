@@ -638,7 +638,8 @@ class AppWalkthroughTest {
                 rule.runOnUiThread { vm.startLesson(unit.n, tries % unit.lessons) }
                 rule.waitForIdle()
                 val at = vm.session!!.queue.indexOfFirst { it is TranslateExercise }
-                if (at >= 0) {
+                // not the last exercise: answering that one ends the lesson, and there is no session left to look at
+                if (at >= 0 && at < vm.session!!.queue.size - 1) {
                     repeat(at) {
                         val ex = vm.session!!.current!!
                         answer(ex, correctly = true)
@@ -800,6 +801,62 @@ class AppWalkthroughTest {
             assertTrue("the session does not end", steps < 40)
         }
         return steps
+    }
+
+    @Test
+    fun constructionsAndScansionComeBackUnlessSwitchedOff() {
+        waitForTag("path")
+        val vm = vm()
+        val content = vm.content!!
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        // a lesson on purpose and result clauses, and one on the hexameter
+        for (id in listOf("5.02", "7.02")) {
+            val unit = content.units.first { it.id == id }.n
+            rule.runOnUiThread { vm.tab(Screen.Path); vm.startLesson(unit, 0) }
+            rule.waitForIdle()
+            play(vm)
+            rule.onNodeWithTag("continue").performClick()
+            rule.waitForIdle()
+        }
+        val learnt = vm.progress.items.values
+        assertTrue("uses are remembered: ${learnt.map { it.key }}", learnt.any { it.isUse })
+        assertTrue("scansion is remembered", learnt.any { it.isVerse })
+
+        val later = LocalDate.now().plusDays(5)
+        rule.runOnUiThread { vm.clock = { later }; vm.tab(Screen.Practice) }
+        rule.waitForIdle()
+        rule.onNodeWithTag("review-due").assertIsDisplayed()
+        shot("30-practise-constructions-due")
+        val due = vm.progress.due(later)
+        assertTrue(due.any { it.isConstruction })
+        rule.onNodeWithTag("start-review").performClick()
+        rule.waitForIdle()
+        fun isConstruction(ex: Exercise) =
+            ex is ScanExercise || ex is SyllableExercise || ex is ParseExercise && ex.kind == QuestionKind.USE
+        val asked = vm.session!!.queue.count(::isConstruction)
+        assertTrue("$asked constructions in the review", asked in 1..3)
+        play(vm, shots = "31-review")
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+        assertTrue("a construction that was right moves away",
+            vm.progress.due(later).count { it.isConstruction } < due.count { it.isConstruction })
+
+        // switched off in Profile: the review is one of words and forms, and nothing is forgotten
+        val kept = vm.progress.items.size
+        rule.runOnUiThread { vm.setReviewConstructions(false) }
+        rule.waitForIdle()
+        assertTrue(vm.progress.due(later).none { it.isConstruction })
+        assertEquals(kept, vm.progress.items.size)
+        rule.runOnUiThread { vm.startReview(anyway = true) }
+        rule.waitForIdle()
+        assertTrue(vm.session!!.queue.none(::isConstruction))
+        play(vm)
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+        shot("32-practise-words-and-forms-only")
+        rule.runOnUiThread { vm.setReviewConstructions(true) }
+        rule.waitForIdle()
+        assertTrue(vm.progress.reviewItems.any { it.isConstruction })
     }
 
     @Test

@@ -2,7 +2,8 @@ package org.latinteacher.app.srs
 
 /**
  * One thing the learner is asked to remember, and when to ask again.
- * [key] is "w:" and a dictionary form's lemma, or "f:" and a form such as d1.acc.pl.
+ * [key] is "w:" and a dictionary form's lemma, "f:" and a form such as d1.acc.pl, "u:" and what a case
+ * or a subjunctive is doing, such as abl.agent, or "s:" and a thing done with verse, such as scan.hex.
  * Days are counted from 1970-01-01 (LocalDate.toEpochDay).
  */
 data class ReviewItem(
@@ -17,8 +18,13 @@ data class ReviewItem(
     val lastRight: Boolean,
 ) {
     val isWord: Boolean get() = key.startsWith("w:")
-    /** "u:" and a use of a case, such as abl.agent. */
+    /** "u:" and a use of a case or of the subjunctive, such as abl.agent or subj.purpose. */
     val isUse: Boolean get() = key.startsWith("u:")
+    /** "s:" and scan.hex or scan.pent, a line to scan, or syll.pos and the like, a syllable to explain. */
+    val isVerse: Boolean get() = key.startsWith("s:")
+    /** Syntax and scansion: the review brings them back only where the learner has left that switched on. */
+    val isConstruction: Boolean get() = isUse || isVerse
+    val isForm: Boolean get() = key.startsWith("f:")
     val name: String get() = key.substring(2)
 }
 

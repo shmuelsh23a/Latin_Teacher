@@ -210,12 +210,18 @@
         <item quantity="other">%1$d things to review today</item>
     </plurals>
     <string name="review_due_detail">Words: %1$d · Forms: %2$d</string>
+    <string name="review_due_detail_all">Words: %1$d · Forms: %2$d · Constructions: %3$d</string>
     <string name="review_start">Start review</string>
     <string name="review_nothing_due">Nothing is due today.</string>
     <string name="review_next_tomorrow">The next review is tomorrow.</string>
     <string name="review_next_days">The next review is in %1$d days.</string>
     <string name="review_anyway">Practise anyway</string>
     <string name="review_keeping">In your memory: %1$d words and %2$d forms.</string>
+    <string name="review_keeping_all">In your memory: %1$d words, %2$d forms and %3$d constructions.</string>
+    <string name="review_intro_all">Words, forms and constructions from your lessons come back here shortly before you would forget them. What you know well comes back less and less often.</string>
+    <string name="review_scan_hex">Scanning a hexameter</string>
+    <string name="review_scan_pent">Scanning a pentameter</string>
+    <string name="review_syllable">A syllable: %1$s</string>
     <string name="hardest_title">What you miss most</string>
     <plurals name="missed_times">
         <item quantity="one">missed once</item>
@@ -326,6 +332,8 @@
     <string name="settings">Settings</string>
     <string name="unlock_all">Open all units</string>
     <string name="unlock_all_hint">For learners who already know some Latin.</string>
+    <string name="review_constructions">Review constructions and scansion</string>
+    <string name="review_constructions_hint">The review also asks what a case or a subjunctive is doing, and brings back lines to scan. Switched off, it asks about words and forms only.</string>
     <string name="about">About</string>
     <string name="about_text">Every practice sentence was written by a Roman author or comes from the Latin Bible, and is printed as in the edition named under it. The translations and the grammar explanations were written for this course; the explanations follow Allen and Greenough\'s New Latin Grammar (1903). This version is free and for non-commercial use, because some of the linguistic analyses it relies on are licensed that way.</string>
     <string name="credits">Sources and licences</string>

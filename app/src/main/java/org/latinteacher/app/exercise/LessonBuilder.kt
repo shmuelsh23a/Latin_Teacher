@@ -187,11 +187,11 @@ class LessonBuilder(private val content: Content, private val random: Random = R
     }
 
     /** "Is this syllable short, or what makes it long?", once the unit on long and short syllables is reached. */
-    fun syllable(s: Sentence, unit: Int): SyllableExercise? {
+    fun syllable(s: Sentence, unit: Int, rule: String? = null): SyllableExercise? {
         if (s.verse.isEmpty() || unitOf("syll.pos") > unit) return null
         val all = s.verse.flatMapIndexed { l, line ->
             line.syllables.mapIndexedNotNull { i, syllable -> SYLLABLE_ANSWERS[syllable.code]?.let { Triple(l, i, it) } }
-        }
+        }.filter { rule == null || it.third.first() == rule }           // the review asks for one rule
         if (all.isEmpty()) return null
         // the four answers come up about equally often, though most syllables are short or long by position
         val (l, i, answers) = all.groupBy { it.third.first() }.values.toList().random(random).random(random)
@@ -199,8 +199,9 @@ class LessonBuilder(private val content: Content, private val random: Random = R
     }
 
     /** "Scan the line", once its metre has been taught. In the unit on the pentameter it is mostly the pentameter. */
-    fun scan(s: Sentence, unit: Int): ScanExercise? {
+    fun scan(s: Sentence, unit: Int, metre: String? = null): ScanExercise? {
         val lines = s.verse.indices.filter { unitOf(if (s.verse[it].metre == "pentameter") "scan.pent" else "scan.hex") <= unit }
+            .filter { metre == null || (s.verse[it].metre == "pentameter") == (metre == "pent") }    // the review asks for one metre
         if (lines.isEmpty()) return null
         val pentameters = lines.filter { s.verse[it].metre == "pentameter" }
         val line = if (pentameters.isNotEmpty() && "scan.pent" in focus(unit) && random.nextInt(3) > 0) pentameters.random(random)

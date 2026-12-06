@@ -9,7 +9,8 @@ data class Grade(val key: String, val right: Boolean)
 
 /**
  * Works out, from an answer, which words and forms the learner knew.
- * Keys are those of the review: "w:" and a word, "f:" and a form, "u:" and a use of a case.
+ * Keys are those of the review: "w:" and a word, "f:" and a form, "u:" and a use of a case or of the
+ * subjunctive, "s:" and a line to scan or a syllable to explain.
  */
 object Grader {
 
@@ -19,6 +20,13 @@ object Grader {
 
     /** What a case is doing in the sentence: the use itself is what is remembered. */
     fun use(ex: ParseExercise, right: Boolean): List<Grade> = listOf(Grade("u:${ex.answer}", right))
+
+    /** A line scanned: what is remembered is how to scan a line of that metre. */
+    fun scan(ex: ScanExercise, right: Boolean): List<Grade> =
+        listOf(Grade("s:scan." + (if (ex.verse.metre == "pentameter") "pent" else "hex"), right))
+
+    /** A syllable explained: what is remembered is the rule that makes such a syllable long or short. */
+    fun syllable(ex: SyllableExercise, right: Boolean): List<Grade> = listOf(Grade("s:syll." + ex.rule, right))
 
     /** A table: each blank on its own, so two right cells count even when the third is wrong. */
     fun table(ex: TableExercise, filled: List<String?>): List<Grade> = merge(
