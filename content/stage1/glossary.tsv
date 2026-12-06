@@ -43,13 +43,13 @@ regina|regina, -ae f.|queen
 licet|licet, licere, licuit|it is allowed
 recuso|recuso, recusare, recusavi, recusatum|refuse
 at|at|but
-uideo|video, videre, vidi, visum|see
+uideo|video, videre, vidi, visum|see; (passive) seem
 perseuero|persevero, perseverare, perseveravi, perseveratum|persist
 rursus|rursus|again
 reclamo|reclamo, reclamare, reclamavi, reclamatum|cry out against, protest
-nego|nego, negare, negavi, negatum|deny, say no
+nego|nego, negare, negavi, negatum|deny, say no; say that ... not
 cur|cur|why
-placeo|placeo, placere, placui, placitum|please
+placeo|placeo, placere, placui, placitum|please; placet, it is decided
 taceo|taceo, tacere, tacui, tacitum|be silent
 quo|quo|where to; with a subjunctive: so that (the more)
 propero|propero, properare, properavi, properatum|hurry
@@ -62,8 +62,8 @@ maneo|maneo, manere, mansi, mansum|stay, remain
 recte|recte|rightly
 obiurgo|obiurgo, obiurgare, obiurgavi, obiurgatum|scold, rebuke
 ut|ut|how; as; when; with a subjunctive: so that, in order to, that
-ualeo|valeo, valere, valui|be well, be strong
-teneo|teneo, tenere, tenui, tentum|hold; grasp
+ualeo|valeo, valere, valui|be well, be strong; have power, count for much
+teneo|teneo, tenere, tenui, tentum|hold; grasp; bind (of a law)
 habito|habito, habitare, habitavi, habitatum|live, dwell
 uoco|voco, vocare, vocavi, vocatum|call
 numquam|numquam|never
@@ -166,7 +166,7 @@ beneficium|beneficium, -i n.|favour, benefit
 paro|paro, parare, paravi, paratum|prepare; obtain
 amicitia|amicitia, -ae f.|friendship
 approbo|approbo, approbare, approbavi, approbatum|approve
-consilium|consilium, -i n.|plan, advice
+consilium|consilium, -i n.|plan, advice; council, deliberation
 uotum|votum, -i n.|vow, prayer
 moueo|moveo, movere, movi, motum|move, stir
 superi|superi, -orum m. pl.|the gods above
@@ -195,7 +195,7 @@ infinitus|infinitus, -a, -um|endless
 odiosus|odiosus, -a, -um|hateful, tiresome
 lepidus|lepidus, -a, -um|charming
 gratuitus|gratuitus, -a, -um|free of charge
-noster|noster, nostra, nostrum|our
+noster|noster, nostra, nostrum|our; nostri, our men
 ferus|ferus, -a, -um|wild, savage
 quam|quam|how; than; as
 tardus|tardus, -a, -um|slow
@@ -214,7 +214,7 @@ num|num|(expects the answer no); in a reported question: whether
 dubius|dubius, -a, -um|doubtful
 ingeniosus|ingeniosus, -a, -um|ingenious, clever
 gula|gula, -ae f.|gullet; appetite
-meus|meus, -a, -um|my, mine
+meus|meus, -a, -um|my, mine; mei, my people
 publicus|publicus, -a, -um|public
 iustus|iustus, -a, -um|just
 humanus|humanus, -a, -um|human
@@ -244,7 +244,7 @@ certus|certus, -a, -um|definite, certain
 stultitia|stultitia, -ae f.|folly
 morbus|morbus, -i m.|disease
 imperium|imperium, -i n.|command, rule
-tam|tam|so
+tam|tam|so; tam ... quam, as ... as
 iussum|iussum, -i n.|order
 unde|unde|from where
 aqua|aqua, -ae f.|water
@@ -253,7 +253,7 @@ tuus|tuus, -a, -um|your (one person)
 fera|fera, -ae f.|wild beast
 auxilium|auxilium, -i n.|help
 multum|multum, -i n.|much
-intersum|intersum, interesse, interfui|be between; (interest) there is a difference
+intersum|intersum, interesse, interfui|be between, be present at; interest, there is a difference; it matters, it concerns (+ genitive, or mea, tua)
 inter|inter (+ accusative)|between, among
 materia|materia, -ae f.|material
 catullus|Catullus, -i m.|Catullus
@@ -300,7 +300,7 @@ auarus|avarus, -a, -um|greedy
 egeo|egeo, egere (+ ablative)|need, be in want
 deinde|deinde|then, next
 acerbus|acerbus, -a, -um|bitter
-medicina|medicina, -ae f.|medicine
+medicina|medicina, -ae f.|medicine; remedy, cure
 sine|sine (+ ablative)|without
 obsecro|obsecro, obsecrare, obsecravi, obsecratum|beseech
 pro|pro (+ ablative)|on behalf of, for
@@ -323,7 +323,7 @@ ab|a, ab (+ ablative)|from, by
 regnum|regnum, -i n.|kingdom
 gladius|gladius, -i m.|sword
 porto|porto, portare, portavi, portatum|carry
-adhuc|adhuc|still
+adhuc|adhuc|still; so far, up to now
 hirrus|Hirrus, -i m.|Hirrus
 domitius|Domitius, -i m.|Domitius
 faunus|Faunus, -i m.|Faunus (a god of the countryside)

@@ -6,8 +6,8 @@ It is written for the person who will give the instructions. The part to
 paste is [the brief](#the-brief-to-give-the-llm) near the end; the rest
 explains what the brief asks for and why.
 
-It describes the project as it stood on 2026-12-06: Cicero 1.0-rc3, seven
-stages, 52 units.
+It describes the project as it stood on 2026-12-06: Cicero 1.0-rc4, seven
+stages, 53 units.
 
 ## What you are copying
 

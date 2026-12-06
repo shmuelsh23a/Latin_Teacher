@@ -23,3 +23,29 @@ adpulsas|pollicetur magistrisque imperat navium|lemma=appello2
 suos|His rebus cognitis Marcius Rufus|lemma=suus
 # ficus "fig tree" is feminine, as eas in the same sentence shows; the source has masculine.
 ficos|ficos interputato et in vinea|gender=f
+# Unit 6.04.
+# Anti, "at Antium": the locative, which looks like the genitive.
+Anti|ludos Anti spectare|gcase=loc
+# iri in castra: castra, "camp", the plural noun, as the course's dictionary has it.
+castra|iri in castra placuit|lemma=castra
+# tu is the subject of lauda, not a vocative.
+tu|Illum tu lauda et imitare|gcase=nom
+# senes ludimus: "we old men"; the source has neuter.
+senes|Pudet me; in re tam seria|gender=m
+# non nullos, "some": two words here, which the source files under one lemma.
+non|esse non nullos, quorum auctoritas|lemma=non, pos=part, gcase=, number=, gender=
+nullos|esse non nullos, quorum auctoritas|lemma=nullus
+# qui privatim plus possint: plural, as its verb shows.
+qui|esse non nullos, quorum auctoritas|number=pl
+# meis, "my own people": the possessive meus used as a noun.
+meis|At mea despecti fugiunt|lemma=meus
+# stabula ferarum: "of wild beasts", the noun fera.
+ferarum|Itur in antiquam silvam|lemma=fera, pos=noun
+# libros, "books": liber, libri; the course's liber is the adjective "free".
+libros|Paetus, ut antea ad te scripsi|lemma=liber2
+# Quodcumque is the object of facere.
+Quodcumque|Quodcumque libuit facere victori|gcase=acc
+meis|persuasum est omnibus meis|pos=adj
+nostri|Diu cum esset pugnatum|pos=adj
+# omnibus praestarent: a dative, "they surpassed all"
+omnibus|perfacile esse, cum virtute|pos=adj, gcase=dat

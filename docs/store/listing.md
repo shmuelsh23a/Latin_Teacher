@@ -22,11 +22,11 @@ The pictures are in [graphics/](graphics/). The steps are in
     Every unit begins with short cards that explain a rule in plain English, with the full table of forms and examples. Then you practise it. When you get something wrong, the app tells you why: which case the word is in, what that case is doing, which rule applies. The explanations follow Allen and Greenough's New Latin Grammar, and each unit names the sections it rests on.
 
     EVERY SENTENCE IS REAL LATIN
-    Nothing is made up for the course. You practise on 2,924 sentences written by Seneca, Cicero, Ovid, Plautus, Virgil, Caesar, Pliny, Horace and others, and from the Latin Bible. Each one is printed as in its edition, with the place it comes from.
+    Nothing is made up for the course. You practise on 3,029 sentences written by Seneca, Cicero, Ovid, Plautus, Virgil, Caesar, Pliny, Horace and others, and from the Latin Bible. Each one is printed as in its edition, with the place it comes from.
 
     WHAT IS IN IT
-    • 52 units in seven stages: the cases and declensions, all six tenses, the passive, participles, the ablative absolute, indirect statement, the subjunctive and its uses, conditions, gerund and gerundive, and Latin verse
-    • 249 lessons with ten kinds of exercise: name the form, fill the gap, build the sentence, find the word, say what a case is doing, write your own translation, scan a line of verse
+    • 53 units in seven stages: the cases and declensions, all six tenses, the passive, participles, the ablative absolute, indirect statement, the subjunctive and its uses, conditions, gerund and gerundive, and Latin verse
+    • 254 lessons with ten kinds of exercise: name the form, fill the gap, build the sentence, find the word, say what a case is doing, write your own translation, scan a line of verse
     • 267 grammar cards and 195 tables of forms, all searchable in the Reference tab
     • 22 passages of continuous Latin to read, from the Gospels and Caesar to Cicero and the opening of the Aeneid, which open one by one as you go through the course: tap any word for its meaning and its form, and answer questions on what you read
     • Verse shown scanned, with long and short syllables marked and the feet divided

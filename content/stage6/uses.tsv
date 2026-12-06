@@ -252,3 +252,99 @@ si autem accepisti, quid gloriaris quasi non acceperis?	accepisti	cond.plain
 si autem accepisti, quid gloriaris quasi non acceperis?	acceperis	subj.asif
 aedes totae confulgebant tuae, quasi essent aureae.	essent	subj.asif
 Quasi vero forti viro vis possit adhiberi.	possit	subj.asif
+Miseret me illius.	me	acc.feeling
+ecquid te pudet?	te	acc.feeling
+Crasse, pudet me tui.	me	acc.feeling
+taedet omnino eos vitae.	eos	acc.feeling
+adhuc quidem valde me paenitet.	me	acc.feeling
+me, mi Pomponi, valde paenitet vivere;	me	acc.feeling
+Tam cito te indulgentiae tuae paenituit?	te	acc.feeling
+me quidem miseret parietum ipsorum atque tectorum.	me	acc.feeling
+Pudet autem me generis humani, quotiens scholam intravi.	me	acc.feeling
+Numquam me in voce bona mali pudebit auctoris.	me	acc.feeling
+tam te formosam non pudet esse levem?	te	acc.feeling
+neque me vero paenitet mortalis inimicitias, sempiternas amicitias habere.	me	acc.feeling
+iam pridem gubernare me taedebat, etiam cum licebat;	me	acc.feeling
+Pudet me; in re tam seria senes ludimus.	me	acc.feeling
+Illum tu lauda et imitare, quem non piget mori, cum iuvet vivere.	quem	acc.feeling
+num igitur, si ad centesimum annum vixisset, senectutis eum suae paeniteret?	eum	acc.feeling
+Pol, si aliud nil sit, tui me, uxor, pudet.	me	acc.feeling
+Miseret me illius.	illius	gen.feeling
+taedet tui sermonis.	sermonis	gen.feeling
+Crasse, pudet me tui.	tui	gen.feeling
+taedet omnino eos vitae.	vitae	gen.feeling
+Tam cito te indulgentiae tuae paenituit?	indulgentiae	gen.feeling
+me quidem miseret parietum ipsorum atque tectorum.	parietum	gen.feeling
+me quidem miseret parietum ipsorum atque tectorum.	tectorum	gen.feeling
+Pudet autem me generis humani, quotiens scholam intravi.	generis	gen.feeling
+Numquam me in voce bona mali pudebit auctoris.	auctoris	gen.feeling
+num igitur, si ad centesimum annum vixisset, senectutis eum suae paeniteret?	senectutis	gen.feeling
+Pol, si aliud nil sit, tui me, uxor, pudet.	tui	gen.feeling
+quid Milonis intererat interfici Clodium?	Milonis	gen.concern
+nam eorum quoque vehementer interest.	eorum	gen.concern
+quis est enim hodie cuius intersit istam legem manere?	cuius	gen.concern
+Quid id refert tua?	tua	abl.concern
+quid id mea refert?	mea	abl.concern
+Quid mea interest, an recipiam beneficia?	mea	abl.concern
+nunc, patres conscripti, ego mea video quid intersit.	mea	abl.concern
+Dicimus beata esse, quae secundum naturam sint.	sint	subj.reported
+et aurum et vestem omnem suam esse aiebat quam haec haberet.	haberet	subj.reported
+Is ait tam stultum esse, qui mortem timeat, quam qui senectutem.	timeat	subj.reported
+virgarum metu Agyrinenses quod imperatum esset facturos se esse dixerunt.	esset	subj.reported
+iste homo liberalis negat se quemquam retinere eorum qui Petilio vellent adesse.	vellent	subj.reported
+non censet lugendam esse mortem, quam immortalitas consequatur.	consequatur	subj.reported
+ideo leges in facta constitui quia futura in incerto sint.	sint	subj.reported
+id esse facile, quod equitatu ipsi abundent et quod anni tempore subleventur;	abundent	subj.reported
+id esse facile, quod equitatu ipsi abundent et quod anni tempore subleventur;	subleventur	subj.reported
+sese unis Suebis concedere, quibus ne di quidem immortales pares esse possint;	possint	subj.reported
+Si iterum experiri velint, se iterum paratum esse decertare;	velint	subj.reported
+neminem Pompeianum qui vivat teneri lege Hirtia dictitatis.	vivat	subj.reported
+esse non nullos, quorum auctoritas apud plebem plurimum valeat, qui privatim plus possint quam ipsi magistratus.	valeat	subj.reported
+esse non nullos, quorum auctoritas apud plebem plurimum valeat, qui privatim plus possint quam ipsi magistratus.	possint	subj.reported
+Paetus, ut antea ad te scripsi, omnis libros quos frater suus reliquisset mihi donavit.	reliquisset	subj.reported
+Laudat Africanum Panaetius, quod fuerit abstinens.	fuerit	subj.reported
+Paret aegre incusatque se, quod me moretur.	moretur	subj.reported
+At mea despecti fugiunt conubia Thraces, Quod ferar externum praeposuisse meis.	ferar	subj.reported
+multa experiendo confieri quae segnibus ardua videantur.	videantur	subj.reported
+id adeo in promptu esse, quoniam copiam Iugurthae haberet.	haberet	subj.reported
+Quod si antiquissimum quodque tempus spectari oporteret, populi Romani iustissimum esse in Gallia imperium;	oporteret	subj.reported
+Sic itaque formemus animum, tamquam ad extrema ventum sit.	formemus	subj.let
+Sic itaque formemus animum, tamquam ad extrema ventum sit.	sit	subj.asif
+Illum tu lauda et imitare, quem non piget mori, cum iuvet vivere.	iuvet	subj.cum
+Diu cum esset pugnatum, impedimentis castrisque nostri potiti sunt.	esset	subj.cum
+num igitur, si ad centesimum annum vixisset, senectutis eum suae paeniteret?	vixisset	cond.past
+num igitur, si ad centesimum annum vixisset, senectutis eum suae paeniteret?	paeniteret	subj.would
+Pol, si aliud nil sit, tui me, uxor, pudet.	sit	cond.should
+Et quid interest quis dixerit?	dixerit	subj.question
+Quid mea interest, an recipiam beneficia?	recipiam	subj.question
+nunc, patres conscripti, ego mea video quid intersit.	intersit	subj.question
+rogant me servi quo eam: dico me ire quo saturi solent.	eam	subj.question
+quis est enim hodie cuius intersit istam legem manere?	intersit	subj.kind
+Non ideo divitiae tibi nocent, si propter divitias tibi nocetur.	nocetur	cond.plain
+Cognito eius consilio ad arma concurritur.	consilio	abl.absolute
+licet sabbato curare?	sabbato	abl.time
+Pompeium nobis amicissimum constat esse.	Pompeium	acc.subject
+Caelium oratorem fuisse iracundissimum constat.	Caelium	acc.subject
+Interim nuntiatur Laterensi vivere Cassium.	Cassium	acc.subject
+quid Milonis intererat interfici Clodium?	Clodium	acc.subject
+quis est enim hodie cuius intersit istam legem manere?	legem	acc.subject
+Pisces natare oportet.	Pisces	acc.subject
+oportet vos nasci denuo.	vos	acc.subject
+Te decipi a me non oportet.	Te	acc.subject
+Te decipi a me non oportet.	me	abl.agent
+Illum oportet crescere, me autem minui.	Illum	acc.subject
+Illum oportet crescere, me autem minui.	me	acc.subject
+sed tamen satis fiet a nobis neque parcetur labori.	nobis	abl.agent
+Quibusdam autem evenit, ut quaedam scire se nesciant.	nesciant	subj.result
+Necesse est aut imiteris aut oderis.	imiteris	subj.wanted
+Necesse est aut imiteris aut oderis.	oderis	subj.wanted
+persuasum est omnibus meis serviendum esse famae meae.	serviendum	gv.must
+multa experiendo confieri quae segnibus ardua videantur.	experiendo	gv.means
+Nec secundi quicquam singulis est nec adversi; in commune vivitur.	secundi	gen.whole
+Nec secundi quicquam singulis est nec adversi; in commune vivitur.	adversi	gen.whole
+Fles, quod alicui tuorum mori necesse fuit?	tuorum	gen.whole
+ideo leges in facta constitui quia futura in incerto sint.	leges	acc.subject
+id adeo in promptu esse, quoniam copiam Iugurthae haberet.	id	acc.subject
+non censet lugendam esse mortem, quam immortalitas consequatur.	mortem	acc.subject
+et aurum et vestem omnem suam esse aiebat quam haec haberet.	aurum	acc.subject
+et aurum et vestem omnem suam esse aiebat quam haec haberet.	vestem	acc.subject

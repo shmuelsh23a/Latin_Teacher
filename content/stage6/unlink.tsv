@@ -1,0 +1,8 @@
+# Stage 6: links between words that the rules get wrong, taken back by hand. Sentence as shown | word | why
+Laudat Africanum Panaetius, quod fuerit abstinens.	abstinens	it describes Africanus, the understood subject of fuerit, not Panaetius
+rogant me servi quo eam: dico me ire quo saturi solent.	saturi	the subject of solent, "well-fed men"; it does not describe servi
+num igitur, si ad centesimum annum vixisset, senectutis eum suae paeniteret?	eum	the person who feels, with paeniteret; it does not agree with annum
+Nec secundi quicquam singulis est nec adversi; in commune vivitur.	secundi	a genitive with quicquam, "anything of good fortune"; it does not agree with adversi
+esse non nullos, quorum auctoritas apud plebem plurimum valeat, qui privatim plus possint quam ipsi magistratus.	plus	plus possint, "have more power": not a direct object
+neque me vero paenitet mortalis inimicitias, sempiternas amicitias habere.	sempiternas	it agrees with amicitias, the word after it
+Caelium oratorem fuisse iracundissimum constat.	iracundissimum	it describes Caelius; oratorem stands beside it

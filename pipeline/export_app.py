@@ -1135,6 +1135,19 @@ def after_if(i, aligned, text):
     return False
 
 
+# Verbs that take no object have a passive in the third person singular only: pugnatur, "there is
+# fighting", never pugnor. The gap exercise offers no other person of it, and does not mix the voices:
+# beside pugnatur, "they fight", pugnant would be right as well; beside evenit, evenitur is no Latin.
+NO_PERSONAL_PASSIVE = set("""eo uenio peruenio conuenio aduenio euenio redeo abeo exeo pereo intereo pugno certo
+    decerto curro concurro discurro dormio uiuo noceo parco resisto persuadeo seruio pareo appareo obedio oboedio
+    studeo faueo placeo sto consto resto maneo remaneo permaneo nato cado accido sedeo iaceo ualeo pateo uaco
+    abundo cresco soleo""".split())
+# facio has no passive of its own in the present, the imperfect and the future: fio stands for it.
+NO_PASSIVE = {"facio"}
+# Words with no plural in use.
+SINGULAR_ONLY = {"nemo", "uesper", "plebs", "aurum", "caelum"}
+
+
 def gap_options(t, printed, head, W, problems, u_only, dropped, in_if_clause=False):
     """The wrong answers offered when this word is the gap: [[form, key, unit], ...]."""
     key = form_key(t)
@@ -1143,11 +1156,21 @@ def gap_options(t, printed, head, W, problems, u_only, dropped, in_if_clause=Fal
         return []
     if t["lemma"] == "deus" and plain(printed).lower() in ("di", "dii", "dis", "diis"):
         return []                                             # the stem of these forms is not de-
+    lemma = bare(t["lemma"])
+    intransitive = lemma in NO_PERSONAL_PASSIVE
+    if intransitive and (t["vform"] == "gdv" or t["vform"] == "part" and t["tense"] == "perf"):
+        return []                                             # ventum est, serviendum est: the neuter singular only
     pair = {"2sg": "2pl", "2pl": "2sg", "imp.sg": "imp.pl", "imp.pl": "imp.sg"}
     found = {}
     for k, f in forms.items():
         # English "you" cannot tell one person from several
         same_voice = voice_of(k) == voice_of(key)
+        if t["pos"] == "verb" and t["vform"] in ("fin", "inf") and (intransitive or lemma in NO_PASSIVE) and not same_voice:
+            continue
+        if intransitive and voice_of(k) == "pass" and k.split(".")[-1] in PERSONS and k.split(".")[-1] != "3sg":
+            continue
+        if lemma in SINGULAR_ONLY and k.endswith(".pl"):
+            continue
         if mood_of(k) != mood_of(key) or mood_of(key) == "subj" and tense_of(k) != tense_of(key):
             continue        # the moods are not mixed; and English does not keep the tenses of the subjunctive apart
         if plain(f) == plain(printed) or k.split(".")[-1] == pair.get(key.split(".")[-1]) and tense_of(k) == tense_of(key) \
@@ -1465,6 +1488,10 @@ def dem_readings(W, word):
     return [r for x in DEM.get(first, (first,)) for r in W.analyse(x) if r.lemma == "is"]
 
 
+# Forms the dictionary of forms does not make and Lewis and Short's lexicon gives: they stand in a table.
+LEXICON_FORMS = {"piguit"}
+
+
 def check_paradigms(units, W, ag_words):
     problems, attested, total, missing = [], 0, 0, []
     for u in units:
@@ -1490,7 +1517,8 @@ def check_paradigms(units, W, ag_words):
                         total += 1
                         continue
                     readings = W.analyse(strip_macrons(word)) + dem_readings(W, strip_macrons(word))
-                    if not any(reading_fits(x, want) for x in readings) and not (not want and word.lower() in ag_words):
+                    if not any(reading_fits(x, want) for x in readings) and not (not want and word.lower() in ag_words) \
+                            and word.lower() not in LEXICON_FORMS:
                         # a shortened form the dictionary does not make, such as nōsse, stands if the grammar prints it
                         problems.append("%s: %s is not %s according to the dictionary" % (p["id"], word, want))
                     total += 1
@@ -1964,6 +1992,14 @@ def main():
         for text, word, _ in (read_tsv(path, "\t", 3) if os.path.exists(path) else []):
             unlink.setdefault(key_of(text), []).append((word, text))
     unlinked = 0
+    # wrong answers of the gap exercise that would be right as well, or are not Latin, taken out by hand:
+    # nogap.tsv (sentence, word, the forms to take out or * for no gap at this word, why)
+    nogap = {}
+    for d in stages:
+        path = os.path.join(d, "nogap.tsv")
+        for text, word, forms, _ in (read_tsv(path, "\t", 4) if os.path.exists(path) else []):
+            nogap.setdefault(key_of(text), []).append((word, forms, text))
+    gaps_taken_out = 0
 
     word_unit, gaps = {}, 0
     links_by_rule = []
@@ -2001,6 +2037,14 @@ def main():
                 problems.append("unlink.tsv: %s is not once in: %s (write word#2 for the second)" % (word, text))
                 continue
             no_link.add(places[int(nth or 1) - 1])
+        not_offered = {}
+        for word, forms, text in nogap.pop(key_of(c["text"]), []):
+            word, _, nth = word.partition("#")
+            places = [i for i, a in enumerate(c["aligned"]) if plain(a[4]) == plain(word)]
+            if len(places) < int(nth or 1) or (len(places) > 1 and not nth):
+                problems.append("nogap.tsv: %s is not once in: %s (write word#2 for the second)" % (word, text))
+                continue
+            not_offered[places[int(nth or 1) - 1]] = {plain(f.strip()) for f in forms.split(",")}
         db.execute("insert into sentence values (?,?,?,?,?,?,?,?,?,?,?)",
                    (sid, c["unit"], c["lesson"], c["text"], c["english"][0], json.dumps(c["english"][1:]),
                     json.dumps(tiles(c["english"][0], proper)), c["citation"], c["row"]["module"], c["row"]["edition"],
@@ -2009,6 +2053,12 @@ def main():
             head = glossary[t["lemma"]][0]
             options = gap_options(t, w, head, W, problems, prints_u(c["row"]["edition"]), forms_dropped,
                                   after_if(i, c["aligned"], c["text"])) if enc is None else []
+            if i in not_offered:
+                not_there = not_offered[i] - {"*"} - {plain(o[0]) for o in options}
+                if not_there or not options:
+                    problems.append("nogap.tsv: %s is not offered for %s in: %s" % (", ".join(sorted(not_there)) or "nothing", w, c["text"]))
+                options = [] if "*" in not_offered[i] else [o for o in options if plain(o[0]) not in not_offered[i]]
+                gaps_taken_out += 1
             gaps += bool(options)
             pos = shown_pos(t)
             link, link_to = find_link(i, c["aligned"], c["row"]["has_syntax"])
@@ -2041,6 +2091,10 @@ def main():
         for word, text in rest:
             if a.profile == "free":
                 problems.append("unlink.tsv: not one of the chosen sentences: %s" % text)
+    for rest in nogap.values():
+        for word, forms, text in rest:
+            if a.profile == "free":
+                problems.append("nogap.tsv: not one of the chosen sentences: %s" % text)
     readings = export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules, problems, notes)
     for p in readings:
         for lemma in p["lemmas"]:
@@ -2120,7 +2174,7 @@ def main():
         "passages": {p["id"]: {"sentences": len(p["rows"]), "words": p["words"], "questions": p["questions"],
                                "pack": p["pack"], "lines": p["lines"], "scanned": p["scanned"]} for p in readings},
         "modules": sorted(used_modules), "notes": notes, "gap_forms_left_out": sorted(forms_dropped),
-        "links_by_rule": sorted(links_by_rule), "uses_marked": use_count, "links_taken_back": unlinked,
+        "links_by_rule": sorted(links_by_rule), "uses_marked": use_count, "links_taken_back": unlinked, "gap_words_corrected": gaps_taken_out,
     }
     for k, v in (("version", VERSION), ("profile", a.profile), ("report", json.dumps(report, ensure_ascii=False))):
         db.execute("insert into meta values (?,?)", (k, str(v)))

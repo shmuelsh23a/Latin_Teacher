@@ -318,8 +318,11 @@ class LessonBuilder(private val content: Content, private val random: Random = R
                     candidates += ParseExercise(s, i, QuestionKind.CASE, options, case) to
                         (2 + if ("case.$case" in focus) 4 else 0)
                 }
-                candidates += ParseExercise(s, i, QuestionKind.NUMBER, listOf("sg", "pl"), number) to
-                    (1 + if ("number.$number" in focus) 2 else 0)
+                // a gerund has no plural: there is nothing to ask
+                if (t.vform != "ger") {
+                    candidates += ParseExercise(s, i, QuestionKind.NUMBER, listOf("sg", "pl"), number) to
+                        (1 + if ("number.$number" in focus) 2 else 0)
+                }
             } else {
                 val form = Forms.verbForm(key)
                 val person = Forms.person(key)

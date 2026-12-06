@@ -48,7 +48,7 @@ of others, credited in the app under "Sources and licences" and in
 
 ## Status
 
-All seven stages of the course (52 units, 249 lessons, 2,924 real sentences) work
+All seven stages of the course (53 units, 254 lessons, 3,029 real sentences) work
 end to end in the app, with four tabs: the path of units, a review of what is
 due (spaced repetition), 22 passages of continuous Latin to read, which open
 one by one along the course from Stage 1 to Stage 7, grouped by author and each
@@ -63,7 +63,7 @@ ablative absolute, the infinitives and indirect statement, deponent verbs and
 the irregular verbs; Stage 5 the subjunctive and its main uses, from "let us"
 to purpose, result, *cum* clauses, reported questions and fear clauses;
 Stage 6 conditions, the gerund and gerundive, the supine and the rarer
-imperatives; Stage 7 verse: long and short syllables, the hexameter, the
+imperatives, impersonal verbs and clauses inside reported speech; Stage 7 verse: long and short syllables, the hexameter, the
 elegiac couplet and the forms the poets use.
 Lessons use ten kinds of exercise, among them writing a
 translation of your own and scanning a line of verse by tapping its
@@ -71,7 +71,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc3 is a release candidate: the release work of the plan is done,
+Version 1.0-rc4 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). The app has not yet run on a

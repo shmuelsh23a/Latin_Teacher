@@ -214,10 +214,12 @@ class LessonBuilderTest {
             "5.02" to { it.kind == QuestionKind.USE && it.answer in setOf("subj.purpose", "subj.result", "subj.kind") },
             "5.03" to { it.kind == QuestionKind.USE && it.answer == "subj.cum" },
             "5.04" to { it.kind == QuestionKind.USE && it.answer in setOf("subj.question", "subj.fear") },
-            "6.01" to { it.kind == QuestionKind.USE && (it.answer.startsWith("cond.") || it.answer == "subj.would") },
+            // conditions, and the two other uses the unit teaches: "as if" and "provided that"
+            "6.01" to { it.kind == QuestionKind.USE && (it.answer.startsWith("cond.") || it.answer in setOf("subj.would", "subj.asif", "subj.provided")) },
             "6.02" to { it.kind == QuestionKind.VERBAL && it.answer in setOf("ger", "gdv") },
             "6.02 use" to { it.kind == QuestionKind.USE && it.answer.startsWith("gv.") },
             "6.03" to { it.kind == QuestionKind.VERBAL && it.answer == "sup" },
+            "6.04" to { it.kind == QuestionKind.USE && it.answer in setOf("acc.feeling", "gen.feeling", "gen.concern", "abl.concern", "subj.reported") },
             "6.03 order" to { it.kind == QuestionKind.VERB_FORM && it.token.formKey!!.let { k -> k.startsWith("imp.pass.") || k.startsWith("imp.fut.") } },
         )
         val lessons = HashMap<String, Int>()
