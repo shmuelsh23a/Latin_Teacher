@@ -1,4 +1,8 @@
-# Latin Teacher
+# Cicero
+
+Cicero is the name of the app (until 2026-12-06 it was called Latin Teacher,
+which the repository and the package name `org.latinteacher.app` still
+carry).
 
 An Android app to learn and practise Latin: Duolingo-style lessons that teach
 the grammar explicitly and use real sentences and passages from classical
@@ -57,7 +61,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc1 is a release candidate: the release work of the plan is done,
+Version 1.0-rc2 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). The app has not yet run on a

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Latin Teacher</string>
+    <string name="app_name">Cicero</string>
     <string name="load_error">The lessons could not be loaded: %1$s</string>
 
     <!-- Path -->

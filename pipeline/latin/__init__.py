@@ -1,1 +1,1 @@
-"""Content pipeline for Latin Teacher."""
+"""Content pipeline for Cicero, the Latin course."""

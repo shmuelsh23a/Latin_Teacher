@@ -1,8 +1,8 @@
-# Privacy policy for Latin Teacher
+# Privacy policy for Cicero
 
-Last updated: 5 December 2026
+Last updated: 6 December 2026
 
-Latin Teacher is an app for learning Latin. This page says what the app does
+Cicero is an app for learning Latin. This page says what the app does
 with information about you. The short answer is that it collects none.
 
 ## What the app collects

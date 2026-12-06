@@ -1,4 +1,4 @@
-# Releasing Latin Teacher on Google Play
+# Releasing Cicero on Google Play
 
 What has to happen between this repository and a public listing, in order.
 Every step is yours to do: they need your phone, your identity, your keys
@@ -109,7 +109,7 @@ installed. After 14 days the Console lets you apply for production access.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc1`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc2`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 

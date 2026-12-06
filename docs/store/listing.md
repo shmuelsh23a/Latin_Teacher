@@ -6,9 +6,9 @@ The pictures are in [graphics/](graphics/). The steps are in
 
 ## Main store listing
 
-**App name** (30 characters at most; this is 26)
+**App name** (30 characters at most; this is 19)
 
-    Latin Teacher: Learn Latin
+    Cicero: Learn Latin
 
 **Short description** (80 at most; this is 76)
 
@@ -16,7 +16,7 @@ The pictures are in [graphics/](graphics/). The steps are in
 
 **Full description** (4,000 at most)
 
-    Latin Teacher takes you from your first noun ending to reading Virgil. It works like the language apps you know, with short lessons, points and a daily streak, and it differs from them in two ways.
+    Cicero takes you from your first noun ending to reading Virgil. It works like the language apps you know, with short lessons, points and a daily streak, and it differs from them in two ways.
 
     IT TEACHES THE GRAMMAR
     Every unit begins with short cards that explain a rule in plain English, with the full table of forms and examples. Then you practise it. When you get something wrong, the app tells you why: which case the word is in, what that case is doing, which rule applies. The explanations follow Allen and Greenough's New Latin Grammar, and each unit names the sections it rests on.
