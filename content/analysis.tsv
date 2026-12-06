@@ -49,3 +49,57 @@ meis|persuasum est omnibus meis|pos=adj
 nostri|Diu cum esset pugnatum|pos=adj
 # omnibus praestarent: a dative, "they surpassed all"
 omnibus|perfacile esse, cum virtute|pos=adj, gcase=dat
+# Roadmap R4: Cicero, In Catilinam 1.
+# quem nostrum ignorare arbitraris: "which of us", the question word quis.
+quem|quid proxima, quid superiore nocte|lemma=quis
+# immo vero; verum ego; verum decepta aviditas: the particles vero and verum, which the source files under the adjective verus.
+vero|immo vero etiam in senatum venit|lemma=uero
+verum|verum ego hoc quod iam pridem|lemma=uerum, pos=cconj
+verum|verum decepta aviditas|lemma=uerum, pos=cconj
+# castra, "camp", the plural noun, as the course's dictionary has it.
+castra|castra sunt in Italia|lemma=castra
+castrorum|eorum autem castrorum imperatorem|lemma=castra
+castra|nimium diu te imperatorem|lemma=castra
+singulos|castra sunt in Italia|lemma=singulus
+aliquam|eorum autem castrorum imperatorem|lemma=aliquis
+# Adverbs that the source files under an adjective.
+potius|si te iam, Catilina, comprehendi|lemma=potius
+serius|si te iam, Catilina, comprehendi|lemma=sero, degree=cmp
+crudelius|si te iam, Catilina, comprehendi|lemma=crudeliter
+amplius|etenim quid est, Catilina|lemma=amplius
+minus|Educ tecum etiam omnis tuos|lemma=minus, degree=
+Longe|superior stabat lupus|lemma=longe
+male|Ante hos sex menses male|lemma=male
+male|Pater hercle tuus|lemma=male
+merito|Amittit merito proprium|lemma=merito
+celeriter|At ille stultus, dum vult|lemma=celeriter
+Novissime|Novissime indignata dum vult|lemma=nouissime, degree=
+validius|Novissime indignata dum vult|lemma=ualide
+tantum|Calumniari si quis autem voluerit|lemma=tantum
+# hoc quod iam pridem factum esse oportuit: quod is the subject of the infinitive, so accusative; nondum is an adverb.
+quod|verum ego hoc quod iam pridem|gcase=acc
+nondum|verum ego hoc quod iam pridem|pos=adv
+# coetus nefarios, "wicked meetings"; the source has the lemma coitus.
+coetus|etenim quid est, Catilina|lemma=coetus
+# privata domus: the adjective privatus, not the participle of privo, "deprive".
+privata|etenim quid est, Catilina|lemma=priuatus, pos=adj, tense=, voice=, vform=
+# versari, "to live among": versor, used as a deponent.
+versari|nobiscum versari iam diutius|lemma=uersor
+# Roadmap R4: Phaedrus.
+# Quod arbores loquantur: "because", the conjunction, not the relative pronoun.
+Quod|Calumniari si quis autem voluerit|lemma=quod, pos=sconj, gcase=, number=, gender=
+# non tantum ferae: "wild beasts", the noun fera.
+ferae|Calumniari si quis autem voluerit|lemma=fera, pos=noun
+# meminerit: taken as the subjunctive, "let him remember"; the source has the future perfect, which has the same form.
+meminerit|Calumniari si quis autem voluerit|tense=perf, mood=subj
+# hercle, the oath, which the source files under the name Hercules.
+hercle|Pater hercle tuus|lemma=hercle
+# quem ad finem: the questioning word, not the relative.
+quem|quem ad finem sese effrenata|lemma=quis
+# an exclamation: taken as accusative (A&G 397 d), as the note on it says.
+tempora|O tempora, o mores|gcase=acc
+mores|O tempora, o mores|gcase=acc
+# found by the second reading: objects shown as nominative, and boni as in the first piece of the speech.
+quae|luce sunt clariora nobis|gcase=acc
+factum|verum ego hoc quod iam pridem|gcase=acc
+boni|si te iam, Catilina, comprehendi|lemma=boni, pos=noun

@@ -1675,6 +1675,26 @@ def passage_lines(a, units, allowed):
     return lines if any("metre" in x for x in lines) else []
 
 
+SOURCE_ORDER = ("perseus-treebank", "proiel", "lasla")      # the order the bank reads its sources in
+
+
+def first_source(src, rows, latin, glossary):
+    """Two sources can hold one sentence with the same printed text and still count as two in the bank,
+    because they divide its words differently (quo usque in one, quousque in the other). A passage
+    takes such a sentence from the source the bank reads first, unless that copy's words cannot be
+    lined up with the printed ones (quam diu as the one word quamdiu) and a later copy's can.
+    Anything else is left as it is."""
+    modules = [r["module"] for r in rows]
+    if len(rows) < 2 or len(set(modules)) != len(rows) or not all(m in SOURCE_ORDER for m in modules):
+        return rows
+    rows = sorted(rows, key=lambda r: SOURCE_ORDER.index(r["module"]))
+    for r in rows:
+        words = [dict(t) for t in src.execute("select * from token where sentence=? order by n", (r["id"],))]
+        if align(latin, words, glossary) is not None:
+            return [r]
+    return rows[:1]
+
+
 def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules, problems, left_out):
     """Continuous passages for the reader. Every sentence must be in the bank with a hand-made
     analysis, and together they must be exactly what the edition prints between the two
@@ -1689,8 +1709,9 @@ def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules
         # A passage needs every one of its sentences. In a profile without the module that
         # analysed one of them, the whole passage is left out, as single sentences are.
         # grade R: a sentence without a verb, which the bank keeps for passages only
-        found = [src.execute("select * from sentence where edition=? and text=? and grade in ('A','R') and excerpt_of is null",
-                             (p["edition"], latin)).fetchall() for latin, _ in p["rows"]]
+        found = [first_source(src, src.execute(
+            "select * from sentence where edition=? and text=? and grade in ('A','R') and excerpt_of is null",
+            (p["edition"], latin)).fetchall(), latin, glossary) for latin, _ in p["rows"]]
         outside = source not in allowed or any(len(r) != 1 or r[0]["module"] not in allowed for r in found)
         if outside and a.profile != "free":
             left_out.append("not in the %s profile, left out: passage %s" % (a.profile, p["id"]))

@@ -59,9 +59,13 @@ def main():
     W = A.load_dictionary(a.sources)
 
     # ---- grade A: hand-annotated sentences
-    whole = A.load_sentences(a.sources, a.profile)
-    no_class = A.fill_inflection(whole, A.inflection_lexicon(whole))
+    hidden = []     # analysed sentences that stand behind an unanalysed copy from an earlier source
+    whole = A.load_sentences(a.sources, a.profile, hidden)
+    lexicon = A.inflection_lexicon(whole)
+    no_class = A.fill_inflection(whole, lexicon)
     filled = A.fill_inflection_from_dictionary(whole, W)
+    A.fill_inflection([s for _, s in hidden], lexicon)
+    A.fill_inflection_from_dictionary([s for _, s in hidden], W)
     say("annotated sentences:", len(whole), "| inflection class from dictionary for", filled, "words")
 
     editions = C.editions(a.corpus, allowed)
@@ -91,6 +95,14 @@ def main():
                 reading_only.append(s)
         else:
             sents.append(s)
+    # Where the first source has a sentence without its analysis and a later source has it analysed,
+    # the second is kept for the reader too, with the place in the corpus that the first was found at.
+    # Lessons never draw on these, and nothing else in the bank changes because of them.
+    for first, s in hidden:
+        # judged again here: by now the first may have had what it lacked filled in (nihil, indeclinable)
+        if A.unusable(first) == "word without analysis" and first.printed is not None:
+            s.printed, s.edition, s.cite_from, s.cite_to = first.printed, first.edition, first.cite_from, first.cite_to
+            reading_only.append(s)
     # choose each unit's new words to complete as many readable sentences as possible
     grammar_only, _ = A.requirements(sents, unit_of, n, {}, construction_unit)
     pool = [(r[0], A.lemmas_of(s)) for s, r in zip(sents, grammar_only) if 2 <= A.word_count(s) <= 15]

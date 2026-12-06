@@ -252,6 +252,29 @@ class AppContentTest(unittest.TestCase):
         if "hypotactic" in self.modules:
             self.assertGreaterEqual(scanned, 60)
 
+    def test_the_cicero_and_phaedrus_packs(self):
+        # roadmap R4: five pieces of the first speech against Catiline, and five fables
+        cicero = [r[0] for r in self.db.execute("select id from passage where pack = 'Cicero' order by n")]
+        self.assertEqual([p for p in cicero if p.startswith("cicero-cat-1-")],
+                         ["cicero-cat-1-1", "cicero-cat-1-2", "cicero-cat-1-5", "cicero-cat-1-6", "cicero-cat-1-10"])
+        # senarii are a metre the course does not teach: the fables keep their lines and are not scanned
+        lines = {"phaedrus-1-prologus": 7, "phaedrus-1-1": 15, "phaedrus-1-4": 7, "phaedrus-1-24": 10, "phaedrus-1-13": 12}
+        rows = self.db.execute("select id, verse, lines from passage where pack = 'Phaedrus' order by n").fetchall()
+        self.assertEqual(sorted(r[0] for r in rows), sorted(lines))
+        for pid, verse, scanned in rows:
+            self.assertTrue(verse and scanned is None, pid)
+            starts = self.one(f"select count(*) from reading_token t join reading r on r.id = t.reading "
+                              f"where r.passage = '{pid}' and t.line_start = 1")
+            self.assertEqual(starts, lines[pid], pid)
+        # a sentence that two sources hold is read once, from the copy whose words fit the printed ones
+        for pid in cicero + [r[0] for r in rows]:
+            texts = [t for (t,) in self.db.execute("select text from reading where passage = ?", (pid,))]
+            self.assertEqual(len(texts), len(set(texts)), pid)
+        forms = [f for (f,) in self.db.execute(
+            "select t.form from reading_token t join reading r on r.id = t.reading "
+            "where r.passage = 'cicero-cat-1-6' and r.n = 0 order by t.n")]
+        self.assertEqual(forms[:3], ["quam", "diu", "quisquam"])
+
     def test_every_passage_has_questions(self):
         for (pid,) in self.db.execute("select id from passage").fetchall():
             sentences = self.db.execute("select count(*) from reading where passage = ?", (pid,)).fetchone()[0]

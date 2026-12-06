@@ -35,18 +35,33 @@ def load_curriculum():
     return cur["units"], unit_of
 
 
-def load_sentences(sources_dir, profile):
-    """All sentences the profile may use, duplicates across sources removed."""
+def load_sentences(sources_dir, profile, hidden=None):
+    """All sentences the profile may use, duplicates across sources removed: the first source
+    that has a sentence keeps it.
+
+    Now and then the first source has the words and no analysis of them (the Perseus treebank's
+    "nihilne te nocturnum praesidium Palati ..." in the first speech against Catiline), and a
+    later source has the same sentence analysed. With a list in `hidden`, each such pair is added
+    to it as (the sentence kept, the analysed one), so that the second can be kept for reading.
+    The caller must judge the first again once the inflection classes are filled in."""
     modules = load_modules()
-    seen, out = set(), []
+    seen, out = {}, []
     for module, reader, folder in READERS:
         if profile == "commercial" and not modules[module]["commercial"]:
             continue
         for s in reader(os.path.join(sources_dir, folder)):
             key = " ".join(norm(t.form) for t in s.tokens if t.pos != "punct")
-            if not key or key in seen:
+            if not key:
                 continue
-            seen.add(key)
+            if key in seen:
+                first = seen[key]
+                if hidden is not None and first is not None and first.module != s.module \
+                        and unusable(first) == "word without analysis" \
+                        and unusable(s) in (None, "no finite verb"):
+                    hidden.append((first, s))
+                    seen[key] = None        # one stand-in is enough
+                continue
+            seen[key] = s
             out.append(s)
     return out
 

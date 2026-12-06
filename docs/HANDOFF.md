@@ -6,17 +6,17 @@ session starting from a fresh clone. Read this, then
 
 ## 1. Where things stand
 
-- **Version 1.0-rc5** (versionCode 15), a release candidate. The course has
-  7 stages, 53 units, 254 lessons, 3,029 real sentences and 22 reading
+- **Version 1.0-rc6** (versionCode 16), a release candidate. The course has
+  7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
 - Everything is on `main`. The build on GitHub (`.github/workflows/build.yml`)
   was green at the last push. It runs the pipeline tests and the app tests
   and builds a debug APK and a release bundle on every push.
-- Roadmap items R1 (passages for Stages 2 to 6), R2 (unit 6.04) and R3
-  (review of constructions and scansion) are done; each has a report in
-  [reports/](reports/).
+- Roadmap items R1 (passages for Stages 2 to 6), R2 (unit 6.04), R3
+  (review of constructions and scansion) and R4 (Cicero and Phaedrus in the
+  Read tab) are done; each has a report in [reports/](reports/).
 - The licence is in [LICENSE.md](../LICENSE.md): software MIT, course and
   documents CC BY-NC-SA 4.0, every source under its own terms.
 - The repository is private. Making it public is the owner's step.
@@ -123,7 +123,7 @@ while Gradle is testing: the tests read the same file.
 cd pipeline && LATIN_SOURCES=/path/to/sources python3 -m pytest -q tests
 ```
 
-runs the pipeline tests (67). Without `LATIN_SOURCES` those that need the
+runs the pipeline tests (76). Without `LATIN_SOURCES` those that need the
 sources skip themselves, which is what CI does.
 
 ```bash
@@ -133,6 +133,14 @@ python3 pipeline/show_unit.py 6.04 > unit.txt
 prints what the app shows a learner for every word of a unit: dictionary
 entry, gloss, form, role, links, marked use, and the wrong answers of the
 gap exercise. See section 5.
+
+```bash
+python3 pipeline/show_passage.py phaedrus > fables.txt
+```
+
+does the same for reading passages (every passage whose id contains the
+word given): each word's dictionary entry, gloss, form and note, then the
+questions with their answers.
 
 ## 4. How the course is written
 
@@ -163,7 +171,8 @@ and every surprise of the last one.
   yourself.
 - **Read the grammar before writing the card.** Each section of Allen &
   Greenough named in `refs:` was read in the source first.
-- **Print what the app shows and read all of it** (`show_unit.py`). The
+- **Print what the app shows and read all of it** (`show_unit.py`,
+  `show_passage.py`). The
   content build checks that things exist and fit together; it cannot see
   that *libros* is shown as "free" instead of "books", that an adjective is
   said to go with the wrong noun, or that a "wrong" answer is right. In unit
@@ -183,6 +192,15 @@ and every surprise of the last one.
   out to be lesson sentences of earlier units and were taken out by hand.
 - Abbreviations such as "L." cannot be lined up with the sources' analysis.
   Avoid sentences that have them.
+- A stretch of an edition can be a passage only if every sentence of it is
+  in the bank. Two things can hide a sentence, and R4 met both. Where the
+  source read first left a word without analysis and a later source
+  analysed the whole sentence, the bank now keeps the later copy for
+  reading (grade R; `load_sentences` in `pipeline/latin/analysis.py`).
+  Where two sources divide the words differently (*quam diu*, *quamdiu*),
+  the same printed sentence is in the bank twice, and a passage takes the
+  copy whose words fit the print (`first_source` in `export_app.py`).
+  `pipeline/passage_draft.py` shows what a stretch still lacks.
 - Every `[ex]` example on a card must be a lesson sentence of that unit.
   Every form in a table must be known to the dictionary or printed in the
   grammar (`LEXICON_FORMS` in `export_app.py` holds the exceptions).
@@ -211,7 +229,6 @@ From the roadmap (PLAN.md, section 8), none started:
 
 | | Item | Note |
 |---|---|---|
-| R4 | Cicero and Phaedrus packs in the Read tab | Phaedrus is in a metre the course does not teach, so shown unscanned |
 | R5 | Streak freeze | Behind a build flag (decision 9) |
 | R6 | Latin marked as Latin for screen readers | Wants a test on a device first |
 | R7 | Code shrinking (R8) | Needs a device to test the result |

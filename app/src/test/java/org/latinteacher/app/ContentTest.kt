@@ -92,7 +92,15 @@ class ContentTest {
     fun passagesStandInPacksAndVerseOnesCanBeScanned() {
         assertTrue(content.passages.all { it.pack.isNotBlank() })
         val packs = content.passages.map { it.pack }.distinct()
-        assertTrue(packs.toString(), packs.containsAll(listOf("The Vulgate", "Caesar", "Catullus", "Virgil", "Ovid")))
+        assertTrue(packs.toString(), packs.containsAll(listOf("The Vulgate", "Caesar", "Catullus", "Virgil", "Ovid", "Cicero", "Phaedrus")))
+        // the first speech against Catiline in five pieces, in the order of the speech
+        assertEquals(listOf("cicero-cat-1-1", "cicero-cat-1-2", "cicero-cat-1-5", "cicero-cat-1-6", "cicero-cat-1-10"),
+            content.passages.map { it.id }.filter { it.startsWith("cicero-cat-1-") })
+        // Phaedrus wrote senarii, which the course does not teach: his fables keep their lines but are not scanned
+        val fables = content.passages.filter { it.pack == "Phaedrus" }
+        assertEquals(5, fables.size)
+        assertTrue(fables.all { it.verse && it.lines.isEmpty() })
+        assertEquals(15, fables.first { it.id == "phaedrus-1-1" }.sentences.flatMap { it.tokens }.count { it.lineStart })
         // passages stand in the order of the course, so a pack (which the Read tab shows once,
         // where its first passage stands) lists its own in that order too
         assertEquals(content.passages.map { it.unit }.sorted(), content.passages.map { it.unit })

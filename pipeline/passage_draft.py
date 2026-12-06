@@ -41,7 +41,11 @@ def main():
             placed.append((at, at + len(text), s))
     placed.sort(key=lambda p: p[0])
     at, missing = lo, {}
-    for n, (start, end, s) in enumerate(placed, 1):
+    n = 0
+    for start, end, s in placed:
+        if start < at:
+            continue        # a second source's copy of what has just been shown, often divided differently
+        n += 1
         if start != at:
             print("!! NOT IN THE BANK: " + ed["text"][at:start])
         at = end + 1
