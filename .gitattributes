@@ -1,0 +1,7 @@
+# The same bytes on every machine: scripts and content keep LF on Windows too (gradlew will not run with CRLF).
+* text=auto eol=lf
+*.bat text eol=crlf
+*.gz binary
+*.db binary
+*.png binary
+*.jar binary
