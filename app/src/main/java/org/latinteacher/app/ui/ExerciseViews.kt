@@ -65,6 +65,9 @@ import org.latinteacher.app.model.VerseLine
 
 /** What the learner has entered for the exercise on screen. */
 class AnswerState(ex: Exercise) {
+    /** Whether the answer was right, once it has been checked. */
+    var result by mutableStateOf<Boolean?>(null)
+
     /** Parse and gap: the option picked. Find: the number of the word tapped. */
     var selected by mutableStateOf<String?>(null)
 
@@ -471,7 +474,8 @@ private fun QuantityMark(mark: Char?, color: Color) {
         when (mark) {
             'L' -> drawLine(color, Offset(w, size.height / 2), Offset(size.width - w, size.height / 2), strokeWidth = w, cap = StrokeCap.Round)
             'S' -> drawArc(color, startAngle = 0f, sweepAngle = 180f, useCenter = false,
-                topLeft = Offset(3.dp.toPx(), -size.height * 0.7f), size = Size(size.width - 6.dp.toPx(), size.height * 1.5f),
+                // the cup hangs below the top edge, clear of the border of the syllable it stands in
+                topLeft = Offset(3.dp.toPx(), -size.height * 0.35f), size = Size(size.width - 6.dp.toPx(), size.height * 1.2f),
                 style = Stroke(width = w, cap = StrokeCap.Round))
         }
     }

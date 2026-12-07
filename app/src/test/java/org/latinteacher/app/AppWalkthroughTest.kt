@@ -27,6 +27,8 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertSame
+import androidx.compose.ui.test.assertIsEnabled
 import org.latinteacher.app.exercise.ReviewBuilder
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -781,6 +783,88 @@ class AppWalkthroughTest {
         assertEquals(null, (vm.screen as Screen.PlacementDone).start)
         assertEquals(content.units.size, vm.progress.placed)
         shot("17-placement-all")
+    }
+
+    /**
+     * Turning the phone makes Android build the screen again. On the emulator that emptied the exercise in hand:
+     * pairs already matched and tiles already placed were gone. What was entered stays, and so does the verdict on it.
+     */
+    @Test
+    fun turningThePhoneKeepsTheAnswerInHand() {
+        waitForTag("path")
+        val vm = vm()
+        rule.runOnUiThread { vm.startLesson(0, 0) }
+        rule.waitForIdle()
+        val kinds = HashSet<String>()
+        while (vm.session != null) {
+            val ex = vm.session!!.current!!
+            answer(ex, correctly = true)
+            if (kinds.add(ex::class.simpleName!!)) {
+                // entered and not yet checked
+                rule.activityRule.scenario.recreate()
+                rule.waitForIdle()
+                assertSame("the exercise is the one that was on screen", ex, vm().session?.current)
+                rule.onNodeWithTag(if (ex is PairsExercise) "continue" else "check").assertIsEnabled()
+                if (ex !is PairsExercise) {
+                    rule.onNodeWithTag("check").performClick()
+                    rule.activityRule.scenario.recreate()
+                    rule.waitForIdle()
+                    rule.onNodeWithTag("feedback-right").assertIsDisplayed()
+                }
+            } else if (ex !is PairsExercise) {
+                rule.onNodeWithTag("check").performClick()
+            }
+            rule.onNodeWithTag("continue").performClick()
+            rule.waitForIdle()
+        }
+        assertTrue("several kinds of exercise were turned: $kinds", kinds.size >= 3)
+        assertEquals("nothing was marked wrong for being turned", 0, (vm.screen as Screen.LessonDone).mistakes)
+    }
+
+    /**
+     * Opened from the home screen when it was first opened some other way (an installer's "Open" button), Android
+     * starts a second copy of the screen on top of the first. The second steps aside; the first, the root, stays.
+     */
+    @Test
+    fun aSecondCopyOfTheAppStepsAside() {
+        waitForTag("path")
+        val fromHome = android.content.Intent(android.content.Intent.ACTION_MAIN)
+            .addCategory(android.content.Intent.CATEGORY_LAUNCHER)
+        val second = org.robolectric.Robolectric.buildActivity(MainActivity::class.java, fromHome)
+        org.robolectric.Shadows.shadowOf(second.get()).setIsTaskRoot(false)
+        second.create()
+        assertTrue("the copy on top closes itself", second.get().isFinishing)
+        second.destroy()
+        // opened on top for some other reason than the home screen's icon, a copy is left alone
+        val other = org.robolectric.Robolectric.buildActivity(MainActivity::class.java, android.content.Intent())
+        org.robolectric.Shadows.shadowOf(other.get()).setIsTaskRoot(false)
+        other.create()
+        assertFalse("only the home screen's request is turned away", other.get().isFinishing)
+        other.destroy()
+        assertFalse("the first stays", rule.activity.isFinishing)
+        rule.onNodeWithTag("path").assertIsDisplayed()
+    }
+
+    /** The card in hand is kept when the screen is built again, and so is the question whether to leave a lesson. */
+    @Test
+    fun turningThePhoneKeepsTheCardAndTheQuestion() {
+        waitForTag("path")
+        val vm = vm()
+        rule.onNodeWithTag("unit-0").performClick()
+        rule.onNodeWithTag("learn").performClick()
+        rule.onNodeWithTag("card-next").performClick()
+        val cards = vm.content!!.cards.getValue(0).size
+        rule.onNodeWithText("2 / $cards").assertIsDisplayed()
+        rule.activityRule.scenario.recreate()
+        rule.waitForIdle()
+        rule.onNodeWithText("2 / $cards").assertIsDisplayed()
+        rule.runOnUiThread { vm.back(); vm.startLesson(0, 0) }
+        rule.waitForIdle()
+        rule.onNodeWithTag("quit").performClick()
+        rule.onNodeWithText(rule.activity.getString(R.string.quit_title)).assertIsDisplayed()
+        rule.activityRule.scenario.recreate()
+        rule.waitForIdle()
+        rule.onNodeWithText(rule.activity.getString(R.string.quit_title)).assertIsDisplayed()
     }
 
     /** Plays the session on screen to its end; returns the number of exercises answered. */

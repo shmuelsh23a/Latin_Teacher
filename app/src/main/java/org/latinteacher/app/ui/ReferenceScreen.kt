@@ -21,6 +21,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -82,6 +85,10 @@ fun ReferenceScreen(vm: AppViewModel, content: Content) {
             value = query,
             onValueChange = { query = it },
             singleLine = true,
+            // Latin is typed here as often as English: the keyboard must not "correct" amicus
+            // the list answers as each letter is typed, so the keyboard's last key only puts the keyboard away
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false,
+                imeAction = ImeAction.Done),
             label = { Text(searchName) },      // a label, not a description: a screen reader then still reads what was typed
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).testTag("search"),
         )

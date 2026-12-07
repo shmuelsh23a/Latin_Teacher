@@ -3,6 +3,7 @@ package org.latinteacher.app.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -109,16 +110,14 @@ private fun stageName(stage: Int): String = stringResource(
 @Composable
 fun DayBar(progress: ProgressSnapshot, today: LocalDate) {
     val xp = progress.xpOn(today)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.width(92.dp)) {
+    val card = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = 16.dp, vertical = 6.dp)
+        .clip(RoundedCornerShape(14.dp))
+        .background(MaterialTheme.colorScheme.secondaryContainer)
+        .padding(horizontal = 14.dp, vertical = 10.dp)
+    val streakPart: @Composable () -> Unit = {
+        Column {
             val streak = progress.streakState(today)
             Text(stringResource(R.string.streak_days, streak.length), fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.testTag("streak"))
@@ -131,7 +130,9 @@ fun DayBar(progress: ProgressSnapshot, today: LocalDate) {
                     modifier = Modifier.testTag("streak-freezes"))
             }
         }
-        Column(Modifier.weight(1f)) {
+    }
+    val xpPart: @Composable () -> Unit = {
+        Column {
             Text(stringResource(R.string.xp_today, xp, progress.dailyGoal), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.testTag("xp-today"))
             Spacer(Modifier.height(4.dp))
@@ -141,6 +142,18 @@ fun DayBar(progress: ProgressSnapshot, today: LocalDate) {
                 trackColor = MaterialTheme.colorScheme.surface,
                 drawStopIndicator = {},
             )
+        }
+    }
+    if (LocalDensity.current.fontScale > 1.3f) {
+        // in large text the two halves stand one above the other: side by side, the streak's words broke letter by letter
+        Column(card, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            streakPart()
+            xpPart()
+        }
+    } else {
+        Row(card, verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.width(92.dp)) { streakPart() }
+            Box(Modifier.weight(1f)) { xpPart() }
         }
     }
 }

@@ -88,6 +88,20 @@ class LessonSession(
     var mistakes by mutableIntStateOf(0)
 
     val current: Exercise? get() = queue.getOrNull(position)
+
+    private var entered: Pair<Int, AnswerState>? = null
+
+    /**
+     * What the learner has entered for the exercise in hand, and how it was judged. It is kept here and
+     * not in the screen: Android builds the screen again when the phone is turned, and an answer half
+     * given must not go with it.
+     */
+    val answer: AnswerState?
+        get() {
+            val ex = current ?: return null
+            entered?.let { (at, state) -> if (at == position) return state }
+            return AnswerState(ex).also { entered = position to it }
+        }
     val fraction: Float get() = if (total == 0) 1f else completed.toFloat() / total
     val finished: Boolean get() = position >= queue.size
 }
@@ -95,6 +109,12 @@ class LessonSession(
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val store = ProgressStore(app)
     private val scheduler = Scheduler()
+
+    /**
+     * This run of the app. The screens in hand live here and are gone when Android starts the app afresh;
+     * what a screen saves for itself is marked with this number, so that it goes with them ([rememberOnScreen]).
+     */
+    val life = System.nanoTime()
 
     /** Today's date. The tests move it forward to see what comes up for review. */
     var clock by mutableStateOf<() -> LocalDate>({ LocalDate.now() })

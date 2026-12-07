@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,7 +39,7 @@ import org.latinteacher.app.model.CourseUnit
 @Composable
 fun CardsScreen(content: Content, unit: CourseUnit, onDone: () -> Unit, onClose: () -> Unit) {
     val cards = content.cards[unit.n] ?: emptyList()
-    var index by remember(unit.n) { mutableIntStateOf(0) }
+    var index by rememberOnScreen("card", unit.n) { mutableIntStateOf(0) }   // the card in hand is kept when the phone is turned
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 20.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onClose) { Text(stringResource(R.string.close)) }

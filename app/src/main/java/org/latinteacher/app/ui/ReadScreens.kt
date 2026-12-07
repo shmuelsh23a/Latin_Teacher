@@ -27,6 +27,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -117,9 +120,13 @@ private fun pieces(index: Int, s: ReadingSentence): List<Piece> {
 @Composable
 fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
     var selected by remember(passage.id) { mutableStateOf<Place?>(null) }
-    val english = remember(passage.id) { mutableStateListOf<Int>() }   // the sentences whose English is shown
-    var allEnglish by remember(passage.id) { mutableStateOf(false) }
-    var scanned by remember(passage.id) { mutableStateOf(false) }
+    // what the reader has opened is kept when the phone is turned
+    val english = rememberOnScreen("english", passage.id,
+        saver = listSaver<SnapshotStateList<Int>, Int>(save = { it.toList() }, restore = { it.toMutableStateList() })) {
+        mutableStateListOf()   // the sentences whose English is shown
+    }
+    var allEnglish by rememberOnScreen("all-english", passage.id) { mutableStateOf(false) }
+    var scanned by rememberOnScreen("scanned", passage.id) { mutableStateOf(false) }
     val token = selected?.let { place -> passage.sentences[place.sentence].tokens.firstOrNull { it.n == place.token } }
 
     Column(Modifier.fillMaxSize()) {

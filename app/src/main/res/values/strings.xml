@@ -220,8 +220,20 @@
     <string name="review_next_tomorrow">The next review is tomorrow.</string>
     <string name="review_next_days">The next review is in %1$d days.</string>
     <string name="review_anyway">Practise anyway</string>
-    <string name="review_keeping">In your memory: %1$d words and %2$d forms.</string>
-    <string name="review_keeping_all">In your memory: %1$d words, %2$d forms and %3$d constructions.</string>
+    <string name="review_keeping">In your memory: %1$s and %2$s.</string>
+    <string name="review_keeping_all">In your memory: %1$s, %2$s and %3$s.</string>
+    <plurals name="keeping_words">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+    <plurals name="keeping_forms">
+        <item quantity="one">%1$d form</item>
+        <item quantity="other">%1$d forms</item>
+    </plurals>
+    <plurals name="keeping_constructions">
+        <item quantity="one">%1$d construction</item>
+        <item quantity="other">%1$d constructions</item>
+    </plurals>
     <string name="review_intro_all">Words, forms and constructions from your lessons come back here shortly before you would forget them. What you know well comes back less and less often.</string>
     <string name="review_scan_hex">Scanning a hexameter</string>
     <string name="review_scan_pent">Scanning a pentameter</string>

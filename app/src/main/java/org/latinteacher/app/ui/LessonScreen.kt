@@ -31,7 +31,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,8 +67,9 @@ import java.time.LocalDate
 /** The lesson player: one exercise at a time, a check, an explanation, and on to the next. */
 @Composable
 fun LessonScreen(vm: AppViewModel, content: Content, session: LessonSession) {
-    var quitting by remember { mutableStateOf(false) }
-    var cardsFor by remember { mutableStateOf<Int?>(null) }
+    // kept when the phone is turned: a question that was open stays open
+    var quitting by rememberOnScreen("quitting") { mutableStateOf(false) }
+    var cardsFor by rememberOnScreen("cards-for") { mutableStateOf<Int?>(null) }
     BackHandler { quitting = true }
 
     Column(Modifier.fillMaxSize().imePadding()) {
@@ -83,12 +83,14 @@ fun LessonScreen(vm: AppViewModel, content: Content, session: LessonSession) {
             LinearProgressIndicator(
                 progress = { session.fraction },
                 modifier = Modifier.weight(1f).height(10.dp).clip(RoundedCornerShape(5.dp)),
+                drawStopIndicator = {},     // no dot at the far end: it reads as a mark the lesson must reach
             )
         }
         val ex = session.current
-        if (ex != null) {
+        val answer = session.answer
+        if (ex != null && answer != null) {
             key(session.position) {
-                ExerciseHost(content, ex, onAnswered = vm::answered, onContinue = vm::next, onOpenCards = { cardsFor = it })
+                ExerciseHost(content, ex, answer, onAnswered = vm::answered, onContinue = vm::next, onOpenCards = { cardsFor = it })
             }
         }
     }
@@ -117,12 +119,12 @@ fun LessonScreen(vm: AppViewModel, content: Content, session: LessonSession) {
 private fun ExerciseHost(
     content: Content,
     ex: Exercise,
+    answer: AnswerState,
     onAnswered: (Boolean, List<Grade>) -> Unit,
     onContinue: () -> Unit,
     onOpenCards: (Int) -> Unit,
 ) {
-    var result by remember { mutableStateOf<Boolean?>(null) }
-    val answer = remember { AnswerState(ex) }
+    val result = answer.result
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
             when (ex) {
@@ -167,7 +169,7 @@ private fun ExerciseHost(
                         onClick = {
                             // the course's own words need no judging; anything else the learner compares
                             if (answer.check(ex)) {
-                                result = true
+                                answer.result = true
                                 onAnswered(true, Grader.translation(content, ex.sentence, true))
                             } else {
                                 answer.comparing = true
@@ -180,7 +182,7 @@ private fun ExerciseHost(
                     Button(
                         onClick = {
                             val ok = answer.check(ex)
-                            result = ok
+                            answer.result = ok
                             onAnswered(ok, when (ex) {
                                 is ParseExercise -> if (ex.kind == QuestionKind.USE) Grader.use(ex, ok) else Grader.choice(ex.token, ok)
                                 is GapExercise -> Grader.choice(ex.token, ok)

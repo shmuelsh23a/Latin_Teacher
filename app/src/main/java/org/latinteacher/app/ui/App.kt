@@ -25,14 +25,21 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import org.latinteacher.app.R
 
 @Composable
-fun LatinApp(vm: AppViewModel) {
+fun LatinApp(vm: AppViewModel) = CompositionLocalProvider(LocalAppLife provides vm.life) { LatinScreens(vm) }
+
+@Composable
+private fun LatinScreens(vm: AppViewModel) {
     LatinTheme {
         Box(
             Modifier
@@ -114,16 +121,19 @@ private fun TabBar(current: Screen, due: Int, onTab: (Screen) -> Unit) {
                             .clip(RoundedCornerShape(2.dp))
                             .background(if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background)
                     )
-                    Text(
+                    // four labels share the width of the screen: they grow with the system's text size, but not past 1.3 times
+                    val size = MaterialTheme.typography.labelLarge.fontSize * (minOf(fontScale, 1.3f) / fontScale)
+                    BasicText(
                         label,
-                        style = MaterialTheme.typography.labelLarge,
-                        // four labels share the width of the screen: they grow with the system's text size, but not past 1.3 times
-                        fontSize = MaterialTheme.typography.labelLarge.fontSize * (minOf(fontScale, 1.3f) / fontScale),
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
                         maxLines = 1,
                         softWrap = false,
-                        modifier = Modifier.padding(top = 8.dp),
+                        // on a narrow screen a long label is set smaller, not cut off at the edge of its tab
+                        autoSize = TextAutoSize.StepBased(minFontSize = size * 0.6f, maxFontSize = size, stepSize = 0.5.sp),
+                        modifier = Modifier.padding(top = 8.dp, start = 2.dp, end = 2.dp),
                     )
                 }
             }

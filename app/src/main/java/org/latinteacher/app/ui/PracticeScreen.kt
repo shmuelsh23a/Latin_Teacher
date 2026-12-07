@@ -88,9 +88,11 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
                 }
             }
             if (items.isNotEmpty()) {
-                Text(if (progress.reviewConstructions) stringResource(R.string.review_keeping_all,
-                        items.count { it.isWord }, items.count { it.isForm }, items.count { it.isConstruction })
-                    else stringResource(R.string.review_keeping, items.count { it.isWord }, items.count { it.isForm }),
+                val words = items.count { it.isWord }.let { pluralStringResource(R.plurals.keeping_words, it, it) }
+                val forms = items.count { it.isForm }.let { pluralStringResource(R.plurals.keeping_forms, it, it) }
+                Text(if (progress.reviewConstructions) stringResource(R.string.review_keeping_all, words, forms,
+                        items.count { it.isConstruction }.let { pluralStringResource(R.plurals.keeping_constructions, it, it) })
+                    else stringResource(R.string.review_keeping, words, forms),
                     style = MaterialTheme.typography.bodySmall, color = ink, modifier = Modifier.padding(top = 10.dp))
             }
         }

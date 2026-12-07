@@ -25,6 +25,14 @@ internal val Light = lightColorScheme(
     surfaceVariant = Color(0xFFF3E4DD),
     onSurfaceVariant = Color(0xFF53433E),
     outline = Color(0xFF7A6862),         // dark enough to be read as text on the background (5:1)
+    outlineVariant = Color(0xFFD8C2BB),
+    // What Material builds dialogs, switches and menus from. Left unnamed they are its own lilac.
+    surfaceTint = Color(0xFF8E2F23),
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color(0xFFFCF1EB),
+    surfaceContainer = Color(0xFFF6EBE5),
+    surfaceContainerHigh = Color(0xFFF0E5DF),
+    surfaceContainerHighest = Color(0xFFEBE0DA),
 )
 
 internal val Dark = darkColorScheme(
@@ -43,6 +51,13 @@ internal val Dark = darkColorScheme(
     surfaceVariant = Color(0xFF53433E),
     onSurfaceVariant = Color(0xFFD8C2BB),
     outline = Color(0xFFA08C86),
+    outlineVariant = Color(0xFF53433E),
+    surfaceTint = Color(0xFFFFB4A6),
+    surfaceContainerLowest = Color(0xFF140C0A),
+    surfaceContainerLow = Color(0xFF231A17),
+    surfaceContainer = Color(0xFF271E1B),
+    surfaceContainerHigh = Color(0xFF322825),
+    surfaceContainerHighest = Color(0xFF3D3330),
 )
 
 /** Colours for right and wrong answers, which the Material scheme does not name. */
