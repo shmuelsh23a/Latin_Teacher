@@ -417,7 +417,10 @@ emulator showed and the session of 2026-12-07 left:
 Each is described in [reports/device-1.md](reports/device-1.md), "What was
 seen and left", or in [reports/roadmap-r6.md](reports/roadmap-r6.md).
 
-**The scaffold for checking.** There is a syntax check after each edit; a
+**The scaffold for checking.** The project's settings refuse `adb
+uninstall` and `pm clear`, which would delete a learner's progress, on an
+emulator too. There is a syntax check after each edit, shell scripts
+included; a
 `verify` skill (`.claude/skills/verify/`), which says how to build the
 app, put it on a device and drive it, and whose smoke test takes a minute
 (`bash .claude/skills/verify/device.sh smoke`); [REVIEW.md](../REVIEW.md),

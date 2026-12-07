@@ -25,6 +25,9 @@
       "Read(**/*.jks)",
       "Read(**/*.keystore)",
       "Bash(rm -rf *)",
+      "Bash(*adb* uninstall*)",
+      "Bash(*pm clear*)",
+      "Bash(*pm uninstall*)",
       "Bash(git push --force*)"
     ]
   },

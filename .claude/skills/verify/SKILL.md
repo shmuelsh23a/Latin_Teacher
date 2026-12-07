@@ -96,7 +96,9 @@ is as it was. It sees and taps only what the app itself shows; if the app
 is no longer in front, it stops tapping. **It never clears the app's data
 and never uninstalls, and neither do you on a phone**: that is the owner's
 progress. If the install is refused because the signature differs, stop
-and ask the owner.
+and ask the owner. The project's settings refuse `adb uninstall` and
+`adb shell pm clear` outright, on an emulator too: a fresh install there
+is the owner's to make.
 
 ## 4. The change itself
 
