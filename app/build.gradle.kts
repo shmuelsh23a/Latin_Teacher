@@ -28,8 +28,8 @@ android {
         applicationId = "org.latinteacher.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 19
-        versionName = "1.0-rc9"
+        versionCode = 20
+        versionName = "1.0-rc10"
         buildConfigField("boolean", "STREAK_FREEZE", ("streakFreeze" in features).toString())
     }
     // The upload key is yours alone and is never in the repository. The build signs the release when it is
@@ -47,8 +47,14 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 takes out the code and the resources the app never uses, and shortens the names of what is left.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Without the upload key the release is unsigned and cannot be installed. To try it on a device,
+            // -PdebugSigned signs it with Android's debug key, which no store accepts.
             signingConfig = signingConfigs.findByName("upload")
+                ?: signingConfigs.getByName("debug").takeIf { providers.gradleProperty("debugSigned").orNull.let { it != null && it != "false" } }
         }
     }
     compileOptions {

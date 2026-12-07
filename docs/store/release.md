@@ -112,7 +112,7 @@ installed. After 14 days the Console lets you apply for production access.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc7`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc10`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 
@@ -133,9 +133,11 @@ a few hours to a few days.
 
 ## What is still open
 
-- The app has not run on a real device (step 1).
+- The app has not run on a real device (step 1). It has run on an emulator
+  ([device test 1](../reports/device-1.md)), which is not the same thing.
 - Nobody who knows Latin has reviewed the content. The listing and the app
   both say so.
-- Code shrinking (R8) is off, so the download is larger than it could be:
-  the bundle is 8.8 MB, of which the course itself is most. Switching it on
-  needs a device to test the result.
+- Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.2 MB, of which
+  the course itself is most. The shrunk build was run on an emulator, not
+  on a phone. To try it on a device before an upload:
+  `./gradlew :app:assembleRelease -PdebugSigned`.
