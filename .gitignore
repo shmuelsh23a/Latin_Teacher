@@ -8,6 +8,7 @@ __pycache__/
 /local.properties
 /.gradle/
 /app/build/
+/.kotlin/
 /build/
 *.apk
 *.unfinished

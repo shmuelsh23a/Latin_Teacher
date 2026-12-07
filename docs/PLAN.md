@@ -383,7 +383,9 @@ Added on 2026-12-06. Version 1.0-rc1 closes the milestones above. What
 follows is in the order I would take it; nothing here is started.
 
 **First: what the phone shows.** The app has never run on a device. Whatever
-the first days of use turn up comes before anything below.
+the first days of use turn up comes before anything below. (On 2026-12-07 it
+ran on an emulator: [device test 1](reports/device-1.md). A phone in a
+person's hand is still to come.)
 
 **Every extra is a module (decision 9).** The core is the course as it
 stands in 1.0: the path of units, lessons, review of words and forms, the

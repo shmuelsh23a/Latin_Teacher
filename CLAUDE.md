@@ -17,11 +17,12 @@ for `./gradlew`, or `.\gradlew.bat` in PowerShell.
 
 | What | Command | Takes |
 |---|---|---|
-| App tests (Robolectric, 69) | `./gradlew :app:testDebugUnitTest` | ~5 min |
+| App tests (Robolectric, 73) | `./gradlew :app:testDebugUnitTest` | ~5 min |
 | Debug APK | `./gradlew :app:assembleDebug` | ~1 min |
 | App without its extras | `./gradlew :app:compileDebugKotlin -Pfeatures=none` | ~1 min |
 | Release bundle | `./gradlew :app:bundleRelease` | ~2 min |
 | Pipeline tests (76; 19 skip without the sources) | `py -m unittest discover -s pipeline/tests` | 1 s |
+| Release APK that installs (debug key) | `./gradlew :app:assembleRelease -PdebugSigned` | ~2 min |
 | Install on a device | `adb install -r app/build/outputs/apk/debug/app-debug.apk` | |
 
 - Test failures: `app/build/test-results/testDebugUnitTest/*.xml`. Pictures

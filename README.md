@@ -81,10 +81,11 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc7 is a release candidate: the release work of the plan is done,
+Version 1.0-rc10 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
-[docs/store/release.md](docs/store/release.md). The app has not yet run on a
+[docs/store/release.md](docs/store/release.md). The app has run on an
+emulator ([device test 1](docs/reports/device-1.md)); it has not yet run on a
 real device, and nobody who knows Latin has reviewed the content.
 
 ## Install the app on a phone
