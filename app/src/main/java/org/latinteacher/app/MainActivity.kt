@@ -6,11 +6,22 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.lifecycle.DEFAULT_ARGS_KEY
+import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.lifecycle.viewmodel.MutableCreationExtras
 import org.latinteacher.app.ui.AppViewModel
 import org.latinteacher.app.ui.LatinApp
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
+
+    /**
+     * The view model is handed what Android kept for it, and nothing else. Left as it is made, it would be
+     * handed the extras of the intent that opened this screen whenever Android had kept nothing, and any app
+     * can send such an intent: a lesson could be put into the learner's hand from outside.
+     */
+    override val defaultViewModelCreationExtras: CreationExtras
+        get() = MutableCreationExtras(super.defaultViewModelCreationExtras).apply { set(DEFAULT_ARGS_KEY, Bundle()) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

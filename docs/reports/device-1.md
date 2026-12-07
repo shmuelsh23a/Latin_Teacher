@@ -115,7 +115,8 @@ field's settings as Android reports them.
   again, Cicero shows the path: no crash, and every answer already given
   is in the record for review, but the lesson has to be started again and
   nothing says why. Keeping a lesson across this means storing it, which is
-  a piece of work of its own.
+  a piece of work of its own. (Done since, in version 1.0-rc11:
+  [the lesson is kept](lesson-kept.md).)
 - **TalkBack reads Latin with the English voice.** That is roadmap R6.
 - **TalkBack is told nothing when the next exercise appears** after
   "Continue". A person using it has to look for the question. This needs

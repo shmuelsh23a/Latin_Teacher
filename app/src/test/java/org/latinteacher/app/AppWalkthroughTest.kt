@@ -867,6 +867,114 @@ class AppWalkthroughTest {
         rule.onNodeWithText(rule.activity.getString(R.string.quit_title)).assertIsDisplayed()
     }
 
+    /** The screen in front: the one the test began with, until Android has ended the app and started it afresh. */
+    private var afresh: org.robolectric.android.controller.ActivityController<MainActivity>? = null
+
+    /**
+     * What Android does to an app left in the background when it wants the memory: it asks the app what to
+     * keep, ends it, and when the learner comes back builds everything anew and hands the note back. Nothing
+     * else is carried over: the view model is a new one. Returns the new view model.
+     */
+    private fun endTheAppAndComeBack(): AppViewModel {
+        val note = android.os.Bundle()
+        val old = afresh
+        if (old == null) {
+            rule.activityRule.scenario.onActivity {
+                androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().callActivityOnSaveInstanceState(it, note)
+            }
+            rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.DESTROYED)
+        } else {
+            old.saveInstanceState(note).pause().stop().destroy()
+        }
+        val next = org.robolectric.Robolectric.buildActivity(MainActivity::class.java).setup(note)
+        afresh = next
+        rule.waitForIdle()
+        return ViewModelProvider(next.get())[AppViewModel::class.java]
+    }
+
+    /**
+     * Left in the background in the middle of a lesson, the app may be ended by Android. Coming back, the
+     * learner finds the same exercise with what they had entered, checked or not, and the lesson ends with
+     * the same count as if nothing had happened: once done, one mistake.
+     */
+    @Test
+    fun aLessonIsTakenUpAgainAfterAndroidEndsTheApp() {
+        waitForTag("path")
+        var vm = vm()
+        rule.onNodeWithTag("unit-0").performClick()
+        rule.onNodeWithTag("start-lesson").performClick()
+        rule.waitForIdle()
+        val kinds = HashSet<String>()
+        var missed = false
+        while (vm.session != null) {
+            val ex = vm.session!!.current!!
+            val wrong = !missed && (ex is ParseExercise || ex is GapExercise)
+            if (wrong) missed = true
+            answer(ex, correctly = !wrong)
+            // the first of each kind, and the one answered wrongly
+            if (kinds.add(ex::class.simpleName!!) || wrong) {
+                // entered and not yet checked
+                var before = vm.session!!.told()
+                val first = vm
+                vm = endTheAppAndComeBack()
+                waitForTag("quit")
+                assertTrue("it is another run of the app", vm !== first && vm.life != first.life)
+                assertEquals(listOf(Screen.Path, Screen.UnitDetail(0), Screen.Lesson), vm.stack.toList())
+                assertEquals("the lesson as it stood, with what was entered", before, vm.session!!.told())
+                assertEquals(ex, vm.session!!.current)
+                rule.onNodeWithTag(if (ex is PairsExercise) "continue" else "check").assertIsEnabled()
+                if (ex !is PairsExercise) {
+                    // checked, and the verdict on screen
+                    rule.onNodeWithTag("check").performClick()
+                    rule.waitForIdle()
+                    before = vm.session!!.told()
+                    vm = endTheAppAndComeBack()
+                    waitForTag("continue")
+                    assertEquals("the lesson with its verdict", before, vm.session!!.told())
+                    rule.onNodeWithTag(if (wrong) "feedback-wrong" else "feedback-right").assertIsDisplayed()
+                }
+            } else if (ex !is PairsExercise) {
+                rule.onNodeWithTag("check").performClick()
+            }
+            rule.onNodeWithTag("continue").performClick()
+            rule.waitForIdle()
+        }
+        assertTrue("several kinds of exercise were in hand when the app was ended: $kinds", kinds.size >= 3)
+        assertTrue("one was answered wrongly", missed)
+        val done = vm.screen as Screen.LessonDone
+        assertEquals("the one mistake was counted once", 1, done.mistakes)
+        assertEquals(org.latinteacher.app.progress.Streak.lessonXp(firstTime = true, mistakes = 1), done.xp)
+        assertEquals("the lesson is done once", 1, vm.progress.times(0, 0))
+        assertEquals("and earned its XP once", done.xp, vm.progress.days.values.sum())
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+        assertEquals("from the end of the lesson, back to its unit", Screen.UnitDetail(0), vm.screen)
+
+        // closed and opened again with nothing kept: the path, and no lesson
+        rule.runOnUiThread { vm.startLesson(0, 1) }
+        rule.waitForIdle()
+        assertEquals("a lesson is in hand", Screen.Lesson, vm.screen)
+        val note = org.latinteacher.app.ui.KeptLesson.write(vm.stack.toList(), vm.session!!)
+        assertTrue("and its note can be read", org.latinteacher.app.ui.KeptLesson.read(note, vm.content!!) != null)
+        // then with that very note sent from outside, in the intent that opens the app, as any app can send it:
+        // as Android keeps it, and as plain text. Only what Android kept is taken up.
+        val starts = listOf<(android.content.Intent) -> Unit>(
+            { },
+            { it.putExtra("lesson", android.os.Bundle().apply { putString("lesson", note) }) },
+            { it.putExtra("lesson", note) },
+        )
+        for (extras in starts) {
+            afresh!!.pause().stop().destroy()
+            val intent = android.content.Intent(vm.getApplication<android.app.Application>(), MainActivity::class.java).also(extras)
+            val plain = org.robolectric.Robolectric.buildActivity(MainActivity::class.java, intent).setup()
+            afresh = plain
+            waitForTag("path")
+            val last = ViewModelProvider(plain.get())[AppViewModel::class.java]
+            assertEquals(null, last.session)
+            assertEquals(listOf<Screen>(Screen.Path), last.stack.toList())
+        }
+    }
+
     /** The languages marked on the text of the node with this tag, as a screen reader is given them. */
     private fun languagesOf(tag: String): Set<String> =
         rule.onAllNodesWithTag(tag)[0].fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text).orEmpty()

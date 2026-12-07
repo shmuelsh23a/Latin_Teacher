@@ -8,9 +8,10 @@ session starting from a fresh clone. Read this, then
 
 The first session on the owner's computer was on 2026-12-07. No phone was
 connected, so everything it saw, it saw on an emulator (a Pixel 8 with
-Android 16). The state it left is version **1.0-rc10**, at the commit
-"Roadmap R7: the release is shrunk by R8" (`50d2705`); the commits after it
-change documents and the scaffold for checking, and no code of the app.
+Android 16). The state it left is version **1.0-rc11**, at the commit "A
+lesson is kept when Android ends the app"; the commits between R7
+(`50d2705`) and that one change documents and the scaffold for checking,
+and no code of the app.
 
 What that session did, each with its report:
 
@@ -20,17 +21,22 @@ What that session did, each with its report:
 - **Device test 1**, on the emulator:
   [reports/device-1.md](reports/device-1.md). Nine faults were mended, the
   worst being that turning the screen emptied the exercise in hand. Eight
-  things were seen and left; they are listed there and in section 7.
+  things were seen and left; the first was mended later the same day (see
+  below), and the seven others are listed there and in section 7.
 - **R6, Latin marked as Latin**:
   [reports/roadmap-r6.md](reports/roadmap-r6.md). Done, and **not heard by
   anyone**: today's TalkBack on Android 14 and later ignores the mark.
 - **R7, code shrinking**: [reports/roadmap-r7.md](reports/roadmap-r7.md).
   The bundle went from 9.0 to 5.2 MB; the shrunk build was used on the
   emulator.
+- **A lesson is kept when Android ends the app in the background**:
+  [reports/lesson-kept.md](reports/lesson-kept.md). The owner asked for
+  it after device test 1 had left it. Seen on the emulator in the debug
+  and the shrunk build, with the ending provoked by `am kill`.
 
 **What the next session does first:**
 
-1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 73
+1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 77
    app tests, about five minutes, and 76 pipeline tests, of which 19 skip
    where the sources are not at hand. Both should pass before anything is
    changed.
@@ -39,6 +45,8 @@ What that session did, each with its report:
    run on the emulator. It installs over what is there and never clears
    the app's data. Then go through what device test 1 looked at (the
    list under "What works" and the nine mended faults in its report), and
+   what the report on the kept lesson saw (leave a lesson with Home, use
+   other apps until the phone itself has ended Cicero, and come back), and
    write `docs/reports/device-2.md`. Then install the shrunk release
    (`./gradlew :app:assembleRelease -PdebugSigned`) and use that too. With
    TalkBack on, listen: nothing has been heard yet, only read from
@@ -61,13 +69,14 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc10** (versionCode 20), a release candidate. The course has
+- **Version 1.0-rc11** (versionCode 21), a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
 - Everything is on `main` and pushed. The build on GitHub
-  (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10. It
+  (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10;
+  the push of 1.0-rc11 starts it again, and that run was not watched. It
   runs the pipeline tests and the app tests and builds a debug APK and a
   release bundle on every push. The bundle it built is the shrunk one, and
   is unsigned: no upload key is in the repository's secrets yet.
@@ -349,6 +358,20 @@ and every surprise of the last one.
   ended the app in the background (a card "6 of 3"). The reference tab
   still uses plain `rememberSaveable` for its section and its search, as
   it did before; that is harmless only because a tab takes back its own.
+- **A lesson in hand is kept by Android, not by the app's database.**
+  `ui/KeptLesson.kt` writes it as a note when the app leaves the screen
+  and reads it when Android has ended the app and starts it again; the
+  view model holds it through `SavedStateHandle`. Three things follow.
+  A new kind of exercise must be written and read there (the compiler
+  asks for the writing, `KeptLessonTest` for the rest), and a new thing a
+  learner can enter must be added to `AnswerState`, to the note, and to
+  `told()` in that test, or it is lost in silence. The note names its
+  version of the app and another version does not read it, so its form
+  can change freely. And `MainActivity` hands the view model no extras of
+  the intent that opened it: without that, any app could send a lesson in
+  from outside (the report says how the review found this). To see it on
+  a device: Home, `adb shell am kill org.latinteacher.app`, and open the
+  app again; `pidof` shows that the process went and another came.
 - **Latin on screen is marked as Latin** (R6): `latin(text)` for a word or
   a sentence, `markup()` for the course's texts, where italics are Latin.
   In `strings.xml` a Latin word that is filled in is written `*%1$s*` or
@@ -359,7 +382,10 @@ and every surprise of the last one.
   release. A fault that exists only after shrinking is found by installing
   the release and using it. `app/proguard-rules.pro` holds no rule because
   the app finds no class by its name; a library that does (serialisation,
-  reflection) would need one.
+  reflection) would need one. Android's own library finds one thing by
+  reflection, the view model's constructor, and keeps it by its own rule;
+  a view model with another constructor would need the shrunk build run
+  again.
 - **On Windows a release build started straight after another can fail in
   R8**: "`classes.dex`: The process cannot access the file because it is
   being used by another process". Run it again; it has always passed the
@@ -390,13 +416,16 @@ and every surprise of the last one.
 
 ### Decided: do not propose again
 
+Only what the owner decided, or what a report gives its reasons for,
+belongs under this heading. What a session merely chose to leave belongs
+in section 7, where the owner can ask for it. (An entry here once said
+that a lesson is not kept when Android ends the app; that was a session's
+choice of scope, the owner asked for the lesson to be kept, and it is.)
+
 - R6 was shipped although today's TalkBack does not follow it. The reasons
   are in its report. Do not take the marks out because they are not heard.
 - The review after a first lesson may have fewer than five exercises. The
   test that asked for five was wrong, not the builder.
-- A lesson is not kept when Android ends the app in the background. That
-  was seen and left on purpose: to keep it means storing the lesson, which
-  is a piece of work to be asked for, not a mend.
 
 ## 7. What comes next
 
@@ -406,7 +435,7 @@ emulator showed and the session of 2026-12-07 left:
 
 | | What | Note |
 |---|---|---|
-| 1 | A lesson is lost when Android ends the app in the background | No crash, and the answers given are in the record; the lesson starts again and nothing says why. Needs the lesson stored |
+| 1 | A lesson is lost when the app is closed from the recent apps, the phone is restarted or the app is updated | Since 1.0-rc11 it is kept when Android itself ends the app ([report](reports/lesson-kept.md)). To keep it across these too means storing the lesson with the progress: for the owner to ask for or not |
 | 2 | TalkBack is told nothing when the next exercise appears | Wants someone who uses a screen reader to say what they expect |
 | 3 | About twenty English words in italics on the cards are marked as Latin, and about nine names of uses quote Latin unmarked | Needs a second markup in `content/` and a rebuild of the course, so the sources (section 3) |
 | 4 | Word tiles accept one order of the English words | The exercise has only the course's translation to compare with |

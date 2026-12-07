@@ -1,12 +1,14 @@
 package org.latinteacher.app.ui
 
 import android.app.Application
+import android.os.Bundle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -74,10 +76,11 @@ class LessonSession(
     stage: Int = 0,
     /** How many answers fill the bar. */
     val total: Int = exercises.size,
+    /** A placement test: the stage it began with. */
+    val firstStage: Int = stage,
 ) {
     val queue = mutableStateListOf<Exercise>().apply { addAll(exercises) }
     var stage by mutableIntStateOf(stage)
-    val firstStage = stage
     /** A placement test: right and wrong answers on the stage in hand, and on the whole test. */
     var stageRight = 0
     var stageWrong = 0
@@ -89,7 +92,7 @@ class LessonSession(
 
     val current: Exercise? get() = queue.getOrNull(position)
 
-    private var entered: Pair<Int, AnswerState>? = null
+    private var held: Pair<Int, AnswerState>? = null
 
     /**
      * What the learner has entered for the exercise in hand, and how it was judged. It is kept here and
@@ -99,20 +102,36 @@ class LessonSession(
     val answer: AnswerState?
         get() {
             val ex = current ?: return null
-            entered?.let { (at, state) -> if (at == position) return state }
-            return AnswerState(ex).also { entered = position to it }
+            held?.let { (at, state) -> if (at == position) return state }
+            return AnswerState(ex).also { held = position to it }
         }
+
+    /** What has been entered for the exercise in hand, if anything has: it goes into the note Android keeps ([KeptLesson]). */
+    val entered: AnswerState? get() = held?.takeIf { it.first == position }?.second
+
+    /** Puts back what was entered for the exercise in hand, when a lesson is taken up again. */
+    fun enter(state: AnswerState) {
+        held = position to state
+    }
     val fraction: Float get() = if (total == 0) 1f else completed.toFloat() / total
     val finished: Boolean get() = position >= queue.size
 }
 
-class AppViewModel(app: Application) : AndroidViewModel(app) {
+/**
+ * [saved] is what Android keeps for the app while it is in the background, and hands back if it has ended
+ * the app in the meantime and the learner returns to it. The lesson in hand is put there ([KeptLesson]).
+ */
+class AppViewModel(app: Application, private val saved: SavedStateHandle) : AndroidViewModel(app) {
     private val store = ProgressStore(app)
     private val scheduler = Scheduler()
 
+    /** A lesson that Android kept and handed back, until the course is loaded and it can be read. */
+    private var kept: String? = (saved.get<Any>(KEPT) as? Bundle)?.getString(KEPT)
+
     /**
-     * This run of the app. The screens in hand live here and are gone when Android starts the app afresh;
-     * what a screen saves for itself is marked with this number, so that it goes with them ([rememberOnScreen]).
+     * This run of the app. The screens in hand live here and are gone when Android starts the app afresh, all
+     * but a lesson and the screens under it ([KeptLesson]); what a screen saves for itself is marked with this
+     * number, so that it goes with them ([rememberOnScreen]).
      */
     val life = System.nanoTime()
 
@@ -132,15 +151,37 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val screen: Screen get() = stack.last()
 
     init {
+        // Android asks for this each time the app leaves the screen
+        saved.setSavedStateProvider(KEPT) { Bundle().apply { lessonToKeep()?.let { putString(KEPT, it) } } }
         viewModelScope.launch {
             try {
                 val (loaded, snapshot) = withContext(Dispatchers.IO) { ContentStore.load(getApplication()) to readProgress() }
                 progress = snapshot
+                takeUpLesson(loaded)
                 content = loaded
             } catch (e: Exception) {
                 loadError = e.message ?: e.toString()
             }
         }
+    }
+
+    /** The lesson in hand as a note for Android to keep; null when there is none. */
+    private fun lessonToKeep(): String? {
+        kept?.let { return it }     // handed back and not yet read: it is passed on as it came
+        val s = session ?: return null
+        if (screen != Screen.Lesson || s.finished) return null
+        // a note too long to keep is not kept: the lesson is then lost, as every lesson was before
+        return KeptLesson.write(stack, s).takeIf { it.length <= KeptLesson.LONGEST }
+    }
+
+    /** After Android has ended the app and started it afresh: the lesson that was in hand, where it stood. */
+    private fun takeUpLesson(content: Content) {
+        val note = kept ?: return
+        kept = null
+        val lesson = KeptLesson.read(note, content) ?: return
+        session = lesson.session
+        stack.clear()
+        stack.addAll(lesson.stack)
     }
 
     private fun readProgress() = ProgressSnapshot(
@@ -382,5 +423,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         store.close()
+    }
+
+    private companion object {
+        /** The name under which Android keeps the lesson in hand. */
+        const val KEPT = "lesson"
     }
 }

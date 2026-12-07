@@ -47,7 +47,8 @@ of others, credited in the app under "Sources and licences" and in
   [the tutor study: can a model on the phone answer a learner?](docs/reports/tutor-experiment.md);
   [device test 1: the app on an emulator](docs/reports/device-1.md);
   [roadmap R6, Latin marked as Latin](docs/reports/roadmap-r6.md);
-  [roadmap R7, code shrinking](docs/reports/roadmap-r7.md).
+  [roadmap R7, code shrinking](docs/reports/roadmap-r7.md);
+  [a lesson is kept when Android ends the app](docs/reports/lesson-kept.md).
 - **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
   where it stands, how to set up, the method, the traps, what is next.
 - **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an
@@ -81,7 +82,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc10 is a release candidate: the release work of the plan is done,
+Version 1.0-rc11 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). The app has run on an
@@ -112,7 +113,7 @@ later and the Android SDK (platform 36).
 ./gradlew :app:testDebugUnitTest
 ```
 
-runs the tests, including thirteen that play the app like a learner (a lesson in
+runs the tests, including twenty that play the app like a learner (a lesson in
 every unit, a review five days later, every passage and its questions, the
 placement test, the dictionary) and save a picture of each screen to
 `app/build/outputs/screens/`. Each pictured screen is also checked for

@@ -12,9 +12,10 @@ val LocalAppLife = staticCompositionLocalOf<Long> { error("LatinApp provides the
 /**
  * Something a screen holds that must outlast the screen being built again (the phone turned, the theme
  * changed) but not the app being started afresh. After Android has ended the app in the background it opens
- * on the path, with no lesson and no screen on top; a card number or an open question saved by the old
- * screen would otherwise turn up in the next screen that stands in the same place. So what is saved is
- * marked with the run of the app that saved it, and no other run takes it back.
+ * on the path, or in the lesson that was in hand ([KeptLesson]), and with no other screen on top; a card
+ * number or an open question saved by the old screen would otherwise turn up in the next screen that stands
+ * in the same place. So what is saved is marked with the run of the app that saved it, and no other run
+ * takes it back. A lesson taken up again therefore comes back without the box "Leave now?" if that was open.
  */
 @Composable
 fun <T : Any> rememberOnScreen(name: String, vararg inputs: Any?, saver: Saver<T, out Any> = autoSaver(), init: () -> T): T =
