@@ -24,6 +24,7 @@ for `./gradlew`, or `.\gradlew.bat` in PowerShell.
 | Pipeline tests (76; 19 skip without the sources) | `py -m unittest discover -s pipeline/tests` | 1 s |
 | Release APK that installs (debug key) | `./gradlew :app:assembleRelease -PdebugSigned` | ~2 min |
 | Install on a device | `adb install -r app/build/outputs/apk/debug/app-debug.apk` | |
+| Smoke test on a device (`release` for the shrunk build) | `bash .claude/skills/verify/device.sh smoke` | 1 min |
 
 - Test failures: `app/build/test-results/testDebugUnitTest/*.xml`. Pictures
   of every screen: `app/build/outputs/screens/`. Accessibility faults:
@@ -61,7 +62,11 @@ for `./gradlew`, or `.\gradlew.bat` in PowerShell.
   of the existing ones.
 - Commit messages end with `Verified: <what was run>` or
   `Verified: none - <why>`.
-- Before committing code, run the `code-reviewer` agent on the diff.
+- A change to the app is run on a device before it is called done: the
+  `verify` skill (`.claude/skills/verify/SKILL.md`) says how.
+- Before committing code, run the `code-reviewer` agent on the diff. It
+  reads [REVIEW.md](REVIEW.md); a fault that got past the checks twice, or
+  once at a cost, becomes an item there.
 - A change to `.claude/`, CI or the reviewer's instructions is its own
   commit, made before the code it would judge.
 - The handoff lives at `docs/HANDOFF.md`, not at the root.

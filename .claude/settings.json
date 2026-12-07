@@ -10,6 +10,7 @@
       "Bash(python3 -m pytest *)",
       "Bash(python3 pipeline/*)",
       "Bash(adb *)",
+      "Bash(bash .claude/skills/verify/device.sh *)",
       "Bash(ls *)",
       "Bash(git status*)",
       "Bash(git log*)",

@@ -9,8 +9,8 @@ session starting from a fresh clone. Read this, then
 The first session on the owner's computer was on 2026-12-07. No phone was
 connected, so everything it saw, it saw on an emulator (a Pixel 8 with
 Android 16). The state it left is version **1.0-rc10**, at the commit
-"Roadmap R7: the release is shrunk by R8" (`50d2705`); the commit after it
-changes documents only.
+"Roadmap R7: the release is shrunk by R8" (`50d2705`); the commits after it
+change documents and the scaffold for checking, and no code of the app.
 
 What that session did, each with its report:
 
@@ -35,7 +35,9 @@ What that session did, each with its report:
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
-   Install the debug build, go through what device test 1 looked at (the
+   Run the smoke test of the `verify` skill on it first: it has only ever
+   run on the emulator. It installs over what is there and never clears
+   the app's data. Then go through what device test 1 looked at (the
    list under "What works" and the nine mended faults in its report), and
    write `docs/reports/device-2.md`. Then install the shrunk release
    (`./gradlew :app:assembleRelease -PdebugSigned`) and use that too. With
@@ -64,11 +66,11 @@ an email address. See the working rules in section 2.
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
-- Everything is on `main`. The build on GitHub (`.github/workflows/build.yml`)
-  was green at the last push before the session of 2026-12-07; whether that
-  session's commits have been pushed, `git status` says. It runs the
-  pipeline tests and the app tests and builds a debug APK and a release
-  bundle on every push. It has not yet built a shrunk bundle.
+- Everything is on `main` and pushed. The build on GitHub
+  (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10. It
+  runs the pipeline tests and the app tests and builds a debug APK and a
+  release bundle on every push. The bundle it built is the shrunk one, and
+  is unsigned: no upload key is in the repository's secrets yet.
 - Roadmap items R1 (passages for Stages 2 to 6), R2 (unit 6.04), R3
   (review of constructions and scansion), R4 (Cicero and Phaedrus in the
   Read tab), R5 (the streak freeze), R6 (Latin marked as Latin) and R7
@@ -415,11 +417,16 @@ emulator showed and the session of 2026-12-07 left:
 Each is described in [reports/device-1.md](reports/device-1.md), "What was
 seen and left", or in [reports/roadmap-r6.md](reports/roadmap-r6.md).
 
-**The scaffold for checking is half built.** There is a reviewer
-(`.claude/agents/code-reviewer.md`) and a syntax check after each edit.
-There is no `verify` skill that says how to build, install and drive the
-app end to end, and no `REVIEW.md`. Section 3, "An emulator", holds what a
-`verify` skill would say. Offer the owner both.
+**The scaffold for checking.** There is a syntax check after each edit; a
+`verify` skill (`.claude/skills/verify/`), which says how to build the
+app, put it on a device and drive it, and whose smoke test takes a minute
+(`bash .claude/skills/verify/device.sh smoke`); [REVIEW.md](../REVIEW.md),
+the list a review goes down; and the reviewer that reads it
+(`.claude/agents/code-reviewer.md`). The smoke test has run on the
+emulator only: on the debug build, on the shrunk release, and with the
+app's data cleared by hand first, as on a fresh install. Still missing: a
+gate that refuses a commit without its `Verified:` line. It comes with
+the owner's verification kit, which was not at hand.
 
 Two studies are written up in PLAN.md:
 
