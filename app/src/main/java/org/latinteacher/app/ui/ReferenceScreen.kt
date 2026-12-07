@@ -185,7 +185,7 @@ private fun Dictionary(vm: AppViewModel, content: Content, q: String) {
                     .padding(horizontal = 20.dp, vertical = 8.dp)
                     .testTag("entry-${word.lemma}")
             ) {
-                Text(word.headword, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                Text(latin(word.headword), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                 Text(word.gloss, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (open == word.lemma) WordDetail(vm, content, word)
             }
@@ -229,8 +229,8 @@ private fun WordDetail(vm: AppViewModel, content: Content, word: Word) {
             Text(stringResource(R.string.word_no_examples), style = MaterialTheme.typography.bodySmall, color = ink,
                 modifier = Modifier.padding(top = 6.dp))
         }
-        for ((latin, english, citation) in examples) {
-            Text(latin, style = MaterialTheme.typography.bodyLarge, color = ink, modifier = Modifier.padding(top = 8.dp))
+        for ((text, english, citation) in examples) {
+            Text(latin(text), style = MaterialTheme.typography.bodyLarge, color = ink, modifier = Modifier.padding(top = 8.dp))
             Text(english, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = ink)
             Text(citation, style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.7f))
         }

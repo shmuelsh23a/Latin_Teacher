@@ -28,8 +28,8 @@ android {
         applicationId = "org.latinteacher.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 18
-        versionName = "1.0-rc8"
+        versionCode = 19
+        versionName = "1.0-rc9"
         buildConfigField("boolean", "STREAK_FREEZE", ("streakFreeze" in features).toString())
     }
     // The upload key is yours alone and is never in the repository. The build signs the release when it is

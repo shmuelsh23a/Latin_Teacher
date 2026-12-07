@@ -867,6 +867,164 @@ class AppWalkthroughTest {
         rule.onNodeWithText(rule.activity.getString(R.string.quit_title)).assertIsDisplayed()
     }
 
+    /** The languages marked on the text of the node with this tag, as a screen reader is given them. */
+    private fun languagesOf(tag: String): Set<String> =
+        rule.onAllNodesWithTag(tag)[0].fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text).orEmpty()
+            .flatMap { text -> text.spanStyles.mapNotNull { it.item.localeList } }
+            .flatMap { list -> list.map { it.toLanguageTag() } }.toSet()
+
+    /** The pieces of this text that are marked as Latin. */
+    private fun latinIn(text: androidx.compose.ui.text.AnnotatedString): List<String> = text.spanStyles
+        .filter { span -> span.item.localeList?.map { it.toLanguageTag() } == listOf("la") }
+        .map { text.text.substring(it.start, it.end) }
+
+    /**
+     * Latin on screen carries its language, so that a screen reader or a braille display can treat it as
+     * Latin; the English beside it carries none. Seen in the markup of the course's own texts, in the
+     * app's sentences that name a Latin word, and on every exercise of a first lesson.
+     */
+    @Test
+    fun latinIsMarkedAsLatin() {
+        val markup = { text: String -> org.latinteacher.app.ui.markup(text) }
+        val marked = markup("The ending *-am* marks the **object** of *amat*.")
+        assertEquals(listOf("-am", "amat"), latinIn(marked))
+        assertEquals("no other language is named", 2, marked.spanStyles.count { it.item.localeList != null })
+
+        // bold italics: what the author wrote, printed after an answer
+        val both = markup("The author wrote ***arma virumque cano.***")
+        assertEquals("The author wrote arma virumque cano.", both.text)
+        val span = both.spanStyles.single { it.item.localeList != null }
+        assertEquals("arma virumque cano.", both.text.substring(span.start, span.end))
+        assertEquals(androidx.compose.ui.text.font.FontWeight.Bold, span.item.fontWeight)
+        assertEquals(androidx.compose.ui.text.font.FontStyle.Italic, span.item.fontStyle)
+
+        // a word filled into one of the app's sentences in bold alone would carry no mark: only the three
+        // that print English may do so. Latin is filled in as *%1$s* or ***%1$s***.
+        val boldOnly = Regex("""<string name="(\w+)">[^<]*(?<!\*)\*\*%\d\$[sd]\*\*(?!\*)""")
+        assertEquals(setOf("use_answer", "tiles_answer", "passage_answer"),
+            boldOnly.findAll(java.io.File("src/main/res/values/strings.xml").readText()).map { it.groupValues[1] }.toSet())
+
+        // the sentences that R6 changed: each marks the Latin word it is given, and shows no star
+        val naming = listOf(
+            R.string.gap_answer, R.string.find_answer, R.string.build_right, R.string.build_answer,
+            R.string.table_answer, R.string.syll_answer, R.string.scan_feet, R.string.gap_word,
+            R.string.q_case, R.string.q_number, R.string.q_person, R.string.q_verb_form, R.string.q_tense,
+            R.string.q_voice, R.string.q_voice_dep, R.string.q_degree, R.string.q_compound, R.string.q_use_case,
+            R.string.q_use_subjunctive, R.string.q_use_condition, R.string.q_use_verbal, R.string.q_verbal,
+            R.string.q_find_antecedent, R.string.q_participle, R.string.q_infinitive, R.string.q_find_agrees,
+            R.string.q_find_object, R.string.q_find_subject,
+        )
+        for (id in naming) {
+            val name = rule.activity.resources.getResourceEntryName(id)
+            val text = markup(rule.activity.getString(id, "amat", "other"))
+            assertEquals(name, listOf("amat"), latinIn(text))
+            assertFalse(name, '*' in text.text)
+        }
+        val enclitic = markup(rule.activity.getString(R.string.word_with_enclitic, "populus", "que", "and"))
+        assertEquals(listOf("populus", "que"), latinIn(enclitic))
+
+        waitForTag("path")
+        val vm = vm()
+        rule.runOnUiThread { vm.startLesson(0, 0) }
+        rule.waitForIdle()
+        val latin = setOf("la")
+        val checked = HashSet<String>()
+        var missed = false
+        var steps = 0
+        while (vm.session != null) {
+            val ex = vm.session!!.current!!
+            val kind = ex::class.simpleName!!
+            when (ex) {
+                is PairsExercise -> {
+                    val la = ex.latin.first()
+                    assertEquals("a Latin word to match", latin, languagesOf("latin-$la"))
+                    assertEquals("its English meaning", emptySet<String>(), languagesOf("english-${ex.pairs.getValue(la)}"))
+                    checked.add(kind)
+                }
+                is GapExercise -> {
+                    assertEquals("a form to put in the gap", latin, languagesOf("option-${ex.answer}"))
+                    checked.add(kind)
+                }
+                is ParseExercise -> {
+                    assertEquals("the name of a form", emptySet<String>(), languagesOf("option-${ex.answer}"))
+                    val prompt = rule.onNodeWithTag("prompt").fetchSemanticsNode().config
+                        .getOrNull(SemanticsProperties.Text).orEmpty().first()
+                    if (ex.token.form in prompt.text) {
+                        assertTrue("the word asked about: ${prompt.text}", latinIn(prompt).any { ex.token.form in it })
+                    }
+                    checked.add(kind)
+                }
+                is TilesExercise -> {
+                    assertEquals("an English tile", emptySet<String>(), languagesOf("tile-${ex.sentence.tiles.first()}"))
+                    checked.add(kind)
+                }
+                is org.latinteacher.app.exercise.BuildExercise -> {
+                    assertEquals("a Latin tile", latin, languagesOf("tile-${ex.words.first()}"))
+                    checked.add(kind)
+                }
+                is TableExercise -> {
+                    assertEquals("a form for the table", latin, languagesOf("tile-${ex.answer(ex.blanks.first())}"))
+                    checked.add(kind)
+                }
+                is FindExercise -> {
+                    assertEquals("a word of the sentence", latin, languagesOf("word-${ex.answers.first()}"))
+                    checked.add(kind)
+                }
+                else -> Unit
+            }
+            // one gap is missed, to see the answer that is then printed
+            val wrong = !missed && ex is GapExercise
+            answer(ex, correctly = !wrong)
+            if (ex !is PairsExercise) {
+                rule.onNodeWithTag("check").performClick()
+                val feedback = rule.onNodeWithTag(if (wrong) "feedback-wrong" else "feedback-right").fetchSemanticsNode()
+                    .config.getOrNull(SemanticsProperties.Text).orEmpty()
+                if (wrong) {
+                    missed = true
+                    val form = (ex as GapExercise).answer
+                    val line = markup(rule.activity.getString(R.string.gap_answer, form)).text
+                    assertTrue("the missing form is printed as Latin", feedback.any { it.text == line && latinIn(it) == listOf(form) })
+                    checked.add("the answer to a missed gap")
+                }
+                if (ex is org.latinteacher.app.exercise.BuildExercise) {
+                    assertTrue("what the author wrote is Latin", feedback.any { ex.sentence.text in latinIn(it) })
+                }
+            }
+            rule.onNodeWithTag("continue").performClick()
+            rule.waitForIdle()
+            steps++
+            assertTrue("the session does not end", steps < 40)
+        }
+        assertTrue("several kinds of exercise were looked at: $checked", checked.size >= 3)
+
+        // an answer to a question on a passage may name a Latin word in the course's markup: it is shown
+        // without its stars, and marked
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+        val passage = vm.content!!.passages.first { p -> p.questions.any { q -> q.options.any { '*' in it } } }
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        rule.onNodeWithTag("tab-library").performClick()
+        rule.onNodeWithTag("passage-${passage.id}").performScrollTo().performClick()
+        rule.onNodeWithTag("finish-reading").performClick()   // it stands under the text, outside what scrolls
+        rule.waitForIdle()
+        var starred = 0
+        while (vm.session != null) {
+            val ex = vm.session!!.current as PassageExercise
+            for (option in ex.options.filter { '*' in it }) {
+                val text = rule.onNodeWithTag("answer-${ex.options.indexOf(option)}").performScrollTo().fetchSemanticsNode().config
+                    .getOrNull(SemanticsProperties.Text).orEmpty().first()
+                assertFalse(text.text, '*' in text.text)
+                assertTrue(text.text, latinIn(text).isNotEmpty())
+                starred++
+            }
+            answer(ex, correctly = true)
+            rule.onNodeWithTag("check").performClick()
+            rule.onNodeWithTag("continue").performClick()
+            rule.waitForIdle()
+        }
+        assertTrue("answers that name a Latin word were seen", starred > 0)
+    }
+
     /** Plays the session on screen to its end; returns the number of exercises answered. */
     private fun play(vm: AppViewModel, shots: String? = null, missOnce: Boolean = false): Int {
         var steps = 0

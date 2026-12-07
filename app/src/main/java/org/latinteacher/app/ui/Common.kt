@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
@@ -77,7 +78,7 @@ fun LatinSentence(
                 val shown = if (isGap) piece.replace(token!!.form, filled ?: "______") else piece
                 val marked = token != null && (token.n == highlight || token.n == also)
                 Text(
-                    text = shown,
+                    text = if (isGap && filled == null) AnnotatedString(shown) else latin(shown),
                     fontSize = if (small) 20.sp else 24.sp,
                     fontWeight = if (marked || (isGap && filled != null)) FontWeight.Bold else FontWeight.Normal,
                     color = if (marked || isGap) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground,
@@ -96,12 +97,12 @@ fun LatinSentence(
             val enclitic = t.enclitic?.let { e -> content.words[e.removePrefix("-")] }
             Text(
                 text = buildAnnotatedString {
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(word?.headword ?: t.form) }
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, localeList = Latin)) { append(word?.headword ?: t.form) }
                     append("  ")
                     append(word?.gloss ?: "")
                     if (enclitic != null) {
                         append("   ")
-                        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(enclitic.headword) }
+                        withStyle(SpanStyle(fontWeight = FontWeight.Bold, localeList = Latin)) { append(enclitic.headword) }
                         append("  ")
                         append(enclitic.gloss)
                     }
@@ -130,8 +131,10 @@ fun LatinSentence(
 fun formText(form: String) = buildAnnotatedString {
     val stem = form.substringBeforeLast("·", "")
     val ending = form.substringAfterLast("·")
-    append(stem)
-    withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)) { append(ending) }
+    withStyle(SpanStyle(localeList = Latin)) {
+        append(stem)
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)) { append(ending) }
+    }
 }
 
 /**
@@ -174,7 +177,7 @@ fun ParadigmTable(
                             val isActive = active == key
                             val emptyCell = stringResource(R.string.cd_empty_cell, row.label, paradigm.cols.getOrElse(c) { "" })
                             Text(
-                                text = blank[key] ?: "      ",
+                                text = blank[key]?.let(::latin) ?: AnnotatedString("      "),
                                 style = MaterialTheme.typography.bodyLarge,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier

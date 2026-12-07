@@ -210,8 +210,8 @@ private fun Words(pieces: List<Piece>, selected: Place?, verse: Boolean = false,
             val chosen = place != null && place == selected
             Text(
                 // the mark of a note goes on the word, before any comma or full stop
-                text = piece.token?.takeIf { it.note != null }?.let { piece.text.replaceFirst(it.form, it.form + "°") }
-                    ?: piece.text,
+                text = latin(piece.token?.takeIf { it.note != null }?.let { piece.text.replaceFirst(it.form, it.form + "°") }
+                    ?: piece.text),
                 fontSize = if (verse) 18.sp else 21.sp,
                 lineHeight = if (verse) 24.sp else 30.sp,
                 fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal,
@@ -248,7 +248,7 @@ private fun Scansion(passage: Passage) {
                     VerseSyllables(line.text, verse, marks, bars = true, part = split..verse.syllables.lastIndex)
                 }
             } else {
-                Text(line.text, fontSize = 18.sp, lineHeight = 24.sp)
+                Text(latin(line.text), fontSize = 18.sp, lineHeight = 24.sp)
                 Text(stringResource(R.string.scansion_licence), style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -296,10 +296,10 @@ private fun WordPanel(content: Content, t: Token) {
             .testTag("word-panel")
     ) {
         val ink = MaterialTheme.colorScheme.onSecondaryContainer
-        Text(word?.headword ?: t.form, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = ink)
+        Text(latin(word?.headword ?: t.form), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = ink)
         if (word != null) Text(word.gloss, style = MaterialTheme.typography.bodyLarge, color = ink)
         if (enclitic != null) {
-            Text(stringResource(R.string.word_with_enclitic, t.form.dropLast(t.enclitic.length - 1), t.enclitic, enclitic.gloss),
+            Text(markup(stringResource(R.string.word_with_enclitic, t.form.dropLast(t.enclitic.length - 1), t.enclitic, enclitic.gloss)),
                 style = MaterialTheme.typography.bodyMedium, color = ink)
         }
         Text(parseText(t), style = MaterialTheme.typography.bodyMedium, color = ink,

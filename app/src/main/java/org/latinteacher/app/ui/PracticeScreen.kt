@@ -107,7 +107,7 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
                     val word = if (item.isWord) content.words[item.name] else null
                     Column(Modifier.weight(1f)) {
                         if (word != null) {
-                            Text(word.headword, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic)
+                            Text(latin(word.headword), style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic)
                             Text(word.gloss, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         } else {
                             val label = when {

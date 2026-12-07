@@ -93,7 +93,7 @@ fun CardBody(content: Content, card: Card) {
                     .background(MaterialTheme.colorScheme.secondaryContainer)
                     .padding(12.dp)
             ) {
-                Text(block.latin, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                Text(latin(block.latin), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSecondaryContainer)
                 Text(block.english, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic,
                     color = MaterialTheme.colorScheme.onSecondaryContainer)

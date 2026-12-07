@@ -143,6 +143,8 @@ private fun Choice(
     right: Boolean?,
     enabled: Boolean,
     modifier: Modifier = Modifier,
+    /** The answer is a Latin word or form, and is marked as Latin for a screen reader. */
+    isLatin: Boolean = false,
     onClick: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -176,7 +178,8 @@ private fun Choice(
     ) {
         // the verdict is not left to colour alone: a tick or a cross stands beside the answer
         Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface)
+            // an answer to a question on a passage may name a Latin word in the course's markup
+            Text(if (isLatin) latin(label) else markup(label), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface)
             if (right != null) {
                 // for the eye; a screen reader hears the state instead
                 Text(if (right) "  ✓" else "  ✗", style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface,
@@ -218,7 +221,7 @@ fun GapView(content: Content, ex: GapExercise, state: AnswerState, result: Boole
     LatinSentence(content, ex.sentence, gap = ex.token.n, filled = if (result == null) state.selected else ex.answer)
     Source(ex.sentence, translation = true)
     content.words[ex.token.lemma]?.let { word ->
-        Text(stringResource(R.string.gap_word, word.headword, word.gloss), style = MaterialTheme.typography.bodyMedium,
+        Text(markup(stringResource(R.string.gap_word, word.headword, word.gloss)), style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 12.dp))
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -229,6 +232,7 @@ fun GapView(content: Content, ex: GapExercise, state: AnswerState, result: Boole
                 right = mark(option, ex.answer, state.selected, result),
                 enabled = result == null,
                 modifier = Modifier.testTag("option-$option"),
+                isLatin = true,
             ) { state.selected = option }
         }
     }
@@ -331,11 +335,11 @@ fun FindView(ex: FindExercise, state: AnswerState, result: Boolean?) {
             offset = end + 1
             val token = ex.sentence.tokens.firstOrNull { it.start >= start && it.start < end }
             if (token == null) {
-                Text(piece, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 10.dp))
+                Text(latin(piece), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 10.dp))
             } else if (token.n == ex.about) {
                 Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primaryContainer,
                     modifier = Modifier.testTag("about")) {
-                    Text(piece, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold,
+                    Text(latin(piece), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
                 }
             } else {
@@ -347,7 +351,7 @@ fun FindView(ex: FindExercise, state: AnswerState, result: Boolean?) {
                     else -> null
                 }
                 Choice(piece, selected = picked, right = right, enabled = result == null,
-                    modifier = Modifier.testTag("word-${token.n}")) { state.selected = token.n.toString() }
+                    modifier = Modifier.testTag("word-${token.n}"), isLatin = true) { state.selected = token.n.toString() }
             }
         }
     }
@@ -368,7 +372,7 @@ fun BuildView(ex: BuildExercise, state: AnswerState, result: Boolean?) {
     ) {
         for (i in state.chosen) {
             Choice(ex.bank[i], selected = true, right = null, enabled = result == null,
-                modifier = Modifier.testTag("chosen")) { state.chosen.remove(i) }
+                modifier = Modifier.testTag("chosen"), isLatin = true) { state.chosen.remove(i) }
         }
     }
     HorizontalDivider(Modifier.padding(vertical = 10.dp))
@@ -376,7 +380,7 @@ fun BuildView(ex: BuildExercise, state: AnswerState, result: Boolean?) {
         for ((i, tile) in ex.bank.withIndex()) {
             val used = i in state.chosen
             Choice(tile, selected = false, right = null, enabled = !used && result == null,
-                modifier = Modifier.alpha(if (used) 0.25f else 1f).testTag("tile-$tile")) { state.chosen.add(i) }
+                modifier = Modifier.alpha(if (used) 0.25f else 1f).testTag("tile-$tile"), isLatin = true) { state.chosen.add(i) }
         }
     }
 }
@@ -404,7 +408,7 @@ fun TableView(ex: TableExercise, state: AnswerState, result: Boolean?) {
         for ((i, tile) in ex.bank.withIndex()) {
             val used = i in state.filled
             Choice(tile, selected = false, right = null, enabled = !used && result == null,
-                modifier = Modifier.alpha(if (used) 0.25f else 1f).testTag("tile-$tile")) {
+                modifier = Modifier.alpha(if (used) 0.25f else 1f).testTag("tile-$tile"), isLatin = true) {
                 if (state.filled.getOrNull(state.activeBlank) == null && state.activeBlank < state.filled.size) {
                     state.filled[state.activeBlank] = i
                     val next = state.filled.indexOfFirst { it == null }
@@ -447,7 +451,8 @@ fun PairsView(ex: PairsExercise, state: AnswerState) {
             for (la in ex.latin) {
                 val done = la in state.matched
                 Choice(la, selected = state.pickedLatin == la, right = if (done) true else if (wrong?.first == la) false else null,
-                    enabled = !done, modifier = Modifier.fillMaxWidth().alpha(if (done) 0.5f else 1f).testTag("latin-$la")) {
+                    enabled = !done, modifier = Modifier.fillMaxWidth().alpha(if (done) 0.5f else 1f).testTag("latin-$la"),
+                    isLatin = true) {
                     state.pickedLatin = la
                     tryPair()
                 }
@@ -532,7 +537,7 @@ internal fun VerseSyllables(
                         Column(horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier.padding(horizontal = if (part != null) 2.dp else 6.dp, vertical = 5.dp)) {
                             QuantityMark(mark, markColor)
-                            Text(pieces[i].first, style = MaterialTheme.typography.titleMedium,
+                            Text(latin(pieces[i].first), style = MaterialTheme.typography.titleMedium,
                                 fontWeight = if (i == highlight) FontWeight.Bold else FontWeight.Normal,
                                 color = when {
                                     syllable.elided -> scheme.outline
@@ -564,7 +569,7 @@ internal fun VerseSyllables(
 private fun VerseContext(sentence: Sentence, line: Int, before: Boolean) {
     for ((l, v) in sentence.verse.withIndex()) {
         if (l == line || (l < line) != before) continue
-        Text(sentence.text.substring(v.start, v.end), style = MaterialTheme.typography.bodyLarge,
+        Text(latin(sentence.text.substring(v.start, v.end)), style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp))
     }
 }
