@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cicero: the sounds for an answer</title>
+<style>
+  body { font-family: sans-serif; max-width: 46em; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #1c1b1f; background: #fffbfe; }
+  h2 { margin-top: 1.6em; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 0.5em 0.6em; border-bottom: 1px solid #ddd; vertical-align: middle; }
+  tr.used td { background: #eef4e6; }
+  button { font-size: 1em; padding: 0.5em 1em; min-width: 9em; cursor: pointer; }
+  .used { white-space: nowrap; }
+  #said { min-height: 1.5em; color: #8a1c1c; }
+</style>
+</head>
+<body>
+<h1>Cicero: the sounds for an answer</h1>
+<p>Three candidates for each of the app's three sounds (roadmap item R8). Press a button to hear one.
+The row marked <strong>in the build now</strong> is the one the app plays today. That choice was made
+without hearing any of them: they were made by a script, <code>tools/make_sounds.py</code>, in a session
+that cannot hear, and are measured, not listened to. The choice is yours.</p>
+<p>To choose another, name it to a working session, or change <code>CHOSEN</code> in the script and run
+it: it writes the app's three files and this page again. Listen on the phone's own speaker as well as
+here, since a small speaker carries low notes poorly.</p>
+<p id="said" role="status"></p>
+<h2>A right answer</h2>
+<table>
+<tr class=used><td><button type="button" data-sound="right-1.wav">Play right-1</button></td><td>Two notes rising</td><td>0.22 s, 6.9 KB</td><td><strong class="used">in the build now</strong></td></tr>
+<tr><td><button type="button" data-sound="right-2.wav">Play right-2</button></td><td>One note, like a small bell</td><td>0.25 s, 7.9 KB</td><td></td></tr>
+<tr><td><button type="button" data-sound="right-3.wav">Play right-3</button></td><td>Three quick notes rising</td><td>0.26 s, 8.2 KB</td><td></td></tr>
+</table>
+<h2>A wrong answer</h2>
+<table>
+<tr class=used><td><button type="button" data-sound="wrong-1.wav">Play wrong-1</button></td><td>Two low notes falling</td><td>0.26 s, 8.2 KB</td><td><strong class="used">in the build now</strong></td></tr>
+<tr><td><button type="button" data-sound="wrong-2.wav">Play wrong-2</button></td><td>One low, soft note</td><td>0.22 s, 6.9 KB</td><td></td></tr>
+<tr><td><button type="button" data-sound="wrong-3.wav">Play wrong-3</button></td><td>One note sliding down</td><td>0.24 s, 7.5 KB</td><td></td></tr>
+</table>
+<h2>A finished lesson</h2>
+<table>
+<tr class=used><td><button type="button" data-sound="lesson-1.wav">Play lesson-1</button></td><td>Four notes climbing, the last one held</td><td>0.75 s, 23.5 KB</td><td><strong class="used">in the build now</strong></td></tr>
+<tr><td><button type="button" data-sound="lesson-2.wav">Play lesson-2</button></td><td>Two notes, then a chord</td><td>0.80 s, 25.0 KB</td><td></td></tr>
+<tr><td><button type="button" data-sound="lesson-3.wav">Play lesson-3</button></td><td>Two notes, the second held</td><td>0.65 s, 20.4 KB</td><td></td></tr>
+</table>
+<script>
+  // Each button plays the file named on it, which lies beside this page. Nothing is fetched from anywhere else.
+  var said = document.getElementById("said");
+  document.querySelectorAll("button[data-sound]").forEach(function (button) {
+    var sound = new Audio(button.dataset.sound);
+    sound.preload = "auto";
+    button.addEventListener("click", function () {
+      said.textContent = "";
+      sound.currentTime = 0;
+      sound.play().catch(function (e) { said.textContent = "Could not play " + button.dataset.sound + ": " + e.message; });
+    });
+  });
+</script>
+</body>
+</html>

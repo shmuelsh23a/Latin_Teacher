@@ -4,7 +4,7 @@ This repository holds four kinds of thing, and each has its own terms.
 
 | Part | Where | Licence |
 |---|---|---|
-| The software | `app/` (except `app/src/main/assets/content.db`), `pipeline/`, `tools/`, the build files | MIT, below |
+| The software, and the sounds it plays | `app/` (except `app/src/main/assets/content.db`), `pipeline/`, `tools/`, the build files, `studies/sounds/` | MIT, below; for the sounds see "The sounds" |
 | The course | `content/`, and the course's own writing inside `app/src/main/assets/content.db`: grammar explanations, translations, notes, questions, dictionary entries | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | The documents | `README.md`, `docs/` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Texts and data made by others | `corpus/`, and what comes from them inside `content.db` | Each keeps its own licence: see "The work of others" |
@@ -37,6 +37,24 @@ SOFTWARE.
 
 The Gradle wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is the work
 of the Gradle authors under the Apache License 2.0.
+
+## The sounds: MIT, with the software
+
+The app plays three short sounds, and each is a file of the app:
+
+| File | When it is played |
+|---|---|
+| `app/src/main/res/raw/sound_right.wav` | An answer is right |
+| `app/src/main/res/raw/sound_wrong.wav` | An answer is wrong |
+| `app/src/main/res/raw/sound_lesson.wav` | A lesson, a review, a drill or a reading is finished |
+
+They were made for this app by the script `tools/make_sounds.py`, and so
+were the nine candidates they were chosen from, `right-1.wav` to
+`lesson-3.wav` in `studies/sounds/`. Each is a sum of sine waves that the
+script works out: no recording, no sample and no sound file from anywhere
+else is in them, so nobody else's terms apply to them. They are part of the
+software and are offered under the MIT licence above. Running the script
+makes the same files again, byte for byte.
 
 ## The course and the documents: CC BY-NC-SA 4.0
 

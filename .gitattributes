@@ -4,4 +4,5 @@
 *.gz binary
 *.db binary
 *.png binary
+*.wav binary
 *.jar binary
