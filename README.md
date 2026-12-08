@@ -48,7 +48,8 @@ of others, credited in the app under "Sources and licences" and in
   [device test 1: the app on an emulator](docs/reports/device-1.md);
   [roadmap R6, Latin marked as Latin](docs/reports/roadmap-r6.md);
   [roadmap R7, code shrinking](docs/reports/roadmap-r7.md);
-  [a lesson is kept when Android ends the app](docs/reports/lesson-kept.md).
+  [a lesson is kept when Android ends the app](docs/reports/lesson-kept.md);
+  [device test 2: the app on a phone, for a few minutes](docs/reports/device-2.md).
 - **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
   where it stands, how to set up, the method, the traps, what is next.
 - **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an
@@ -86,8 +87,10 @@ Version 1.0-rc11 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). The app has run on an
-emulator ([device test 1](docs/reports/device-1.md)); it has not yet run on a
-real device, and nobody who knows Latin has reviewed the content.
+emulator ([device test 1](docs/reports/device-1.md)) and, for ten minutes
+and driven by `adb`, on one real phone
+([device test 2](docs/reports/device-2.md)); no person has used it yet, and
+nobody who knows Latin has reviewed the content.
 
 ## Install the app on a phone
 

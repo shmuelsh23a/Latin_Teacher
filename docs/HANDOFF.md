@@ -4,7 +4,7 @@ Written 2026-12-07 for whoever picks the project up next, a person or an AI
 session starting from a fresh clone. Read this, then
 [PLAN.md](PLAN.md), sections 8 (roadmap) and 10 (the owner's decisions).
 
-## Start here: the app has run on an emulator, and not yet on a phone
+## Start here: the app has run on an emulator and, briefly, on a phone; nobody has used it
 
 The first session on the owner's computer was on 2026-12-07. No phone was
 connected, so everything it saw, it saw on an emulator (a Pixel 8 with
@@ -34,16 +34,16 @@ What that session did, each with its report:
   it after device test 1 had left it. Seen on the emulator in the debug
   and the shrunk build, with the ending provoked by `am kill`.
 
-**On 2026-12-08 the app was put on the owner's phone** (Android 12), and
-that is all. The owner installed the debug build of 1.0-rc11 by hand, from
-the file, and says it opens on the path. No session has seen that screen,
-and no check has run on the phone: the smoke test stopped at its install.
-Over the cable `adb install` failed three times, about fifteen seconds in
-and with no reason given, and each time left the phone `offline` until the
-owner switched USB debugging off and on; short commands and a picture of
-the screen had gone through. Over Wi-Fi the phone paired and then refused
-the port it showed. The cause was not found. What the owner sees while
-using the app is what `docs/reports/device-2.md` waits for.
+**On 2026-12-08 the app was put on the owner's phone** (Android 12) and
+checked there for ten minutes:
+[reports/device-2.md](reports/device-2.md). The owner installed the debug
+build of 1.0-rc11 by hand; a session then reached the phone by `adb` over
+Wi-Fi, the smoke test passed on it, and a lesson came back as it was left
+after `am kill`. No answer was given, so the owner's progress is as it
+was. **Nobody has used the app as a learner yet**: what the owner sees
+while using it is the next thing worth writing down, as an addition to
+that report. Over the cable `adb install` failed three times and left the
+phone `offline` each time; the report says what was tried.
 
 **What the next session does first:**
 
@@ -52,10 +52,13 @@ using the app is what `docs/reports/device-2.md` waits for.
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
-   On the owner's phone `adb` has failed once already (see above): ask for
-   the phone to be restarted first, try once, and if the install fails
-   again do not spend the owner's time on it; ask what they saw in use
-   instead. Run the smoke test of the `verify` skill on it first: it has only ever
+   On the owner's phone use Wi-Fi ("Wireless debugging"; the phone is
+   already paired with this computer) and not the cable, which failed
+   three times; if the phone refuses the port it shows, look for the port
+   it is really listening on, or wait and try again, before asking the
+   owner for anything. The phone locks after a minute: ask before
+   lengthening its screen timeout, and put it back. What device test 2 did
+   not do is listed at its end. Run the smoke test of the `verify` skill on it first: it has only ever
    run on the emulator. It installs over what is there and never clears
    the app's data. Then go through what device test 1 looked at (the
    list under "What works" and the nine mended faults in its report), and
@@ -108,9 +111,9 @@ an email address. See the working rules in section 2.
 1. The app has not run on a real phone, and no person has used it. It
    is tested on the JVM with Robolectric, where tests play it like a
    learner and picture each screen, and it has been driven by `adb` on one
-   emulator. (Since 2026-12-08 it is installed on the owner's phone and
-   opens there, by the owner's word; it has not yet been used, and this
-   stands until it has.)
+   emulator. (On 2026-12-08 it ran on the owner's phone for ten minutes,
+   driven by `adb`: [device test 2](reports/device-2.md). No person has
+   used it yet, and this stands until one has.)
 2. Nobody who knows Latin has reviewed the course. The second readings were
    done by other instances of the same AI model that wrote it.
 

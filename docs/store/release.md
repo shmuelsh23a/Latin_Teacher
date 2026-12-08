@@ -133,8 +133,10 @@ a few hours to a few days.
 
 ## What is still open
 
-- The app has not run on a real device (step 1). It has run on an emulator
-  ([device test 1](../reports/device-1.md)), which is not the same thing.
+- No person has used the app on a real device (step 1). It has run on an
+  emulator ([device test 1](../reports/device-1.md)) and, for ten minutes
+  and driven by `adb`, on one phone
+  ([device test 2](../reports/device-2.md)), which is not the same thing.
 - Nobody who knows Latin has reviewed the content. The listing and the app
   both say so.
 - Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.2 MB, of which

@@ -177,7 +177,9 @@ only these did.
 ## What was not checked
 
 - **No real phone.** Everything above was seen on one emulator with the
-  newest Android. Nobody held it in a hand.
+  newest Android. Nobody held it in a hand. (The day after, the board of
+  pairs was seen to come back on a phone with Android 12:
+  [device test 2](device-2.md).)
 - **Android did not end the app by itself.** `am kill` was used. What a
   phone short of memory does, and how long a maker's own battery saver
   leaves an app, were not seen.
