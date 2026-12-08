@@ -83,7 +83,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc11 is a release candidate: the release work of the plan is done,
+Version 1.0-rc12 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). The app has run on an
@@ -116,7 +116,7 @@ later and the Android SDK (platform 36).
 ./gradlew :app:testDebugUnitTest
 ```
 
-runs the tests, including twenty that play the app like a learner (a lesson in
+runs the tests, including twenty-two that play the app like a learner (a lesson in
 every unit, a review five days later, every passage and its questions, the
 placement test, the dictionary) and save a picture of each screen to
 `app/build/outputs/screens/`. Each pictured screen is also checked for

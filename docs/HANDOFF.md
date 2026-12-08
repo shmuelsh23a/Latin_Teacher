@@ -8,10 +8,11 @@ session starting from a fresh clone. Read this, then
 
 The first session on the owner's computer was on 2026-12-07. No phone was
 connected, so everything it saw, it saw on an emulator (a Pixel 8 with
-Android 16). The state it left is version **1.0-rc11**, at the commit "A
+Android 16). The state it left was version 1.0-rc11, at the commit "A
 lesson is kept when Android ends the app"; the commits between R7
 (`50d2705`) and that one change documents and the scaffold for checking,
-and no code of the app.
+and no code of the app. The version is now **1.0-rc12** (see the phone,
+below).
 
 What that session did, each with its report:
 
@@ -45,9 +46,24 @@ while using it is the next thing worth writing down, as an addition to
 that report. Over the cable `adb install` failed three times and left the
 phone `offline` each time; the report says what was tried.
 
+The one thing that check saw and left was mended the same day, in
+**1.0-rc12**: on the board of pairs a matched meaning grew by a line on a
+screen 360 dp wide and pushed the meanings under it down. The tick or
+cross is now part of the answer's text, and where a button's width is set
+from outside (the board of pairs and the lists of answers) its place is
+there from the start; a button as wide as its text, such as an answer to
+a gap, still grows when it is marked. The code is `Choice`, `verdictRoom`
+and `MarkedAnswer` in `ui/ExerciseViews.kt`, and the report has a section
+on it, with what it costs. **Do not tie the mark to the last word without
+measuring** (`joinsMark`): a no-break space and a word joiner were both
+tried, and each cut the last letter off a Latin word at some width;
+`AnswerMarkTest` measures every word and draws one board to hold this.
+It was seen mended on the emulator set to 360 dp, **not on the phone,
+which still has 1.0-rc11**.
+
 **What the next session does first:**
 
-1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 77
+1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 82
    app tests, about five minutes, and 76 pipeline tests, of which 19 skip
    where the sources are not at hand. Both should pass before anything is
    changed.
@@ -86,14 +102,15 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc11** (versionCode 21), a release candidate. The course has
+- **Version 1.0-rc12** (versionCode 22), a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
 - Everything is on `main` and pushed. The build on GitHub
   (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10;
-  the push of 1.0-rc11 starts it again, and that run was not watched. It
+  the push of 1.0-rc11 started it again and that of 1.0-rc12 does too;
+  neither run was watched. It
   runs the pipeline tests and the app tests and builds a debug APK and a
   release bundle on every push. The bundle it built is the shrunk one, and
   is unsigned: no upload key is in the repository's secrets yet.
@@ -460,7 +477,7 @@ emulator showed and the session of 2026-12-07 left:
 | 4 | Word tiles accept one order of the English words | The exercise has only the course's translation to compare with |
 | 5 | A question can be answered from the translation under it | For the course's author |
 | 6 | Leaving the placement test loses a stage already passed | As designed; it costs eight questions |
-| 7 | Small things of layout | A gap's answers shift when the tick appears; words in a line to scan are hard to tell apart; the streak card at exactly 1.3 times the text size on a narrow screen |
+| 7 | Small things of layout | A gap's answers shift when the tick appears; on a screen 320 dp wide with text at 1.5, some 170 Latin words and as many meanings are wider than a column of the board of pairs and are cut in the middle ([device test 2](reports/device-2.md) counted them); words in a line to scan are hard to tell apart; the streak card at exactly 1.3 times the text size on a narrow screen |
 
 Each is described in [reports/device-1.md](reports/device-1.md), "What was
 seen and left", or in [reports/roadmap-r6.md](reports/roadmap-r6.md).

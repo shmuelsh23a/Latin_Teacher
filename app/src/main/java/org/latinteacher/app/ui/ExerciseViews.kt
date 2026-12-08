@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -62,6 +64,21 @@ import org.latinteacher.app.exercise.TranslateExercise
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.model.Sentence
 import org.latinteacher.app.model.VerseLine
+import androidx.compose.runtime.remember
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.layout.LastBaseline
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
 
 /** What the learner has entered for the exercise on screen. */
 class AnswerState(ex: Exercise) {
@@ -145,6 +162,12 @@ private fun Choice(
     modifier: Modifier = Modifier,
     /** The answer is a Latin word or form, and is marked as Latin for a screen reader. */
     isLatin: Boolean = false,
+    /**
+     * The room for the tick or the cross is kept from the start, so that nothing moves when the verdict comes.
+     * For a button whose width is set from outside (a list of answers, the board of pairs); one that is as
+     * wide as its text would stand wider than it needs to.
+     */
+    verdictRoom: Boolean = false,
     onClick: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -176,18 +199,99 @@ private fun Choice(
             verdict?.let { stateDescription = it }
         },
     ) {
-        // the verdict is not left to colour alone: a tick or a cross stands beside the answer
-        Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-            // an answer to a question on a passage may name a Latin word in the course's markup
-            Text(if (isLatin) latin(label) else markup(label), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface)
-            if (right != null) {
-                // for the eye; a screen reader hears the state instead
-                Text(if (right) "  ✓" else "  ✗", style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface,
-                    modifier = Modifier.clearAndSetSemantics { })
-            }
+        // An answer to a question on a passage may name a Latin word in the course's markup.
+        val answer = if (isLatin) latin(label) else markup(label)
+        val text = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+        if (right == null && !verdictRoom) {
+            Text(answer, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface, modifier = text)
+        } else {
+            MarkedAnswer(answer, right, text)
         }
     }
 }
+
+/**
+ * The text of an answer's button with its verdict, which is not left to colour alone: a tick or a cross stands
+ * after the answer, or, while [right] is null, the empty place of one. The mark is part of the text, so it goes
+ * where the words go, and its place is the same for a tick, for a cross and for neither. Where it can be, the
+ * mark is joined to the last word: if the two have no room on the line, both go down. Where joining it would
+ * cut a word, it is left free and goes down alone.
+ */
+@Composable
+private fun MarkedAnswer(answer: AnnotatedString, right: Boolean?, modifier: Modifier) {
+    val style = MaterialTheme.typography.bodyLarge
+    val colour = MaterialTheme.colorScheme.onSurface
+    val sign = mapOf(MARK to InlineTextContent(MARK_PLACE) {
+        if (right != null) Text(if (right) "✓" else "✗", style = style, color = colour,
+            softWrap = false, maxLines = 1, overflow = TextOverflow.Visible,
+            // the foot of the place is the line the answer is written on: the mark is set on it too, a little
+            // way after the answer
+            modifier = Modifier.layout { measurable, constraints ->
+                val glyph = measurable.measure(Constraints())
+                layout(constraints.maxWidth, constraints.maxHeight) {
+                    glyph.place((style.fontSize * MARK_GAP).roundToPx(), constraints.maxHeight - glyph[LastBaseline])
+                }
+            })
+    })
+    val measurer = rememberTextMeasurer()
+    Layout(
+        content = {
+            // the answer both ways; which of the two is shown is settled when the width is known
+            for (joined in listOf(true, false)) {
+                Text(remember(answer, joined) { withMarkPlace(answer, joined) }, style = style, color = colour,
+                    inlineContent = sign)
+            }
+        },
+        // for the eye; a screen reader hears the answer and the state, and not the mark
+        modifier = modifier.clearAndSetSemantics { text = answer },
+    ) { (joined, free), constraints ->
+        val shown = (if (joinsMark(measurer, answer, style, constraints.maxWidth)) joined else free).measure(constraints)
+        layout(shown.width, shown.height) { shown.place(0, 0) }
+    }
+}
+
+/**
+ * An answer with the place of its mark after it, as a button shows it. [joined] puts a word joiner between the
+ * two, which has no width and allows no break: the mark then stays with the last word. Without it the line may
+ * end before the mark.
+ */
+internal fun withMarkPlace(answer: AnnotatedString, joined: Boolean): AnnotatedString = buildAnnotatedString {
+    append(answer)
+    if (joined) append(JOINER)
+    appendInlineContent(MARK)
+}
+
+/** Where the place of the mark is in the text that [withMarkPlace] makes: its last character. */
+internal fun markPlaceIn(text: AnnotatedString) = listOf(AnnotatedString.Range(MARK_PLACE, text.length - 1, text.length))
+
+/**
+ * Whether the mark of [answer] may be joined to its last word in a button with [width] pixels for its text: not
+ * if the answer would be the worse for it. That happens when the last word and the mark together are wider than
+ * a line. The line is then filled letter by letter: the last letters of the word go down with the mark
+ * ("consiliu", "m ✓"), or the word goes down and the mark further down still. So the answer is laid out with
+ * the mark joined and without any mark: the mark may cost one line and no more, and a line may begin only where
+ * a line of the plain answer begins, or after a space.
+ */
+internal fun joinsMark(measurer: TextMeasurer, answer: AnnotatedString, style: TextStyle, width: Int): Boolean {
+    if (width == Constraints.Infinity) return true
+    val within = Constraints(maxWidth = width)
+    val text = withMarkPlace(answer, joined = true)
+    val joined = measurer.measure(text, style, constraints = within, placeholders = markPlaceIn(text))
+    val plain = measurer.measure(answer, style, constraints = within)
+    val plainStarts = (1 until plain.lineCount).map { plain.getLineStart(it) }
+    return joined.lineCount <= plain.lineCount + 1 && (1 until joined.lineCount).map { joined.getLineStart(it) }
+        .all { it < answer.length && (it in plainStarts || answer[it - 1].isWhitespace()) }
+}
+
+/** The gap between an answer and its mark, in ems; it is the first part of the mark's place. */
+private const val MARK_GAP = 0.2f
+
+/** The place of the mark. It is lower than a letter, so that the line it stands in is no taller for it. */
+internal val MARK_PLACE = Placeholder((MARK_GAP + 0.9f).em, 0.8.em, PlaceholderVerticalAlign.AboveBaseline)
+
+/** The name of the place of the mark in an answer's text. */
+private const val MARK = "mark"
+private const val JOINER = "\u2060"
 
 private fun mark(option: String, answer: String, selected: String?, result: Boolean?): Boolean? = when {
     result == null -> null
@@ -209,6 +313,7 @@ fun ParseView(content: Content, ex: ParseExercise, state: AnswerState, result: B
                 right = mark(option, ex.answer, state.selected, result),
                 enabled = result == null,
                 modifier = Modifier.fillMaxWidth().testTag("option-$option"),
+                verdictRoom = true,
             ) { state.selected = option }
         }
     }
@@ -317,6 +422,7 @@ fun PassageView(content: Content, ex: PassageExercise, state: AnswerState, resul
                 right = mark(option, ex.answer, state.selected, result),
                 enabled = result == null,
                 modifier = Modifier.fillMaxWidth().testTag("answer-$n"),
+                verdictRoom = true,
             ) { state.selected = option }
         }
     }
@@ -452,7 +558,7 @@ fun PairsView(ex: PairsExercise, state: AnswerState) {
                 val done = la in state.matched
                 Choice(la, selected = state.pickedLatin == la, right = if (done) true else if (wrong?.first == la) false else null,
                     enabled = !done, modifier = Modifier.fillMaxWidth().alpha(if (done) 0.5f else 1f).testTag("latin-$la"),
-                    isLatin = true) {
+                    isLatin = true, verdictRoom = true) {
                     state.pickedLatin = la
                     tryPair()
                 }
@@ -462,7 +568,8 @@ fun PairsView(ex: PairsExercise, state: AnswerState) {
             for (en in ex.english) {
                 val done = state.matched.any { ex.pairs[it] == en }
                 Choice(en, selected = state.pickedEnglish == en, right = if (done) true else if (wrong?.second == en) false else null,
-                    enabled = !done, modifier = Modifier.fillMaxWidth().alpha(if (done) 0.5f else 1f).testTag("english-$en")) {
+                    enabled = !done, modifier = Modifier.fillMaxWidth().alpha(if (done) 0.5f else 1f).testTag("english-$en"),
+                    verdictRoom = true) {
                     state.pickedEnglish = en
                     tryPair()
                 }
@@ -616,6 +723,7 @@ fun SyllableView(content: Content, ex: SyllableExercise, state: AnswerState, res
                 },
                 enabled = result == null,
                 modifier = Modifier.fillMaxWidth().testTag("option-$option"),
+                verdictRoom = true,
             ) { state.selected = option }
         }
     }

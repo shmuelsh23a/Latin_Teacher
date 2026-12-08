@@ -305,6 +305,116 @@ class AppWalkthroughTest {
     @Config(qualifiers = "w360dp-h640dp-480dpi")
     fun theMainScreensAtStoreSize() = tour("store")
 
+    /**
+     * On the board of pairs nothing moves when a pair is matched or refused: the tick or the cross has its
+     * place from the start. Device test 2 saw a matched meaning grow by a line on a phone 360 dp wide, and
+     * push the meanings under it down. The board is played at 320 dp: there its longest meaning fits one line
+     * and its mark does not, so that the meaning grows if the place is not kept. (At 360 dp the mark, which
+     * is narrower than it was, fits after it, and the test would pass without the place.)
+     */
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-480dpi")
+    fun aPairMatchedOrRefusedMovesNothingOnTheBoard() {
+        waitForTag("path")
+        val vm = vm()
+        // The board is drawn by chance from the words of the lesson, and only a long meaning ever needed a
+        // second line. So the longest meaning the board can hold is found over many draws, and the lesson is
+        // started again until its board holds it.
+        val builder = LessonBuilder(vm.content!!)
+        val longest = (1..40).flatMap { (builder.build(0, 0).first() as PairsExercise).english }.maxBy { it.length }
+        // The meaning that fits a line of this board without its mark and not with it: AnswerMarkTest
+        // measures it so. Should the words of the lesson change, another such meaning has to be found.
+        assertEquals("buffoon, joker", longest)
+        rule.onNodeWithTag("unit-0").performClick()
+        var ex: PairsExercise? = null
+        var tries = 0
+        while (ex == null || longest !in ex.english) {
+            assertTrue("no board of the lesson holds '$longest'", tries++ < 60)
+            rule.runOnUiThread {
+                if (vm.session != null) vm.back()
+                vm.startLesson(0, 0)
+            }
+            rule.waitForIdle()
+            ex = vm.session!!.current as PairsExercise
+        }
+
+        val tags = ex.latin.map { "latin-$it" } + ex.english.map { "english-$it" }
+        fun node(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode()
+        fun places() = tags.associateWith { tag -> node(tag).let { it.positionInRoot to it.size } }
+        val before = places()
+
+        // A wrong pair first, with the long meaning in it: the cross stands for a moment, and is measured
+        // while it stands. The clock is held so that the moment does not pass; a tap is only taken in once
+        // the app is idle.
+        val la = ex.latin.first { ex.pairs.getValue(it) != longest }
+        rule.onNodeWithTag("latin-$la").performClick()
+        rule.waitForIdle()
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithTag("english-$longest").performClick()
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(100)
+        rule.waitForIdle()
+        assertTrue("the cross is shown", node("english-$longest").config.contains(SemanticsProperties.StateDescription))
+        assertEquals("with a cross on a wrong pair", before, places())
+        rule.mainClock.autoAdvance = true
+        rule.waitForIdle()
+
+        for (word in ex.latin) {
+            rule.onNodeWithTag("latin-$word").performClick()
+            rule.onNodeWithTag("english-${ex.pairs.getValue(word)}").performClick()
+            rule.waitForIdle()
+            assertTrue("$word is matched", node("latin-$word").config.contains(SemanticsProperties.Disabled))
+            assertEquals("after $word was matched", before, places())
+        }
+    }
+
+    /**
+     * In a list of answers too, the verdict moves nothing: an answer keeps its size when the tick or the
+     * cross is set after it. The answers to the questions on the passages are the longest the app shows, and
+     * many fill their last line; every question of every passage is asked once.
+     */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-480dpi")
+    fun theVerdictDoesNotResizeAnAnswerInAList() {
+        waitForTag("path")
+        val vm = vm()
+        rule.runOnUiThread { vm.setUnlockAll(true) }
+        rule.onNodeWithTag("tab-library").performClick()
+        var onTwoLines = 0
+        var asked = 0
+        for (passage in vm.content!!.passages) {
+            rule.onNodeWithTag("passage-${passage.id}").performScrollTo().performClick()
+            rule.onNodeWithTag("finish-reading").performClick()
+            rule.waitForIdle()
+            // each question once: one that was missed comes back at the end, and need not be seen again
+            repeat(passage.questions.size) { n ->
+                val ex = vm.session!!.current as PassageExercise
+                fun sizes() = ex.options.indices.map { rule.onNodeWithTag("answer-$it").fetchSemanticsNode().size }
+                val before = sizes()
+                onTwoLines += before.count { it.height > before.minOf { size -> size.height } }
+                answer(ex, correctly = false)
+                rule.onNodeWithTag("check").performClick()
+                rule.waitForIdle()
+                val marked = ex.options.indices.count {
+                    rule.onNodeWithTag("answer-$it").fetchSemanticsNode().config.contains(SemanticsProperties.StateDescription)
+                }
+                assertEquals("the right answer and the wrong pick are marked", 2, marked)
+                assertEquals("question ${n + 1} of ${passage.id}", before, sizes())
+                asked++
+                rule.onNodeWithTag("continue").performClick()
+                rule.waitForIdle()
+            }
+            rule.runOnUiThread {
+                var steps = 0
+                while (vm.screen != Screen.Library && steps++ < 5) vm.back()
+            }
+            rule.waitForIdle()
+            assertEquals(Screen.Library, vm.screen)
+        }
+        assertEquals("every question of every passage was asked", vm.content!!.passages.sumOf { it.questions.size }, asked)
+        assertTrue("answers of more than one line were among them", onTwoLines > 0)
+    }
+
     @Test
     fun aLearnerCanReadTheCardsAndFinishALesson() {
         waitForTag("path")
