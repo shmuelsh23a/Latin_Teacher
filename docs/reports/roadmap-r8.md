@@ -433,8 +433,9 @@ device.
   used has been in Android since version 5. That its volume keys would
   set the ring volume without the line added for them, and set the media
   volume with it, is from Android's documentation.
-- **The build on GitHub did not build this.** It runs on pushes to `main`
-  and this is on a branch. The test of the sound files there will run on
+- **The build on GitHub had not built this when the report was
+  written.** It runs on pushes to `main`, and the work was on a branch;
+  the merge starts it. The test of the sound files there will run on
   whatever Python GitHub has; the script uses only sums and products so
   that the bytes cannot differ, and that claim was tested on one machine,
   under Python 3.11, 3.12 and 3.13.
@@ -447,7 +448,10 @@ device.
 
 ## What the next session does
 
-On the owner's computer, before the branch is merged:
+The branch was merged into `main` on the day it was built, at the
+owner's word and before the device check that was first meant to come
+before the merge. Nothing under "What was not checked" is changed by
+that. On the owner's computer:
 
 1. Install the debug build on a device and run `bash
    .claude/skills/verify/device.sh smoke`; build the shrunk release
@@ -459,5 +463,5 @@ On the owner's computer, before the branch is merged:
    the phone turned on the last screen; TalkBack.
 3. **The owner listens**: to `studies/sounds/index.html`, then to the
    app, and chooses, or asks for others.
-4. Then this report's last section is brought up to date, R8 is marked
-   done in the plan, and the branch is merged.
+4. Then this report's last section is brought up to date and R8 is
+   marked done in the plan.

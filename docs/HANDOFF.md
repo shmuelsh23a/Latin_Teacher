@@ -11,9 +11,9 @@ connected, so everything it saw, it saw on an emulator (a Pixel 8 with
 Android 16). The state it left was version 1.0-rc11, at the commit "A
 lesson is kept when Android ends the app"; the commits between R7
 (`50d2705`) and that one change documents and the scaffold for checking,
-and no code of the app. The version on `main` is **1.0-rc12** (see the
-phone, below); **1.0-rc13**, with the sounds for an answer, is on a branch
-and waits for a device (see R8, below).
+and no code of the app. Then came **1.0-rc12** (see the phone, below)
+and **1.0-rc13**, with the sounds for an answer, which is on `main` and
+still waits for a device (see R8, below).
 
 What that session did, each with its report:
 
@@ -68,16 +68,18 @@ short sound for a right answer, a mild one for a wrong answer and one for
 a finished lesson, with a switch in Profile, as the feature `sounds`. It
 was built by a session in the cloud, which could reach no phone and no
 emulator and cannot hear. So it is **tested and nothing more: it has not
-run on a device, shrunk or not, and nobody has heard a sound.** It is on
-the branch `claude/kind-wright-zlztwg`, cut from `main` at `90b22ea`, and
-is **not merged**: the session that makes the device check merges it, and
-then changes this paragraph, the R8 row of the plan's table and the
-README, which all say "awaiting the owner's ear and a device".
+run on a device, shrunk or not, and nobody has heard a sound.** It was
+built on the branch `claude/kind-wright-zlztwg` and **merged into `main`
+the same day at the owner's word, before the device check**, which was
+first meant to come before the merge. So `main` now holds a version that
+no device has run: the check below is owed all the more. The session
+that makes it changes this paragraph, the R8 row of the plan's table and
+the README, which all say "awaiting the owner's ear and a device".
 
 **What the next session does first:**
 
-0. **R8 comes before everything below.** On the owner's computer, with
-   the branch checked out and the machine proved (step 1):
+0. **R8 comes before everything below.** On the owner's computer, on
+   `main`, with the machine proved (step 1):
    - Build and install on a device, the phone if it can be reached and
      the emulator otherwise: `./gradlew :app:assembleDebug`, then
      `bash .claude/skills/verify/device.sh smoke`.
@@ -105,8 +107,9 @@ README, which all say "awaiting the owner's ear and a device".
      in `tools/make_sounds.py` (`CHOSEN`) and a run of the script; if
      none is good enough, the report lists what can be changed.
    - Write what was seen and heard into `reports/roadmap-r8.md`, under
-     "What was not checked", striking out only what was really checked;
-     then merge the branch into `main`.
+     "What was not checked", striking out only what was really checked,
+     and mark R8 done in the plan only when both the device and the
+     owner's ear have said yes.
 1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 90
    app tests, about five minutes, and 81 pipeline tests, of which 19 skip
    where the sources are not at hand. Both should pass before anything is
@@ -146,20 +149,17 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc13** (versionCode 23), a release candidate, on the branch
-  `claude/kind-wright-zlztwg`; `main` has 1.0-rc12 (versionCode 22) until
-  the branch is merged. The course has
+- **Version 1.0-rc13** (versionCode 23), a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
-- Everything up to 1.0-rc12 is on `main` and pushed; R8 is pushed on its
-  branch. The build on GitHub
+- Everything is on `main` and pushed. The build on GitHub
   (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10;
   the push of 1.0-rc11 started it again and that of 1.0-rc12 does too;
   neither run was watched. A push to a branch other than `main` does not
-  start it, so **1.0-rc13 has not been built on GitHub** until it is
-  merged. It
+  start it, so 1.0-rc13 was first built on GitHub when it was merged;
+  that run is on the Actions page. It
   runs the pipeline tests and the app tests and builds a debug APK and a
   release bundle on every push. The bundle it built is the shrunk one, and
   is unsigned: no upload key is in the repository's secrets yet.
