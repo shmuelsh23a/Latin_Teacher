@@ -11,8 +11,9 @@ connected, so everything it saw, it saw on an emulator (a Pixel 8 with
 Android 16). The state it left was version 1.0-rc11, at the commit "A
 lesson is kept when Android ends the app"; the commits between R7
 (`50d2705`) and that one change documents and the scaffold for checking,
-and no code of the app. The version is now **1.0-rc12** (see the phone,
-below).
+and no code of the app. The version on `main` is **1.0-rc12** (see the
+phone, below); **1.0-rc13**, with the sounds for an answer, is on a branch
+and waits for a device (see R8, below).
 
 What that session did, each with its report:
 
@@ -61,10 +62,53 @@ tried, and each cut the last letter off a Latin word at some width;
 It was seen mended on the emulator set to 360 dp, **not on the phone,
 which still has 1.0-rc11**.
 
+**On 2026-12-08 roadmap item R8, sounds for an answer, was built, in
+version 1.0-rc13: [reports/roadmap-r8.md](reports/roadmap-r8.md).** A
+short sound for a right answer, a mild one for a wrong answer and one for
+a finished lesson, with a switch in Profile, as the feature `sounds`. It
+was built by a session in the cloud, which could reach no phone and no
+emulator and cannot hear. So it is **tested and nothing more: it has not
+run on a device, shrunk or not, and nobody has heard a sound.** It is on
+the branch `claude/kind-wright-zlztwg`, cut from `main` at `90b22ea`, and
+is **not merged**: the session that makes the device check merges it, and
+then changes this paragraph, the R8 row of the plan's table and the
+README, which all say "awaiting the owner's ear and a device".
+
 **What the next session does first:**
 
-1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 82
-   app tests, about five minutes, and 76 pipeline tests, of which 19 skip
+0. **R8 comes before everything below.** On the owner's computer, with
+   the branch checked out and the machine proved (step 1):
+   - Build and install on a device, the phone if it can be reached and
+     the emulator otherwise: `./gradlew :app:assembleDebug`, then
+     `bash .claude/skills/verify/device.sh smoke`.
+   - The same for the shrunk release: `./gradlew :app:assembleRelease
+     -PdebugSigned`, then `bash .claude/skills/verify/device.sh smoke
+     release`. The tests do not see
+     the shrunk build, and this one has three new files in `res/raw` and
+     a class that plays them: that they are still there after shrinking
+     was read from the package, not heard.
+   - Play a lesson by hand in each build and check what no test can:
+     that a sound comes at all, and comes with the verdict and not after
+     it; that a board of five pairs with five sounds is bearable; that
+     nothing plays with the phone set to silent and to vibrate, and with
+     "Do not disturb" on; that the volume keys change it; that the switch
+     in Profile silences it and is still off after the app is closed and
+     opened; that turning the phone at the end of a lesson does not play
+     the lesson's sound twice.
+   - With TalkBack on, listen to a verdict: the sound is played at half
+     strength then, and whether it gets in the way of the voice is the
+     question.
+   - **Have the owner listen**: first to the nine candidates in
+     `studies/sounds/index.html` (opened from disk in a browser), then to
+     the app on the phone. The build uses `right-1`, `wrong-1` and
+     `lesson-1`, chosen without hearing them. Another choice is one line
+     in `tools/make_sounds.py` (`CHOSEN`) and a run of the script; if
+     none is good enough, the report lists what can be changed.
+   - Write what was seen and heard into `reports/roadmap-r8.md`, under
+     "What was not checked", striking out only what was really checked;
+     then merge the branch into `main`.
+1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 90
+   app tests, about five minutes, and 81 pipeline tests, of which 19 skip
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
@@ -102,15 +146,20 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc12** (versionCode 22), a release candidate. The course has
+- **Version 1.0-rc13** (versionCode 23), a release candidate, on the branch
+  `claude/kind-wright-zlztwg`; `main` has 1.0-rc12 (versionCode 22) until
+  the branch is merged. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
-- Everything is on `main` and pushed. The build on GitHub
+- Everything up to 1.0-rc12 is on `main` and pushed; R8 is pushed on its
+  branch. The build on GitHub
   (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10;
   the push of 1.0-rc11 started it again and that of 1.0-rc12 does too;
-  neither run was watched. It
+  neither run was watched. A push to a branch other than `main` does not
+  start it, so **1.0-rc13 has not been built on GitHub** until it is
+  merged. It
   runs the pipeline tests and the app tests and builds a debug APK and a
   release bundle on every push. The bundle it built is the shrunk one, and
   is unsigned: no upload key is in the repository's secrets yet.
@@ -119,8 +168,11 @@ an email address. See the working rules in section 2.
   Read tab), R5 (the streak freeze), R6 (Latin marked as Latin) and R7
   (code shrinking) are done; each has a report in [reports/](reports/).
   On 2026-12-08 the owner added two: **R8, sounds for an answer**, and
-  **R9, the Latin read aloud**. Neither is started.
-- The licence is in [LICENSE.md](../LICENSE.md): software MIT, course and
+  **R9, the Latin read aloud**. R8 is built and tested and **awaits the
+  owner's ear and a device** ([report](reports/roadmap-r8.md)); it is not
+  done. R9 is not started.
+- The licence is in [LICENSE.md](../LICENSE.md): software MIT, and with
+  it the app's sounds, which a script in the repository makes; course and
   documents CC BY-NC-SA 4.0, every source under its own terms.
 - The repository is private. Making it public is the owner's step.
 
@@ -205,6 +257,19 @@ On Windows, run `./gradlew` from Git Bash with `JAVA_HOME` set, or
 `.\gradlew.bat` from PowerShell. Any JDK 17 will do; the machine need not
 have Android Studio.
 
+**A session in the cloud** starts from a bare machine: a JDK and no
+Android SDK. The SDK installs as above from Google's command-line tools.
+On 2026-12-08 Maven Central then refused such a machine (HTTP 429, too
+many requests from its address): the libraries came with waits of a few
+minutes between tries, and trying faster made it worse. The one file it
+went on refusing was the Android that Robolectric runs the tests
+against, a jar of 200 MB. The session fetched that jar from Google's
+mirror of Maven Central, compared its SHA-1 with the one Maven Central
+itself publishes, put it in `app/build/robolectric-sdk/` and ran the
+tests with `-x copyRobolectricSdk`, which is the task that would fetch
+it. Such a session can test and build; it can reach no device, and what
+it builds is not done until a local session has run it on one.
+
 ### An emulator
 
 With the command-line tools, an emulator takes three more packages and one
@@ -276,7 +341,7 @@ while Gradle is testing: the tests read the same file.
 cd pipeline && LATIN_SOURCES=/path/to/sources python3 -m pytest -q tests
 ```
 
-runs the pipeline tests (76). Without `LATIN_SOURCES` those that need the
+runs the pipeline tests (81). Without `LATIN_SOURCES` those that need the
 sources skip themselves, which is what CI does. CI also has no `lxml`: a
 test that loads the source readers (`latin.analysis`, `export_app`) must
 skip itself when the import fails, as `tests/test_copies.py` does.
@@ -383,6 +448,31 @@ and every surprise of the last one.
   the list, a `BuildConfig` field, a line in `Extras`, and a walkthrough
   test that sets the flag both ways. The freeze stores nothing: it is
   counted from the days of practice each time it is shown.
+- **The sounds are the second extra** (roadmap R8), and the first that
+  lives while the app runs. The view model holds one `Extras.Running`,
+  tells it what happens in a lesson (`mark(Moment.RIGHT)`, `WRONG`,
+  `LESSON_DONE`) and closes it at the end; the switches in Profile are
+  drawn through it. An extra that must be made ready and let go belongs
+  there; what an extra asks of the screen itself goes through
+  `Extras.onScreen` (the sounds ask that the volume keys set the media
+  volume). Three things to know. A verdict is said in one place,
+  `AppViewModel.answered`, and only when the answer in hand has a result:
+  **a new kind of exercise that reports its answer before it sets the
+  result is silent**, and the walk through every unit fails on a kind it
+  has not heard. The board of pairs says each pair's verdict through
+  `AppViewModel.paired`. And the learner's switch is kept in a file of
+  the feature's own (shared preferences named `sounds`), not in
+  `progress.db`. In the tests a list stands in the phone's place
+  (`Sounds.makePlayer`); `SoundsTest` drives the real player against
+  Robolectric's `SoundPool`, which plays nothing: **no test can tell
+  whether a sound is heard**.
+- **The sounds are made by a script, byte for byte.** `python3
+  tools/make_sounds.py` writes the nine candidates, the page that plays
+  them (`studies/sounds/`) and the three files the app plays
+  (`app/src/main/res/raw/`); `pipeline/tests/test_sounds.py` fails when a
+  file in the repository is not what the script makes. So a sound is
+  changed in the script, never by hand, and never replaced with a file
+  from elsewhere without a line in LICENSE.md.
 - Review keys: `w:` a word, `f:` a form, `u:` a use of a case or of the
   subjunctive, `s:` verse. Constructions get up to three of the ten places
   in a review; a switch on the profile screen turns them off.
@@ -416,7 +506,8 @@ and every surprise of the last one.
   a word filled in in bold alone, and names the three sentences that may
   do so because they print English.
 - **The tests do not see the shrunk build** (R7). R8 changes only the
-  release. A fault that exists only after shrinking is found by installing
+  release. (Here and in the next entry R8 is Android's code shrinker,
+  which has that name; the roadmap's item R8 is the sounds.) A fault that exists only after shrinking is found by installing
   the release and using it. `app/proguard-rules.pro` holds no rule because
   the app finds no class by its name; a library that does (serialisation,
   reflection) would need one. Android's own library finds one thing by
@@ -436,7 +527,10 @@ and every surprise of the last one.
 - **Sizes** (1.0-rc10): debug APK 22.0 MB; release APK 12.5 MB, bundle
   5.2 MB (before R8: 18.5 and 9.0); the course is 11.1 MB of each APK, and
   is packed smaller in the bundle. On the emulator the app holds 10.9 MB
-  of data.
+  of data. At 1.0-rc13, built in the cloud and installed nowhere: debug
+  APK 22.1 MB, release APK 12.5 MB, bundle 5.3 MB; the three sounds are
+  39,492 bytes of each APK, and a release built with `-Pfeatures=none` is
+  40,780 bytes smaller and has neither the sounds nor their code.
 - **Start** on the emulator: first picture after 1.7 to 2.5 seconds on the
   first start of a debug build, 1.6 seconds for the shrunk build.
 - **TalkBack 16.0 on Android 14 and later speaks a whole window in the
@@ -467,13 +561,15 @@ choice of scope, the owner asked for the lesson to be kept, and it is.)
 ## 7. What comes next
 
 The roadmap (PLAN.md, section 8) has two items, both asked for by the
-owner on 2026-12-08 and neither started: **R8, sounds for an answer**
-(small; a module named `sounds`), and **R9, the Latin read aloud**
-(large; a sound pack). Both begin with something for the owner to listen
-to, since a session cannot hear: for R8 a few candidate sounds, for R9
-twenty sentences in each candidate voice. R1 to R7 are done. The phone, as
-set out at the top of this file, still comes first, and then these, which
-the emulator showed and the session of 2026-12-07 left:
+owner on 2026-12-08: **R8, sounds for an answer** (small; a module named
+`sounds`), and **R9, the Latin read aloud** (large; a sound pack). Both
+turn on something for the owner to listen to, since a session cannot
+hear. **R8 is built and waits for exactly that**: nine candidate sounds
+on a page, and a build that has run on no device (the top of this file
+says what to do). R9 is not started; it begins with twenty sentences in
+each candidate voice. R1 to R7 are done. The phone, as set out at the top
+of this file, still comes first, and then these, which the emulator
+showed and the session of 2026-12-07 left:
 
 | | What | Note |
 |---|---|---|
@@ -532,6 +628,15 @@ Smaller things left open:
   developer mode to the computer lets a session do the rest.
 - Switch TalkBack on and listen to one lesson. Everything known about it
   is read from its log.
+- **Listen to the sounds and choose** (R8): open
+  `studies/sounds/index.html` in a browser, play the three candidates for
+  each of the three sounds, and say which to keep, or that none will do.
+  Then hear them in the app, where they follow one another quickly. The
+  report asks five more things of the owner's ear: whether a board of
+  pairs should sound at every pair, whether the sounds should follow the
+  media volume, whether they are welcome beside TalkBack, whether the
+  placement test should be silent, and whether MIT is the licence wanted
+  for them.
 - Make the repository public, then, if wanted, add a ruleset on `main` that
   forbids deletion and force pushes. "Require a pull request" would also
   block direct pushes from a working session.

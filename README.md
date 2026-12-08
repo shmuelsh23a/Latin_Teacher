@@ -20,7 +20,8 @@ of others, credited in the app under "Sources and licences" and in
 - **[corpus/](corpus/README.md)** — the Latin texts: about 7 million words by
   56 authors from the Perseus Digital Library, plus the Vulgate Bible, with
   English translations.
-- **tools/** — the scripts that collected and converted the texts.
+- **tools/** — the scripts that collected and converted the texts, and the
+  one that makes the app's sounds.
 - **pipeline/** — builds the graded sentence bank from the corpus and the
   hand-annotated datasets (`fetch_sources.sh`, then `build.py`), and the
   database that ships inside the app (`export_app.py`).
@@ -49,7 +50,8 @@ of others, credited in the app under "Sources and licences" and in
   [roadmap R6, Latin marked as Latin](docs/reports/roadmap-r6.md);
   [roadmap R7, code shrinking](docs/reports/roadmap-r7.md);
   [a lesson is kept when Android ends the app](docs/reports/lesson-kept.md);
-  [device test 2: the app on a phone, for a few minutes](docs/reports/device-2.md).
+  [device test 2: the app on a phone, for a few minutes](docs/reports/device-2.md);
+  [roadmap R8, sounds for an answer: built and tested, not yet heard or run on a device](docs/reports/roadmap-r8.md).
 - **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
   where it stands, how to set up, the method, the traps, what is next.
 - **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an
@@ -83,13 +85,17 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc12 is a release candidate: the release work of the plan is done,
+Version 1.0-rc13 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
-[docs/store/release.md](docs/store/release.md). The app has run on an
+[docs/store/release.md](docs/store/release.md). This version adds a short
+sound for a right answer, for a wrong one and for a finished lesson
+([roadmap R8](docs/reports/roadmap-r8.md)); it is tested, and it has not yet
+run on a device, nor has anyone heard the sounds: the candidates wait for
+the owner in `studies/sounds/index.html`. Earlier versions ran on an
 emulator ([device test 1](docs/reports/device-1.md)) and, for ten minutes
 and driven by `adb`, on one real phone
-([device test 2](docs/reports/device-2.md)); no person has used it yet, and
+([device test 2](docs/reports/device-2.md)); no person has used the app yet, and
 nobody who knows Latin has reviewed the content.
 
 ## Install the app on a phone

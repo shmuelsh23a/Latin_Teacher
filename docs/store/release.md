@@ -112,7 +112,7 @@ installed. After 14 days the Console lets you apply for production access.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc12`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc13`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 
@@ -137,9 +137,14 @@ a few hours to a few days.
   emulator ([device test 1](../reports/device-1.md)) and, for ten minutes
   and driven by `adb`, on one phone
   ([device test 2](../reports/device-2.md)), which is not the same thing.
+- The sounds for an answer, new in 1.0-rc13, have been heard by nobody and
+  that version has run on no device, shrunk or not
+  ([roadmap R8](../reports/roadmap-r8.md)). Listen to the candidates in
+  `studies/sounds/index.html` and to the app on a phone, with the phone
+  set to silent too, before an upload.
 - Nobody who knows Latin has reviewed the content. The listing and the app
   both say so.
-- Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.2 MB, of which
+- Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.3 MB, of which
   the course itself is most. The shrunk build was run on an emulator, not
   on a phone. To try it on a device before an upload:
   `./gradlew :app:assembleRelease -PdebugSigned`.
