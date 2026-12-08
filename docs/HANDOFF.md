@@ -34,6 +34,17 @@ What that session did, each with its report:
   it after device test 1 had left it. Seen on the emulator in the debug
   and the shrunk build, with the ending provoked by `am kill`.
 
+**On 2026-12-08 the app was put on the owner's phone** (Android 12), and
+that is all. The owner installed the debug build of 1.0-rc11 by hand, from
+the file, and says it opens on the path. No session has seen that screen,
+and no check has run on the phone: the smoke test stopped at its install.
+Over the cable `adb install` failed three times, about fifteen seconds in
+and with no reason given, and each time left the phone `offline` until the
+owner switched USB debugging off and on; short commands and a picture of
+the screen had gone through. Over Wi-Fi the phone paired and then refused
+the port it showed. The cause was not found. What the owner sees while
+using the app is what `docs/reports/device-2.md` waits for.
+
 **What the next session does first:**
 
 1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 77
@@ -41,7 +52,10 @@ What that session did, each with its report:
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
-   Run the smoke test of the `verify` skill on it first: it has only ever
+   On the owner's phone `adb` has failed once already (see above): ask for
+   the phone to be restarted first, try once, and if the install fails
+   again do not spend the owner's time on it; ask what they saw in use
+   instead. Run the smoke test of the `verify` skill on it first: it has only ever
    run on the emulator. It installs over what is there and never clears
    the app's data. Then go through what device test 1 looked at (the
    list under "What works" and the nine mended faults in its report), and
@@ -94,7 +108,9 @@ an email address. See the working rules in section 2.
 1. The app has not run on a real phone, and no person has used it. It
    is tested on the JVM with Robolectric, where tests play it like a
    learner and picture each screen, and it has been driven by `adb` on one
-   emulator.
+   emulator. (Since 2026-12-08 it is installed on the owner's phone and
+   opens there, by the owner's word; it has not yet been used, and this
+   stands until it has.)
 2. Nobody who knows Latin has reviewed the course. The second readings were
    done by other instances of the same AI model that wrote it.
 
