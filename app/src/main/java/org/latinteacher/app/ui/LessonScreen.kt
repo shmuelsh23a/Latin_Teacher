@@ -90,7 +90,8 @@ fun LessonScreen(vm: AppViewModel, content: Content, session: LessonSession) {
         val answer = session.answer
         if (ex != null && answer != null) {
             key(session.position) {
-                ExerciseHost(content, ex, answer, onAnswered = vm::answered, onContinue = vm::next, onOpenCards = { cardsFor = it })
+                ExerciseHost(content, ex, answer, onAnswered = vm::answered, onPair = vm::paired, onContinue = vm::next,
+                    onOpenCards = { cardsFor = it })
             }
         }
     }
@@ -121,6 +122,7 @@ private fun ExerciseHost(
     ex: Exercise,
     answer: AnswerState,
     onAnswered: (Boolean, List<Grade>) -> Unit,
+    onPair: (Boolean) -> Unit,
     onContinue: () -> Unit,
     onOpenCards: (Int) -> Unit,
 ) {
@@ -133,7 +135,7 @@ private fun ExerciseHost(
                 is TilesExercise -> TilesView(content, ex, answer, result)
                 is FindExercise -> FindView(ex, answer, result)
                 is BuildExercise -> BuildView(ex, answer, result)
-                is PairsExercise -> PairsView(ex, answer)
+                is PairsExercise -> PairsView(ex, answer, onPair)
                 is TableExercise -> TableView(ex, answer, result)
                 is TranslateExercise -> TranslateView(content, ex, answer, result)
                 is PassageExercise -> PassageView(content, ex, answer, result)

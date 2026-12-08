@@ -34,7 +34,8 @@ stopped:
 - for each sentence, how often you were shown it and how often you got it
   wrong;
 - the result of the placement test, if you took it;
-- your settings: the daily goal, and whether all units are open.
+- your settings: the daily goal, whether all units are open, and the other
+  switches in Profile, such as whether the app plays its sounds.
 
 This record stays in the app's private storage on your phone. The app does
 not share it with anyone, and we never see it.

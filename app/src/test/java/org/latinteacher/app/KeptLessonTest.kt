@@ -5,10 +5,12 @@ import android.os.Bundle
 import android.os.Looper
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.latinteacher.app.content.ContentStore
@@ -27,6 +29,10 @@ import org.latinteacher.app.exercise.SyllableExercise
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.exercise.TranslateExercise
+import org.latinteacher.app.extras.PhoneSounds
+import org.latinteacher.app.extras.Sound
+import org.latinteacher.app.extras.SoundPlayer
+import org.latinteacher.app.extras.Sounds
 import org.latinteacher.app.srs.ReviewItem
 import org.latinteacher.app.ui.Activity
 import org.latinteacher.app.ui.AnswerState
@@ -54,6 +60,22 @@ internal fun LessonSession.told(): List<Any?> = listOf(activity, unit, lesson, f
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class KeptLessonTest {
+    /** The view models made here play nothing: no player of sounds is started, so none is left running. */
+    @Before
+    fun quiet() {
+        Sounds.makePlayer = {
+            object : SoundPlayer {
+                override fun play(sound: Sound) = Unit
+                override fun close() = Unit
+            }
+        }
+    }
+
+    @After
+    fun normal() {
+        Sounds.makePlayer = { PhoneSounds(it) }
+    }
+
     /** The course as the app reads it. (The tests that run without Android read it another way, which does not work here.) */
     private val content by lazy { ContentStore.load(ApplicationProvider.getApplicationContext<Application>()) }
 

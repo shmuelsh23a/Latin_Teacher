@@ -18,6 +18,7 @@ import org.latinteacher.app.exercise.Exercise
 import org.latinteacher.app.exercise.GapExercise
 import org.latinteacher.app.exercise.Grade
 import org.latinteacher.app.exercise.LessonBuilder
+import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.ReviewBuilder
 import org.latinteacher.app.exercise.TilesExercise
@@ -58,6 +59,12 @@ sealed interface Screen {
 }
 
 enum class Activity { LESSON, REVIEW, DRILL, READING, PLACEMENT }
+
+/**
+ * What has just happened in a lesson. The core says it to the extras ([Extras.Running.mark]) so that one of
+ * them may mark it, with a sound for one, and does nothing else with it.
+ */
+enum class Moment { RIGHT, WRONG, LESSON_DONE }
 
 /**
  * A lesson, review or drill in progress. A missed exercise goes to the back of the queue
@@ -150,7 +157,11 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
 
     val screen: Screen get() = stack.last()
 
+    /** What the extras of this build keep while the app runs: in a build without them, nothing. */
+    val extras = Extras.Running(app)
+
     init {
+        extras.start()
         // Android asks for this each time the app leaves the screen
         saved.setSavedStateProvider(KEPT) { Bundle().apply { lessonToKeep()?.let { putString(KEPT, it) } } }
         viewModelScope.launch {
@@ -269,6 +280,10 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     fun answered(correct: Boolean, grades: List<Grade> = emptyList()) {
         val s = session ?: return
         val ex = s.current ?: return
+        // A verdict the screen now shows is said to the extras. Two answers bring none with them: the board of
+        // pairs has given its verdicts pair by pair ([paired]), and a translation that the learner compared
+        // and judged was not judged by the app.
+        if (s.entered?.result != null) extras.mark(if (correct) Moment.RIGHT else Moment.WRONG)
         if (s.activity == Activity.PLACEMENT) {
             // a test of what is known already: nothing is remembered for review, and nothing comes back
             s.asked++
@@ -302,6 +317,20 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         }
     }
 
+    /**
+     * The board of pairs judges each pair as it is made, before the board as a whole is answered: each of
+     * those verdicts is said to the extras here.
+     */
+    fun paired(right: Boolean) {
+        if (session?.current is PairsExercise) extras.mark(if (right) Moment.RIGHT else Moment.WRONG)
+    }
+
+    /** Shows the screen that ends a lesson, a review, a drill or a reading, and says to the extras that it has ended. */
+    private fun finished(done: Screen.LessonDone) {
+        open(done)
+        extras.mark(Moment.LESSON_DONE)
+    }
+
     /** Moves to the next exercise, or ends the lesson. */
     fun next() {
         val s = session ?: return
@@ -326,7 +355,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             progress = readProgress()
             session = null
             stack.removeAt(stack.size - 1)
-            open(Screen.LessonDone(s.activity, s.label, xp, s.mistakes))
+            finished(Screen.LessonDone(s.activity, s.label, xp, s.mistakes))
         }
     }
 
@@ -390,7 +419,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         store.finishPassage(id, xp, clock())
         progress = readProgress()
         stack.removeAt(stack.size - 1)
-        open(Screen.LessonDone(Activity.READING, passage.title, xp, 0))
+        finished(Screen.LessonDone(Activity.READING, passage.title, xp, 0))
     }
 
     fun setDailyGoal(goal: Int) {
@@ -422,6 +451,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     }
 
     override fun onCleared() {
+        extras.close()
         store.close()
     }
 

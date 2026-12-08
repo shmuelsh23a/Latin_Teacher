@@ -526,14 +526,17 @@ fun TableView(ex: TableExercise, state: AnswerState, result: Boolean?) {
 }
 
 @Composable
-fun PairsView(ex: PairsExercise, state: AnswerState) {
+fun PairsView(ex: PairsExercise, state: AnswerState, onPair: (Boolean) -> Unit) {
     Prompt(stringResource(R.string.q_pairs))
 
     fun tryPair() {
         val la = state.pickedLatin
         val en = state.pickedEnglish
         if (la != null && en != null) {
-            if (Checker.pair(ex, la, en)) {
+            val right = Checker.pair(ex, la, en)
+            // the verdict on this pair, for whoever marks it
+            onPair(right)
+            if (right) {
                 state.matched.add(la)
             } else {
                 state.wrongPair = la to en

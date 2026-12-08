@@ -7,6 +7,8 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performTextInput
 import org.junit.rules.ExternalResource
@@ -26,6 +28,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertSame
 import androidx.compose.ui.test.assertIsEnabled
@@ -50,6 +53,10 @@ import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.extras.Extras
+import org.latinteacher.app.extras.PhoneSounds
+import org.latinteacher.app.extras.Sound
+import org.latinteacher.app.extras.SoundPlayer
+import org.latinteacher.app.extras.Sounds
 import org.latinteacher.app.progress.ProgressStore
 import org.latinteacher.app.ui.AppViewModel
 import org.latinteacher.app.ui.Screen
@@ -92,8 +99,52 @@ class AppWalkthroughTest {
         }
     }
 
+    /** What the app has asked to hear, in order. A list stands in the place of the phone's player of sounds. */
+    private val heard = ArrayList<Sound>()
+
+    /** How many sounds the app has asked for since the test began. */
+    private var askedToHear = 0
+
+    /** The learner's switch for the sounds, as the test last left it. */
+    private var soundsOn = true
+
+    @get:Rule(order = 0)
+    val ears = object : ExternalResource() {
+        override fun before() {
+            Sounds.makePlayer = {
+                object : SoundPlayer {
+                    override fun play(sound: Sound) { heard += sound; askedToHear++ }
+                    override fun close() = Unit
+                }
+            }
+        }
+        override fun after() {
+            Sounds.makePlayer = { PhoneSounds(it) }
+        }
+    }
+
     @get:Rule(order = 1)
     val rule = createAndroidComposeRule<MainActivity>()
+
+    /**
+     * What the app has asked to hear since this was last looked at: [sounds], in a build that has the sounds
+     * and with the learner's switch on; otherwise nothing at all.
+     */
+    private fun assertHeard(vararg sounds: Sound) {
+        rule.waitForIdle()
+        assertEquals(if (Extras.sounds && soundsOn) sounds.toList() else emptyList(), heard.toList())
+        heard.clear()
+    }
+
+    /**
+     * The verdict on [ex], answered through [answer] and checked: one sound for the answer, or one for each
+     * pair of a board. A translation in the learner's own words is judged by the learner, and makes no sound.
+     */
+    private fun assertVerdictHeard(ex: Exercise, correctly: Boolean) = when {
+        ex is PairsExercise -> assertHeard(*Array(ex.latin.size) { Sound.RIGHT })
+        ex is TranslateExercise && !correctly -> assertHeard()
+        else -> assertHeard(if (correctly) Sound.RIGHT else Sound.WRONG)
+    }
 
     private val seen = HashSet<String>()
 
@@ -151,6 +202,13 @@ class AppWalkthroughTest {
                 assertTrue("accessibility faults:\n" + report.readText(), faults.isEmpty())
             }
         }
+    }
+
+    /** Which volume the phone's volume keys set while the app is in front. */
+    private fun volumeKeys(): Int {
+        var stream = 0
+        rule.activityRule.scenario.onActivity { stream = it.volumeControlStream }
+        return stream
     }
 
     private fun vm(): AppViewModel {
@@ -233,6 +291,11 @@ class AppWalkthroughTest {
         shot("$name-path")
         rule.onNodeWithTag("profile").performClick()
         shot("$name-profile")
+        // the switch of the sounds stands further down than a small screen with large text shows at first
+        if (Extras.sounds) {
+            rule.onNodeWithTag("sounds").performScrollTo().assertIsDisplayed()
+            shot("$name-profile-sounds")
+        }
         rule.onNodeWithTag("sources-open").performScrollTo().performClick()
         rule.onNodeWithTag("sources-title").assertIsDisplayed()
         rule.onNodeWithTag("makers").assertIsDisplayed()
@@ -392,9 +455,11 @@ class AppWalkthroughTest {
                 fun sizes() = ex.options.indices.map { rule.onNodeWithTag("answer-$it").fetchSemanticsNode().size }
                 val before = sizes()
                 onTwoLines += before.count { it.height > before.minOf { size -> size.height } }
+                heard.clear()
                 answer(ex, correctly = false)
                 rule.onNodeWithTag("check").performClick()
                 rule.waitForIdle()
+                assertVerdictHeard(ex, correctly = false)
                 val marked = ex.options.indices.count {
                     rule.onNodeWithTag("answer-$it").fetchSemanticsNode().config.contains(SemanticsProperties.StateDescription)
                 }
@@ -487,6 +552,7 @@ class AppWalkthroughTest {
         val content = vm.content!!
         rule.runOnUiThread { vm.setUnlockAll(true) }
         val before = vm.progress.lessonsCompleted
+        val kindsHeard = HashSet<String>()
         for (unit in content.units) {
             rule.runOnUiThread { vm.open(Screen.Cards(unit.n)) }
             for ((i, card) in content.cards.getValue(unit.n).withIndex()) {
@@ -502,14 +568,18 @@ class AppWalkthroughTest {
                 val ex = vm.session!!.current!!
                 val pictured = unit.n in setOf(5, 8, 10) + STAGE_TWO_SHOTS && seen.add("${unit.n}-${ex::class.simpleName}")
                 if (pictured) shot("10-unit${unit.n + 1}-${ex::class.simpleName}")
+                heard.clear()
                 answer(ex, correctly = true)
                 if (ex !is PairsExercise) {
                     rule.onNodeWithTag("check").performClick()
                     rule.onNodeWithTag("feedback-right").assertIsDisplayed()
                     if (pictured && unit.n in STAGE_TWO_SHOTS) shot("10-unit${unit.n + 1}-${ex::class.simpleName}-checked")
                 }
+                assertVerdictHeard(ex, correctly = true)
+                kindsHeard += ex::class.simpleName!!
                 rule.onNodeWithTag("continue").performClick()
                 rule.waitForIdle()
+                if (vm.session == null) assertHeard(Sound.LESSON) else assertHeard()
                 steps++
                 assertTrue(steps < 40)
             }
@@ -518,6 +588,10 @@ class AppWalkthroughTest {
             rule.waitForIdle()
         }
         assertEquals(before + content.units.size, vm.progress.lessonsCompleted)
+        // the verdict was listened for on every kind of exercise a lesson can hold: all but the questions on a
+        // passage, which are heard where the passages are read
+        assertEquals(setOf("PairsExercise", "ParseExercise", "GapExercise", "TilesExercise", "FindExercise", "BuildExercise",
+            "TableExercise", "TranslateExercise", "ScanExercise", "SyllableExercise"), kindsHeard)
         rule.runOnUiThread { vm.tab(Screen.Path) }
         waitForTag("path")
         rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-2"))
@@ -774,6 +848,7 @@ class AppWalkthroughTest {
         var ex = open()
         shot("16-translate")
         rule.onNodeWithTag("check").assertIsNotEnabled()
+        heard.clear()
         rule.onNodeWithTag("translation-input").performTextInput("Something of my own")
         rule.onNodeWithTag("check").performClick()
         rule.onNodeWithTag("reference").assertTextEquals(ex.sentence.translation)
@@ -781,6 +856,8 @@ class AppWalkthroughTest {
         val before = vm.session!!.completed
         rule.onNodeWithTag("rate-right").performClick()
         rule.waitForIdle()
+        // the learner judged it, not the app: nothing is heard, for "I had it" or for "I missed it"
+        assertHeard()
         assertEquals(before + 1, vm.session!!.completed)
         assertEquals(0, vm.session!!.mistakes)
         rule.runOnUiThread { vm.back() }
@@ -788,11 +865,13 @@ class AppWalkthroughTest {
 
         // "I missed it": the sentence comes back at the end, like any missed exercise
         ex = open()
+        heard.clear()
         rule.onNodeWithTag("translation-input").performTextInput("No idea")
         rule.onNodeWithTag("check").performClick()
         val queued = vm.session!!.queue.size
         rule.onNodeWithTag("rate-wrong").performClick()
         rule.waitForIdle()
+        assertHeard()
         assertEquals(1, vm.session!!.mistakes)
         assertEquals(queued + 1, vm.session!!.queue.size)
         assertEquals(ex, vm.session!!.queue.last())
@@ -802,8 +881,10 @@ class AppWalkthroughTest {
         // the course's own words, whatever the capitals and stops
         ex = open()
         rule.onNodeWithTag("translation-input").performTextInput(ex.sentence.translation.uppercase().trimEnd('.', ':', '?', '!'))
+        heard.clear()
         rule.onNodeWithTag("check").performClick()
         rule.onNodeWithTag("feedback-right").assertIsDisplayed()
+        assertHeard(Sound.RIGHT)
         shot("16-translate-same")
     }
 
@@ -845,11 +926,15 @@ class AppWalkthroughTest {
                 pictured = true
             }
             // the first two stages are known; the third is not
+            heard.clear()
             answer(ex, correctly = stage < 3)
             rule.onNodeWithTag("check").performClick()
             rule.onNodeWithTag(if (stage < 3) "feedback-right" else "feedback-wrong").assertIsDisplayed()
+            assertVerdictHeard(ex, correctly = stage < 3)
             rule.onNodeWithTag("continue").performClick()
             rule.waitForIdle()
+            // the end of the test is not a lesson finished: it has no sound
+            assertHeard()
             asked++
             assertTrue(asked < 56)
         }
@@ -1016,6 +1101,7 @@ class AppWalkthroughTest {
         rule.waitForIdle()
         val kinds = HashSet<String>()
         var missed = false
+        heard.clear()
         while (vm.session != null) {
             val ex = vm.session!!.current!!
             val wrong = !missed && (ex is ParseExercise || ex is GapExercise)
@@ -1033,21 +1119,28 @@ class AppWalkthroughTest {
                 assertEquals("the lesson as it stood, with what was entered", before, vm.session!!.told())
                 assertEquals(ex, vm.session!!.current)
                 rule.onNodeWithTag(if (ex is PairsExercise) "continue" else "check").assertIsEnabled()
+                // a board's pairs were heard as they were made; the lesson coming back makes no sound
+                if (ex is PairsExercise) assertVerdictHeard(ex, correctly = true) else assertHeard()
                 if (ex !is PairsExercise) {
                     // checked, and the verdict on screen
                     rule.onNodeWithTag("check").performClick()
                     rule.waitForIdle()
+                    assertVerdictHeard(ex, correctly = !wrong)
                     before = vm.session!!.told()
                     vm = endTheAppAndComeBack()
                     waitForTag("continue")
                     assertEquals("the lesson with its verdict", before, vm.session!!.told())
                     rule.onNodeWithTag(if (wrong) "feedback-wrong" else "feedback-right").assertIsDisplayed()
+                    // the verdict is shown again, and is not heard again
+                    assertHeard()
                 }
-            } else if (ex !is PairsExercise) {
-                rule.onNodeWithTag("check").performClick()
+            } else {
+                if (ex !is PairsExercise) rule.onNodeWithTag("check").performClick()
+                assertVerdictHeard(ex, correctly = !wrong)
             }
             rule.onNodeWithTag("continue").performClick()
             rule.waitForIdle()
+            if (vm.session == null) assertHeard(Sound.LESSON) else assertHeard()
         }
         assertTrue("several kinds of exercise were in hand when the app was ended: $kinds", kinds.size >= 3)
         assertTrue("one was answered wrongly", missed)
@@ -1253,13 +1346,17 @@ class AppWalkthroughTest {
             if (shots != null && seen.add("$shots-$kind")) shot("$shots-$kind")
             val wrong = !missed && (ex is ParseExercise || ex is GapExercise)
             if (wrong) missed = true
+            heard.clear()
             answer(ex, correctly = !wrong)
             if (ex !is PairsExercise) {
                 rule.onNodeWithTag("check").performClick()
                 rule.onNodeWithTag(if (wrong) "feedback-wrong" else "feedback-right").assertIsDisplayed()
             }
+            assertVerdictHeard(ex, correctly = !wrong)
             rule.onNodeWithTag("continue").performClick()
             rule.waitForIdle()
+            // going on makes no sound, unless it ends the lesson, the review, the drill or the reading
+            if (vm.screen is Screen.LessonDone) assertHeard(Sound.LESSON) else assertHeard()
             steps++
             assertTrue("the session does not end", steps < 40)
         }
@@ -1280,6 +1377,7 @@ class AppWalkthroughTest {
             rule.waitForIdle()
         }
         val had = Extras.streakFreeze
+        val hadSounds = Extras.sounds
         try {
             Extras.streakFreeze = true
             // a week of practice earns a freeze, and the streak card says so
@@ -1309,12 +1407,14 @@ class AppWalkthroughTest {
             rule.waitForIdle()
             assertEquals(8, vm.progress.streak(day))
 
-            // a build without the extra: days in a row, no switch, nothing about freezes anywhere
+            // a build without the extras: days in a row, no switch, nothing about freezes anywhere
             Extras.streakFreeze = false
+            Extras.sounds = false
             rule.runOnUiThread { vm.setStreakFreeze(true) }
             rule.waitForIdle()
             assertEquals(1, vm.progress.streak(day))
             rule.onAllNodesWithTag("streak-freeze").assertCountEquals(0)
+            rule.onAllNodesWithTag("sounds").assertCountEquals(0)
             rule.onNodeWithTag("review-constructions").assertExists()
             shot("32-profile-without-extras")
             rule.runOnUiThread { vm.back() }
@@ -1329,6 +1429,127 @@ class AppWalkthroughTest {
             rule.onAllNodesWithTag("streak-freezes").assertCountEquals(0)
         } finally {
             Extras.streakFreeze = had
+            Extras.sounds = hadSounds
+        }
+    }
+
+    /**
+     * The sounds for an answer (roadmap R8). Each verdict is heard when it is given: a right answer, a wrong
+     * one, and each pair of the board as it is matched or refused. Going on is silent, until it ends the lesson,
+     * which has a sound of its own. The switch in Profile silences all of it and is kept in a file of its own.
+     * The same lesson is then played as in a build without the extra: no switch, and nothing is heard.
+     */
+    @Test
+    fun aVerdictAndAFinishedLessonAreHeardUnlessSwitchedOff() {
+        waitForTag("path")
+        val vm = vm()
+        val app = rule.activity.application
+        val had = Extras.sounds
+        try {
+            Extras.sounds = true
+            // the phone's volume keys set the volume the sounds are played at, on every Android
+            rule.activityRule.scenario.recreate()
+            assertEquals(android.media.AudioManager.STREAM_MUSIC, volumeKeys())
+            heard.clear()
+            rule.runOnUiThread { vm.startLesson(0, 0) }
+            assertHeard()
+
+            // the board of pairs: one side picked is no pair yet; a wrong pair; then each right one
+            val board = vm.session!!.current as PairsExercise
+            val first = board.latin.first()
+            rule.onNodeWithTag("latin-$first").performClick()
+            assertHeard()
+            rule.onNodeWithTag("english-${board.english.first { it != board.pairs.getValue(first) }}").performClick()
+            assertHeard(Sound.WRONG)
+            for (la in board.latin) {
+                rule.onNodeWithTag("latin-$la").performClick()
+                rule.onNodeWithTag("english-${board.pairs.getValue(la)}").performClick()
+                assertHeard(Sound.RIGHT)
+            }
+            // leaving the board judges nothing more
+            rule.onNodeWithTag("continue").performClick()
+            assertHeard()
+
+            // the rest of the lesson, with one answer missed: choosing is silent, the check is heard, and going
+            // on is silent until it ends the lesson
+            var missed = false
+            var steps = 0
+            while (vm.session != null) {
+                val ex = vm.session!!.current!!
+                val wrong = !missed && (ex is ParseExercise || ex is GapExercise)
+                answer(ex, correctly = !wrong)
+                if (ex !is PairsExercise) {
+                    assertHeard()
+                    rule.onNodeWithTag("check").performClick()
+                }
+                assertVerdictHeard(ex, correctly = !wrong)
+                if (wrong) missed = true
+                val last = vm.session!!.let { it.position == it.queue.size - 1 }
+                rule.onNodeWithTag("continue").performClick()
+                if (last) assertHeard(Sound.LESSON) else assertHeard()
+                assertTrue("the lesson does not end", ++steps < 40)
+            }
+            assertTrue("an answer was missed, and heard as missed", missed)
+            assertTrue(vm.screen is Screen.LessonDone)
+            // the phone is turned and the last screen is drawn again: the sound went with the moment, not the screen
+            rule.activityRule.scenario.recreate()
+            rule.onNodeWithTag("done-title").assertIsDisplayed()
+            assertHeard()
+            rule.onNodeWithTag("continue").performClick()
+            assertHeard()
+
+            // the switch in Profile: on at first; switched off, a whole lesson is silent
+            rule.runOnUiThread { vm.open(Screen.Profile) }
+            rule.onNodeWithTag("sounds").performScrollTo().assertIsDisplayed().assertIsOn()
+            shot("36-profile-sounds")
+            rule.onNodeWithTag("sounds").performClick()
+            rule.onNodeWithTag("sounds").assertIsOff()
+            soundsOn = false
+            // it is kept in a file of its own, and the record of progress knows nothing of it
+            assertFalse(app.getSharedPreferences(Sounds.FILE, android.content.Context.MODE_PRIVATE).getBoolean(Sounds.ON, true))
+            ProgressStore(app).let { store ->
+                assertEquals("absent", store.setting("sounds", "absent"))
+                store.close()
+            }
+            val whenSwitchedOff = askedToHear
+            rule.runOnUiThread { vm.back(); vm.startLesson(0, 0) }
+            rule.waitForIdle()
+            assertTrue(play(vm, missOnce = true) > 3)
+            assertTrue(vm.screen is Screen.LessonDone)
+            assertEquals("switched off, nothing was asked of the player", whenSwitchedOff, askedToHear)
+            rule.onNodeWithTag("continue").performClick()
+
+            // switched on again, a verdict is heard again
+            rule.runOnUiThread { vm.open(Screen.Profile) }
+            rule.onNodeWithTag("sounds").performScrollTo().assertIsOff().performClick()
+            rule.onNodeWithTag("sounds").assertIsOn()
+            soundsOn = true
+            rule.runOnUiThread { vm.back(); vm.startLesson(0, 0) }
+            rule.waitForIdle()
+            assertTrue(play(vm, missOnce = true) > 3)
+            assertTrue("switched on again, the lesson was heard", askedToHear > whenSwitchedOff + 3)
+            rule.onNodeWithTag("continue").performClick()
+
+            // a build without the extra: Profile has no switch, and the lesson is silent from end to end
+            Extras.sounds = false
+            val withoutTheExtra = askedToHear
+            rule.runOnUiThread { vm.tab(Screen.Path); vm.open(Screen.Profile) }
+            rule.onNodeWithTag("review-constructions").assertExists()
+            rule.onAllNodesWithTag("sounds").assertCountEquals(0)
+            // and the volume keys are left as Android has them
+            rule.activityRule.scenario.recreate()
+            val plain = org.robolectric.Robolectric.buildActivity(android.app.Activity::class.java).setup()
+            val asAndroidHasThem = plain.get().volumeControlStream
+            plain.pause().stop().destroy()
+            assertNotEquals(android.media.AudioManager.STREAM_MUSIC, asAndroidHasThem)
+            assertEquals(asAndroidHasThem, volumeKeys())
+            rule.runOnUiThread { vm.back(); vm.startLesson(0, 0) }
+            rule.waitForIdle()
+            assertTrue(play(vm, missOnce = true) > 3)
+            assertTrue(vm.screen is Screen.LessonDone)
+            assertEquals("without the extra, nothing was asked of the player", withoutTheExtra, askedToHear)
+        } finally {
+            Extras.sounds = had
         }
     }
 

@@ -1,0 +1,161 @@
+package org.latinteacher.app.extras
+
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioManager
+import android.media.SoundPool
+import android.util.Log
+import android.view.accessibility.AccessibilityManager
+import androidx.annotation.RawRes
+import androidx.annotation.VisibleForTesting
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import org.latinteacher.app.R
+import org.latinteacher.app.ui.Moment
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
+
+/** The app's three sounds. Each is a file made by tools/make_sounds.py (LICENSE.md, "The sounds"). */
+internal enum class Sound(@param:RawRes val file: Int) {
+    RIGHT(R.raw.sound_right),
+    WRONG(R.raw.sound_wrong),
+    LESSON(R.raw.sound_lesson),
+}
+
+/** What plays a sound: the phone ([PhoneSounds]), or in a test a list of what was asked for. */
+internal interface SoundPlayer {
+    fun play(sound: Sound)
+    fun close()
+}
+
+/**
+ * The sounds for an answer: one when an answer is right, a mild one when it is wrong, one when a lesson is
+ * finished. The wrong one takes nothing from the learner; it only says what the screen says.
+ *
+ * The learner's switch is kept in a small file of its own and not in the record of progress, so that the
+ * record is the same with this extra and without it, and the file may be ignored or deleted.
+ */
+internal class Sounds(context: Context) {
+    private val kept = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+    private val player = makePlayer(context)
+
+    /** The learner's switch: on, until it is switched off. */
+    var on by mutableStateOf(kept.getBoolean(ON, true))
+        private set
+
+    fun switch(on: Boolean) {
+        this.on = on
+        kept.edit().putBoolean(ON, on).apply()
+    }
+
+    fun play(moment: Moment) {
+        if (!on) return
+        player.play(when (moment) {
+            Moment.RIGHT -> Sound.RIGHT
+            Moment.WRONG -> Sound.WRONG
+            Moment.LESSON_DONE -> Sound.LESSON
+        })
+    }
+
+    fun close() = player.close()
+
+    companion object {
+        /** The file the switch is kept in, and its name there. */
+        const val FILE = "sounds"
+        const val ON = "on"
+
+        /** What plays the sounds. The tests put a list in the phone's place. */
+        @VisibleForTesting
+        var makePlayer: (Context) -> SoundPlayer = { PhoneSounds(it) }
+    }
+}
+
+/**
+ * Plays the sounds with Android's own player of short sounds, which needs no library and no permission.
+ *
+ * - Everything is done on a thread of its own, one thing after another: making the player ready, asking
+ *   the phone whether it is silent, and playing. The thread that draws the screen only hands the work over,
+ *   so a sound can never hold the screen up.
+ * - A sound that cannot be made ready or played is a sound not heard, and nothing more: every failure
+ *   ends here.
+ * - The sounds are played as media, at the volume the phone's volume keys set, and are not played at all
+ *   while the phone is set to silent or to vibrate.
+ * - No audio focus is asked for, so nothing else that is sounding is stopped or turned down: music goes on,
+ *   and a screen reader goes on speaking. While a screen reader is on, the sounds are played at half
+ *   strength, so that they stand behind its voice.
+ */
+internal class PhoneSounds(
+    context: Context,
+    private val worker: ExecutorService = Executors.newSingleThreadExecutor { Thread(it, "sounds").apply { isDaemon = true } },
+    private val makePool: () -> SoundPool = { pool() },
+) : SoundPlayer {
+    private val app = context.applicationContext
+
+    // everything below is touched on the worker only
+    private var pool: SoundPool? = null
+    private val loaded = HashMap<Sound, Int>()
+    private val audio by lazy { app.getSystemService(AudioManager::class.java) }
+    private val reader by lazy { app.getSystemService(AccessibilityManager::class.java) }
+
+    init {
+        later {
+            val made = makePool()
+            pool = made
+            for (sound in Sound.entries) {
+                val id = made.load(app, sound.file, 1)
+                if (id != 0) loaded[sound] = id
+            }
+        }
+    }
+
+    override fun play(sound: Sound) = later {
+        val id = loaded[sound] ?: return@later
+        if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return@later
+        val strength = if (reader.isTouchExplorationEnabled) BESIDE_A_SCREEN_READER else 1f
+        // a file still being read is not played: the player answers 0 and stays silent
+        pool?.play(id, strength, strength, 1, 0, 1f)
+    }
+
+    override fun close() {
+        later {
+            pool?.release()
+            pool = null
+            loaded.clear()
+        }
+        worker.shutdown()
+    }
+
+    private fun later(work: () -> Unit) {
+        try {
+            worker.execute {
+                try {
+                    work()
+                } catch (e: Exception) {
+                    Log.w(TAG, "a sound could not be played", e)
+                }
+            }
+        } catch (e: RejectedExecutionException) {
+            // closed already: there is nothing left to play it
+        }
+    }
+
+    companion object {
+        private const val TAG = "Sounds"
+
+        /** How strongly a sound is played while a screen reader is on, as a part of its full strength. */
+        const val BESIDE_A_SCREEN_READER = 0.5f
+
+        /** Two sounds at once at most, so that a second answer need not wait for the tail of the first. */
+        fun pool(): SoundPool = SoundPool.Builder()
+            .setMaxStreams(2)
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_GAME)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+            )
+            .build()
+    }
+}

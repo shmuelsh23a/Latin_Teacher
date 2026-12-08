@@ -9,6 +9,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.DEFAULT_ARGS_KEY
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.MutableCreationExtras
+import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.ui.AppViewModel
 import org.latinteacher.app.ui.LatinApp
 
@@ -33,6 +34,7 @@ class MainActivity : ComponentActivity() {
             finish()
             return
         }
+        Extras.onScreen(this)
         setContent { LatinApp(vm) }
     }
 }

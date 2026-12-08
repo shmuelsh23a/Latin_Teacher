@@ -166,7 +166,7 @@ class AnswerMarkTest {
         val words = listOf(all.first { it.simple == "consilium" }, all.first { it.shortGloss == "work, toil" })
         val ex = PairsExercise(words.map { it.simple }, words.map { it.shortGloss }, words.associate { it.simple to it.shortGloss })
         // the board stands in a lesson with 20 dp to either side
-        rule.setContent { LatinTheme { Column(Modifier.padding(horizontal = 20.dp)) { PairsView(ex, AnswerState(ex)) } } }
+        rule.setContent { LatinTheme { Column(Modifier.padding(horizontal = 20.dp)) { PairsView(ex, AnswerState(ex), onPair = {}) } } }
         rule.waitForIdle()
         assertEquals(listOf("consilium", "#"), linesOnScreen("latin-consilium"))
         assertEquals(listOf("work,", "toil#"), linesOnScreen("english-work, toil"))

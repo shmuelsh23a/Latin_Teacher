@@ -357,6 +357,8 @@
         <item quantity="other">You have %1$d freezes in hand.</item>
     </plurals>
     <string name="streak_freeze_used">The last one was used on %1$s.</string>
+    <string name="sounds">Sounds</string>
+    <string name="sounds_hint">A short sound for a right answer, for a wrong one and for a finished lesson. They follow the media volume and are not played while the phone is set to silent or to vibrate.</string>
     <string name="about">About</string>
     <string name="about_text">Every practice sentence was written by a Roman author or comes from the Latin Bible, and is printed as in the edition named under it. The translations and the grammar explanations were written for this course; the explanations follow Allen and Greenough\'s New Latin Grammar (1903). This version is free and for non-commercial use, because some of the linguistic analyses it relies on are licensed that way.</string>
     <string name="credits">Sources and licences</string>

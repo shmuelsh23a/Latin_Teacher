@@ -26,7 +26,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.latinteacher.app.R
-import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.model.Content
 
 /** Progress so far, the daily goal, and where the texts and analyses come from. */
@@ -81,7 +80,7 @@ fun ProfileScreen(vm: AppViewModel, content: Content) {
                 Switch(checked = progress.reviewConstructions, onCheckedChange = null)
             }
             // the switches of whatever extras this build has: none, and nothing is drawn
-            Extras.Settings(progress, vm.clock(), vm::setStreakFreeze)
+            vm.extras.Settings(progress, vm.clock(), vm::setStreakFreeze)
 
             Section(stringResource(R.string.placement_title))
             Text(stringResource(R.string.placement_offer_text), style = MaterialTheme.typography.bodyMedium)
