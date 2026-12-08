@@ -118,7 +118,8 @@ an email address. See the working rules in section 2.
   (review of constructions and scansion), R4 (Cicero and Phaedrus in the
   Read tab), R5 (the streak freeze), R6 (Latin marked as Latin) and R7
   (code shrinking) are done; each has a report in [reports/](reports/).
-  The roadmap is empty.
+  On 2026-12-08 the owner added two: **R8, sounds for an answer**, and
+  **R9, the Latin read aloud**. Neither is started.
 - The licence is in [LICENSE.md](../LICENSE.md): software MIT, course and
   documents CC BY-NC-SA 4.0, every source under its own terms.
 - The repository is private. Making it public is the owner's step.
@@ -465,9 +466,14 @@ choice of scope, the owner asked for the lesson to be kept, and it is.)
 
 ## 7. What comes next
 
-The roadmap (PLAN.md, section 8) is empty: R1 to R7 are done. What is left
-is the phone, as set out at the top of this file, and these, which the
-emulator showed and the session of 2026-12-07 left:
+The roadmap (PLAN.md, section 8) has two items, both asked for by the
+owner on 2026-12-08 and neither started: **R8, sounds for an answer**
+(small; a module named `sounds`), and **R9, the Latin read aloud**
+(large; a sound pack). Both begin with something for the owner to listen
+to, since a session cannot hear: for R8 a few candidate sounds, for R9
+twenty sentences in each candidate voice. R1 to R7 are done. The phone, as
+set out at the top of this file, still comes first, and then these, which
+the emulator showed and the session of 2026-12-07 left:
 
 | | What | Note |
 |---|---|---|
@@ -498,9 +504,10 @@ the owner's verification kit, which was not at hand.
 
 Two studies are written up in PLAN.md:
 
-- **The Latin read aloud**: not decided. One thing is now known: Google's
-  speech engine has no Latin voice, so the study's question is which other
-  voice, if any, reads Latin bearably. That still needs a phone and ears.
+- **The Latin read aloud**: on the roadmap since 2026-12-08 as R9; the
+  voice is not decided. One thing is now known: Google's speech engine
+  has no Latin voice, so the question is which other voice, if any, reads
+  Latin bearably. That still needs a phone and ears.
 - **A tutor that runs on the phone**: decided on 2026-12-06, left out for
   now (PLAN.md, decision 13). The experiment is in
   [reports/tutor-experiment.md](reports/tutor-experiment.md), with its

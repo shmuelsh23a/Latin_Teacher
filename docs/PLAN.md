@@ -380,7 +380,9 @@ case units of Stage 1 are the thinnest.
 ### Roadmap after the release candidate
 
 Added on 2026-12-06. Version 1.0-rc1 closes the milestones above. What
-follows is in the order I would take it; nothing here is started.
+follows is in the order I would take it; nothing here is started. (R1 to
+R7 were done by 2026-12-07. On 2026-12-08 the owner asked for sound, and
+R8 and R9 were added; neither is started.)
 
 **First: what the phone shows.** The app has never run on a device. Whatever
 the first days of use turn up comes before anything below. (On 2026-12-07 it
@@ -448,11 +450,15 @@ The table's last column says how each item meets this.
 | R5 | **Streak freeze** (done 2026-12-06, version 1.0-rc7; [report](reports/roadmap-r5.md)) | A missed day does not break the streak if a freeze is in hand; one is earned with every seven days in a row, and two can be held. | In the plan since the first version (section 2); a broken streak is the commonest reason people stop. | Small. | One rule beside the streak count, behind a build flag; the stored days are unchanged, so the streak is the same number without it on any day no freeze was used. |
 | R6 | **Latin marked as Latin** (done 2026-12-07, version 1.0-rc9; [report](reports/roadmap-r6.md): today's TalkBack on Android 14 and later ignores the mark) | Each piece of Latin on screen carries its language, so that a screen reader does not pronounce it as English. | Found in the accessibility pass. Android has no Latin voice of its own on most phones, so what is gained has to be heard on a device first. | Small, after a device test. | Not a feature: a property of the text on screen. |
 | R7 | **Code shrinking** (done 2026-12-07, version 1.0-rc10; [report](reports/roadmap-r7.md): the bundle went from 9.0 to 5.2 MB) | R8 switched on for the release build. | A smaller download. The course is most of the size, so the gain is modest. | Small, but needs a device to test the result. | Not a feature: a build setting. |
+| R8 | **Sounds for an answer** (asked for by the owner on 2026-12-08; not started) | A short sound for a right answer, another for a wrong one, and one when a lesson is finished. Quiet when the phone is set to silent, and a switch in Profile turns them off. | The verdict then reaches the ear as well as the eye, and a finished lesson feels finished. | Small: three or four short files and one place that plays them. The sounds must be made for the app or be free to use, each named in LICENSE.md, and **the owner has to hear them**: I cannot, so a few candidates for each are put before the owner first, as a page to listen to. | A feature named `sounds` in the build's list, reached through `extras/Extras.kt`: without it nothing plays and Profile has no switch. The files are a few tens of kilobytes, so they stay in the base install. No permission and no library: Android plays a short sound by itself. The wrong answer's sound is mild; nothing is taken from the learner (decision 2). |
+| R9 | **The Latin read aloud** (asked for by the owner on 2026-12-08; not started; what was found is below, under "R9 in detail") | A button on a sentence or a line of verse that speaks it, and speaks it again. | A learner who never hears Latin learns it as marks on a page; stress and vowel length, which verse depends on, are learnt by ear. | Large, in three steps, each of use by itself: (1) the pipeline gives every word its vowel lengths; (2) twenty sentences in each candidate voice for the owner to hear, and the item is dropped if none is good enough; (3) the sound of the whole course, made when the content is built. | A sound pack, delivered as an on-demand feature module (see the table above), and a play button that appears only when the pack is on the phone. Without the pack no screen changes. It adds no permission. |
 
-#### Under study: the Latin read aloud
+#### R9 in detail: the Latin read aloud
 
 A button on a sentence or a line of verse that speaks it, and speaks it
-again. Nothing is decided; this is what was found on 2026-12-06.
+again. It was under study until 2026-12-08, when the owner put it on the
+roadmap as R9. Which voice is not decided; this is what was found on
+2026-12-06.
 
 - **The texts must first carry their vowel lengths.** Classical pronunciation
   and its stress depend on which vowels are long, and the sentences are
@@ -594,3 +600,4 @@ Made on 2026-12-04.
 | 11 | The name (2026-12-06) | Cicero; in the store "Cicero: Learn Latin". The repository and the package name `org.latinteacher.app` keep the old name. |
 | 12 | The credits (2026-12-06) | "Conceived and directed by Shmuel Shmuel. The app, the course and its translations were written by Claude, an AI model made by Anthropic." In the app (Sources and licences), the README and the store description. |
 | 13 | An AI tutor in the app? (2026-12-06) | Not for now. The experiment (section 8, "Under study: a tutor that runs on the phone") showed the smaller model is not good enough and the larger one only promising for one task. Nothing is built; the item is not on the roadmap. |
+| 14 | Sound? (2026-12-08) | Yes, both kinds, as modules: short sounds for an answer (R8) and the Latin read aloud (R9), in section 8. The owner listens before either is kept: a session cannot hear. |
