@@ -13,7 +13,9 @@ lesson is kept when Android ends the app"; the commits between R7
 (`50d2705`) and that one change documents and the scaffold for checking,
 and no code of the app. Then came **1.0-rc12** (see the phone, below)
 and **1.0-rc13**, with the sounds for an answer, which is on `main` and
-still waits for a device (see R8, below).
+still waits for a device (see R8, below). **1.0-rc14**, with the Latin
+read aloud, is on the branch `claude/serene-lamport-80hryq` and not on
+`main`; it waits for the same (see R9, below).
 
 What that session did, each with its report:
 
@@ -76,42 +78,96 @@ no device has run: the check below is owed all the more. The session
 that makes it changes this paragraph, the R8 row of the plan's table and
 the README, which all say "awaiting the owner's ear and a device".
 
+**On 2026-12-10 roadmap item R9, the Latin read aloud, was built, in
+version 1.0-rc14: [reports/roadmap-r9.md](reports/roadmap-r9.md).** The
+words of the course now have their vowel lengths in the course database
+(98 in 100; the rest are marked as not known), as a note beside the text;
+six candidate voices read twenty sentences on a page
+(`studies/voices/index.html`); and the sound of the course, in the voice
+used for now (eSpeak NG's Latin voice, given every sound from those
+lengths), is a pack of 24.7 MB that a build made with `-PreadAloudPack`
+carries. With the pack, a sentence in a lesson, a sentence or a line in
+the reader, a sentence quoted on a grammar card and an example in the
+dictionary have a button, "Listen"; without it no screen changes. It is
+the feature `readAloud`. Like R8 it was built by a session in the cloud
+that could reach no phone and no emulator and cannot hear, so it is
+**tested and measured and nothing more: nobody has heard a voice, it has
+not run on a device, shrunk or not, and no Latinist has checked the vowel
+lengths or the pronunciation.** It is on the branch
+`claude/serene-lamport-80hryq`, **not merged**: the plan is that a local
+session merges it after the device check. The report begins with the
+decisions that wait for the owner, the licence questions first.
+
 **What the next session does first:**
 
-0. **R8 comes before everything below.** On the owner's computer, on
-   `main`, with the machine proved (step 1):
-   - Build and install on a device, the phone if it can be reached and
-     the emulator otherwise: `./gradlew :app:assembleDebug`, then
-     `bash .claude/skills/verify/device.sh smoke`.
+0. **R8 and R9 come before everything below, together.** On the owner's
+   computer, with the machine proved (step 1). R8 is on `main`; R9 is on
+   the branch `claude/serene-lamport-80hryq`, which holds R8 as well, so
+   check both from the branch: `git fetch origin
+   claude/serene-lamport-80hryq` and check it out.
+   - Build the debug app **with the sound pack** and install it on a
+     device, the phone if it can be reached and the emulator otherwise:
+     `./gradlew :app:assembleDebug -PreadAloudPack`, then `bash
+     .claude/skills/verify/device.sh smoke`. The pack is in the repository
+     (`app/packs/readAloud/`), so nothing has to be made first.
    - The same for the shrunk release: `./gradlew :app:assembleRelease
-     -PdebugSigned`, then `bash .claude/skills/verify/device.sh smoke
-     release`. The tests do not see
-     the shrunk build, and this one has three new files in `res/raw` and
-     a class that plays them: that they are still there after shrinking
-     was read from the package, not heard.
-   - Play a lesson by hand in each build and check what no test can:
-     that a sound comes at all, and comes with the verdict and not after
-     it; that a board of five pairs with five sounds is bearable; that
-     nothing plays with the phone set to silent and to vibrate, and with
-     "Do not disturb" on; that the volume keys change it; that the switch
-     in Profile silences it and is still off after the app is closed and
-     opened; that turning the phone at the end of a lesson does not play
-     the lesson's sound twice.
-   - With TalkBack on, listen to a verdict: the sound is played at half
-     strength then, and whether it gets in the way of the voice is the
-     question.
-   - **Have the owner listen**: first to the nine candidates in
-     `studies/sounds/index.html` (opened from disk in a browser), then to
-     the app on the phone. The build uses `right-1`, `wrong-1` and
-     `lesson-1`, chosen without hearing them. Another choice is one line
-     in `tools/make_sounds.py` (`CHOSEN`) and a run of the script; if
-     none is good enough, the report lists what can be changed.
-   - Write what was seen and heard into `reports/roadmap-r8.md`, under
-     "What was not checked", striking out only what was really checked,
-     and mark R8 done in the plan only when both the device and the
-     owner's ear have said yes.
-1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 90
-   app tests, about five minutes, and 81 pipeline tests, of which 19 skip
+     -PdebugSigned -PreadAloudPack`, then `bash
+     .claude/skills/verify/device.sh smoke release`. The tests do not see
+     the shrunk build. R8 has three files in `res/raw` and a class that
+     plays them; R9 has a player, a list it reads with `org.json` and
+     2,957 sound files among the assets, stored uncompressed. That all of
+     these are still there after shrinking was read from the package, not
+     heard.
+   - Play a lesson by hand in each build and check what no test can. For
+     R8: that a sound comes at all, and comes with the verdict and not
+     after it; that a board of five pairs with five sounds is bearable;
+     that nothing plays with the phone set to silent and to vibrate, and
+     with "Do not disturb" on; that the volume keys change it; that the
+     switch in Profile silences it and is still off after the app is
+     closed and opened; that turning the phone at the end of a lesson
+     does not play the lesson's sound twice.
+   - For R9, in the same lesson and then in the Read tab: that "Listen"
+     speaks at all, and speaks again when pressed again; that it stops
+     when the next exercise comes, when the screen is left and when the
+     app goes to the background; that a verdict's sound and a reading do
+     not play over each other; that nothing is read with the phone set to
+     silent or to vibrate (the button then does nothing, and says nothing:
+     decision 6 of the report asks whether that will do); that the volume
+     keys change it; that in an exercise that asks for a form, a role or
+     a scansion the button comes only with the verdict; that a poem shows
+     "Listen line by line" and the lines then have their buttons; that the
+     screen is not held up while the list of sounds is read on the first
+     start; and that a build without `-PreadAloudPack` shows no button
+     anywhere and no gap where one would be.
+   - With TalkBack on, listen to a verdict and to a sentence read aloud:
+     R8's sound is played at half strength then, and whether it gets in
+     the way of the voice is the question; R9's reading starts when the
+     button is activated, and whether TalkBack's own voice talks over its
+     beginning is the question.
+   - **Have the owner listen, to R8 and R9 together**: first to the nine
+     candidates in `studies/sounds/index.html`, then to the six voices in
+     `studies/voices/index.html` (both opened from disk in a browser),
+     then to the app on the phone. R8's build uses `right-1`, `wrong-1`
+     and `lesson-1`, chosen without hearing them; another choice is one
+     line in `tools/make_sounds.py` (`CHOSEN`) and a run of the script.
+     R9's sound is in the voice `espeak`, chosen by measuring and without
+     hearing; another voice is one setting (`VOICE` in
+     `pipeline/speak.py`) and a run of `pipeline/speak.py course
+     app/packs/readAloud/readaloud`, which needs the tools that
+     `pipeline/fetch_voices.sh` fetches. If no voice is good enough, the
+     plan says R9 is dropped: the vowel lengths stay, the feature comes
+     out of `allFeatures` and the pack out of the repository.
+   - **Put the report's open decisions before the owner**, the two
+     licence questions first: under what terms the vowel lengths' sources
+     may be joined, and whether the sound that eSpeak NG (GPL 3.0) makes
+     may be shipped. They are at the top of `reports/roadmap-r9.md`.
+   - Write what was seen and heard into `reports/roadmap-r8.md` and
+     `reports/roadmap-r9.md`, under "What was not checked", striking out
+     only what was really checked, and mark each item done in the plan
+     only when both the device and the owner's ear have said yes. Merge
+     the branch into `main` when the owner says so.
+1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 105
+   app tests, about six minutes, and 165 pipeline tests, of which 24 skip
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
@@ -149,12 +205,14 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc13** (versionCode 23), a release candidate. The course has
+- **Version 1.0-rc14** (versionCode 24) on the branch
+  `claude/serene-lamport-80hryq`; `main` is at 1.0-rc13 (versionCode 23).
+  Both are release candidates. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
-- Everything is on `main` and pushed. The build on GitHub
+- Everything but R9 is on `main` and pushed; R9 is pushed on its branch. The build on GitHub
   (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10;
   the push of 1.0-rc11 started it again and that of 1.0-rc12 does too;
   neither run was watched. A push to a branch other than `main` does not
@@ -170,10 +228,14 @@ an email address. See the working rules in section 2.
   On 2026-12-08 the owner added two: **R8, sounds for an answer**, and
   **R9, the Latin read aloud**. R8 is built and tested and **awaits the
   owner's ear and a device** ([report](reports/roadmap-r8.md)); it is not
-  done. R9 is not started.
+  done. R9 is built on its branch and awaits the same
+  ([report](reports/roadmap-r9.md)); it is not done either.
 - The licence is in [LICENSE.md](../LICENSE.md): software MIT, and with
   it the app's sounds, which a script in the repository makes; course and
-  documents CC BY-NC-SA 4.0, every source under its own terms.
+  documents CC BY-NC-SA 4.0, every source under its own terms. The vowel
+  lengths are part of the course content. The sound of the reading aloud
+  is offered under the same terms, **subject to two questions the owner
+  has not answered**, which stand at the top of the R9 report.
 - The repository is private. Making it public is the owner's step.
 
 **Two things have never been done, and every report must go on saying so:**
@@ -247,7 +309,7 @@ holding `sdk.dir=...` (git-ignored). Then:
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
-The tests take about five minutes. Failures are easiest to read in
+The tests take about six minutes. Failures are easiest to read in
 `app/build/test-results/testDebugUnitTest/*.xml`; pictures of every screen
 are written to `app/build/outputs/screens/`, accessibility faults to
 `app/build/outputs/accessibility.txt`. Once the Gradle caches are filled,
@@ -341,7 +403,7 @@ while Gradle is testing: the tests read the same file.
 cd pipeline && LATIN_SOURCES=/path/to/sources python3 -m pytest -q tests
 ```
 
-runs the pipeline tests (81). Without `LATIN_SOURCES` those that need the
+runs the pipeline tests (165). Without `LATIN_SOURCES` those that need the
 sources skip themselves, which is what CI does. CI also has no `lxml`: a
 test that loads the source readers (`latin.analysis`, `export_app`) must
 skip itself when the import fails, as `tests/test_copies.py` does.
@@ -522,6 +584,67 @@ and every surprise of the last one.
   would not start; `.gitattributes` now keeps LF everywhere. If a new
   script will not run, look there first.
 
+- **The reading aloud is the third extra** (roadmap R9), the feature
+  `readAloud`. Its player is `extras/ReadAloud.kt` and its buttons
+  `extras/ReadAloudViews.kt`; the screens ask `Extras` for a button and
+  get nothing where the feature or the sound is absent. Things to know:
+  - **The sound is a pack, and the default build does not carry it.**
+    `app/packs/readAloud/readaloud/` holds one Ogg Opus file for each text
+    and `index.json`, the list the app reads. `-PreadAloudPack` adds the
+    directory to the assets. A text has a button only if its name is in
+    the list.
+  - **The names are made in two places that must agree**:
+    `texts_of` in `pipeline/speak.py` and `ReadAloud.kt` (`s<id>` for a
+    sentence, `r<id>` for a sentence of a prose passage,
+    `p-<passage>-<n>` for line n of a poem as the reader prints it).
+    `ReadAloudTest` and the walkthrough hold the app to the pack's own
+    list, **so `index.json` must be in the repository even if the sound
+    is not**: three tests of the walkthrough and `PackTest` read it. Run
+    with `-PreadAloudPack`, `ReadAloudTest` also reads the pack through
+    the app's own assets.
+  - **The pack is made from the database by a script and goes stale with
+    it.** After a change to `pipeline/lengths.py` the course is exported
+    again (`CourseTest` in `test_lengths.py` fails until it is); after a
+    new export, or a change to `pipeline/phonemes.py`, the pack is made
+    again (`PackTest` in `test_phonemes.py` fails until it is): `python3
+    pipeline/speak.py course app/packs/readAloud/readaloud`, nine
+    minutes, with eSpeak NG built by `pipeline/fetch_voices.sh` and
+    ffmpeg on the path. **Even a changed comment in either file does
+    this**: the files' own hashes are what is compared.
+  - **A text with a word whose lengths are not known has no sound and no
+    button**: one text in ten. Nothing is guessed (`UNKNOWN` in
+    `speak.py`).
+  - **The button must not give an answer away.** `Exercise.heardAfterAnswer`
+    says for each kind of exercise whether the button waits for the
+    verdict. **A new kind of exercise has to decide this**, and does not
+    compile until it has; the walk through every unit checks the kinds
+    that exist.
+  - **It takes turns with R8's sounds**: a verdict stops a reading
+    (`Extras.mark`), and a reading is not started over a verdict's sound.
+    It asks Android for the sound while it speaks and stops when another
+    app takes it, when the exercise or the card changes, when the phone
+    is turned and when the app leaves the screen.
+  - **A sentence quoted on a grammar card finds its sound by the number
+    the course database gives it** (`"sentence"` in the card's blocks,
+    `Block.Example.sentence`), not by its text.
+  - **The Sources screen names the voice in a string**
+    (`sources_read_aloud_text`), and a test fails if it does not name the
+    tool in the pack's `index.json`. A change of voice changes the
+    string, `LICENSE.md` and `pipeline/modules.json` together.
+  - In the walkthrough a list stands in the phone's place
+    (`ReadAloud.makeVoice`); `ReadAloudTest` runs the player's worker by
+    hand (`Held` in `app/src/test`) and drives the real player against
+    Robolectric's `MediaPlayer`, which plays nothing: **no test can tell
+    whether a sentence is heard, or how it sounds.**
+- **The vowel lengths are in the course database of every build**
+  (`token.lengths`, `reading_token.lengths`: one letter of code for each
+  letter of the word, or nothing where they are not known). Nothing on
+  screen uses them yet. They are found by `pipeline/lengths.py`, which
+  needs the downloaded sources; `python3 pipeline/lengths.py SOURCES`
+  measures them against the Latin Macronizer's list, which is used for
+  that and for nothing else. The R9 report says how a word's lengths are
+  found and what is known to be weak.
+
 ### Measured once: do not derive again
 
 - **Sizes** (1.0-rc10): debug APK 22.0 MB; release APK 12.5 MB, bundle
@@ -530,7 +653,11 @@ and every surprise of the last one.
   of data. At 1.0-rc13, built in the cloud and installed nowhere: debug
   APK 22.1 MB, release APK 12.5 MB, bundle 5.3 MB; the three sounds are
   39,492 bytes of each APK, and a release built with `-Pfeatures=none` is
-  40,780 bytes smaller and has neither the sounds nor their code.
+  40,780 bytes smaller and has neither the sounds nor their code. At
+  1.0-rc14, built in the cloud and installed nowhere: debug APK 22.2
+  MB, release APK 12.7 MB, bundle 5.4 MB; with `-PreadAloudPack`
+  47.3, 37.8 and 30.3 MB. The vowel lengths add
+  0.12 MB to the course database.
 - **Start** on the emulator: first picture after 1.7 to 2.5 seconds on the
   first start of a debug build, 1.6 seconds for the shrunk build.
 - **TalkBack 16.0 on Android 14 and later speaks a whole window in the
@@ -566,8 +693,8 @@ owner on 2026-12-08: **R8, sounds for an answer** (small; a module named
 turn on something for the owner to listen to, since a session cannot
 hear. **R8 is built and waits for exactly that**: nine candidate sounds
 on a page, and a build that has run on no device (the top of this file
-says what to do). R9 is not started; it begins with twenty sentences in
-each candidate voice. R1 to R7 are done. The phone, as set out at the top
+says what to do). **R9 is built and waits for the same**: six voices on a
+page, a sound pack, and a build that has run on no device. R1 to R7 are done. The phone, as set out at the top
 of this file, still comes first, and then these, which the emulator
 showed and the session of 2026-12-07 left:
 
@@ -637,6 +764,14 @@ Smaller things left open:
   media volume, whether they are welcome beside TalkBack, whether the
   placement test should be silent, and whether MIT is the licence wanted
   for them.
+- **Listen to the voices and choose, or drop the item** (R9): open
+  `studies/voices/index.html` in a browser and hear the twenty sentences
+  in each voice; then hear the app read on the phone. Say whether the
+  voice used now will do, whether another is better, or that none is
+  good enough. And **answer the questions at the top of
+  `reports/roadmap-r9.md`**: the two about licences first, then whether
+  25 MB of sound may lie in the repository, whether one text in ten
+  without a button is acceptable, and the others listed there.
 - Make the repository public, then, if wanted, add a ruleset on `main` that
   forbids deletion and force pushes. "Require a pull request" would also
   block direct pushes from a working session.

@@ -112,7 +112,7 @@ installed. After 14 days the Console lets you apply for production access.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc13`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc14`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 
@@ -142,9 +142,19 @@ a few hours to a few days.
   ([roadmap R8](../reports/roadmap-r8.md)). Listen to the candidates in
   `studies/sounds/index.html` and to the app on a phone, with the phone
   set to silent too, before an upload.
+- The Latin read aloud, new in 1.0-rc14, has been heard by nobody and has
+  run on no device ([roadmap R9](../reports/roadmap-r9.md)). A bundle
+  built as this file says does not carry the sound and shows no button:
+  the sound is a pack of 24.7 MB, which only a build made with
+  `-PreadAloudPack` carries. **For Google Play the pack has to become an
+  on-demand feature module, and that is not built**; the report says what
+  remains. Until then an upload is the app without the reading aloud. Two
+  questions of licence about the sound stand at the top of that report
+  and are the owner's to answer before any build with the pack is
+  published.
 - Nobody who knows Latin has reviewed the content. The listing and the app
   both say so.
-- Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.3 MB, of which
+- Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.4 MB, of which
   the course itself is most. The shrunk build was run on an emulator, not
   on a phone. To try it on a device before an upload:
   `./gradlew :app:assembleRelease -PdebugSigned`.
