@@ -32,6 +32,7 @@ class Token:
     enclitic: bool = False          # written attached to the previous token (-que, -ne, -ve, -cum)
     head: int = 0                   # 1-based index of the syntactic head in the sentence; 0 = root or none
     rel: Optional[str] = None       # syntactic relation, in the source's own labels
+    word_id: Optional[str] = None   # the source's own name for the word, where it tells two words spelled alike apart
 
 
 @dataclass(slots=True)

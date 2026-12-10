@@ -26,3 +26,7 @@ if [ ! -f "$dir/hypotactic/data.zip" ]; then
     curl -sSL -o "$dir/hypotactic/data.zip" https://hypotactic.com/hypotactic_data_6_17_2025.zip
 fi
 get Alatius/latin-macronizer 81f95a1 macronizer/repo
+# Roadmap R9: the vowel lengths of the course's words rest on the scansion above, on LASLA, and on the headwords
+# of Lewis and Short's dictionary. The Macronizer's list is only measured against them.
+mkdir -p "$dir/lewis-short"
+get PerseusDL/lexica 1c34cdf lewis-short/repo CTS_XML_TEI/perseus/pdllex/lat/ls

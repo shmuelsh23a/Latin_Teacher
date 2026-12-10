@@ -46,6 +46,10 @@ def read(root):
                         continue
                     t = ud.token(c[1], c[2], c[3], ud.feats(c[5]))
                     t.enclitic = int(c[0]) in attached
+                    # plaga, a blow, and plaga, a region, are one dictionary form here and two words in LiLa.
+                    # Where LiLa did not choose and the row has two names, the word has none
+                    names = {x for x in c[13:] if x.startswith("lila")}
+                    t.word_id = names.pop() if len(names) == 1 else None
                     if not sent.tokens:
                         sent.ref = _ref(c[9])
                     sent.tokens.append(t)
