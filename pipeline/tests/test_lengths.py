@@ -403,13 +403,26 @@ class FinderTest(unittest.TestCase):
             self.lex.add("nihil", "-S-S-", word("nihil", pos="pron", infl=None, gender=None))
         nothing = word("nihil", pos="pron", infl=None, gender="n", **ACC)        # the course gives it a case
         self.assertEqual(self.find.find_token(row("nihil", nothing)), ("-S-S-", "spelling"))
-        # a vowel the poets have both ways under the word's own name agrees with either
-        self.lex.plain["satis"][("-S-S-", "ok")] += 60
-        self.lex.plain["satis"][("-S-L-", "ok")] += 1
-        for _ in range(9):
-            self.lex.add("satis", "-S-s-", word("satis", pos="pron", infl=None, gender=None))
-        enough = word("satis", pos="pron", infl=None, gender="n", **ACC)
-        self.assertEqual(self.find.find_token(row("satis", enough)), ("-S-S-", "spelling"))
+        # a last vowel that the letters have both ways and the word's own name one way is believed as the
+        # name has it, and marked as one the poets also have the other way (nihilo: the letters long sixty
+        # times and short twenty; under the word's own name always long)
+        self.lex.plain["nihilo"][("-S-S-L", "ok")] += 60
+        self.lex.plain["nihilo"][("-S-S-S", "ok")] += 20
+        for _ in range(30):
+            self.lex.add("nihilo", "-S-S-L", word("nihilo", pos="pron", infl=None, gender=None))
+        by_nothing = word("nihilo", pos="pron", infl=None, gender="n", **ABL)
+        self.assertEqual(self.find.plain("nihilo"), "-S-S-l")
+        self.assertEqual(self.find.find_token(row("nihilo", by_nothing)), ("-S-S-l", "spelling"))
+        # and the other way about: a last vowel that the word's own name has both ways agrees with the
+        # letters, which have it nearly always long (nemo)
+        self.lex.plain["nemo"][("-L-L", "ok")] += 600
+        self.lex.plain["nemo"][("-L-S", "ok")] += 5
+        for n in range(20):
+            self.lex.add("nemo", "-L-L" if n < 12 else "-L-S", word("nemo", pos="pron", infl=None, gender=None))
+        nobody = word("nemo", pos="pron", infl=None, gender="m", **NOM)
+        self.assertEqual(self.find.plain("nemo"), "-L-L")
+        self.assertEqual(self.find.under("nemo", "nemo", "nominal"), "-L-l")
+        self.assertEqual(self.find.find_token(row("nemo", nobody)), ("-L-L", "spelling"))
         # under its own name in two ways, it is not known
         for _ in range(9):
             self.lex.add("nihil", "-S-L-", word("nihil", pos="pron", infl=None, gender=None))

@@ -6,3 +6,5 @@
 *.png binary
 *.wav binary
 *.jar binary
+*.mp3 binary
+*.ogg binary

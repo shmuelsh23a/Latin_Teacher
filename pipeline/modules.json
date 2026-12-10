@@ -109,6 +109,16 @@
       "licence": "CC BY-SA 4.0",
       "commercial": true,
       "credit": "Vowel lengths of dictionary forms from Lewis and Short's Latin Dictionary, text provided by the Perseus Digital Library, Tufts University (http://www.perseus.tufts.edu/)."
+    },
+    {
+      "id": "espeak-ng",
+      "provides": ["voice"],
+      "title": "eSpeak NG 1.52.0, speech synthesiser: the voice of the sound pack",
+      "url": "https://github.com/espeak-ng/espeak-ng",
+      "commit": "4870adf",
+      "licence": "GPL 3.0 or later. A tool: it makes the sound files of the pack (app/packs/readAloud) and is not in the app or in the repository. Whether its licence reaches the files it makes is an open question for the owner: see LICENSE.md, The reading aloud.",
+      "commercial": true,
+      "credit": "The Latin is read aloud by eSpeak NG (github.com/espeak-ng/espeak-ng)."
     }
   ]
 }
