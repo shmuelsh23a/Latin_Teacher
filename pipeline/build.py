@@ -217,7 +217,7 @@ def main():
             has_translation int);
         create table token (sentence int, n int, form text, lemma text, pos text, gcase text, number text, gender text,
             person text, tense text, mood text, voice text, vform text, degree text, infl text, enclitic int,
-            head int, rel text, primary key (sentence, n)) without rowid;
+            head int, rel text, word_id text, primary key (sentence, n)) without rowid;
         create table example (id integer primary key, section text, heading text, latin text, plain text,
             english text, citation text, focus text, unit_earliest int, unit_latest int, unknown_words int);
     """)
@@ -246,17 +246,17 @@ def main():
                 s.printed or s.text(), A.word_count(s), int(s.has_syntax),
                 group_checks[j] if group_checks else "single reading", " ".join(sorted(r[2])),
                 A.level(r), A.level(r, 1), A.level(r, 2), int(group_tr[j])))
-            db.executemany("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
+            db.executemany("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
                 (sid, k, t.form, t.lemma, t.pos, t.case, t.number, t.gender, t.person, t.tense, t.mood, t.voice,
-                 t.vform, t.degree, t.infl, int(t.enclitic), t.head, t.rel) for k, t in enumerate(s.tokens)])
+                 t.vform, t.degree, t.infl, int(t.enclitic), t.head, t.rel, t.word_id) for k, t in enumerate(s.tokens)])
     for s in reading_only:          # after the others, so that their numbers do not move
         sid += 1
         db.execute("insert into sentence values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
             sid, "R", s.module, s.work, s.sid, None, s.edition, s.cite_from or s.ref, s.cite_to,
             s.printed, A.word_count(s), int(s.has_syntax), A.cross_check(s, W), "", n, n, n, 0))
-        db.executemany("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
+        db.executemany("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
             (sid, k, t.form, t.lemma, t.pos, t.case, t.number, t.gender, t.person, t.tense, t.mood, t.voice,
-             t.vform, t.degree, t.infl, int(t.enclitic), t.head, t.rel) for k, t in enumerate(s.tokens)])
+             t.vform, t.degree, t.infl, int(t.enclitic), t.head, t.rel, t.word_id) for k, t in enumerate(s.tokens)])
     for e, (lo, hi, unknown) in examples:
         db.execute("insert into example values (null,?,?,?,?,?,?,?,?,?,?)", (
             e.section, e.heading, e.latin, e.plain, e.english, e.citation, json.dumps(e.focus, ensure_ascii=False),

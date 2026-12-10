@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -11,6 +12,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import org.junit.rules.ExternalResource
 import org.latinteacher.app.ui.Activity
 import java.time.LocalDate
@@ -53,7 +55,12 @@ import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.extras.Extras
+import org.latinteacher.app.model.Block
+import org.latinteacher.app.exercise.heardAfterAnswer
 import org.latinteacher.app.extras.PhoneSounds
+import org.latinteacher.app.extras.PhoneVoice
+import org.latinteacher.app.extras.ReadAloud
+import org.latinteacher.app.extras.Voice
 import org.latinteacher.app.extras.Sound
 import org.latinteacher.app.extras.SoundPlayer
 import org.latinteacher.app.extras.Sounds
@@ -108,6 +115,26 @@ class AppWalkthroughTest {
     /** The learner's switch for the sounds, as the test last left it. */
     private var soundsOn = true
 
+    /** The texts the app has asked to have read aloud, in order, each with the time it was not to begin before. */
+    private val read = ArrayList<Pair<String, Long>>()
+
+    /** How often the app has asked for the reading to stop. */
+    private var silenced = 0
+
+    /**
+     * The texts whose sound is on the phone, as the test says. None at first, as in the app as it is built:
+     * every test but those of the reading aloud runs the app without a pack.
+     */
+    private var pack: Set<String> = emptySet()
+    private var tellPack: ((Set<String>) -> Unit)? = null
+
+    /** Puts a pack on the phone, or takes it away, while the app runs. */
+    private fun onPhone(names: Set<String>) {
+        pack = names
+        rule.runOnUiThread { tellPack?.invoke(names) }
+        rule.waitForIdle()
+    }
+
     @get:Rule(order = 0)
     val ears = object : ExternalResource() {
         override fun before() {
@@ -117,9 +144,21 @@ class AppWalkthroughTest {
                     override fun close() = Unit
                 }
             }
+            // a list stands in the place of the phone's voice as well, and the test in the place of the pack
+            ReadAloud.makeVoice = { _, found ->
+                tellPack = found
+                found(pack)
+                object : Voice {
+                    override fun speak(name: String, notBefore: Long) { read += name to notBefore }
+                    override fun stop() { silenced++ }
+                    override fun close() = Unit
+                }
+            }
         }
         override fun after() {
             Sounds.makePlayer = { PhoneSounds(it) }
+            ReadAloud.makeVoice = { context, found -> PhoneVoice(context, found = found) }
+            ReadAloud.clock = { android.os.SystemClock.uptimeMillis() }
         }
     }
 
@@ -144,6 +183,47 @@ class AppWalkthroughTest {
         ex is PairsExercise -> assertHeard(*Array(ex.latin.size) { Sound.RIGHT })
         ex is TranslateExercise && !correctly -> assertHeard()
         else -> assertHeard(if (correctly) Sound.RIGHT else Sound.WRONG)
+    }
+
+    /** The buttons that read a text aloud, wherever they stand. */
+    private val aloudButtons = androidx.compose.ui.test.SemanticsMatcher("reads a text aloud") {
+        it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("aloud-") == true
+    }
+
+    /** The texts that have a button on the screen now, by the names of their files. */
+    private fun aloudShown(): List<String> {
+        rule.waitForIdle()
+        return rule.onAllNodes(aloudButtons).fetchSemanticsNodes()
+            .map { it.config[SemanticsProperties.TestTag].removePrefix("aloud-") }.filter { it != "lines" }
+    }
+
+    /**
+     * The sound of the course as the repository has it (app/packs/readAloud, made by pipeline/speak.py): the
+     * names of the texts that have a file. The tests put this list on the phone, so that the names the app
+     * asks for are held against the names the files were given.
+     */
+    private fun packOfTheCourse(): Set<String> {
+        val index = org.json.JSONObject(java.io.File("packs/readAloud/readaloud/index.json").readText())
+        val names = index.getJSONArray("names")
+        assertEquals(index.getInt("files"), names.length())
+        return (0 until names.length()).mapTo(LinkedHashSet()) { names.getString(it) }
+    }
+
+    /**
+     * The rule of the reading aloud in a lesson (roadmap R9), held against the screen of [ex]: the sentence has
+     * its button only in a build that reads aloud, only if its sound is on the phone, and where hearing it
+     * would answer the question only once the answer is [answered]. Returns the name of the text that has one.
+     */
+    private fun assertAloud(ex: Exercise, answered: Boolean): String? {
+        val sentence = when {
+            ex.heardAfterAnswer != null -> ex.heardAfterAnswer.takeIf { answered }
+            ex is TilesExercise -> ex.sentence
+            ex is TranslateExercise -> ex.sentence
+            else -> null
+        }
+        val want = sentence?.let { ReadAloud.sentence(it.id) }?.takeIf { Extras.readAloud && it in pack }
+        assertEquals("${ex::class.simpleName}, answered: $answered", listOfNotNull(want), aloudShown())
+        return want
     }
 
     private val seen = HashSet<String>()
@@ -553,12 +633,32 @@ class AppWalkthroughTest {
         rule.runOnUiThread { vm.setUnlockAll(true) }
         val before = vm.progress.lessonsCompleted
         val kindsHeard = HashSet<String>()
+        // the sound of the course is on the phone: in a build that reads aloud every sentence that has a file
+        // has its button, when it may; in a build that does not, nothing changes
+        onPhone(packOfTheCourse())
+        val kindsRead = HashSet<String>()
+        var withoutSound = 0
+        var cardsQuoted = 0
         for (unit in content.units) {
             rule.runOnUiThread { vm.open(Screen.Cards(unit.n)) }
             for ((i, card) in content.cards.getValue(unit.n).withIndex()) {
                 rule.onNodeWithTag("card-title").assertTextEquals(card.title)
                 if (unit.n in STAGE_TWO_SHOTS) shot("12-unit${unit.n + 1}-card-${i + 1}")
+                // a sentence quoted on a card has its button, where its sound is on the phone
+                val quoted = card.blocks.filterIsInstance<Block.Example>().map { ReadAloud.sentence(it.sentence!!) }
+                    .filter { Extras.readAloud && it in pack }
+                assertEquals("card ${i + 1} of unit ${unit.n + 1}", quoted, aloudShown())
+                cardsQuoted += quoted.size
+                val quiet = silenced
+                if (quoted.isNotEmpty() && unit.n % 10 == 0) {
+                    rule.onNodeWithTag("aloud-${quoted[0]}").performScrollTo().performClick()
+                    assertEquals(quoted[0], read.last().first)
+                }
                 rule.onNodeWithTag("card-next").performClick()
+                if (quoted.isNotEmpty() && unit.n % 10 == 0) {
+                    rule.waitForIdle()
+                    assertTrue("the reading stops when the card is left", silenced > quiet)
+                }
             }
             rule.waitForIdle()
             rule.runOnUiThread { vm.startLesson(unit.n, unit.lessons - 1) }
@@ -569,6 +669,7 @@ class AppWalkthroughTest {
                 val pictured = unit.n in setOf(5, 8, 10) + STAGE_TWO_SHOTS && seen.add("${unit.n}-${ex::class.simpleName}")
                 if (pictured) shot("10-unit${unit.n + 1}-${ex::class.simpleName}")
                 heard.clear()
+                assertAloud(ex, answered = false)
                 answer(ex, correctly = true)
                 if (ex !is PairsExercise) {
                     rule.onNodeWithTag("check").performClick()
@@ -577,8 +678,19 @@ class AppWalkthroughTest {
                 }
                 assertVerdictHeard(ex, correctly = true)
                 kindsHeard += ex::class.simpleName!!
+                // asked for, the sentence is read; going on from it stops the reading
+                val name = assertAloud(ex, answered = true)
+                if (name != null) {
+                    rule.onNodeWithTag("aloud-$name").performScrollTo().performClick()
+                    assertEquals(name, read.last().first)
+                    kindsRead += ex::class.simpleName!!
+                } else if ((ex.heardAfterAnswer ?: (ex as? TilesExercise)?.sentence ?: (ex as? TranslateExercise)?.sentence) != null) {
+                    withoutSound++
+                }
+                val quiet = silenced
                 rule.onNodeWithTag("continue").performClick()
                 rule.waitForIdle()
+                if (name != null) assertTrue("the reading stops when the learner goes on", silenced > quiet)
                 if (vm.session == null) assertHeard(Sound.LESSON) else assertHeard()
                 steps++
                 assertTrue(steps < 40)
@@ -592,6 +704,11 @@ class AppWalkthroughTest {
         // passage, which are heard where the passages are read
         assertEquals(setOf("PairsExercise", "ParseExercise", "GapExercise", "TilesExercise", "FindExercise", "BuildExercise",
             "TableExercise", "TranslateExercise", "ScanExercise", "SyllableExercise"), kindsHeard)
+        // and a sentence was read aloud in every kind of exercise that has one, in a build that reads aloud;
+        // some sentences have no sound (a word whose vowel lengths are not known), and those had no button
+        assertEquals(if (Extras.readAloud) kindsHeard - setOf("PairsExercise", "TableExercise") else emptySet<String>(), kindsRead)
+        if (Extras.readAloud) assertTrue("a sentence without sound was met", withoutSound > 0) else assertEquals(0, read.size)
+        if (Extras.readAloud) assertTrue("most sentences quoted on the cards can be heard", cardsQuoted > 1000) else assertEquals(0, cardsQuoted)
         rule.runOnUiThread { vm.tab(Screen.Path) }
         waitForTag("path")
         rule.onNodeWithTag("path").performScrollToNode(hasTestTag("stage-2"))
@@ -1353,6 +1470,8 @@ class AppWalkthroughTest {
                 rule.onNodeWithTag(if (wrong) "feedback-wrong" else "feedback-right").assertIsDisplayed()
             }
             assertVerdictHeard(ex, correctly = !wrong)
+            // without the sound of the course on the phone, or without the extra, no sentence has a button
+            if (!Extras.readAloud || pack.isEmpty()) rule.onAllNodes(aloudButtons).assertCountEquals(0)
             rule.onNodeWithTag("continue").performClick()
             rule.waitForIdle()
             // going on makes no sound, unless it ends the lesson, the review, the drill or the reading
@@ -1434,6 +1553,388 @@ class AppWalkthroughTest {
     }
 
     /**
+     * The Latin read aloud (roadmap R9). With the sound of the course on the phone, a sentence of a lesson has
+     * its button once it is answered, or from the first where its meaning is what is asked; a sentence of a
+     * passage in prose has one, and a line of a poem when the reader asks for them. Each asks for the file of
+     * its own text and asks again when tapped again. The reading stops when the learner goes on, when a verdict
+     * is heard, and when the app leaves the front; it is not begun over the sound of an answer. Without the
+     * pack, and in a build without the extra, there is no button anywhere and nothing is asked for.
+     */
+    @Test
+    fun theLatinIsReadAloudWhereItsSoundIsOnThePhone() {
+        waitForTag("path")
+        val vm = vm()
+        val content = vm.content!!
+        val had = Extras.readAloud
+        val hadSounds = Extras.sounds
+        try {
+            Extras.readAloud = true
+            Extras.sounds = true
+            ReadAloud.clock = { 50_000 }
+            val names = packOfTheCourse()
+            // every file is a text of the course under the name the app gives it
+            val sentences = content.sentences.map { ReadAloud.sentence(it.id) }.toSet()
+            val prose = content.passages.filter { !it.verse }.flatMap { p -> p.sentences.map { ReadAloud.passageSentence(it.id) } }.toSet()
+            for (name in names) {
+                assertTrue(name, name in sentences || name in prose || content.passages.any { it.verse && ReadAloud.isLineOf(name, it.id) })
+            }
+            assertTrue("most sentences of the lessons have sound", names.count { it in sentences } > content.sentences.size * 0.85)
+            // the phone's volume keys set the volume the reading is played at, without the sounds as well
+            Extras.sounds = false
+            rule.activityRule.scenario.recreate()
+            assertEquals(android.media.AudioManager.STREAM_MUSIC, volumeKeys())
+            Extras.sounds = true
+            rule.runOnUiThread { vm.setUnlockAll(true) }
+
+            // no pack yet: a lesson shows no button, answered or not
+            rule.runOnUiThread { vm.startLesson(0, 0) }
+            rule.waitForIdle()
+            while (vm.session!!.current!!.heardAfterAnswer == null) {
+                answer(vm.session!!.current!!, correctly = true)
+                if (vm.session!!.current !is PairsExercise) rule.onNodeWithTag("check").performClick()
+                assertEquals(emptyList<String>(), aloudShown())
+                rule.onNodeWithTag("continue").performClick()
+                rule.waitForIdle()
+            }
+            assertEquals(emptyList<String>(), aloudShown())
+
+            // the pack comes: a question about a form does not let the sentence be heard before it is answered
+            onPhone(names)
+            var ex = vm.session!!.current!!
+            var tries = 0
+            while (ReadAloud.sentence(ex.heardAfterAnswer!!.id) !in names) {
+                assertTrue("no lesson begins with a sentence that has sound", tries++ < 40)
+                rule.runOnUiThread { vm.back(); vm.startLesson(0, 0) }
+                rule.waitForIdle()
+                while (vm.session!!.current!!.heardAfterAnswer == null) {
+                    answer(vm.session!!.current!!, correctly = true)
+                    if (vm.session!!.current !is PairsExercise) rule.onNodeWithTag("check").performClick()
+                    rule.onNodeWithTag("continue").performClick()
+                    rule.waitForIdle()
+                }
+                ex = vm.session!!.current!!
+            }
+            val name = ReadAloud.sentence(ex.heardAfterAnswer!!.id)
+            assertAloud(ex, answered = false)
+            shot("37-aloud-waits")
+            answer(ex, correctly = false)
+            val beforeTheVerdict = silenced
+            rule.onNodeWithTag("check").performClick()
+            rule.onNodeWithTag("feedback-wrong").assertIsDisplayed()
+            // the sound of the verdict is not played over a reading: whatever is being read is stopped for it
+            assertTrue(silenced > beforeTheVerdict)
+            assertEquals(name, assertAloud(ex, answered = true))
+            rule.onNodeWithTag("aloud-$name").performScrollTo().assertIsDisplayed()
+                .assert(androidx.compose.ui.test.hasContentDescription("Listen to the Latin"))
+            shot("37-aloud-answered")
+            // the verdict has just been heard: the reading waits for the end of its sound
+            read.clear()
+            rule.onNodeWithTag("aloud-$name").performClick()
+            assertEquals(listOf(name to 50_000L + Sound.WRONG.millis), read.toList())
+            // asked again, it is read again
+            ReadAloud.clock = { 60_000 }
+            rule.onNodeWithTag("aloud-$name").performClick()
+            assertEquals(listOf(name, name), read.map { it.first })
+            // the app leaves the front of the phone: the reading stops
+            var quiet = silenced
+            rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.CREATED)
+            assertTrue(silenced > quiet)
+            rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+            rule.waitForIdle()
+            // going on stops it too
+            rule.onNodeWithTag("aloud-$name").performClick()
+            quiet = silenced
+            rule.onNodeWithTag("continue").performClick()
+            rule.waitForIdle()
+            assertTrue(silenced > quiet)
+
+            // the cards that the feedback of a wrong answer opens quote sentences of the course: each can be
+            // heard there too, and leaving the card stops the reading. Not every feedback has the cards to
+            // open, so the lesson is gone through until one has.
+            var onCards = 0
+            var asks = 0
+            while (onCards == 0) {
+                val asked = vm.session?.current
+                assertNotNull("no feedback of this lesson opened the cards", asked)
+                assertTrue("no feedback of this lesson opened the cards", asks++ < 40)
+                val wrongly = asked is ParseExercise || asked is GapExercise
+                answer(asked!!, correctly = !wrongly)
+                if (asked !is PairsExercise) rule.onNodeWithTag("check").performClick()
+                rule.waitForIdle()
+                if (wrongly && rule.onAllNodesWithTag("open-cards").fetchSemanticsNodes().isNotEmpty()) {
+                    val behind = aloudShown()           // the exercise keeps its own button behind the cards
+                    rule.onNodeWithTag("open-cards").performClick()
+                    rule.waitForIdle()
+                    for (card in content.cards.getValue(0)) {
+                        rule.onNodeWithTag("card-title").assertTextEquals(card.title)
+                        val quoted = card.blocks.filterIsInstance<Block.Example>().map { ReadAloud.sentence(it.sentence!!) }
+                            .filter { it in names && it !in behind }
+                        for (text in quoted) rule.onNodeWithTag("aloud-$text").assertExists()
+                        val heardHere = quoted.isNotEmpty() && onCards++ == 0
+                        if (heardHere) {
+                            rule.onNodeWithTag("aloud-${quoted[0]}").performScrollTo().performClick()
+                            assertEquals(quoted[0], read.last().first)
+                        }
+                        quiet = silenced
+                        rule.onNodeWithTag("card-next").performClick()
+                        rule.waitForIdle()
+                        if (heardHere) assertTrue("the reading stops when the card is left", silenced > quiet)
+                    }
+                    assertTrue("a card of the first unit quotes a sentence that can be heard", onCards > 0)
+                    rule.onAllNodesWithTag("card-title").assertCountEquals(0)
+                }
+                rule.onNodeWithTag("continue").performClick()
+                rule.waitForIdle()
+            }
+
+            // a passage in prose: every sentence that has sound has its button beside "Show English"
+            ReadAloud.clock = { 70_000 }            // the sound of the last verdict ended long ago
+            rule.runOnUiThread { vm.back(); vm.tab(Screen.Library) }
+            var lines = 0
+            for (p in content.passages) {
+                rule.onNodeWithTag("passage-${p.id}").performScrollTo().performClick()
+                rule.onNodeWithTag("passage-title").assertTextEquals(p.title)
+                if (!p.verse) {
+                    val want = p.sentences.map { ReadAloud.passageSentence(it.id) }.filter { it in names }
+                    assertEquals(p.id, want, aloudShown())
+                    if (p.id == "john-1") {
+                        assertTrue(want.isNotEmpty())
+                        shot("38-aloud-prose")
+                        read.clear()
+                        rule.onNodeWithTag("aloud-${want[0]}").performScrollTo().performClick()
+                        // asked long after the last answer's sound: it does not wait
+                        assertEquals(listOf(want[0]), read.map { it.first })
+                        assertTrue(read.all { it.second <= ReadAloud.clock() })
+                        // leaving the passage stops the reading
+                        quiet = silenced
+                        rule.runOnUiThread { vm.back() }
+                        rule.waitForIdle()
+                        assertTrue(silenced > quiet)
+                        continue
+                    }
+                } else {
+                    // a poem keeps its shape: its lines have their buttons when the reader asks for them
+                    val want = names.filter { ReadAloud.isLineOf(it, p.id) }
+                    assertTrue("${p.id} has lines that are read", want.isNotEmpty())
+                    assertEquals(emptyList<String>(), aloudShown())
+                    rule.onNodeWithTag("aloud-lines").performScrollTo().assertTextEquals("Listen line by line").performClick()
+                    assertEquals(p.id, want, aloudShown())
+                    lines += want.size
+                    rule.onNodeWithTag("aloud-lines").assertTextEquals("Hide the listening buttons")
+                    // a screen reader tells the buttons apart by the number of the line, counted from 1
+                    for (line in listOf(want.first(), want.last())) {
+                        rule.onNodeWithTag("aloud-$line").assert(androidx.compose.ui.test.hasContentDescription(
+                            "Listen to line ${line.substringAfterLast('-').toInt() + 1}"))
+                    }
+                    if (p.lines.isNotEmpty()) {
+                        if (seen.add("aloud-verse")) shot("38-aloud-verse")
+                        read.clear()
+                        rule.onNodeWithTag("aloud-${want[0]}").performScrollTo().performClick()
+                        // asked long after the last answer's sound: it does not wait
+                        assertEquals(listOf(want[0]), read.map { it.first })
+                        assertTrue(read.all { it.second <= ReadAloud.clock() })
+                        if (seen.add("aloud-turned")) {
+                            // the phone is turned: what was being read stops, and the lines keep their buttons
+                            quiet = silenced
+                            rule.activityRule.scenario.recreate()
+                            rule.waitForIdle()
+                            assertTrue(silenced > quiet)
+                            assertEquals(p.id + " turned", want, aloudShown())
+                            rule.onNodeWithTag("aloud-lines").assertTextEquals("Hide the listening buttons")
+                            rule.onNodeWithTag("aloud-${want[0]}").performScrollTo().performClick()
+                        }
+                        // shown scanned, each line is the same line and has the same button; the turn stops the reading
+                        quiet = silenced
+                        rule.onNodeWithTag("scansion-toggle").performScrollTo().performClick()
+                        rule.waitForIdle()
+                        assertTrue(silenced > quiet)
+                        assertEquals(p.id + " scanned", want, aloudShown())
+                        if (seen.add("aloud-scanned")) shot("38-aloud-scanned")
+                        rule.onNodeWithTag("aloud-${want.last()}").performScrollTo().performClick()
+                        assertEquals(want.last(), read.last().first)
+                        rule.onNodeWithTag("scansion-toggle").performScrollTo().performClick()
+                    }
+                    rule.onNodeWithTag("aloud-lines").performScrollTo().performClick()
+                    assertEquals(emptyList<String>(), aloudShown())
+                }
+                rule.runOnUiThread { vm.back() }
+                rule.waitForIdle()
+            }
+            assertEquals("every file of a line was met on its button", names.count { n -> content.passages.any { ReadAloud.isLineOf(n, it.id) } }, lines)
+
+            // a card of a unit, pictured with the button of a sentence it quotes
+            rule.runOnUiThread { vm.open(Screen.Cards(0)) }
+            rule.waitForIdle()
+            val quoting = content.cards.getValue(0).indexOfFirst { card ->
+                card.blocks.any { it is Block.Example && ReadAloud.sentence(it.sentence!!) in names }
+            }
+            repeat(quoting) { rule.onNodeWithTag("card-next").performClick() }
+            val onCard = content.cards.getValue(0)[quoting].blocks.filterIsInstance<Block.Example>()
+                .map { ReadAloud.sentence(it.sentence!!) }.first { it in names }
+            rule.onNodeWithTag("aloud-$onCard").performScrollTo().assertIsDisplayed()
+            shot("38-aloud-card")
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+
+            // a word of the dictionary: its example sentences can be heard
+            rule.onNodeWithTag("tab-reference").performClick()
+            rule.onNodeWithTag("section-dictionary").performClick()
+            rule.onNodeWithTag("search").performTextInput("aqu")
+            rule.waitForIdle()
+            rule.onNodeWithTag("entry-aqua").performClick()
+            val examples = content.sentences.filter { s -> s.tokens.any { it.lemma == "aqua" } }.take(3)
+                .map { ReadAloud.sentence(it.id) }.filter { it in names }
+            assertTrue(examples.isNotEmpty())
+            assertEquals(examples, aloudShown())
+            shot("38-aloud-dictionary")
+            read.clear()
+            rule.onNodeWithTag("aloud-${examples[0]}").performScrollTo().performClick()
+            assertEquals(examples[0], read.single().first)
+            // a word met only in the passages: a sentence of a passage in prose is its example, and can be heard
+            assertTrue(content.sentences.none { s -> s.tokens.any { it.lemma == "calix" } })
+            rule.onNodeWithTag("search").performTextReplacement("calix")
+            rule.waitForIdle()
+            rule.onNodeWithTag("entry-calix").performClick()
+            val fromPassages = content.passages.flatMap { p -> p.sentences.filter { s -> s.tokens.any { it.lemma == "calix" } } }.take(3)
+                .map { ReadAloud.passageSentence(it.id) }.filter { it in names }
+            assertTrue(fromPassages.isNotEmpty())
+            assertEquals(fromPassages, aloudShown())
+            rule.onNodeWithTag("aloud-${fromPassages[0]}").performScrollTo().performClick()
+            assertEquals(fromPassages[0], read.last().first)
+
+            // the profile says what the button is, and the sources name the voice
+            rule.runOnUiThread { vm.open(Screen.Profile) }
+            rule.onNodeWithTag("read-aloud").performScrollTo().assertIsDisplayed()
+            shot("38-aloud-profile")
+            rule.runOnUiThread { vm.open(Screen.Sources) }
+            rule.onNodeWithText("The reading aloud").performScrollTo().assertIsDisplayed()
+            // the voice that is credited is the one that made the pack, and its address can be tapped
+            val tool = org.json.JSONObject(java.io.File("packs/readAloud/readaloud/index.json").readText()).getString("tool")
+            assertTrue(tool, tool in rule.activity.getString(R.string.sources_read_aloud_text))
+            rule.onNodeWithTag("link-extra").performScrollTo().assertIsDisplayed()
+                .assertTextEquals(rule.activity.getString(R.string.sources_read_aloud_address))
+            shot("38-aloud-sources")
+
+            // the pack is gone again, and then the extra: nothing of it is left on any screen
+            for (without in listOf("pack", "extra")) {
+                if (without == "pack") onPhone(emptySet()) else {
+                    onPhone(names)
+                    Extras.readAloud = false
+                }
+                read.clear()
+                rule.runOnUiThread { vm.back(); vm.back() }
+                rule.runOnUiThread { vm.open(Screen.Sources) }
+                rule.onAllNodes(androidx.compose.ui.test.hasText("The reading aloud")).assertCountEquals(0)
+                rule.onAllNodesWithTag("link-extra").assertCountEquals(0)
+                rule.runOnUiThread { vm.back(); vm.open(Screen.Profile) }
+                rule.waitForIdle()
+                rule.onAllNodesWithTag("read-aloud").assertCountEquals(0)
+                rule.runOnUiThread { vm.back(); vm.tab(Screen.Library) }
+                for (id in listOf("john-1", content.passages.first { it.lines.isNotEmpty() }.id)) {
+                    rule.onNodeWithTag("passage-$id").performScrollTo().performClick()
+                    rule.onNodeWithTag("passage-title").assertIsDisplayed()
+                    rule.onAllNodes(aloudButtons).assertCountEquals(0)
+                    rule.runOnUiThread { vm.back() }
+                    rule.waitForIdle()
+                }
+                rule.runOnUiThread { vm.tab(Screen.Path); vm.startLesson(0, 0) }
+                rule.waitForIdle()
+                assertEquals(vm.session!!.total, play(vm))
+                assertEquals("without the $without nothing is asked for", emptyList<Any>(), read.toList())
+                rule.onNodeWithTag("continue").performClick()
+                rule.waitForIdle()
+            }
+        } finally {
+            Extras.readAloud = had
+            Extras.sounds = hadSounds
+        }
+    }
+
+    /**
+     * The buttons of the reading aloud where room is scarcest: a screen 320 dp wide with the system's text at
+     * one and a half times its size. An answered exercise has its button under the options, a sentence of a
+     * passage beside "Show the English", a line of verse beside the line, scanned or not. Each is wholly on
+     * the screen once it is scrolled to, and each screen is pictured and measured for the finger like the others.
+     */
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-480dpi")
+    fun theListeningButtonsInLargeTextOnANarrowScreen() {
+        waitForTag("path")
+        val vm = vm()
+        val content = vm.content!!
+        val had = Extras.readAloud
+        try {
+            Extras.readAloud = true
+            rule.activityRule.scenario.recreate()
+            val names = packOfTheCourse()
+            onPhone(names)
+            rule.runOnUiThread { vm.setUnlockAll(true) }
+            /**
+             * The button is wholly on the screen once it is scrolled to. With [atTheRight] it also stands at the
+             * right edge, with no more than the screen's margin after it. Returns how far from the left it stands.
+             */
+            fun whole(tag: String, atTheRight: Boolean = false): Float {
+                val node = rule.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().fetchSemanticsNode()
+                assertTrue("$tag is cut off", node.boundsInRoot.width >= node.size.width - 1 && node.boundsInRoot.height >= node.size.height - 1)
+                if (atTheRight) {
+                    val after = rule.onRoot().fetchSemanticsNode().size.width - node.boundsInRoot.right
+                    assertTrue("$tag is not at the right", after < 40 * rule.activity.resources.displayMetrics.density)
+                }
+                return node.positionInRoot.x
+            }
+
+            // a lesson: the first exercise that keeps its sentence until it is answered
+            rule.runOnUiThread { vm.startLesson(0, 0) }
+            rule.waitForIdle()
+            var steps = 0
+            while (vm.session!!.current!!.heardAfterAnswer == null) {
+                assertTrue("the lesson has no exercise that waits", steps++ < 40)
+                answer(vm.session!!.current!!, correctly = true)
+                if (vm.session!!.current !is PairsExercise) rule.onNodeWithTag("check").performClick()
+                rule.onNodeWithTag("continue").performClick()
+                rule.waitForIdle()
+            }
+            val ex = vm.session!!.current!!
+            answer(ex, correctly = false)
+            rule.onNodeWithTag("check").performClick()
+            val answered = assertAloud(ex, answered = true)
+            assertNotNull("the first lesson's sentences have sound", answered)
+            whole("aloud-$answered")
+            shot("a11y-large-narrow-aloud-answered")
+
+            // a passage in prose
+            rule.runOnUiThread { vm.back(); vm.tab(Screen.Library) }
+            val prose = content.passages.first { it.id == "john-1" }
+            rule.onNodeWithTag("passage-${prose.id}").performScrollTo().performClick()
+            val sentences = prose.sentences.map { ReadAloud.passageSentence(it.id) }.filter { it in names }
+            assertTrue(sentences.isNotEmpty())
+            assertEquals(sentences, aloudShown())
+            assertEquals(1, sentences.asReversed().map { whole("aloud-$it", atTheRight = true) }.toSet().size)
+            shot("a11y-large-narrow-aloud-prose")
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+
+            // a poem, as it is printed and then scanned: the longest lines the reader has are hexameters
+            val poem = content.passages.first { it.id == "amores-1-1a" }
+            rule.onNodeWithTag("passage-${poem.id}").performScrollTo().performClick()
+            val lines = names.filter { ReadAloud.isLineOf(it, poem.id) }
+            assertTrue(lines.size > 3)
+            rule.onNodeWithTag("aloud-lines").performScrollTo().performClick()
+            assertEquals(lines, aloudShown())
+            // the buttons stand in one column at the right, however long or short each line is
+            assertEquals(1, lines.asReversed().map { whole("aloud-$it", atTheRight = true) }.toSet().size)
+            shot("a11y-large-narrow-aloud-verse")
+            rule.onNodeWithTag("scansion-toggle").performScrollTo().performClick()
+            rule.waitForIdle()
+            assertEquals(lines, aloudShown())
+            assertEquals(1, lines.asReversed().map { whole("aloud-$it", atTheRight = true) }.toSet().size)
+            shot("a11y-large-narrow-aloud-scanned")
+        } finally {
+            Extras.readAloud = had
+        }
+    }
+
+    /**
      * The sounds for an answer (roadmap R8). Each verdict is heard when it is given: a right answer, a wrong
      * one, and each pair of the board as it is matched or refused. Going on is silent, until it ends the lesson,
      * which has a sound of its own. The switch in Profile silences all of it and is kept in a file of its own.
@@ -1445,6 +1946,7 @@ class AppWalkthroughTest {
         val vm = vm()
         val app = rule.activity.application
         val had = Extras.sounds
+        val hadAloud = Extras.readAloud
         try {
             Extras.sounds = true
             // the phone's volume keys set the volume the sounds are played at, on every Android
@@ -1530,8 +2032,10 @@ class AppWalkthroughTest {
             assertTrue("switched on again, the lesson was heard", askedToHear > whenSwitchedOff + 3)
             rule.onNodeWithTag("continue").performClick()
 
-            // a build without the extra: Profile has no switch, and the lesson is silent from end to end
+            // a build without the extras: Profile has no switch, and the lesson is silent from end to end
+            // (the reading aloud keeps the volume keys on the app's sound too: see the test of it)
             Extras.sounds = false
+            Extras.readAloud = false
             val withoutTheExtra = askedToHear
             rule.runOnUiThread { vm.tab(Screen.Path); vm.open(Screen.Profile) }
             rule.onNodeWithTag("review-constructions").assertExists()
@@ -1550,6 +2054,7 @@ class AppWalkthroughTest {
             assertEquals("without the extra, nothing was asked of the player", withoutTheExtra, askedToHear)
         } finally {
             Extras.sounds = had
+            Extras.readAloud = hadAloud
         }
     }
 

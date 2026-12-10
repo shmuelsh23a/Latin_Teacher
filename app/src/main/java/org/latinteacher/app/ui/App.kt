@@ -36,7 +36,7 @@ import androidx.compose.foundation.text.TextAutoSize
 import org.latinteacher.app.R
 
 @Composable
-fun LatinApp(vm: AppViewModel) = CompositionLocalProvider(LocalAppLife provides vm.life) { LatinScreens(vm) }
+fun LatinApp(vm: AppViewModel) = CompositionLocalProvider(LocalAppLife provides vm.life) { vm.extras.Shown { LatinScreens(vm) } }
 
 @Composable
 private fun LatinScreens(vm: AppViewModel) {

@@ -51,7 +51,8 @@ of others, credited in the app under "Sources and licences" and in
   [roadmap R7, code shrinking](docs/reports/roadmap-r7.md);
   [a lesson is kept when Android ends the app](docs/reports/lesson-kept.md);
   [device test 2: the app on a phone, for a few minutes](docs/reports/device-2.md);
-  [roadmap R8, sounds for an answer: built and tested, not yet heard or run on a device](docs/reports/roadmap-r8.md).
+  [roadmap R8, sounds for an answer: built and tested, not yet heard or run on a device](docs/reports/roadmap-r8.md);
+  [roadmap R9, the Latin read aloud: built, tested and measured, not yet heard or run on a device](docs/reports/roadmap-r9.md).
 - **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
   where it stands, how to set up, the method, the traps, what is next.
 - **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an
@@ -85,18 +86,25 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc13 is a release candidate: the release work of the plan is done,
+Version 1.0-rc14 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
-[docs/store/release.md](docs/store/release.md). This version adds a short
-sound for a right answer, for a wrong one and for a finished lesson
-([roadmap R8](docs/reports/roadmap-r8.md)); it is tested, and it has not yet
-run on a device, nor has anyone heard the sounds: the candidates wait for
-the owner in `studies/sounds/index.html`. Earlier versions ran on an
-emulator ([device test 1](docs/reports/device-1.md)) and, for ten minutes
-and driven by `adb`, on one real phone
-([device test 2](docs/reports/device-2.md)); no person has used the app yet, and
-nobody who knows Latin has reviewed the content.
+[docs/store/release.md](docs/store/release.md). Version 1.0-rc13 added a short
+sound for a right answer, for a wrong one and for a finished lesson ([roadmap
+R8](docs/reports/roadmap-r8.md)); it is tested, and it has not yet run on a
+device, nor has anyone heard the sounds: the candidates wait for the owner in
+`studies/sounds/index.html`. This version adds the Latin read aloud ([roadmap
+R9](docs/reports/roadmap-r9.md)): the vowel lengths of 98 words in 100 are
+worked out, and a build made with `-PreadAloudPack` carries the sound of nine
+texts in ten, read by a machine's voice, with a button to hear each. It is
+tested and measured; nobody has heard a voice, it has not run on a device, and
+no Latinist has checked the vowel lengths or the pronunciation. The candidate
+voices wait for the owner in `studies/voices/index.html`, and the report
+begins with the decisions that are the owner's, the questions of licence
+first. Earlier versions ran on an emulator ([device test
+1](docs/reports/device-1.md)) and, for ten minutes and driven by `adb`, on one
+real phone ([device test 2](docs/reports/device-2.md)); no person has used the
+app yet, and nobody who knows Latin has reviewed the content.
 
 ## Install the app on a phone
 
@@ -122,7 +130,7 @@ later and the Android SDK (platform 36).
 ./gradlew :app:testDebugUnitTest
 ```
 
-runs the tests, including twenty-three that play the app like a learner (a lesson in
+runs the tests, including twenty-five that play the app like a learner (a lesson in
 every unit, a review five days later, every passage and its questions, the
 placement test, the dictionary) and save a picture of each screen to
 `app/build/outputs/screens/`. Each pictured screen is also checked for
@@ -157,7 +165,9 @@ bank, or a word has no glossary entry.
 Free to use, copy and change for non-commercial purposes, teaching and
 research included. The software is under the MIT licence; the course and
 the documents are under CC BY-NC-SA 4.0; the texts and data of others keep
-their own licences. The whole is in [LICENSE.md](LICENSE.md).
+their own licences. The sound of the Latin read aloud, which only a build
+made with `-PreadAloudPack` carries, is under the GNU General Public
+License, version 3 or later. The whole is in [LICENSE.md](LICENSE.md).
 
 Texts are provided by the [Perseus Digital Library](https://www.perseus.tufts.edu/hopper/),
 Tufts University. See [corpus/README.md](corpus/README.md) for the licences

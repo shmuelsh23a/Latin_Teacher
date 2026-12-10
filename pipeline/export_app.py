@@ -1795,7 +1795,9 @@ def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules
                 out.append((sid, k, s, e, latin[s:e], t["lemma"], pos, t["gcase"], t["number"],
                             gender, t["person"], t["tense"], t["mood"],
                             "dep" if is_deponent(t) and t["voice"] == "pass" else t["voice"], t["vform"], t["degree"], ("-" + enc["lemma"]) if enc is not None else None,
-                            int(line_start), notes.get(k)))
+                            int(line_start), notes.get(k), None))
+                _FOR_LENGTHS[("reading", sid, k)] = {"infl": t["infl"], "form_key": form_key(t),
+                                          "item": item_of(t, glossary[t["lemma"]][0]) if enc is None else None}
             rows.append((sid, p["id"], i, latin, english, out))
             words += len(aligned)
             offset += len(squeeze(latin)) + 1
@@ -1803,7 +1805,7 @@ def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules
             fail("%s: two sentences have the same number" % p["file"])
         for sid, pid, i, latin, english, out in rows:
             db.execute("insert into reading values (?,?,?,?,?)", (sid, pid, i, latin, english))
-            db.executemany("insert into reading_token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", out)
+            db.executemany("insert into reading_token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", out)
         author = AUTHORS.get(entry["author"], entry["author"])
         title = TITLES.get(entry["id"], entry["title"])
         if not p.get("pack"):
@@ -1827,6 +1829,53 @@ def export_passages(a, src, db, glossary, catalog, unit_n, allowed, used_modules
     return done
 
 
+#: what the vowel lengths are found by, and the tables of the app do not keep: for each word, by sentence and
+#: place, the declension or conjugation its source gives it and the source's own name for the word (which
+#: tells malum, an evil, from malum, an apple), and for a word of a passage its form and item
+_FOR_LENGTHS = {}
+#: the sources the vowel lengths rest on
+LENGTH_MODULES = ("hypotactic", "lasla", "lewis-short")
+
+
+def add_lengths(a, db, allowed, used_modules, notes):
+    """Roadmap R9: write the vowel lengths of every word beside it (see lengths.py). They rest on the published
+    scansion, on LASLA and on Lewis & Short: a profile without one of these has no lengths. Returns the count
+    of what was found, for the report."""
+    missing = [m for m in LENGTH_MODULES if m not in allowed]
+    if missing:
+        notes.append("not in the %s profile, left out: the vowel lengths (they need %s)" % (a.profile, ", ".join(missing)))
+        return None
+    import lengths as vowel_lengths
+    lexicon = vowel_lengths.build_lexicon(a.sources_dir)
+    if not lexicon.dictionary:
+        fail("Lewis & Short is not in %s: run pipeline/fetch_sources.sh" % a.sources_dir)
+    cells, course = vowel_lengths.course_of(db)
+    lexicon.add_tables(cells)
+    lexicon.add_words(vowel_lengths.words_of(db))
+    finder = vowel_lengths.Finder(lexicon)
+    # what the app shows of each verse text: a sentence whole, a passage line by line
+    scanned = {i: [(text, [s for line in json.loads(verse) for s in line["syllables"]])]
+               for i, text, verse in db.execute("select id, text, verse from sentence where verse is not null")}
+    scanned.update((i, [(x["text"], x.get("syllables", [])) for x in json.loads(lines)])
+                   for i, lines in db.execute("select id, lines from passage where lines is not null"))
+    found = []
+    for of, tokens, lines in course:
+        for t in tokens:
+            table = "sentence" if "sentence" in t else "reading"
+            t.update(_FOR_LENGTHS.get((table, t[table], t["n"]), {}))
+        # The app shows the scansion of a text in verse. A length that contradicts it is not known.
+        found.append(vowel_lengths.annotate_checked(finder, tokens, lines, scanned[of] if lines else [], notes))
+        for t, (code, _) in zip(tokens, found[-1]):
+            if code is not None and len(code) != len(vowel_lengths.letters(t["form"])):
+                fail("vowel lengths of %s: %s does not fit the word" % (t["form"], code))
+            if "sentence" in t:
+                db.execute("update token set lengths=? where sentence=? and n=?", (code, t["sentence"], t["n"]))
+            else:
+                db.execute("update reading_token set lengths=? where reading=? and n=?", (code, t["reading"], t["n"]))
+    used_modules.update(LENGTH_MODULES)
+    return dict(vowel_lengths.summary(found), code=vowel_lengths.code_version())
+
+
 SCHEMA = """
 create table meta (key text primary key, value text);
 create table unit (n int primary key, id text, stage int, title text, summary text, refs text, lessons int);
@@ -1837,13 +1886,15 @@ create table sentence (id integer primary key, unit int, lesson int, text text, 
     tiles text, citation text, module text, edition text, verse text);
 create table token (sentence int, n int, start int, end int, form text, lemma text, pos text, gcase text, number text,
     gender text, person text, mood text, vform text, form_key text, enclitic text, role text, options text,
-    tense text, voice text, degree text, item text, link text, link_to int, use text, primary key (sentence, n));
+    tense text, voice text, degree text, item text, link text, link_to int, use text,
+    lengths text,  -- the length of each vowel, a letter for each letter of the form (lengths.py); null: not known
+    primary key (sentence, n));
 create table passage (id text primary key, n int, unit int, title text, citation text, intro text, verse int,
     translator text, module text, edition text, pack text, lines text);  -- lines: a verse passage's lines, scanned
 create table reading (id integer primary key, passage text, n int, text text, translation text);
 create table reading_token (reading int, n int, start int, end int, form text, lemma text, pos text, gcase text,
     number text, gender text, person text, tense text, mood text, voice text, vform text, degree text, enclitic text,
-    line_start int, note text, primary key (reading, n));
+    line_start int, note text, lengths text, primary key (reading, n));
 create table question (passage text, n int, text text, options text, why text, sentences text, primary key (passage, n));
 create table explain (key text primary key, unit int, text text, label text);  -- label: the name of a use, as an answer
 create table credit (n int primary key, title text, licence text, credit text, url text);
@@ -2093,13 +2144,14 @@ def main():
                 link, link_to, why = None, None, ""           # an accusative of time or place is not an object
             if link and not c["row"]["has_syntax"]:
                 links_by_rule.append("%s: %s %s %s" % (c["text"], w, link, c["aligned"][link_to][4]))
-            db.execute("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            db.execute("insert into token values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (sid, i, s, e, w, t["lemma"], pos, t["gcase"], t["number"],
                         t["gender"] if t["gender"] in ("m", "f", "n") else None, t["person"], t["mood"], t["vform"],
                         form_key(t), ("-" + enc["lemma"]) if enc is not None else None,
                         why, json.dumps(options) if options else None,
                         t["tense"], "dep" if is_deponent(t) and t["voice"] == "pass" else t["voice"], t["degree"], item_of(t, head) if enc is None else None, link, link_to,
-                        use_of.get(i)))
+                        use_of.get(i), None))
+            _FOR_LENGTHS[("sentence", sid, i)] = {"infl": t["infl"], "word_id": t.get("word_id")}
             for x in (t, enc):
                 if x is not None:
                     word_unit[x["lemma"]] = min(word_unit.get(x["lemma"], 99), c["unit"])
@@ -2162,6 +2214,8 @@ def main():
                        (p["id"], n, k, p["title"], p["caption"], json.dumps(p["cols"], ensure_ascii=False),
                         json.dumps(p["rows"], ensure_ascii=False)))
 
+    length_count = add_lengths(a, db, allowed, used_modules, notes)
+
     for d in stages:
         for key, uid, text in read_tsv(os.path.join(d, "explain.tsv"), "\t", 3):
             label, _, text = text.rpartition(" :: ")       # "Agent :: With a or ab ...": a use has a name to choose
@@ -2196,6 +2250,7 @@ def main():
                                "pack": p["pack"], "lines": p["lines"], "scanned": p["scanned"]} for p in readings},
         "modules": sorted(used_modules), "notes": notes, "gap_forms_left_out": sorted(forms_dropped),
         "links_by_rule": sorted(links_by_rule), "uses_marked": use_count, "links_taken_back": unlinked, "gap_words_corrected": gaps_taken_out,
+        "vowel_lengths": length_count,
     }
     for k, v in (("version", VERSION), ("profile", a.profile), ("report", json.dumps(report, ensure_ascii=False))):
         db.execute("insert into meta values (?,?)", (k, str(v)))

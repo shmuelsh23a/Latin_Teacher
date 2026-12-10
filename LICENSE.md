@@ -1,12 +1,13 @@
 # Licence
 
-This repository holds four kinds of thing, and each has its own terms.
+This repository holds five kinds of thing, and each has its own terms.
 
 | Part | Where | Licence |
 |---|---|---|
-| The software, and the sounds it plays | `app/` (except `app/src/main/assets/content.db`), `pipeline/`, `tools/`, the build files, `studies/sounds/` | MIT, below; for the sounds see "The sounds" |
+| The software, and the sounds it plays for an answer | `app/` (except `app/src/main/assets/content.db` and `app/packs/`), `pipeline/`, `tools/`, the build files, `studies/sounds/` | MIT, below; for the sounds see "The sounds" |
 | The course | `content/`, and the course's own writing inside `app/src/main/assets/content.db`: grammar explanations, translations, notes, questions, dictionary entries | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | The documents | `README.md`, `docs/` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| The Latin read aloud | `app/packs/readAloud/`, `studies/voices/` | The pack: GNU General Public License, version 3 or later, with one question open; each voice of the listening page under its own terms: see "The reading aloud" |
 | Texts and data made by others | `corpus/`, and what comes from them inside `content.db` | Each keeps its own licence: see "The work of others" |
 
 In short: you may copy, fork, study and change all of it, and share your
@@ -56,6 +57,76 @@ else is in them, so nobody else's terms apply to them. They are part of the
 software and are offered under the MIT licence above. Running the script
 makes the same files again, byte for byte.
 
+## The reading aloud
+
+The app can read its Latin aloud. The sound is a pack,
+`app/packs/readAloud/`: one file for each sentence and each line of a
+passage whose words all have their vowel lengths. A default build does not
+carry it; a build made with `-PreadAloudPack` does.
+
+The files were made by the script `pipeline/speak.py` with **eSpeak NG
+1.52.0**, a speech synthesiser published under the GNU General Public
+License, version 3 or later (<https://github.com/espeak-ng/espeak-ng>). The
+program is not in this repository and not in the app; `pipeline/fetch_voices.sh`
+builds it from its source. What it is told to say, every sound, length and
+stress, comes from the course's vowel lengths (`pipeline/phonemes.py`).
+
+The pack is offered under the **GNU General Public License, version 3 or
+later**. The licence's text lies beside the files,
+`app/packs/readAloud/readaloud/COPYING`, and goes with them into a build
+that carries the pack. The owner of this repository decided so on
+2026-12-10, and this is why:
+
+- The GPL covers what a program produces only where the output is itself a
+  covered work. eSpeak NG makes its vowels and *m*, *n*, *l*, *w* and *j*
+  (the *v* of *vir* and the *i* of *iam*) from tables of formants, but it
+  plays every stop and fricative (*p*, *b*, *t*, *d*, *k*, *g*, *f*, *s*,
+  *h*) and the *r*, wholly or in part, from short recordings that are
+  part of its data: about two thirds of the consonants spoken, in all but
+  two of the 2,957 files. Whether that makes the files a covered work has
+  not been read by anyone qualified to read it. Offered under the GPL,
+  the files may be given out whichever way that reading falls.
+
+What the files are made from is in this repository, under the terms of
+its own part: the scripts `pipeline/speak.py` and `pipeline/phonemes.py`
+(MIT), the course's vowel lengths, and `pipeline/fetch_voices.sh`, which
+builds eSpeak NG from its source at the commit it names. Whoever gives
+a build that carries the pack to someone else owes them, by the GPL, the
+licence's text, which the build holds, and this source or an offer of
+it.
+
+The app is not under the GPL. Its software stays under the MIT licence
+and the course under CC BY-NC-SA 4.0, as before; the pack is a set of
+files that a build may carry beside them, and the part of the app that
+plays them (`app/src/main/java/org/latinteacher/app/extras/ReadAloud.kt`
+and `ReadAloudViews.kt`) is software like the rest.
+
+**One thing about the pack is not settled**, and the owner decided with
+it in view; `docs/reports/roadmap-r9.md` sets it out:
+
+- The files are made from the course's vowel lengths, and those are
+  worked out from two sources under CC BY-SA 4.0 (the scansion, and Lewis
+  and Short) and one under CC BY-NC-SA 4.0 (LASLA) together: see "The
+  work of others". The GPL allows no restriction beyond its own on what
+  it covers, and LASLA's licence allows no commercial use of what is
+  adapted from it. If the sound counts as adapted from those sources, the
+  two licences do not agree, and nobody qualified has said whether it
+  does. Nothing here is legal advice.
+
+The listening page, `studies/voices/`, holds twenty sentences of the
+course in each of six voices, for the owner to choose from. Its files in
+the voices `espeak` and `espeak-text` are under the GPL as the pack is.
+The others were made with tools that have terms of their own, and those
+files keep them:
+
+| Voice | Made with | Terms that bear on the files |
+|---|---|---|
+| `mms` | Meta's MMS Latin model (`facebook/mms-tts-lat`) | CC BY-NC 4.0: non-commercial use only, with credit to the MMS project |
+| `piper-it`, `piper-fi` | Piper 1.9.0 (GPL 3.0) with the voices Paola and Harri (MIT; trained on recordings under CC0, Paola from a base model trained on the Hi-Fi TTS recordings, believed CC BY 4.0) | None known beyond credit |
+| `kokoro-it` | Kokoro 1.0 with the voice Nicola (Apache 2.0) | None |
+
+None of these tools or models is in the repository or in the app.
+
 ## The course and the documents: CC BY-NC-SA 4.0
 
 Copyright (c) 2026 Shmuel Shmuel
@@ -91,16 +162,24 @@ its text and its analysis came from.
 | [open-bibles](https://github.com/seven1m/open-bibles) | Clementine Vulgate and Douay-Rheims Bible (1899 American Edition): `corpus/vulgate/` | Public domain | Clementine Vulgate; Douay-Rheims Bible, 1899 American Edition. |
 | [Ancient Greek and Latin Dependency Treebank 2.1](https://github.com/PerseusDL/treebank_data) | Analysis of words and sentences | CC BY-SA 3.0 US | Syntactic annotation from the Perseus Latin Dependency Treebank. |
 | [PROIEL treebank, Latin](https://github.com/UniversalDependencies/UD_Latin-PROIEL) | Analysis of words and sentences | CC BY-NC-SA 3.0 | Syntactic annotation from the PROIEL treebank, University of Oslo. |
-| [LASLA corpus, LiLa-linked release](https://github.com/CIRCSE/LASLA) | Dictionary forms and analysis of words | CC BY-NC-SA 4.0 | Lemmatisation and morphological analysis from the LASLA corpus, Université de Liège, linked by the LiLa project. |
+| [LASLA corpus, LiLa-linked release](https://github.com/CIRCSE/LASLA) | Dictionary forms and analysis of words; with the scansion below, the vowel lengths of the course's words | CC BY-NC-SA 4.0 | Lemmatisation and morphological analysis from the LASLA corpus, Université de Liège, linked by the LiLa project. |
 | [Whitaker's WORDS](https://github.com/mk270/whitakers-words) | Dictionary and tables of endings, used to check forms | Free for any use (William Whitaker's licence) | Dictionary data from WORDS by William Whitaker. |
 | [Allen and Greenough's New Latin Grammar](https://github.com/alpheios-project/grammar-allen-greenough) | The grammar the course follows; its worked examples | CC BY-NC-SA 3.0 US for the digital edition; the 1903 book is in the public domain | Allen and Greenough's New Latin Grammar, digitized by the Perseus Project, edited by Dickinson College Commentaries and the Alpheios Project. |
-| [Greek and Roman Verse, hypotactic.com](https://hypotactic.com/) | Scansion of the lines of verse | CC BY-SA 4.0 | Scansion of the verse by David Chamberlain, hypotactic.com. |
+| [Greek and Roman Verse, hypotactic.com](https://hypotactic.com/) | Scansion of the lines of verse, and the vowel lengths of the course's words | CC BY-SA 4.0 | Scansion of the verse, and with it the vowel lengths of the words, by David Chamberlain, hypotactic.com. |
+| [Lewis and Short, A Latin Dictionary (1879), Perseus Digital Library edition](https://github.com/PerseusDL/lexica) | Vowel lengths of dictionary forms, for words the verse does not have | CC BY-SA 4.0 | Vowel lengths of dictionary forms from Lewis and Short's Latin Dictionary, text provided by the Perseus Digital Library, Tufts University (http://www.perseus.tufts.edu/). |
 
 The files in `corpus/` were converted from the publishers' XML to plain text
 with citations; they carry the licence of their source. The data of the
-treebanks, of LASLA, of Whitaker's WORDS and of Allen and Greenough is not in
-this repository: `pipeline/fetch_sources.sh` downloads it. What the app holds
-from them is the analysis of the sentences it uses.
+treebanks, of LASLA, of Whitaker's WORDS, of Allen and Greenough and of Lewis
+and Short is not in this repository: `pipeline/fetch_sources.sh` downloads
+it. What the app holds from them is the analysis of the sentences it uses
+and the vowel lengths of their words, which are an annotation beside the
+text and are worked out from the scansion, LASLA, the course's own tables
+and Lewis and Short together (`pipeline/lengths.py`). The word list of the
+Latin Macronizer (GPL 3.0) is downloaded too. It is used only to check the
+scansion and to be measured against the vowel lengths: nothing from it is
+in the app. eSpeak NG, the program that makes the sound of the reading
+aloud, is a tool and not a source: see "The reading aloud".
 
 Because PROIEL, LASLA and the digital Allen and Greenough allow
 non-commercial use only, and the Hopper texts likewise, **the app and its

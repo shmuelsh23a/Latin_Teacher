@@ -359,6 +359,16 @@
     <string name="streak_freeze_used">The last one was used on %1$s.</string>
     <string name="sounds">Sounds</string>
     <string name="sounds_hint">A short sound for a right answer, for a wrong one and for a finished lesson. They follow the media volume and are not played while the phone is set to silent or to vibrate.</string>
+    <string name="read_aloud">Listen</string>
+    <string name="cd_read_aloud">Listen to the Latin</string>
+    <string name="cd_read_aloud_line">Listen to line %1$d</string>
+    <string name="read_aloud_lines">Listen line by line</string>
+    <string name="read_aloud_lines_off">Hide the listening buttons</string>
+    <string name="read_aloud_title">Reading aloud</string>
+    <string name="read_aloud_hint">Where a sentence has a button to listen, the Latin is read by a machine\'s voice in the restored classical pronunciation. It follows the media volume and is not played while the phone is set to silent or to vibrate.</string>
+    <string name="sources_read_aloud">The reading aloud</string>
+    <string name="sources_read_aloud_text">The Latin is read aloud by eSpeak NG 1.52.0, a speech synthesiser published under the GNU General Public License, version 3 or later. It was given the sounds of the restored classical pronunciation and the length of every vowel, as worked out for this course. It is a machine\'s voice and not a person\'s, and no Latinist has checked it. A sentence with a word whose vowel lengths are not known is not read. The sound files hold short recordings that are part of eSpeak NG, and are offered under its licence, the GNU General Public License, version 3 or later; a copy of the licence is among the app\'s files beside them. The app itself and the course keep their own licences.</string>
+    <string name="sources_read_aloud_address" translatable="false">https://github.com/espeak-ng/espeak-ng</string>
     <string name="about">About</string>
     <string name="about_text">Every practice sentence was written by a Roman author or comes from the Latin Bible, and is printed as in the edition named under it. The translations and the grammar explanations were written for this course; the explanations follow Allen and Greenough\'s New Latin Grammar (1903). This version is free and for non-commercial use, because some of the linguistic analyses it relies on are licensed that way.</string>
     <string name="credits">Sources and licences</string>
@@ -408,7 +418,7 @@
     <string name="sources_intro">This course is built on the work of others. Each source is named here with the credit and the licence it asks for. Tap an address to open it in your browser.</string>
     <string name="sources_works">The texts, the analyses and the grammar</string>
     <string name="sources_changes">What was done to them</string>
-    <string name="sources_changes_text">The Latin is printed as in the editions named under each sentence. For the course the texts were cut into sentences, matched with the analyses of the treebanks and of the LASLA corpus, and chosen and put in order by the grammar they show. A few analyses were corrected, and long vowels were not marked. The scansion of the verse follows the published one and was checked again by rule.</string>
+    <string name="sources_changes_text">The Latin is printed as in the editions named under each sentence. For the course the texts were cut into sentences, matched with the analyses of the treebanks and of the LASLA corpus, and chosen and put in order by the grammar they show. A few analyses were corrected, and long vowels are not marked in what is printed. The lengths of the vowels were worked out beside the text, from the scansion of the verse, the LASLA corpus and Lewis and Short\'s dictionary; a word whose lengths could not be found has none. The scansion of the verse follows the published one and was checked again by rule.</string>
     <string name="sources_course">This course\'s own writing</string>
     <string name="sources_course_text">The translations, notes, questions and grammar explanations were written for this course by Claude, an AI model made by Anthropic, on the basis of Allen and Greenough\'s New Latin Grammar. The Bible passages are given in the Douay-Rheims translation. They have not been reviewed by a teacher of Latin. Because some of the sources may only be shared for non-commercial use and under the same terms, the course content is offered under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 licence. The app is free, has no advertising and sells nothing.</string>
     <string name="sources_makers">Who made it</string>

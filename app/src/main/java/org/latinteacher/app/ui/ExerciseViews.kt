@@ -347,7 +347,7 @@ fun GapView(content: Content, ex: GapExercise, state: AnswerState, result: Boole
 @Composable
 fun TilesView(content: Content, ex: TilesExercise, state: AnswerState, result: Boolean?) {
     Prompt(stringResource(R.string.q_tiles))
-    LatinSentence(content, ex.sentence)
+    LatinSentence(content, ex.sentence, aloud = true)     // its meaning is asked: hearing it answers nothing
     Source(ex.sentence, translation = false)
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -376,7 +376,7 @@ fun TilesView(content: Content, ex: TilesExercise, state: AnswerState, result: B
 @Composable
 fun TranslateView(content: Content, ex: TranslateExercise, state: AnswerState, result: Boolean?) {
     Prompt(stringResource(R.string.q_translate))
-    LatinSentence(content, ex.sentence)
+    LatinSentence(content, ex.sentence, aloud = true)     // its meaning is asked: hearing it answers nothing
     Source(ex.sentence, translation = false)
     val open = result == null && !state.comparing
     val fieldName = stringResource(R.string.translate_hint)

@@ -112,7 +112,7 @@ installed. After 14 days the Console lets you apply for production access.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc13`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc14`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 
@@ -142,9 +142,26 @@ a few hours to a few days.
   ([roadmap R8](../reports/roadmap-r8.md)). Listen to the candidates in
   `studies/sounds/index.html` and to the app on a phone, with the phone
   set to silent too, before an upload.
+- The Latin read aloud, new in 1.0-rc14, has been heard by nobody and has
+  run on no device ([roadmap R9](../reports/roadmap-r9.md)). A bundle
+  built as this file says does not carry the sound and shows no button:
+  the sound is a pack of 24.7 MB, which only a build made with
+  `-PreadAloudPack` carries. **For Google Play the pack has to become an
+  on-demand feature module, and that is not built**; the report says what
+  remains. Until then an upload is the app without the reading aloud.
+  The sound is under the GNU General Public License, version 3 or later,
+  since the owner's decision of 2026-12-10 (`LICENSE.md`, "The reading
+  aloud"). **Before a build with the pack is given to anyone else**, two
+  things: the GPL asks that the source go with it or be offered, and the
+  source of the sound is this repository, which is private, so make the
+  repository public first or give the source with the build (the
+  licence's text is in the build already); and one question stands at
+  the top of the report that nobody qualified has read, whether a sound
+  made from vowel lengths that rest on a non-commercial source may go
+  under the GPL.
 - Nobody who knows Latin has reviewed the content. The listing and the app
   both say so.
-- Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.3 MB, of which
+- Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.4 MB, of which
   the course itself is most. The shrunk build was run on an emulator, not
   on a phone. To try it on a device before an upload:
   `./gradlew :app:assembleRelease -PdebugSigned`.

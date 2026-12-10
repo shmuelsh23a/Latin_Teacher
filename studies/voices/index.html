@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cicero: voices for the Latin read aloud</title>
+<style>
+  body { font-family: sans-serif; max-width: 52em; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #1c1b1f; background: #fffbfe; }
+  h2 { margin-top: 1.6em; }
+  h3 { font-size: 1em; font-weight: normal; margin: 1.8em 0 0.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+  th, td { padding: 0.5em 0.6em; border-bottom: 1px solid #ddd; vertical-align: top; text-align: left; }
+  tr.used td { background: #eef4e6; }
+  button { font-size: 1em; padding: 0.5em 0.8em; margin: 0.15em 0.2em 0.15em 0; cursor: pointer; }
+  .latin { font-size: 1.25em; margin: 0.2em 0; }
+  .marked { font-size: 1.1em; margin: 0.2em 0; color: #33691e; }
+  .sounds { font-family: monospace; margin: 0.2em 0; color: #555; }
+  .english { margin: 0.2em 0; font-style: italic; }
+  .cite { font-style: normal; color: #555; }
+  #said { min-height: 1.5em; color: #8a1c1c; }
+</style>
+</head>
+<body>
+<h1>Cicero: voices for the Latin read aloud</h1>
+<p>Twenty sentences of the course, each in every candidate voice (roadmap item R9). Under each sentence
+stand the Latin as the app prints it, the same with the vowel lengths the course now holds for it (a
+macron on each long vowel), its sounds in the International Phonetic Alphabet as
+<code>pipeline/phonemes.py</code> works them out from those lengths, and the translation. A voice that is
+given the sounds is given these in its own letters; one voice reads the marked text, and one the plain
+text. Press a button to hear a voice.</p>
+<p>The files beside this page are MP3 at 48k bits a second, which every browser plays. The app's own
+files are Opus at 20k bits a second, a different coding of the same sound: what is heard here is not
+bit for bit what the phone plays.</p>
+<p>The row marked in green is the voice the app's sound is made in now, <strong>espeak</strong>. That
+choice was made without hearing any of them: the files were made by a script,
+<code>pipeline/speak.py</code>, in a session that cannot hear, and are measured, not listened to. The
+choice is yours. To choose another, name it to a working session, or change <code>VOICE</code> in the
+script and run it. No Latinist has checked the vowel lengths or the pronunciation.</p>
+
+<p id="said" role="status"></p>
+<h2>The voices</h2>
+<table>
+<tr><th>Voice</th><th>Tool and its licence</th><th>May the app ship what it speaks?</th><th>Restored classical pronunciation?</th><th>Measured</th></tr>
+<tr class="used"><td><strong>espeak</strong><br>eSpeak NG, Latin voice, given the sounds</td><td>eSpeak NG 1.52.0<br>GPL 3.0 or later</td><td>GPL 3.0 or later, by the owner&#x27;s decision of 2026-12-10. eSpeak NG makes its vowels and m, n, l, w and j (the v of vir and the i of iam) from tables of formants, but plays every stop and fricative (p, b, t, d, k, g, f, s, h) and the r, wholly or in part, from short recordings in its own data: about two thirds of the consonants spoken, in all but two of the 2,957 files of the course. Whether that makes the files a work the GPL covers has not been read by anyone qualified; they are offered under it so that the question does not have to be answered.</td><td>Yes: its Latin voice follows Allen&#x27;s Vox Latina, and here each sound, length and stress is given to it from the course&#x27;s vowel lengths.</td><td>88.2 s for the twenty; 3.6 syllables a second; 12% silence; loudest sample -2.5 dB; 0 clipped.<br>A word with the long vowel is 1.13 times as long as its twin with the short one, on average of 8 pairs; longer in 8 of them.</td></tr>
+<tr><td><strong>espeak-text</strong><br>eSpeak NG, Latin voice, reading the marked text by its own rules</td><td>eSpeak NG 1.52.0<br>GPL 3.0 or later</td><td>As above.</td><td>Yes, by its own rules: it reads the macrons, and puts the stress by its own count of syllables. It knows no elision and takes every i and u as the text prints them.</td><td>88.1 s for the twenty; 3.6 syllables a second; 11% silence; loudest sample -2.5 dB; 0 clipped.<br>A word with the long vowel is 1.13 times as long as its twin with the short one, on average of 8 pairs; longer in 8 of them.</td></tr>
+<tr><td><strong>mms</strong><br>MMS, Latin (Meta, facebook/mms-tts-lat)</td><td>VITS model of the Massively Multilingual Speech project, run with transformers<br>CC BY-NC 4.0 (the model); Apache 2.0 (transformers)</td><td>Non-commercial use only, with credit: the model&#x27;s licence is taken to bind what is made with it.</td><td>No. It reads the letters without marks of length, as it learned them from recordings of the Bible read in Latin: it cannot be told a length or a stress.</td><td>82.0 s for the twenty; 3.9 syllables a second; 16% silence; loudest sample -0.3 dB; 0 clipped.<br>It cannot be given a length, so the pairs cannot be measured.</td></tr>
+<tr><td><strong>piper-it</strong><br>Piper, Italian voice Paola, given the sounds</td><td>Piper 1.9.0 with the voice it_IT-paola-medium<br>GPL 3.0 (Piper); MIT (the voice), trained on recordings under CC0 from a base model trained on the Hi-Fi TTS recordings</td><td>No restriction is known for the voice and its own recordings. The base model&#x27;s recordings (Hi-Fi TTS) are believed to be under CC BY 4.0, which asks for credit; that was not checked here.</td><td>In part: the sounds given are the restored ones, spoken by a voice that learned Italian. Italian has no long vowels of its own, no h and no y.</td><td>85.5 s for the twenty; 3.5 syllables a second; 14% silence; loudest sample -2.5 dB; 0 clipped.<br>A word with the long vowel is 1.05 times as long as its twin with the short one, on average of 8 pairs; longer in 6 of them. This voice draws its rhythm by lot: made again, its files and these figures are not the same.</td></tr>
+<tr><td><strong>piper-fi</strong><br>Piper, Finnish voice Harri, given the sounds</td><td>Piper 1.9.0 with the voice fi_FI-harri-medium<br>GPL 3.0 (Piper); MIT (the voice), trained on recordings under CC0 from a base model trained on recordings under CC0</td><td>No restriction is known: the voice and its recordings are free for any use.</td><td>In part: Finnish has long and short vowels and double consonants as Latin has, but its v is not [w], it stresses every word on its first syllable, and b, g and f are rare in it.</td><td>89.8 s for the twenty; 3.4 syllables a second; 22% silence; loudest sample -6.5 dB; 0 clipped.<br>A word with the long vowel is 0.76 times as long as its twin with the short one, on average of 8 pairs; longer in 2 of them. This voice draws its rhythm by lot: made again, its files and these figures are not the same.</td></tr>
+<tr><td><strong>kokoro-it</strong><br>Kokoro, Italian voice Nicola, given the sounds</td><td>Kokoro 1.0 (82 million parameters), run with kokoro-onnx 0.6.1<br>Apache 2.0 (the model and its voices); MIT (kokoro-onnx)</td><td>No restriction: Apache 2.0 asks nothing of what the model speaks.</td><td>In part, as the other Italian voice.</td><td>92.1 s for the twenty; 3.3 syllables a second; 10% silence; loudest sample -2.6 dB; 0 clipped.<br>A word with the long vowel is 1.01 times as long as its twin with the short one, on average of 8 pairs; longer in 4 of them.</td></tr>
+</table>
+<h2>The twenty sentences</h2>
+<section>
+<h3>1. The same word short and long: <i>parva</i> the nominative, <i>parvā</i> the ablative.</h3>
+<p class="latin">parva fuit, si prima velis elementa referre, Roma, sed in parva spes tamen huius erat.</p>
+<p class="marked">parva fuit, sī prīma velīs elementa referre, Rōma, sed in parvā spēs tamen huius erat.</p>
+<p class="sounds">pˈarwa fˈʊɪt, siː prˈiːma wˈɛliːs ɛlɛmˈɛnta rɛfˈɛrrɛ, rˈoːma, sɛd ɪn pˈarwaː spˈeːs tˈamɛn hˈʊjjʊs ˈɛrat.</p>
+<p class="english">Rome was small, if you wish to recall her first beginnings, but in that small Rome there was nevertheless the hope of this one. <span class="cite">Ovid, Fasti 3.179</span></p>
+<p><button type="button" data-sound="01-espeak.mp3">espeak</button>
+<button type="button" data-sound="01-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="01-mms.mp3">mms</button>
+<button type="button" data-sound="01-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="01-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="01-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>2. <i>illa</i> and <i>illā</i>, <i>hāc</i> and <i>haec</i> in one couplet; an elision (<i>illa est</i>).</h3>
+<p class="latin">Pulchrior hac illa est, haec est quoque pulchrior illa; Et magis haec nobis, et magis illa placet!</p>
+<p class="marked">Pulchrior hāc illa est, haec est quoque pulchrior illā; Et magis haec nōbīs, et magis illa placet!</p>
+<p class="sounds">pˈʊlkʰrɪɔr hˈaːk ˈɪll ˈɛst, hˈaɪ̯k ˈɛst kwˈɔkwɛ pˈʊlkʰrɪɔr ˈɪllaː; ɛt mˈaɡɪs hˈaɪ̯k nˈoːbiːs, ɛt mˈaɡɪs ˈɪlla plˈakɛt!</p>
+<p class="english">That one is more beautiful than this, this one too is more beautiful than that; and this one pleases me more, and that one pleases me more! <span class="cite">Ovid, Amores 2.10.7</span></p>
+<p><button type="button" data-sound="02-espeak.mp3">espeak</button>
+<button type="button" data-sound="02-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="02-mms.mp3">mms</button>
+<button type="button" data-sound="02-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="02-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="02-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>3. The ablative <i>nātūrā</i> beside the nominative <i>vīta</i>; v as [w].</h3>
+<p class="latin">brevis a natura vita nobis data est</p>
+<p class="marked">brevis ā nātūrā vīta nōbīs data est</p>
+<p class="sounds">brˈɛwɪs aː naːtˈuːraː wˈiːta nˈoːbiːs dˈata ˈɛst.</p>
+<p class="english">A short life has been given to us by nature. <span class="cite">Cicero, Philippicae 14.32</span></p>
+<p><button type="button" data-sound="03-espeak.mp3">espeak</button>
+<button type="button" data-sound="03-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="03-mms.mp3">mms</button>
+<button type="button" data-sound="03-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="03-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="03-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>4. <i>puella</i>, nominative: the last a short, the double l held.</h3>
+<p class="latin">puella non est mortua, sed dormit.</p>
+<p class="marked">puella nōn est mortua, sed dormit.</p>
+<p class="sounds">pʊˈɛlla nˈoːn ˈɛst mˈɔrtʊa, sɛd dˈɔrmɪt.</p>
+<p class="english">The girl is not dead, but is sleeping. <span class="cite">Vulgate, Mark 5.39</span></p>
+<p><button type="button" data-sound="04-espeak.mp3">espeak</button>
+<button type="button" data-sound="04-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="04-mms.mp3">mms</button>
+<button type="button" data-sound="04-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="04-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="04-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>5. Two short vowels side by side are two syllables: <i>de-us</i>, not the diphthong of <i>heus</i>.</h3>
+<p class="latin">est deus in nobis</p>
+<p class="marked">est deus in nōbīs</p>
+<p class="sounds">ˈɛst dˈɛʊs ɪn nˈoːbiːs.</p>
+<p class="english">There is a god in us. <span class="cite">Ovid, Fasti 6.5</span></p>
+<p><button type="button" data-sound="05-espeak.mp3">espeak</button>
+<button type="button" data-sound="05-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="05-mms.mp3">mms</button>
+<button type="button" data-sound="05-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="05-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="05-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>6. Stress by length: <i>pugnāre</i> on its long second syllable, <i>fugere</i> on its first.</h3>
+<p class="latin">Si pugnare non vultis, licet fugere.</p>
+<p class="marked">Sī pugnāre nōn vultis, licet fugere.</p>
+<p class="sounds">siː pʊŋnˈaːrɛ nˈoːn wˈʊltɪs, lˈɪkɛt fˈʊɡɛrɛ.</p>
+<p class="english">If you do not want to fight, you are allowed to flee. <span class="cite">Seneca, De Providentia 1.6.7</span></p>
+<p><button type="button" data-sound="06-espeak.mp3">espeak</button>
+<button type="button" data-sound="06-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="06-mms.mp3">mms</button>
+<button type="button" data-sound="06-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="06-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="06-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>7. Stress by length: <i>habēre</i>, <i>ēripitur</i>, <i>habuisse</i>.</h3>
+<p class="latin">Habere eripitur, habuisse numquam.</p>
+<p class="marked">Habēre ēripitur, habuisse numquam.</p>
+<p class="sounds">habˈeːrɛ eːrˈɪpɪtʊr, habʊˈɪssɛ nˈʊmkwam.</p>
+<p class="english">Having is snatched away, having had never. <span class="cite">Seneca, Epistulae Morales 16.98.11</span></p>
+<p><button type="button" data-sound="07-espeak.mp3">espeak</button>
+<button type="button" data-sound="07-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="07-mms.mp3">mms</button>
+<button type="button" data-sound="07-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="07-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="07-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>8. <i>vēnit</i>, he came: the e long.</h3>
+<p class="latin">venit Romam Ligus</p>
+<p class="marked">vēnit Rōmam Ligus</p>
+<p class="sounds">wˈeːnɪt rˈoːmam lˈɪɡʊs.</p>
+<p class="english">Ligus came to Rome. <span class="cite">Cicero, In C. Verrem 2.1.126</span></p>
+<p><button type="button" data-sound="08-espeak.mp3">espeak</button>
+<button type="button" data-sound="08-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="08-mms.mp3">mms</button>
+<button type="button" data-sound="08-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="08-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="08-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>9. <i>venit</i>, it comes: the same letters, the e short.</h3>
+<p class="latin">nox tibi longa venit, nec reditura dies.</p>
+<p class="marked">nox tibi longa venit, nec reditūra diēs.</p>
+<p class="sounds">nˈɔks tˈɪbɪ lˈɔŋɡa wˈɛnɪt, nɛk rɛdɪtˈuːra dˈɪeːs.</p>
+<p class="english">A long night is coming for you, and a day that will not return. <span class="cite">Propertius, Elegiae 2.15.24</span></p>
+<p><button type="button" data-sound="09-espeak.mp3">espeak</button>
+<button type="button" data-sound="09-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="09-mms.mp3">mms</button>
+<button type="button" data-sound="09-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="09-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="09-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>10. Elision in verse, twice: <i>Conticuēr(e) omnēs, intentīqu(e) ōra</i>; the stress before -que.</h3>
+<p class="latin">Conticuere omnes, intentique ora tenebant.</p>
+<p class="marked">Conticuēre omnēs, intentīque ōra tenēbant.</p>
+<p class="sounds">kɔntɪkʊˈeːr ˈɔmneːs, ɪntɛntˈiːkw ˈoːra tɛnˈeːbant.</p>
+<p class="english">All fell silent and, intent, held their gaze. <span class="cite">Virgil, Aeneid 2.1</span></p>
+<p><button type="button" data-sound="10-espeak.mp3">espeak</button>
+<button type="button" data-sound="10-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="10-mms.mp3">mms</button>
+<button type="button" data-sound="10-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="10-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="10-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>11. <i>domuī</i>, three syllables, beside <i>huic</i>, one: u and i apart, and as a diphthong. (The Italian and the Finnish voices have no such diphthong and are given u and i for both.)</h3>
+<p class="latin">hodie salus domui huic facta est</p>
+<p class="marked">hodiē salūs domuī huic facta est</p>
+<p class="sounds">hˈɔdɪeː sˈaluːs dˈɔmʊiː hˈʊɪ̯k fˈakta ˈɛst.</p>
+<p class="english">Today salvation has come to this house. <span class="cite">Vulgate, Luke 19.9</span></p>
+<p><button type="button" data-sound="11-espeak.mp3">espeak</button>
+<button type="button" data-sound="11-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="11-mms.mp3">mms</button>
+<button type="button" data-sound="11-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="11-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="11-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>12. The stress before -que (<i>virumque</i>); <i>Trōiae</i>, its i between vowels said double; qu.</h3>
+<p class="latin">Arma virumque cano, Troiae qui primus ab oris</p>
+<p class="marked">Arma virumque canō, Trōiae quī prīmus ab ōrīs</p>
+<p class="sounds">ˈarma wɪrˈʊmkwɛ kˈanoː, trˈoːjjaɪ̯ kwˈiː prˈiːmʊs ab ˈoːriːs.</p>
+<p class="english">(Of the sentence, or the two, that this line is part of:) I sing of arms and of the man who first came from the shores of Troy to Italy and the Lavinian coast, an exile by fate; much was he tossed on land and on the deep by the power of the gods above, because of the unforgetting anger of savage Juno; much he suffered in war as well, until he could found a city and bring his gods to Latium; from this came the Latin race, the Alban fathers, and the walls of lofty Rome. <span class="cite">Virgil, Aeneid 1.1–11</span></p>
+<p><button type="button" data-sound="12-espeak.mp3">espeak</button>
+<button type="button" data-sound="12-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="12-mms.mp3">mms</button>
+<button type="button" data-sound="12-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="12-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="12-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>13. Elision in verse: <i>Ōd(ī) et amō</i>, <i>quār(ē) id</i>.</h3>
+<p class="latin">Odi et amo. quare id faciam fortasse requiris</p>
+<p class="marked">Ōdī et amō. quārē id faciam fortasse requīris</p>
+<p class="sounds">ˈoːd ɛt ˈamoː. kwˈaːr ˈɪd fˈakɪam fɔrtˈassɛ rɛkwˈiːrɪs.</p>
+<p class="english">(Of the sentence, or the two, that this line is part of:) I hate and I love. Perhaps you ask why I do this. <span class="cite">Catullus, Carmina 85</span></p>
+<p><button type="button" data-sound="13-espeak.mp3">espeak</button>
+<button type="button" data-sound="13-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="13-mms.mp3">mms</button>
+<button type="button" data-sound="13-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="13-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="13-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>14. qu, gn as [ŋn], au, and the stress before -ne.</h3>
+<p class="latin">Quisquamne regno gaudet?</p>
+<p class="marked">Quisquamne rēgnō gaudet?</p>
+<p class="sounds">kwɪskwˈamnɛ rˈeːŋnoː ɡˈaʊ̯dɛt?</p>
+<p class="english">Does anyone rejoice in kingship? <span class="cite">Seneca, Oedipus 6</span></p>
+<p><button type="button" data-sound="14-espeak.mp3">espeak</button>
+<button type="button" data-sound="14-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="14-mms.mp3">mms</button>
+<button type="button" data-sound="14-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="14-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="14-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>15. gn; c hard before ae (<i>Caesar</i>) and g hard before i (<i>intellegit</i>); h.</h3>
+<p class="latin">Agnoscit hominem Caesar remque intellegit.</p>
+<p class="marked">Agnōscit hominem Caesar remque intellegit.</p>
+<p class="sounds">aŋnˈoːskɪt hˈɔmɪnɛm kˈaɪ̯sar rˈɛmkwɛ ɪntˈɛllɛɡɪt.</p>
+<p class="english">Caesar recognises the man and understands the matter. <span class="cite">Phaedrus, Fabulae 2.5.19</span></p>
+<p><button type="button" data-sound="15-espeak.mp3">espeak</button>
+<button type="button" data-sound="15-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="15-mms.mp3">mms</button>
+<button type="button" data-sound="15-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="15-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="15-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>16. g hard before e (<i>Ingeniō</i>), c hard before i (<i>faciēs, conciliante</i>).</h3>
+<p class="latin">Ingenio facies conciliante placet.</p>
+<p class="marked">Ingeniō faciēs conciliante placet.</p>
+<p class="sounds">ɪŋɡˈɛnɪoː fˈakɪeːs kɔŋkɪlɪˈantɛ plˈakɛt.</p>
+<p class="english">A face pleases when character recommends it. <span class="cite">Ovid, Medicamina faciei femineae 1.44</span></p>
+<p><button type="button" data-sound="16-espeak.mp3">espeak</button>
+<button type="button" data-sound="16-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="16-mms.mp3">mms</button>
+<button type="button" data-sound="16-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="16-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="16-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>17. v as [w], three times; c hard before ī (<i>vincī</i>).</h3>
+<p class="latin">Sed voluit vinci viribus illa tamen.</p>
+<p class="marked">Sed voluit vincī vīribus illa tamen.</p>
+<p class="sounds">sɛd wˈɔlʊɪt wˈɪŋkiː wˈiːrɪbʊs ˈɪlla tˈamɛn.</p>
+<p class="english">But yet she wanted to be conquered by force. <span class="cite">Ovid, Ars Amatoria 1.700</span></p>
+<p><button type="button" data-sound="17-espeak.mp3">espeak</button>
+<button type="button" data-sound="17-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="17-mms.mp3">mms</button>
+<button type="button" data-sound="17-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="17-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="17-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>18. The diphthongs oe and ae (<i>poenās, paenitentiā</i>); a long final ā.</h3>
+<p class="latin">Fere dat poenas turpi paenitentia.</p>
+<p class="marked">Ferē dat poenās turpī paenitentiā.</p>
+<p class="sounds">fˈɛreː dˈat pˈɔɪ̯naːs tˈʊrpiː paɪ̯nɪtˈɛntɪaː.</p>
+<p class="english">(Of the sentence, or the two, that this line is part of:) He who is glad to be praised in sly words generally pays for it with shameful regret. <span class="cite">Phaedrus, Fabulae 1.13</span></p>
+<p><button type="button" data-sound="18-espeak.mp3">espeak</button>
+<button type="button" data-sound="18-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="18-mms.mp3">mms</button>
+<button type="button" data-sound="18-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="18-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="18-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>19. ch as k with a breath after it, and the Greek y.</h3>
+<p class="latin">Salve, Chrysale.</p>
+<p class="marked">Salvē, Chrȳsale.</p>
+<p class="sounds">sˈalweː, kʰrˈyːsalɛ.</p>
+<p class="english">Hello, Chrysalus. <span class="cite">Plautus, Bacchides 2.2.182b</span></p>
+<p><button type="button" data-sound="19-espeak.mp3">espeak</button>
+<button type="button" data-sound="19-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="19-mms.mp3">mms</button>
+<button type="button" data-sound="19-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="19-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="19-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<section>
+<h3>20. A long sentence of Cicero's.</h3>
+<p class="latin">quam diu quisquam erit qui te defendere audeat, vives, et vives ita ut nunc vivis, multis meis et firmis praesidiis obsessus ne commovere te contra rem publicam possis.</p>
+<p class="marked">quam diū quisquam erit quī tē dēfendere audeat, vīvēs, et vīvēs ita ut nunc vīvis, multīs meīs et firmīs praesidiīs obsessus nē commovēre tē contrā rem pūblicam possīs.</p>
+<p class="sounds">kwam dˈɪuː kwˈɪskwam ˈɛrɪt kwˈiː tˈeː deːfˈɛndɛrɛ ˈaʊ̯dɛat, wˈiːweːs, ɛt wˈiːweːs ˈɪta ʊt nˈʊŋk wˈiːwɪs, mˈʊltiːs mˈɛiːs ɛt fˈɪrmiːs praɪ̯sˈɪdɪiːs ɔpsˈɛssʊs neː kɔmmɔwˈeːrɛ tˈeː kˈɔntraː rˈɛm pˈuːblɪkam pˈɔssiːs.</p>
+<p class="english">As long as there is anyone who dares to defend you, you will live; and you will live as you live now, hemmed in by my many strong guards, so that you cannot stir against the state. <span class="cite">Cicero, In Catilinam 1.6</span></p>
+<p><button type="button" data-sound="20-espeak.mp3">espeak</button>
+<button type="button" data-sound="20-espeak-text.mp3">espeak-text</button>
+<button type="button" data-sound="20-mms.mp3">mms</button>
+<button type="button" data-sound="20-piper-it.mp3">piper-it</button>
+<button type="button" data-sound="20-piper-fi.mp3">piper-fi</button>
+<button type="button" data-sound="20-kokoro-it.mp3">kokoro-it</button></p>
+</section>
+<script>
+  // Each button plays the file named on it, which lies beside this page. Nothing is fetched from anywhere else.
+  var said = document.getElementById("said");
+  var playing = null;
+  document.querySelectorAll("button[data-sound]").forEach(function (button) {
+    var sound = new Audio(button.dataset.sound);
+    sound.preload = "none";
+    button.addEventListener("click", function () {
+      said.textContent = "";
+      if (playing) { playing.pause(); }
+      playing = sound;
+      sound.currentTime = 0;
+      sound.play().catch(function () {
+        said.textContent = "This browser could not play " + button.dataset.sound + ".";
+      });
+    });
+  });
+</script>
+</body>
+</html>

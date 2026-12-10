@@ -14,11 +14,12 @@ val copyRobolectricSdk by tasks.registering(Copy::class) {
 
 // The extras this build has, by name (docs/PLAN.md, section 8: every extra is a module).
 // -Pfeatures=none builds the app without any; -Pfeatures=a,b with those only.
-val allFeatures = listOf("streakFreeze", "sounds")
+val allFeatures = listOf("streakFreeze", "sounds", "readAloud")
 val features = providers.gradleProperty("features").orNull
     ?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() && it != "none" }
     ?.onEach { require(it in allFeatures) { "unknown feature $it: the features are $allFeatures" } }
     ?: allFeatures
+val readAloudPack = providers.gradleProperty("readAloudPack").orNull.let { it != null && it != "false" }
 
 android {
     namespace = "org.latinteacher.app"
@@ -28,10 +29,11 @@ android {
         applicationId = "org.latinteacher.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 23
-        versionName = "1.0-rc13"
+        versionCode = 24
+        versionName = "1.0-rc14"
         buildConfigField("boolean", "STREAK_FREEZE", ("streakFreeze" in features).toString())
         buildConfigField("boolean", "SOUNDS", ("sounds" in features).toString())
+        buildConfigField("boolean", "READ_ALOUD", ("readAloud" in features).toString())
     }
     // The upload key is yours alone and is never in the repository. The build signs the release when it is
     // given one in the environment (docs/store/release.md); without it the release bundle is unsigned.
@@ -70,7 +72,24 @@ android {
         buildConfig = true
     }
     androidResources {
-        noCompress += "db"
+        // a file of the read-aloud pack is played from where it lies in the APK, so it is stored as it is
+        noCompress += listOf("db", "ogg")
+    }
+    // The sound of the course (roadmap R9) is not in the app as built: it is a pack of its own, which the
+    // store is to deliver on demand. -PreadAloudPack builds an app that carries the pack inside it, to be
+    // installed from a file: the folder packs/readAloud becomes part of the app's assets.
+    if (readAloudPack) {
+        require("readAloud" in features) { "-PreadAloudPack needs the feature readAloud" }
+        val pack = file("packs/readAloud/readaloud")
+        require(pack.resolve("index.json").isFile) { "the pack is not in app/packs/readAloud: pipeline/speak.py makes it" }
+        // the list alone would build an app with a button on every sentence and no sound behind any. The
+        // list is read as an input of the configuration, so that a changed list is looked at again
+        val list = providers.fileContents(layout.projectDirectory.file("packs/readAloud/readaloud/index.json")).asText.get()
+        val named = (groovy.json.JsonSlurper().parseText(list) as Map<*, *>)["names"] as? List<*>
+            ?: error("the pack's list names no sounds: pipeline/speak.py makes it")
+        val missing = named.count { !pack.resolve("$it.ogg").isFile }
+        require(missing == 0) { "not in app/packs/readAloud: $missing of the sounds that the pack's list names (pipeline/speak.py makes them)" }
+        sourceSets["main"].assets.srcDir("packs/readAloud")
     }
     testOptions {
         unitTests {
@@ -81,6 +100,9 @@ android {
                 it.systemProperty("robolectric.dependency.dir", robolectricSdkDir.get().asFile.path)
                 it.systemProperty("roborazzi.test.record", "true")
                 it.systemProperty("a11y.strict", providers.gradleProperty("a11yStrict").getOrElse("true"))
+                it.systemProperty("readAloudPack", readAloudPack.toString())      // ReadAloudTest then reads the pack
+                // the walk through the app reads the pack's list from where it lies, in every build
+                it.inputs.files(fileTree("packs/readAloud/readaloud") { include("index.json") })
                 it.maxHeapSize = "2g"
             }
         }

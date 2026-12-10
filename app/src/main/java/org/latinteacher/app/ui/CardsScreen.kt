@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.latinteacher.app.R
+import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.model.Block
 import org.latinteacher.app.model.Card
 import org.latinteacher.app.model.Content
@@ -99,6 +100,8 @@ fun CardBody(content: Content, card: Card) {
                     color = MaterialTheme.colorScheme.onSecondaryContainer)
                 Text(block.citation, style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f))
+                // what the extras put beside a sentence that stands by itself
+                block.sentence?.let { Extras.BesideSentence(it) }
                 if (block.note.isNotEmpty()) {
                     Text(markup(block.note), style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.padding(top = 6.dp))

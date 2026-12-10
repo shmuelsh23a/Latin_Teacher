@@ -130,6 +130,24 @@ data class SyllableExercise(
     val rule: String get() = options.first { it in answers }
 }
 
+/**
+ * The sentence of an exercise that may be heard only once the answer has been given, in a build that reads
+ * the Latin aloud. Hearing it sooner would answer the question, or help to: a word left out or to be put in
+ * its place is spoken, and so is the length of every vowel, which tells the ablative *puellā* from the
+ * nominative *puella* and is what a line of verse is scanned by. Null where there is no sentence to hear, or
+ * where its meaning is what is asked (the tiles, the translation) and it may be heard from the first.
+ */
+val Exercise.heardAfterAnswer: Sentence?
+    get() = when (this) {
+        is ParseExercise -> sentence
+        is GapExercise -> sentence
+        is FindExercise -> sentence
+        is BuildExercise -> sentence
+        is ScanExercise -> sentence
+        is SyllableExercise -> sentence
+        is TilesExercise, is TranslateExercise, is PassageExercise, is PairsExercise, is TableExercise -> null
+    }
+
 data class CellRef(val row: Int, val col: Int)
 
 /** A declension or conjugation table with some cells left empty. */

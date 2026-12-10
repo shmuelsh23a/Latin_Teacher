@@ -1,0 +1,1272 @@
+{
+ "voices": {
+  "espeak": {
+   "seconds": 88.2,
+   "clipped": 0,
+   "peak_db": -2.5,
+   "silence": 0.12,
+   "syllables_a_second": 3.56,
+   "pairs": [
+    [
+     "mālum",
+     582,
+     680
+    ],
+    [
+     "vēnit",
+     535,
+     622
+    ],
+    [
+     "pōpulus",
+     714,
+     789
+    ],
+    [
+     "lēvis",
+     572,
+     658
+    ],
+    [
+     "līber",
+     584,
+     671
+    ],
+    [
+     "rosā",
+     556,
+     631
+    ],
+    [
+     "puellā",
+     695,
+     758
+    ],
+    [
+     "manūs",
+     580,
+     618
+    ]
+   ],
+   "long_to_short": 1.13,
+   "pairs_longer": 8
+  },
+  "espeak-text": {
+   "seconds": 88.1,
+   "clipped": 0,
+   "peak_db": -2.5,
+   "silence": 0.11,
+   "syllables_a_second": 3.57,
+   "pairs": [
+    [
+     "mālum",
+     582,
+     680
+    ],
+    [
+     "vēnit",
+     535,
+     622
+    ],
+    [
+     "pōpulus",
+     714,
+     789
+    ],
+    [
+     "lēvis",
+     572,
+     658
+    ],
+    [
+     "līber",
+     584,
+     671
+    ],
+    [
+     "rosā",
+     556,
+     631
+    ],
+    [
+     "puellā",
+     695,
+     758
+    ],
+    [
+     "manūs",
+     580,
+     618
+    ]
+   ],
+   "long_to_short": 1.13,
+   "pairs_longer": 8
+  },
+  "mms": {
+   "seconds": 82.0,
+   "clipped": 0,
+   "peak_db": -0.3,
+   "silence": 0.16,
+   "syllables_a_second": 3.91,
+   "pairs": [],
+   "long_to_short": null,
+   "pairs_longer": 0
+  },
+  "piper-it": {
+   "seconds": 85.5,
+   "clipped": 0,
+   "peak_db": -2.5,
+   "silence": 0.14,
+   "syllables_a_second": 3.53,
+   "pairs": [
+    [
+     "mālum",
+     895,
+     907
+    ],
+    [
+     "vēnit",
+     905,
+     1029
+    ],
+    [
+     "pōpulus",
+     973,
+     1089
+    ],
+    [
+     "lēvis",
+     1051,
+     1123
+    ],
+    [
+     "līber",
+     936,
+     916
+    ],
+    [
+     "rosā",
+     921,
+     909
+    ],
+    [
+     "puellā",
+     785,
+     825
+    ],
+    [
+     "manūs",
+     998,
+     1037
+    ]
+   ],
+   "long_to_short": 1.05,
+   "pairs_longer": 6
+  },
+  "piper-fi": {
+   "seconds": 89.8,
+   "clipped": 0,
+   "peak_db": -6.5,
+   "silence": 0.22,
+   "syllables_a_second": 3.38,
+   "pairs": [
+    [
+     "mālum",
+     1319,
+     725
+    ],
+    [
+     "vēnit",
+     941,
+     645
+    ],
+    [
+     "pōpulus",
+     746,
+     691
+    ],
+    [
+     "lēvis",
+     1121,
+     865
+    ],
+    [
+     "līber",
+     1317,
+     586
+    ],
+    [
+     "rosā",
+     1041,
+     1105
+    ],
+    [
+     "puellā",
+     696,
+     764
+    ],
+    [
+     "manūs",
+     1914,
+     1083
+    ]
+   ],
+   "long_to_short": 0.76,
+   "pairs_longer": 2
+  },
+  "kokoro-it": {
+   "seconds": 92.1,
+   "clipped": 0,
+   "peak_db": -2.6,
+   "silence": 0.1,
+   "syllables_a_second": 3.27,
+   "pairs": [
+    [
+     "mālum",
+     971,
+     947
+    ],
+    [
+     "vēnit",
+     883,
+     897
+    ],
+    [
+     "pōpulus",
+     1016,
+     1077
+    ],
+    [
+     "lēvis",
+     893,
+     968
+    ],
+    [
+     "līber",
+     993,
+     968
+    ],
+    [
+     "rosā",
+     947,
+     933
+    ],
+    [
+     "puellā",
+     973,
+     1009
+    ],
+    [
+     "manūs",
+     971,
+     947
+    ]
+   ],
+   "long_to_short": 1.01,
+   "pairs_longer": 4
+  }
+ },
+ "absent": {},
+ "sentences": [
+  {
+   "name": "s1483581361",
+   "text": "parva fuit, si prima velis elementa referre, Roma, sed in parva spes tamen huius erat.",
+   "marked": "parva fuit, sī prīma velīs elementa referre, Rōma, sed in parvā spēs tamen huius erat.",
+   "sounds": "pˈarwa fˈʊɪt, siː prˈiːma wˈɛliːs ɛlɛmˈɛnta rɛfˈɛrrɛ, rˈoːma, sɛd ɪn pˈarwaː spˈeːs tˈamɛn hˈʊjjʊs ˈɛrat.",
+   "files": {
+    "espeak": {
+     "seconds": 8.35,
+     "clipped": 0,
+     "peak_db": -3.2,
+     "silence": 0.14,
+     "syllables_a_second": 3.47
+    },
+    "espeak-text": {
+     "seconds": 8.48,
+     "clipped": 0,
+     "peak_db": -2.6,
+     "silence": 0.14,
+     "syllables_a_second": 3.42
+    },
+    "mms": {
+     "seconds": 8.11,
+     "clipped": 0,
+     "peak_db": -0.4,
+     "silence": 0.23,
+     "syllables_a_second": 3.58
+    },
+    "piper-it": {
+     "seconds": 7.67,
+     "clipped": 0,
+     "peak_db": -4.5,
+     "silence": 0.15,
+     "syllables_a_second": 3.78
+    },
+    "piper-fi": {
+     "seconds": 8.42,
+     "clipped": 0,
+     "peak_db": -6.5,
+     "silence": 0.26,
+     "syllables_a_second": 3.44
+    },
+    "kokoro-it": {
+     "seconds": 8.06,
+     "clipped": 0,
+     "peak_db": -3.7,
+     "silence": 0.11,
+     "syllables_a_second": 3.6
+    }
+   }
+  },
+  {
+   "name": "s1005916582",
+   "text": "Pulchrior hac illa est, haec est quoque pulchrior illa; Et magis haec nobis, et magis illa placet!",
+   "marked": "Pulchrior hāc illa est, haec est quoque pulchrior illā; Et magis haec nōbīs, et magis illa placet!",
+   "sounds": "pˈʊlkʰrɪɔr hˈaːk ˈɪll ˈɛst, hˈaɪ̯k ˈɛst kwˈɔkwɛ pˈʊlkʰrɪɔr ˈɪllaː; ɛt mˈaɡɪs hˈaɪ̯k nˈoːbiːs, ɛt mˈaɡɪs ˈɪlla plˈakɛt!",
+   "files": {
+    "espeak": {
+     "seconds": 9.26,
+     "clipped": 0,
+     "peak_db": -3.1,
+     "silence": 0.18,
+     "syllables_a_second": 3.02
+    },
+    "espeak-text": {
+     "seconds": 9.34,
+     "clipped": 0,
+     "peak_db": -2.8,
+     "silence": 0.19,
+     "syllables_a_second": 3.0
+    },
+    "mms": {
+     "seconds": 9.48,
+     "clipped": 0,
+     "peak_db": -0.9,
+     "silence": 0.28,
+     "syllables_a_second": 2.96
+    },
+    "piper-it": {
+     "seconds": 8.47,
+     "clipped": 0,
+     "peak_db": -3.8,
+     "silence": 0.18,
+     "syllables_a_second": 3.31
+    },
+    "piper-fi": {
+     "seconds": 9.16,
+     "clipped": 0,
+     "peak_db": -8.9,
+     "silence": 0.25,
+     "syllables_a_second": 3.06
+    },
+    "kokoro-it": {
+     "seconds": 8.77,
+     "clipped": 0,
+     "peak_db": -4.4,
+     "silence": 0.12,
+     "syllables_a_second": 3.19
+    }
+   }
+  },
+  {
+   "name": "s689452112",
+   "text": "brevis a natura vita nobis data est",
+   "marked": "brevis ā nātūrā vīta nōbīs data est",
+   "sounds": "brˈɛwɪs aː naːtˈuːraː wˈiːta nˈoːbiːs dˈata ˈɛst.",
+   "files": {
+    "espeak": {
+     "seconds": 3.56,
+     "clipped": 0,
+     "peak_db": -3.5,
+     "silence": 0.06,
+     "syllables_a_second": 3.65
+    },
+    "espeak-text": {
+     "seconds": 3.6,
+     "clipped": 0,
+     "peak_db": -2.7,
+     "silence": 0.06,
+     "syllables_a_second": 3.61
+    },
+    "mms": {
+     "seconds": 2.99,
+     "clipped": 0,
+     "peak_db": -2.1,
+     "silence": 0.13,
+     "syllables_a_second": 4.34
+    },
+    "piper-it": {
+     "seconds": 3.72,
+     "clipped": 0,
+     "peak_db": -5.2,
+     "silence": 0.17,
+     "syllables_a_second": 3.49
+    },
+    "piper-fi": {
+     "seconds": 3.45,
+     "clipped": 0,
+     "peak_db": -9.2,
+     "silence": 0.12,
+     "syllables_a_second": 3.77
+    },
+    "kokoro-it": {
+     "seconds": 3.93,
+     "clipped": 0,
+     "peak_db": -5.4,
+     "silence": 0.11,
+     "syllables_a_second": 3.31
+    }
+   }
+  },
+  {
+   "name": "s784811857",
+   "text": "puella non est mortua, sed dormit.",
+   "marked": "puella nōn est mortua, sed dormit.",
+   "sounds": "pʊˈɛlla nˈoːn ˈɛst mˈɔrtʊa, sɛd dˈɔrmɪt.",
+   "files": {
+    "espeak": {
+     "seconds": 3.18,
+     "clipped": 0,
+     "peak_db": -3.3,
+     "silence": 0.15,
+     "syllables_a_second": 3.46
+    },
+    "espeak-text": {
+     "seconds": 3.19,
+     "clipped": 0,
+     "peak_db": -3.5,
+     "silence": 0.14,
+     "syllables_a_second": 3.45
+    },
+    "mms": {
+     "seconds": 3.11,
+     "clipped": 0,
+     "peak_db": -2.2,
+     "silence": 0.21,
+     "syllables_a_second": 3.54
+    },
+    "piper-it": {
+     "seconds": 3.18,
+     "clipped": 0,
+     "peak_db": -2.5,
+     "silence": 0.14,
+     "syllables_a_second": 3.46
+    },
+    "piper-fi": {
+     "seconds": 3.42,
+     "clipped": 0,
+     "peak_db": -8.4,
+     "silence": 0.29,
+     "syllables_a_second": 3.22
+    },
+    "kokoro-it": {
+     "seconds": 3.54,
+     "clipped": 0,
+     "peak_db": -4.9,
+     "silence": 0.12,
+     "syllables_a_second": 3.1
+    }
+   }
+  },
+  {
+   "name": "s39404816",
+   "text": "est deus in nobis",
+   "marked": "est deus in nōbīs",
+   "sounds": "ˈɛst dˈɛʊs ɪn nˈoːbiːs.",
+   "files": {
+    "espeak": {
+     "seconds": 1.69,
+     "clipped": 0,
+     "peak_db": -3.6,
+     "silence": 0.06,
+     "syllables_a_second": 3.55
+    },
+    "espeak-text": {
+     "seconds": 1.63,
+     "clipped": 0,
+     "peak_db": -3.9,
+     "silence": 0.06,
+     "syllables_a_second": 3.68
+    },
+    "mms": {
+     "seconds": 1.44,
+     "clipped": 0,
+     "peak_db": -3.3,
+     "silence": 0.1,
+     "syllables_a_second": 4.18
+    },
+    "piper-it": {
+     "seconds": 1.9,
+     "clipped": 0,
+     "peak_db": -5.1,
+     "silence": 0.08,
+     "syllables_a_second": 3.16
+    },
+    "piper-fi": {
+     "seconds": 2.7,
+     "clipped": 0,
+     "peak_db": -12.8,
+     "silence": 0.33,
+     "syllables_a_second": 2.22
+    },
+    "kokoro-it": {
+     "seconds": 2.2,
+     "clipped": 0,
+     "peak_db": -4.6,
+     "silence": 0.09,
+     "syllables_a_second": 2.73
+    }
+   }
+  },
+  {
+   "name": "s896278560",
+   "text": "Si pugnare non vultis, licet fugere.",
+   "marked": "Sī pugnāre nōn vultis, licet fugere.",
+   "sounds": "siː pʊŋnˈaːrɛ nˈoːn wˈʊltɪs, lˈɪkɛt fˈʊɡɛrɛ.",
+   "files": {
+    "espeak": {
+     "seconds": 3.63,
+     "clipped": 0,
+     "peak_db": -3.5,
+     "silence": 0.13,
+     "syllables_a_second": 3.31
+    },
+    "espeak-text": {
+     "seconds": 3.74,
+     "clipped": 0,
+     "peak_db": -3.5,
+     "silence": 0.11,
+     "syllables_a_second": 3.21
+    },
+    "mms": {
+     "seconds": 2.88,
+     "clipped": 0,
+     "peak_db": -0.6,
+     "silence": 0.17,
+     "syllables_a_second": 4.16
+    },
+    "piper-it": {
+     "seconds": 3.54,
+     "clipped": 0,
+     "peak_db": -4.9,
+     "silence": 0.1,
+     "syllables_a_second": 3.39
+    },
+    "piper-fi": {
+     "seconds": 3.89,
+     "clipped": 0,
+     "peak_db": -11.0,
+     "silence": 0.28,
+     "syllables_a_second": 3.08
+    },
+    "kokoro-it": {
+     "seconds": 3.64,
+     "clipped": 0,
+     "peak_db": -4.9,
+     "silence": 0.07,
+     "syllables_a_second": 3.3
+    }
+   }
+  },
+  {
+   "name": "s132758740",
+   "text": "Habere eripitur, habuisse numquam.",
+   "marked": "Habēre ēripitur, habuisse numquam.",
+   "sounds": "habˈeːrɛ eːrˈɪpɪtʊr, habʊˈɪssɛ nˈʊmkwam.",
+   "files": {
+    "espeak": {
+     "seconds": 3.3,
+     "clipped": 0,
+     "peak_db": -3.7,
+     "silence": 0.13,
+     "syllables_a_second": 3.94
+    },
+    "espeak-text": {
+     "seconds": 3.3,
+     "clipped": 0,
+     "peak_db": -3.7,
+     "silence": 0.13,
+     "syllables_a_second": 3.94
+    },
+    "mms": {
+     "seconds": 2.82,
+     "clipped": 0,
+     "peak_db": -2.0,
+     "silence": 0.09,
+     "syllables_a_second": 4.61
+    },
+    "piper-it": {
+     "seconds": 3.14,
+     "clipped": 0,
+     "peak_db": -4.2,
+     "silence": 0.13,
+     "syllables_a_second": 4.14
+    },
+    "piper-fi": {
+     "seconds": 3.68,
+     "clipped": 0,
+     "peak_db": -11.4,
+     "silence": 0.23,
+     "syllables_a_second": 3.54
+    },
+    "kokoro-it": {
+     "seconds": 3.5,
+     "clipped": 0,
+     "peak_db": -4.8,
+     "silence": 0.07,
+     "syllables_a_second": 3.72
+    }
+   }
+  },
+  {
+   "name": "s1863942105",
+   "text": "venit Romam Ligus",
+   "marked": "vēnit Rōmam Ligus",
+   "sounds": "wˈeːnɪt rˈoːmam lˈɪɡʊs.",
+   "files": {
+    "espeak": {
+     "seconds": 1.65,
+     "clipped": 0,
+     "peak_db": -3.6,
+     "silence": 0.07,
+     "syllables_a_second": 3.64
+    },
+    "espeak-text": {
+     "seconds": 1.65,
+     "clipped": 0,
+     "peak_db": -3.6,
+     "silence": 0.07,
+     "syllables_a_second": 3.64
+    },
+    "mms": {
+     "seconds": 1.39,
+     "clipped": 0,
+     "peak_db": -1.8,
+     "silence": 0.07,
+     "syllables_a_second": 4.31
+    },
+    "piper-it": {
+     "seconds": 2.03,
+     "clipped": 0,
+     "peak_db": -3.8,
+     "silence": 0.08,
+     "syllables_a_second": 2.95
+    },
+    "piper-fi": {
+     "seconds": 2.15,
+     "clipped": 0,
+     "peak_db": -11.9,
+     "silence": 0.21,
+     "syllables_a_second": 2.8
+    },
+    "kokoro-it": {
+     "seconds": 2.3,
+     "clipped": 0,
+     "peak_db": -2.6,
+     "silence": 0.08,
+     "syllables_a_second": 2.61
+    }
+   }
+  },
+  {
+   "name": "s1558448864",
+   "text": "nox tibi longa venit, nec reditura dies.",
+   "marked": "nox tibi longa venit, nec reditūra diēs.",
+   "sounds": "nˈɔks tˈɪbɪ lˈɔŋɡa wˈɛnɪt, nɛk rɛdɪtˈuːra dˈɪeːs.",
+   "files": {
+    "espeak": {
+     "seconds": 3.77,
+     "clipped": 0,
+     "peak_db": -2.5,
+     "silence": 0.15,
+     "syllables_a_second": 3.72
+    },
+    "espeak-text": {
+     "seconds": 3.8,
+     "clipped": 0,
+     "peak_db": -2.5,
+     "silence": 0.12,
+     "syllables_a_second": 3.69
+    },
+    "mms": {
+     "seconds": 3.25,
+     "clipped": 0,
+     "peak_db": -0.3,
+     "silence": 0.21,
+     "syllables_a_second": 4.31
+    },
+    "piper-it": {
+     "seconds": 4.31,
+     "clipped": 0,
+     "peak_db": -4.9,
+     "silence": 0.13,
+     "syllables_a_second": 3.25
+    },
+    "piper-fi": {
+     "seconds": 3.76,
+     "clipped": 0,
+     "peak_db": -11.3,
+     "silence": 0.22,
+     "syllables_a_second": 3.72
+    },
+    "kokoro-it": {
+     "seconds": 3.96,
+     "clipped": 0,
+     "peak_db": -5.3,
+     "silence": 0.09,
+     "syllables_a_second": 3.53
+    }
+   }
+  },
+  {
+   "name": "s210893190",
+   "text": "Conticuere omnes, intentique ora tenebant.",
+   "marked": "Conticuēre omnēs, intentīque ōra tenēbant.",
+   "sounds": "kɔntɪkʊˈeːr ˈɔmneːs, ɪntɛntˈiːkw ˈoːra tɛnˈeːbant.",
+   "files": {
+    "espeak": {
+     "seconds": 4.02,
+     "clipped": 0,
+     "peak_db": -4.0,
+     "silence": 0.14,
+     "syllables_a_second": 3.48
+    },
+    "espeak-text": {
+     "seconds": 4.18,
+     "clipped": 0,
+     "peak_db": -4.1,
+     "silence": 0.13,
+     "syllables_a_second": 3.35
+    },
+    "mms": {
+     "seconds": 3.5,
+     "clipped": 0,
+     "peak_db": -1.3,
+     "silence": 0.14,
+     "syllables_a_second": 4.0
+    },
+    "piper-it": {
+     "seconds": 3.68,
+     "clipped": 0,
+     "peak_db": -6.4,
+     "silence": 0.12,
+     "syllables_a_second": 3.8
+    },
+    "piper-fi": {
+     "seconds": 4.56,
+     "clipped": 0,
+     "peak_db": -12.0,
+     "silence": 0.23,
+     "syllables_a_second": 3.07
+    },
+    "kokoro-it": {
+     "seconds": 4.13,
+     "clipped": 0,
+     "peak_db": -2.8,
+     "silence": 0.11,
+     "syllables_a_second": 3.39
+    }
+   }
+  },
+  {
+   "name": "s537787894",
+   "text": "hodie salus domui huic facta est",
+   "marked": "hodiē salūs domuī huic facta est",
+   "sounds": "hˈɔdɪeː sˈaluːs dˈɔmʊiː hˈʊɪ̯k fˈakta ˈɛst.",
+   "files": {
+    "espeak": {
+     "seconds": 3.12,
+     "clipped": 0,
+     "peak_db": -2.9,
+     "silence": 0.1,
+     "syllables_a_second": 3.84
+    },
+    "espeak-text": {
+     "seconds": 2.98,
+     "clipped": 0,
+     "peak_db": -2.7,
+     "silence": 0.11,
+     "syllables_a_second": 4.02
+    },
+    "mms": {
+     "seconds": 2.73,
+     "clipped": 0,
+     "peak_db": -0.6,
+     "silence": 0.11,
+     "syllables_a_second": 4.39
+    },
+    "piper-it": {
+     "seconds": 3.24,
+     "clipped": 0,
+     "peak_db": -3.7,
+     "silence": 0.16,
+     "syllables_a_second": 3.7
+    },
+    "piper-fi": {
+     "seconds": 2.88,
+     "clipped": 0,
+     "peak_db": -9.1,
+     "silence": 0.19,
+     "syllables_a_second": 4.17
+    },
+    "kokoro-it": {
+     "seconds": 3.48,
+     "clipped": 0,
+     "peak_db": -3.3,
+     "silence": 0.1,
+     "syllables_a_second": 3.44
+    }
+   }
+  },
+  {
+   "name": "p-aeneid-1-proem-0",
+   "text": "Arma virumque cano, Troiae qui primus ab oris",
+   "marked": "Arma virumque canō, Trōiae quī prīmus ab ōrīs",
+   "sounds": "ˈarma wɪrˈʊmkwɛ kˈanoː, trˈoːjjaɪ̯ kwˈiː prˈiːmʊs ab ˈoːriːs.",
+   "files": {
+    "espeak": {
+     "seconds": 4.68,
+     "clipped": 0,
+     "peak_db": -2.9,
+     "silence": 0.12,
+     "syllables_a_second": 3.21
+    },
+    "espeak-text": {
+     "seconds": 4.59,
+     "clipped": 0,
+     "peak_db": -2.9,
+     "silence": 0.12,
+     "syllables_a_second": 3.27
+    },
+    "mms": {
+     "seconds": 4.02,
+     "clipped": 0,
+     "peak_db": -1.5,
+     "silence": 0.12,
+     "syllables_a_second": 3.73
+    },
+    "piper-it": {
+     "seconds": 4.19,
+     "clipped": 0,
+     "peak_db": -5.1,
+     "silence": 0.11,
+     "syllables_a_second": 3.58
+    },
+    "piper-fi": {
+     "seconds": 4.85,
+     "clipped": 0,
+     "peak_db": -8.6,
+     "silence": 0.2,
+     "syllables_a_second": 3.09
+    },
+    "kokoro-it": {
+     "seconds": 4.47,
+     "clipped": 0,
+     "peak_db": -4.2,
+     "silence": 0.09,
+     "syllables_a_second": 3.36
+    }
+   }
+  },
+  {
+   "name": "p-catullus-85-0",
+   "text": "Odi et amo. quare id faciam fortasse requiris",
+   "marked": "Ōdī et amō. quārē id faciam fortasse requīris",
+   "sounds": "ˈoːd ɛt ˈamoː. kwˈaːr ˈɪd fˈakɪam fɔrtˈassɛ rɛkwˈiːrɪs.",
+   "files": {
+    "espeak": {
+     "seconds": 4.74,
+     "clipped": 0,
+     "peak_db": -3.4,
+     "silence": 0.15,
+     "syllables_a_second": 3.17
+    },
+    "espeak-text": {
+     "seconds": 4.49,
+     "clipped": 0,
+     "peak_db": -2.7,
+     "silence": 0.07,
+     "syllables_a_second": 3.34
+    },
+    "mms": {
+     "seconds": 4.13,
+     "clipped": 0,
+     "peak_db": -2.0,
+     "silence": 0.1,
+     "syllables_a_second": 3.63
+    },
+    "piper-it": {
+     "seconds": 4.48,
+     "clipped": 0,
+     "peak_db": -3.2,
+     "silence": 0.18,
+     "syllables_a_second": 3.35
+    },
+    "piper-fi": {
+     "seconds": 4.69,
+     "clipped": 0,
+     "peak_db": -9.7,
+     "silence": 0.27,
+     "syllables_a_second": 3.2
+    },
+    "kokoro-it": {
+     "seconds": 4.41,
+     "clipped": 0,
+     "peak_db": -3.5,
+     "silence": 0.13,
+     "syllables_a_second": 3.4
+    }
+   }
+  },
+  {
+   "name": "s1116797017",
+   "text": "Quisquamne regno gaudet?",
+   "marked": "Quisquamne rēgnō gaudet?",
+   "sounds": "kwɪskwˈamnɛ rˈeːŋnoː ɡˈaʊ̯dɛt?",
+   "files": {
+    "espeak": {
+     "seconds": 2.2,
+     "clipped": 0,
+     "peak_db": -2.9,
+     "silence": 0.07,
+     "syllables_a_second": 3.18
+    },
+    "espeak-text": {
+     "seconds": 2.2,
+     "clipped": 0,
+     "peak_db": -2.9,
+     "silence": 0.07,
+     "syllables_a_second": 3.18
+    },
+    "mms": {
+     "seconds": 1.97,
+     "clipped": 0,
+     "peak_db": -2.0,
+     "silence": 0.1,
+     "syllables_a_second": 3.56
+    },
+    "piper-it": {
+     "seconds": 2.42,
+     "clipped": 0,
+     "peak_db": -4.6,
+     "silence": 0.16,
+     "syllables_a_second": 2.89
+    },
+    "piper-fi": {
+     "seconds": 2.61,
+     "clipped": 0,
+     "peak_db": -7.6,
+     "silence": 0.23,
+     "syllables_a_second": 2.68
+    },
+    "kokoro-it": {
+     "seconds": 2.65,
+     "clipped": 0,
+     "peak_db": -3.9,
+     "silence": 0.09,
+     "syllables_a_second": 2.64
+    }
+   }
+  },
+  {
+   "name": "s2001281237",
+   "text": "Agnoscit hominem Caesar remque intellegit.",
+   "marked": "Agnōscit hominem Caesar remque intellegit.",
+   "sounds": "aŋnˈoːskɪt hˈɔmɪnɛm kˈaɪ̯sar rˈɛmkwɛ ɪntˈɛllɛɡɪt.",
+   "files": {
+    "espeak": {
+     "seconds": 3.5,
+     "clipped": 0,
+     "peak_db": -3.0,
+     "silence": 0.09,
+     "syllables_a_second": 4.0
+    },
+    "espeak-text": {
+     "seconds": 3.5,
+     "clipped": 0,
+     "peak_db": -3.0,
+     "silence": 0.09,
+     "syllables_a_second": 4.0
+    },
+    "mms": {
+     "seconds": 3.49,
+     "clipped": 0,
+     "peak_db": -1.2,
+     "silence": 0.2,
+     "syllables_a_second": 4.02
+    },
+    "piper-it": {
+     "seconds": 3.68,
+     "clipped": 0,
+     "peak_db": -4.0,
+     "silence": 0.09,
+     "syllables_a_second": 3.81
+    },
+    "piper-fi": {
+     "seconds": 3.71,
+     "clipped": 0,
+     "peak_db": -10.0,
+     "silence": 0.17,
+     "syllables_a_second": 3.77
+    },
+    "kokoro-it": {
+     "seconds": 4.24,
+     "clipped": 0,
+     "peak_db": -4.1,
+     "silence": 0.1,
+     "syllables_a_second": 3.3
+    }
+   }
+  },
+  {
+   "name": "s1367378957",
+   "text": "Ingenio facies conciliante placet.",
+   "marked": "Ingeniō faciēs conciliante placet.",
+   "sounds": "ɪŋɡˈɛnɪoː fˈakɪeːs kɔŋkɪlɪˈantɛ plˈakɛt.",
+   "files": {
+    "espeak": {
+     "seconds": 3.06,
+     "clipped": 0,
+     "peak_db": -3.6,
+     "silence": 0.09,
+     "syllables_a_second": 4.58
+    },
+    "espeak-text": {
+     "seconds": 3.04,
+     "clipped": 0,
+     "peak_db": -3.6,
+     "silence": 0.09,
+     "syllables_a_second": 4.61
+    },
+    "mms": {
+     "seconds": 3.02,
+     "clipped": 0,
+     "peak_db": -2.6,
+     "silence": 0.13,
+     "syllables_a_second": 4.64
+    },
+    "piper-it": {
+     "seconds": 3.17,
+     "clipped": 0,
+     "peak_db": -4.1,
+     "silence": 0.17,
+     "syllables_a_second": 4.42
+    },
+    "piper-fi": {
+     "seconds": 3.02,
+     "clipped": 0,
+     "peak_db": -10.3,
+     "silence": 0.16,
+     "syllables_a_second": 4.64
+    },
+    "kokoro-it": {
+     "seconds": 3.67,
+     "clipped": 0,
+     "peak_db": -4.8,
+     "silence": 0.14,
+     "syllables_a_second": 3.82
+    }
+   }
+  },
+  {
+   "name": "s878776311",
+   "text": "Sed voluit vinci viribus illa tamen.",
+   "marked": "Sed voluit vincī vīribus illa tamen.",
+   "sounds": "sɛd wˈɔlʊɪt wˈɪŋkiː wˈiːrɪbʊs ˈɪlla tˈamɛn.",
+   "files": {
+    "espeak": {
+     "seconds": 3.17,
+     "clipped": 0,
+     "peak_db": -2.7,
+     "silence": 0.07,
+     "syllables_a_second": 4.1
+    },
+    "espeak-text": {
+     "seconds": 3.25,
+     "clipped": 0,
+     "peak_db": -2.7,
+     "silence": 0.08,
+     "syllables_a_second": 4.0
+    },
+    "mms": {
+     "seconds": 3.25,
+     "clipped": 0,
+     "peak_db": -2.3,
+     "silence": 0.09,
+     "syllables_a_second": 4.0
+    },
+    "piper-it": {
+     "seconds": 3.43,
+     "clipped": 0,
+     "peak_db": -6.5,
+     "silence": 0.1,
+     "syllables_a_second": 3.79
+    },
+    "piper-fi": {
+     "seconds": 3.47,
+     "clipped": 0,
+     "peak_db": -12.1,
+     "silence": 0.13,
+     "syllables_a_second": 3.74
+    },
+    "kokoro-it": {
+     "seconds": 3.68,
+     "clipped": 0,
+     "peak_db": -3.3,
+     "silence": 0.09,
+     "syllables_a_second": 3.54
+    }
+   }
+  },
+  {
+   "name": "p-phaedrus-1-13-1",
+   "text": "Fere dat poenas turpi paenitentia.",
+   "marked": "Ferē dat poenās turpī paenitentiā.",
+   "sounds": "fˈɛreː dˈat pˈɔɪ̯naːs tˈʊrpiː paɪ̯nɪtˈɛntɪaː.",
+   "files": {
+    "espeak": {
+     "seconds": 3.22,
+     "clipped": 0,
+     "peak_db": -3.5,
+     "silence": 0.12,
+     "syllables_a_second": 3.73
+    },
+    "espeak-text": {
+     "seconds": 3.2,
+     "clipped": 0,
+     "peak_db": -3.5,
+     "silence": 0.12,
+     "syllables_a_second": 3.75
+    },
+    "mms": {
+     "seconds": 3.5,
+     "clipped": 0,
+     "peak_db": -3.0,
+     "silence": 0.3,
+     "syllables_a_second": 3.43
+    },
+    "piper-it": {
+     "seconds": 3.24,
+     "clipped": 0,
+     "peak_db": -4.8,
+     "silence": 0.21,
+     "syllables_a_second": 3.7
+    },
+    "piper-fi": {
+     "seconds": 3.03,
+     "clipped": 0,
+     "peak_db": -8.6,
+     "silence": 0.19,
+     "syllables_a_second": 3.96
+    },
+    "kokoro-it": {
+     "seconds": 3.48,
+     "clipped": 0,
+     "peak_db": -4.0,
+     "silence": 0.12,
+     "syllables_a_second": 3.45
+    }
+   }
+  },
+  {
+   "name": "s117618409",
+   "text": "Salve, Chrysale.",
+   "marked": "Salvē, Chrȳsale.",
+   "sounds": "sˈalweː, kʰrˈyːsalɛ.",
+   "files": {
+    "espeak": {
+     "seconds": 1.82,
+     "clipped": 0,
+     "peak_db": -3.7,
+     "silence": 0.18,
+     "syllables_a_second": 2.74
+    },
+    "espeak-text": {
+     "seconds": 1.72,
+     "clipped": 0,
+     "peak_db": -3.7,
+     "silence": 0.19,
+     "syllables_a_second": 2.9
+    },
+    "mms": {
+     "seconds": 1.5,
+     "clipped": 0,
+     "peak_db": -2.2,
+     "silence": 0.19,
+     "syllables_a_second": 3.34
+    },
+    "piper-it": {
+     "seconds": 1.84,
+     "clipped": 0,
+     "peak_db": -5.5,
+     "silence": 0.23,
+     "syllables_a_second": 2.72
+    },
+    "piper-fi": {
+     "seconds": 1.91,
+     "clipped": 0,
+     "peak_db": -11.3,
+     "silence": 0.23,
+     "syllables_a_second": 2.61
+    },
+    "kokoro-it": {
+     "seconds": 1.93,
+     "clipped": 0,
+     "peak_db": -4.1,
+     "silence": 0.09,
+     "syllables_a_second": 2.59
+    }
+   }
+  },
+  {
+   "name": "r141361582",
+   "text": "quam diu quisquam erit qui te defendere audeat, vives, et vives ita ut nunc vivis, multis meis et firmis praesidiis obsessus ne commovere te contra rem publicam possis.",
+   "marked": "quam diū quisquam erit quī tē dēfendere audeat, vīvēs, et vīvēs ita ut nunc vīvis, multīs meīs et firmīs praesidiīs obsessus nē commovēre tē contrā rem pūblicam possīs.",
+   "sounds": "kwam dˈɪuː kwˈɪskwam ˈɛrɪt kwˈiː tˈeː deːfˈɛndɛrɛ ˈaʊ̯dɛat, wˈiːweːs, ɛt wˈiːweːs ˈɪta ʊt nˈʊŋk wˈiːwɪs, mˈʊltiːs mˈɛiːs ɛt fˈɪrmiːs praɪ̯sˈɪdɪiːs ɔpsˈɛssʊs neː kɔmmɔwˈeːrɛ tˈeː kˈɔntraː rˈɛm pˈuːblɪkam pˈɔssiːs.",
+   "files": {
+    "espeak": {
+     "seconds": 16.27,
+     "clipped": 0,
+     "peak_db": -2.7,
+     "silence": 0.12,
+     "syllables_a_second": 3.38
+    },
+    "espeak-text": {
+     "seconds": 16.22,
+     "clipped": 0,
+     "peak_db": -2.7,
+     "silence": 0.12,
+     "syllables_a_second": 3.39
+    },
+    "mms": {
+     "seconds": 15.44,
+     "clipped": 0,
+     "peak_db": -2.2,
+     "silence": 0.19,
+     "syllables_a_second": 3.56
+    },
+    "piper-it": {
+     "seconds": 14.12,
+     "clipped": 0,
+     "peak_db": -5.1,
+     "silence": 0.15,
+     "syllables_a_second": 3.9
+    },
+    "piper-fi": {
+     "seconds": 14.44,
+     "clipped": 0,
+     "peak_db": -10.5,
+     "silence": 0.19,
+     "syllables_a_second": 3.81
+    },
+    "kokoro-it": {
+     "seconds": 16.1,
+     "clipped": 0,
+     "peak_db": -3.8,
+     "silence": 0.11,
+     "syllables_a_second": 3.42
+    }
+   }
+  }
+ ]
+}

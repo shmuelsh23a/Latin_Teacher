@@ -51,7 +51,7 @@
     },
     {
       "id": "lasla",
-      "provides": ["analysis"],
+      "provides": ["analysis", "vowel lengths"],
       "title": "LASLA corpus, LiLa-linked release",
       "url": "https://github.com/CIRCSE/LASLA",
       "commit": "c2e2bb6",
@@ -81,14 +81,14 @@
     },
     {
       "id": "hypotactic",
-      "provides": ["scansion"],
+      "provides": ["scansion", "vowel lengths"],
       "title": "Greek and Roman Verse (hypotactic.com): scansion of Latin verse, data release of June 2025",
       "url": "https://hypotactic.com/",
       "file": "https://hypotactic.com/hypotactic_data_6_17_2025.zip",
       "sha256": "a88919d86275310ea4707d7c338bade193b8bbbb987ec5e19b6191e68721c25f",
       "licence": "CC BY-SA 4.0",
       "commercial": true,
-      "credit": "Scansion of the verse by David Chamberlain, hypotactic.com."
+      "credit": "Scansion of the verse, and with it the vowel lengths of the words, by David Chamberlain, hypotactic.com."
     },
     {
       "id": "macronizer",
@@ -96,9 +96,29 @@
       "title": "Latin Macronizer: vowel lengths of Latin word forms",
       "url": "https://github.com/Alatius/latin-macronizer",
       "commit": "81f95a1",
-      "licence": "GPL 3.0. Used only to check the scansion; nothing from it is in the app.",
+      "licence": "GPL 3.0. Used only to check the scansion and to be measured against the vowel lengths; nothing from it is in the app.",
       "commercial": true,
       "credit": "Vowel lengths checked against the Latin Macronizer by Johan Winge."
+    },
+    {
+      "id": "lewis-short",
+      "provides": ["vowel lengths"],
+      "title": "Lewis and Short, A Latin Dictionary (1879), Perseus Digital Library edition",
+      "url": "https://github.com/PerseusDL/lexica",
+      "commit": "1c34cdf",
+      "licence": "CC BY-SA 4.0",
+      "commercial": true,
+      "credit": "Vowel lengths of dictionary forms from Lewis and Short's Latin Dictionary, text provided by the Perseus Digital Library, Tufts University (http://www.perseus.tufts.edu/)."
+    },
+    {
+      "id": "espeak-ng",
+      "provides": ["voice"],
+      "title": "eSpeak NG 1.52.0, speech synthesiser: the voice of the sound pack",
+      "url": "https://github.com/espeak-ng/espeak-ng",
+      "commit": "4870adf",
+      "licence": "GPL 3.0 or later. A tool: it makes the sound files of the pack (app/packs/readAloud) and is not in the app or in the repository. The files it makes hold short recordings from its data, and are offered under the same licence by the owner's decision of 2026-12-10: see LICENSE.md, The reading aloud.",
+      "commercial": true,
+      "credit": "The Latin is read aloud by eSpeak NG (github.com/espeak-ng/espeak-ng)."
     }
   ]
 }
