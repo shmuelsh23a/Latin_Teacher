@@ -225,8 +225,10 @@ an email address. See the working rules in section 2.
   the push of 1.0-rc11 started it again and that of 1.0-rc12 does too;
   neither run was watched. A push to a branch other than `main` does not
   start it, so 1.0-rc13 and 1.0-rc14 were each first built on GitHub
-  when they were merged; those runs are on the Actions page, and the one
-  for 1.0-rc14 had not been watched when this was written. It
+  when they were merged; those runs are on the Actions page. The one
+  that the merge of 1.0-rc14 started (commit `e36d88b`) was watched and
+  was green: the pipeline's tests, the build without the extras, the
+  app's tests, the debug APK and the release bundle. It
   runs the pipeline tests and the app tests and builds a debug APK and a
   release bundle on every push. The bundle it built is the shrunk one, and
   is unsigned: no upload key is in the repository's secrets yet.
