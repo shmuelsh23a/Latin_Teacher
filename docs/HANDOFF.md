@@ -170,7 +170,12 @@ an email address. See the working rules in section 2.
   On 2026-12-08 the owner added two: **R8, sounds for an answer**, and
   **R9, the Latin read aloud**. R8 is built and tested and **awaits the
   owner's ear and a device** ([report](reports/roadmap-r8.md)); it is not
-  done. R9 is not started.
+  done. R9 was given to a session in the cloud on 2026-12-10; until its
+  branch is fetched and read, nothing is known of it here. On 2026-12-10
+  the owner added two more, for after 1.0: **R10, sync to the learner's
+  Google account**, and **R11, a teacher's tab**. Neither is started, and
+  both are the first things that would take the app online (PLAN.md,
+  decision 15, and "R10 and R11 in detail").
 - The licence is in [LICENSE.md](../LICENSE.md): software MIT, and with
   it the app's sounds, which a script in the repository makes; course and
   documents CC BY-NC-SA 4.0, every source under its own terms.
@@ -567,8 +572,12 @@ turn on something for the owner to listen to, since a session cannot
 hear. **R8 is built and waits for exactly that**: nine candidate sounds
 on a page, and a build that has run on no device (the top of this file
 says what to do). R9 is not started; it begins with twenty sentences in
-each candidate voice. R1 to R7 are done. The phone, as set out at the top
-of this file, still comes first, and then these, which the emulator
+each candidate voice. R1 to R7 are done. **R10 (sync to the learner's
+Google account) and R11 (a teacher's tab)** were added on 2026-12-10 for
+after 1.0; do not start either before the questions under "R10 and R11
+in detail" in PLAN.md are settled with the owner, and do not add a
+network permission to any build until then. The phone, as set out at the
+top of this file, still comes first, and then these, which the emulator
 showed and the session of 2026-12-07 left:
 
 | | What | Note |
