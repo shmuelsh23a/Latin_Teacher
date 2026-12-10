@@ -7,7 +7,7 @@ This repository holds five kinds of thing, and each has its own terms.
 | The software, and the sounds it plays for an answer | `app/` (except `app/src/main/assets/content.db` and `app/packs/`), `pipeline/`, `tools/`, the build files, `studies/sounds/` | MIT, below; for the sounds see "The sounds" |
 | The course | `content/`, and the course's own writing inside `app/src/main/assets/content.db`: grammar explanations, translations, notes, questions, dictionary entries | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | The documents | `README.md`, `docs/` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| The Latin read aloud | `app/packs/readAloud/`, `studies/voices/` | The terms of the course for the pack, with two questions open; each voice of the listening page under its own terms: see "The reading aloud" |
+| The Latin read aloud | `app/packs/readAloud/`, `studies/voices/` | The pack: GNU General Public License, version 3 or later, with one question open; each voice of the listening page under its own terms: see "The reading aloud" |
 | Texts and data made by others | `corpus/`, and what comes from them inside `content.db` | Each keeps its own licence: see "The work of others" |
 
 In short: you may copy, fork, study and change all of it, and share your
@@ -71,10 +71,11 @@ program is not in this repository and not in the app; `pipeline/fetch_voices.sh`
 builds it from its source. What it is told to say, every sound, length and
 stress, comes from the course's vowel lengths (`pipeline/phonemes.py`).
 
-The pack is offered under the terms of the course, CC BY-NC-SA 4.0, below,
-because it is made from the course's vowel lengths. **Two things about
-that are not settled and are for the owner of this repository to decide**;
-`docs/reports/roadmap-r9.md` sets them out:
+The pack is offered under the **GNU General Public License, version 3 or
+later**. The licence's text lies beside the files,
+`app/packs/readAloud/readaloud/COPYING`, and goes with them into a build
+that carries the pack. The owner of this repository decided so on
+2026-12-10, and this is why:
 
 - The GPL covers what a program produces only where the output is itself a
   covered work. eSpeak NG makes its vowels and *m*, *n*, *l*, *w* and *j*
@@ -82,17 +83,41 @@ that are not settled and are for the owner of this repository to decide**;
   plays every stop and fricative (*p*, *b*, *t*, *d*, *k*, *g*, *f*, *s*,
   *h*) and the *r*, wholly or in part, from short recordings that are
   part of its data: about two thirds of the consonants spoken, in all but
-  two of the 2,957 files. Whether that
-  brings the files under the GPL is a reading of the licence that has not
-  been made by anyone qualified to make it.
-- The vowel lengths are worked out from two sources under CC BY-SA 4.0
-  (the scansion, and Lewis and Short) and one under CC BY-NC-SA 4.0
-  (LASLA) together: see "The work of others".
+  two of the 2,957 files. Whether that makes the files a covered work has
+  not been read by anyone qualified to read it. Offered under the GPL,
+  the files may be given out whichever way that reading falls.
+
+What the files are made from is in this repository, under the terms of
+its own part: the scripts `pipeline/speak.py` and `pipeline/phonemes.py`
+(MIT), the course's vowel lengths, and `pipeline/fetch_voices.sh`, which
+builds eSpeak NG from its source at the commit it names. Whoever gives
+a build that carries the pack to someone else owes them, by the GPL, the
+licence's text, which the build holds, and this source or an offer of
+it.
+
+The app is not under the GPL. Its software stays under the MIT licence
+and the course under CC BY-NC-SA 4.0, as before; the pack is a set of
+files that a build may carry beside them, and the part of the app that
+plays them (`app/src/main/java/org/latinteacher/app/extras/ReadAloud.kt`
+and `ReadAloudViews.kt`) is software like the rest.
+
+**One thing about the pack is not settled**, and the owner decided with
+it in view; `docs/reports/roadmap-r9.md` sets it out:
+
+- The files are made from the course's vowel lengths, and those are
+  worked out from two sources under CC BY-SA 4.0 (the scansion, and Lewis
+  and Short) and one under CC BY-NC-SA 4.0 (LASLA) together: see "The
+  work of others". The GPL allows no restriction beyond its own on what
+  it covers, and LASLA's licence allows no commercial use of what is
+  adapted from it. If the sound counts as adapted from those sources, the
+  two licences do not agree, and nobody qualified has said whether it
+  does. Nothing here is legal advice.
 
 The listening page, `studies/voices/`, holds twenty sentences of the
 course in each of six voices, for the owner to choose from. Its files in
-the voices `espeak` and `espeak-text` are as the pack. The others were
-made with tools that have terms of their own, and those files keep them:
+the voices `espeak` and `espeak-text` are under the GPL as the pack is.
+The others were made with tools that have terms of their own, and those
+files keep them:
 
 | Voice | Made with | Terms that bear on the files |
 |---|---|---|

@@ -266,6 +266,10 @@ class ReadAloudTest {
                 assertEquals("an Ogg file", "OggS", String(head))
             }
         }
+        // the sound is offered under the GPL, and its text goes with it: the Sources screen says it is here
+        val licence = app.assets.open("${ReadAloud.FOLDER}/COPYING").use { it.readBytes().toString(Charsets.UTF_8) }
+        assertEquals(File("packs/readAloud/readaloud/COPYING").readText(), licence)
+        assertTrue(licence.trimStart().startsWith("GNU GENERAL PUBLIC LICENSE"))
     }
 
     /** Making a file ready takes a moment. A reading that is stopped in that moment does not begin. */

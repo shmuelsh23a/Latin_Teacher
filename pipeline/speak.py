@@ -83,11 +83,12 @@ VOICES = {
     "espeak": {
         "title": "eSpeak NG, Latin voice, given the sounds",
         "tool": "eSpeak NG " + ESPEAK_VERSION, "tool_licence": "GPL 3.0 or later",
-        "output": "Not settled; the owner decides. The files are the program's output, and the GPL covers output "
-                  "only where the output is itself a covered work. eSpeak NG makes its vowels and m, n, l, w and j (the v of "
-                  "vir and the i of iam) from tables of formants, but plays every stop and fricative (p, b, t, d, k, g, f, s, h) and the r, wholly or in "
-                  "part, from short recordings in its own data: about two thirds of the consonants spoken, in all "
-                  "but two of the 2,957 files of the course. This is a reading of the licence, not legal advice.",
+        "output": "GPL 3.0 or later, by the owner's decision of 2026-12-10. eSpeak NG makes its vowels and m, n, l, w "
+                  "and j (the v of vir and the i of iam) from tables of formants, but plays every stop and "
+                  "fricative (p, b, t, d, k, g, f, s, h) and the r, wholly or in part, from short recordings in its "
+                  "own data: about two thirds of the consonants spoken, in all but two of the 2,957 files of the "
+                  "course. Whether that makes the files a work the GPL covers has not been read by anyone "
+                  "qualified; they are offered under it so that the question does not have to be answered.",
         "restored": "Yes: its Latin voice follows Allen's Vox Latina, and here each sound, length and stress is "
                     "given to it from the course's vowel lengths.",
         "kind": "espeak", "input": "sounds"},

@@ -3,7 +3,7 @@
 The first two classes need nothing. The third reads the database that ships in the app, the fourth the
 sound of the course in app/packs/readAloud, and the fifth the page of voices in studies/voices; no test
 here runs a voice."""
-import html, json, os, re, sqlite3, sys, tempfile, unittest
+import hashlib, html, json, os, re, sqlite3, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import lengths as L
 import phonemes as P
@@ -425,9 +425,26 @@ class PackTest(unittest.TestCase):
         self.assertEqual(self.index["files"], len(want))
         self.assertEqual(self.index["left_out"], len(self.texts) - len(want))
         if sound_is_kept():                 # all of it or none: the list with half the sound is a fault
-            self.assertEqual(sorted(os.listdir(PACK)), sorted([name + ".ogg" for name in want] + ["index.json"]))
+            self.assertEqual(sorted(os.listdir(PACK)),
+                             sorted([name + ".ogg" for name in want] + ["COPYING", "index.json"]))
         else:
-            self.assertEqual(os.listdir(PACK), ["index.json"])
+            self.assertEqual(sorted(set(os.listdir(PACK)) - {"COPYING"}), ["index.json"])
+
+    def test_the_sound_has_its_licence_beside_it(self):
+        # the files are offered under the GPL, version 3 or later (LICENSE.md, "The reading aloud"), and the
+        # GPL asks that its text go with what is given out under it: the folder is what a build takes in
+        if not sound_is_kept():
+            self.skipTest("the repository keeps the pack's list alone")
+        with open(os.path.join(PACK, "COPYING"), "rb") as f:
+            text = f.read()
+        self.assertEqual(hashlib.sha256(text).hexdigest(),          # the text as eSpeak NG's own source carries it
+                         "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903")
+        self.assertEqual(text.decode("utf-8").split()[:7],
+                         ["GNU", "GENERAL", "PUBLIC", "LICENSE", "Version", "3,", "29"])
+        with open(os.path.join(ROOT, "LICENSE.md"), encoding="utf-8") as f:
+            licence = " ".join(f.read().split())
+        self.assertIn("The pack is offered under the **GNU General Public License, version 3 or later**", licence)
+        self.assertIn("`app/packs/readAloud/readaloud/COPYING`", licence)
 
     def test_the_pack_was_made_from_these_lengths_with_the_voice_of_the_course(self):
         # after the course is exported again, the sound is made again: pipeline/speak.py course
