@@ -731,8 +731,7 @@ and stays offline; for R10 do not start before the questions under "R10
 and R11 in detail" in PLAN.md are settled with the owner, and do not add
 a network permission to any build until then. The phone, as set out at
 the top of this file, still comes first, and then these, which the
-emulator
-showed and the session of 2026-12-07 left:
+emulator showed and the session of 2026-12-07 left:
 
 | | What | Note |
 |---|---|---|

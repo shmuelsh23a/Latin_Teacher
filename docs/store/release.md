@@ -155,10 +155,10 @@ a few hours to a few days.
   things: the GPL asks that the source go with it or be offered, and the
   source of the sound is this repository, which is private, so make the
   repository public first or give the source with the build (the
-  licence's text is in the build already); and one question stands at
-  the top of the report that nobody qualified has read, whether a sound
-  made from vowel lengths that rest on a non-commercial source may go
-  under the GPL.
+  licence's text is in the build already); and one question about the
+  sound stands at the top of the report that nobody qualified has read,
+  whether a sound made from vowel lengths that rest on a non-commercial
+  source may go under the GPL.
 - Nobody who knows Latin has reviewed the content. The listing and the app
   both say so.
 - Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.4 MB, of which

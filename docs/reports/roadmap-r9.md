@@ -16,8 +16,8 @@ heard. What the owner and the next session must do is at the end.
 ## Decisions that wait for the owner
 
 The licence questions come first, because the brief left them open. The
-owner answered the second on 2026-12-10, after reading this report: it
-stands in its place below, with the answer.
+owner answered the second on 2026-12-10, after reading the final message
+of this work: it stands in its place below, with the answer.
 
 1. **Where the vowel lengths come from, and under what licence.** They
    come from sources the course already ships under, and from one new
@@ -73,8 +73,9 @@ stands in its place below, with the answer.
    As first written, this report offered the files under the terms of the
    course (CC BY-NC-SA 4.0) and left the question to the owner. The owner
    was told what the GPL asks and what the choices were (ask eSpeak NG's
-   authors, another voice, a person's recording, or leave the sound out),
-   and decided: the app stays under its present licences, and the sound
+   authors, another voice, a person's recording, or go on keeping the
+   sound out of the default build until one of those is done), and
+   decided: the app stays under its present licences, and the sound
    goes under the GPL. So the pack, and the files of the voices `espeak`
    and `espeak-text` on the listening page, are now offered under the GNU
    General Public License, version 3 or later. What changed with that:
@@ -1087,11 +1088,28 @@ wrong or missing:
   began (roadmap items R10 and R11, decisions 15 and 16 of the plan), so
   that the merge joins two versions of the plan and the handoff by hand.
   The decision on the licence is therefore number 17;
-- smaller things, all mended: a heading here that said both licence
+- smaller things, mended: a heading here that said both licence
   questions were decided, a sentence of the plan that was not one, the
   owner's reason given in my words and not in theirs, a stale line about
-  R9 in the handoff's list of studies, and the widened check and the
-  build's guard, which are named above.
+  R9 in the handoff's list of studies, and the widened check, which is
+  named above. Left: the build's guard, named above, and one assertion
+  of the app's test, which holds the licence's text in the app against
+  the file it was copied from and so can fail only if the build alters
+  the file (when the text was taken away the test failed a line
+  earlier, where the file is opened). The pipeline's test pins the text
+  itself.
+
+The reviewer then read the mended documents and the merged plan and
+handoff, and said *ship*. It found the merged tree to differ from the
+branch only by `main`'s additions about R10 and R11, the code to be the
+code that was tested, and no stale statement left about the terms of the
+sound, the merge or the state of R9. Its five small findings of wording
+were mended in the commit after the merge, which no review has read:
+two places in this report that did not say exactly what the owner had
+read and been offered, the list above, one sentence of
+`docs/store/release.md`, and a line of the handoff broken by the merge.
+That makes fifteen reviews of this work in all: thirteen of the three
+steps, and two of what followed the owner's decision.
 
 ## What was not checked
 
