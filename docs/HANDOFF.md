@@ -173,9 +173,10 @@ an email address. See the working rules in section 2.
   done. R9 was given to a session in the cloud on 2026-12-10; until its
   branch is fetched and read, nothing is known of it here. On 2026-12-10
   the owner added two more, for after 1.0: **R10, sync to the learner's
-  Google account**, and **R11, a teacher's tab**. Neither is started, and
-  both are the first things that would take the app online (PLAN.md,
-  decision 15, and "R10 and R11 in detail").
+  Google account**, and **R11, a teacher's tab**. Neither is started.
+  R10 is the first thing that would take the app online; R11 moves its
+  data as files from person to person and does not (PLAN.md, decisions
+  15 and 16, and "R10 and R11 in detail").
 - The licence is in [LICENSE.md](../LICENSE.md): software MIT, and with
   it the app's sounds, which a script in the repository makes; course and
   documents CC BY-NC-SA 4.0, every source under its own terms.
@@ -574,8 +575,10 @@ on a page, and a build that has run on no device (the top of this file
 says what to do). R9 is not started; it begins with twenty sentences in
 each candidate voice. R1 to R7 are done. **R10 (sync to the learner's
 Google account) and R11 (a teacher's tab)** were added on 2026-12-10 for
-after 1.0; do not start either before the questions under "R10 and R11
-in detail" in PLAN.md are settled with the owner, and do not add a
+after 1.0. R11 is settled in outline (files from person to person, a
+wizard that builds tests from the course) and stays offline; for R10 do
+not start before the questions under "R10 and R11 in detail" in PLAN.md
+are settled with the owner, and do not add a
 network permission to any build until then. The phone, as set out at the
 top of this file, still comes first, and then these, which the emulator
 showed and the session of 2026-12-07 left:

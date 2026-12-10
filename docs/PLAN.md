@@ -455,7 +455,7 @@ The table's last column says how each item meets this.
 | R8 | **Sounds for an answer** (asked for by the owner on 2026-12-08; built the same day, version 1.0-rc13, and **awaiting the owner's ear and a device**: tested on a computer, not run on a phone or an emulator, and heard by nobody; [report](reports/roadmap-r8.md)) | A short sound for a right answer, another for a wrong one, and one when a lesson is finished. Quiet when the phone is set to silent, and a switch in Profile turns them off. | The verdict then reaches the ear as well as the eye, and a finished lesson feels finished. | Small: three or four short files and one place that plays them. The sounds must be made for the app or be free to use, each named in LICENSE.md, and **the owner has to hear them**: I cannot, so a few candidates for each are put before the owner first, as a page to listen to. | A feature named `sounds` in the build's list, reached through `extras/Extras.kt`: without it nothing plays and Profile has no switch. The files are a few tens of kilobytes, so they stay in the base install. No permission and no library: Android plays a short sound by itself. The wrong answer's sound is mild; nothing is taken from the learner (decision 2). |
 | R9 | **The Latin read aloud** (asked for by the owner on 2026-12-08; not started; what was found is below, under "R9 in detail") | A button on a sentence or a line of verse that speaks it, and speaks it again. | A learner who never hears Latin learns it as marks on a page; stress and vowel length, which verse depends on, are learnt by ear. | Large, in three steps, each of use by itself: (1) the pipeline gives every word its vowel lengths; (2) twenty sentences in each candidate voice for the owner to hear, and the item is dropped if none is good enough; (3) the sound of the whole course, made when the content is built. | A sound pack, delivered as an on-demand feature module (see the table above), and a play button that appears only when the pack is on the phone. Without the pack no screen changes. It adds no permission. |
 | R10 | **Sync to the learner's Google account** (asked for by the owner on 2026-12-10; not started; what has to be settled first is below, under "R10 and R11 in detail") | The learner may sign in with a Google account, and the progress record is then kept in that account and is the same on every phone signed in to it. Nothing is kept by us: there is no server of ours. | A learner who changes phones, or has two, keeps the streak, the reviews and the units reached. Part of this exists: Android's own backup already carries the progress record to the learner's Google account where phone backup is on, and restores it on a new phone. What is new is a sign-in the learner sees, and two phones kept in step. | Medium to large, and the first thing in the app that goes online: a sign-in, a place in the learner's own account, and a rule for two records that differ. It also changes the privacy policy, the store's data safety form and the listing, which all say today that the app asks for no permission and sends nothing. | A feature named `sync`. The core stays as it is and works signed out, for good, with nothing lost. A build without the feature has no sign-in and **no network permission**; whether a build with it can keep the permission out of the core is one of the things to settle. |
-| R11 | **A teacher's tab** (asked for by the owner on 2026-12-10, for academic use; it will not be monetised; not started; see "R10 and R11 in detail") | A teacher invites learners; a learner who accepts lets that teacher see their progress. The teacher can set tests and follow scores, strengths and difficulties, for one learner and for a class. | The course is then usable in a classroom: a teacher sees who is stuck on what, and can test what was taught. | Large. Its parts: invitation and consent, with a way for the learner to withdraw; what a teacher sees; tests; and, before any of them, **how one person's data reaches another when we keep nothing**. It needs R10 or something like it if invitations go through accounts. | A feature named `teacher`: without it there is no tab. A learner who has accepted no invitation shares nothing, and the app works the same. What it stores is kept apart from the progress record. |
+| R11 | **A teacher's tab** (asked for by the owner on 2026-12-10, for academic use; it will not be monetised; not started; the owner's answers of the same day are below, under "R10 and R11 in detail") | A learner sends a teacher their progress as a file, with a share button, by whatever the phone already sends files with. The teacher opens it with an upload button in the teacher's tab and follows scores, strengths and difficulties, for one learner and for a class. A wizard builds the teacher a test out of the course's own material: which topics, which level, how long (by time or by number of sentences), which kinds of question. | The course is then usable in a classroom: a teacher sees who is stuck on what, and can test what was taught. | Large. Its parts: the progress file and what it holds; what a teacher sees from many of them; the wizard and the test it builds; the test's road to the learners and the results' road back. | A feature named `teacher`: without it there is no tab and no share button. **It does not go online**: data travels person to person, as files, and we touch none of it. No account, no permission, no server; it does not need R10. A learner who sends nothing shares nothing. What it stores is kept apart from the progress record. |
 
 #### R9 in detail: the Latin read aloud
 
@@ -490,14 +490,16 @@ roadmap as R9. Which voice is not decided; this is what was found on
   to; if none is good enough, the item is dropped, since a wrong
   pronunciation taught confidently is worse than none.
 
-#### R10 and R11 in detail: the first features that go online
+#### R10 and R11 in detail: sync, and the teacher's tab
 
-Asked for by the owner on 2026-12-10 (decision 15). Nothing is built and
-nothing below is decided; this is what has to be settled before either is
-started, written the day they were asked for and **not yet checked
-against Google's documentation**, as the table of packs above was.
+Asked for by the owner on 2026-12-10 (decisions 15 and 16). Nothing is
+built. For R10 nothing below is decided: it is what has to be settled
+before it is started, written the day it was asked for and **not yet
+checked against Google's documentation**, as the table of packs above
+was. For R11 the owner answered three questions the same day, and they
+are recorded below.
 
-What they change. Until now the app's promise has been that it asks for
+What R10 changes. Until now the app's promise has been that it asks for
 no permission and sends nothing anywhere; the privacy policy, the
 listing, the data safety form, `ManifestTest` and the smoke test all say
 or hold it. A feature that reaches a Google account needs the permission
@@ -505,7 +507,8 @@ to use the internet. So the promise becomes: the course itself works
 offline and signed out, for good; the app goes online only for a feature
 the learner has switched on, and only to the learner's own account.
 Decision 8 (no online features in version 1) stands: both items come
-after 1.0.
+after 1.0. R11, as the owner has since settled it, goes by file and
+changes none of this.
 
 R10, sync:
 
@@ -530,36 +533,54 @@ R10, sync:
 - **A build installed from a file** may not be able to sign in at all,
   as it cannot fetch a pack.
 
-R11, the teacher's tab:
+R11, the teacher's tab. The owner's answers of 2026-12-10:
 
-- **The hard question is the road, not the tab.** A learner's progress
-  has to reach the teacher. Three roads: (a) by file: the learner sends a
-  progress report, and the teacher a test, through whatever the phone
-  already shares with (mail, a messenger); no account, no permission, no
-  server, and it works today's way, offline; (b) through the Google
-  accounts of both, the learner sharing a file in their own Drive with
-  the teacher: nothing is kept by us, but the app needs a wider reach
-  into the learner's Drive than R10 does; (c) a server of ours, which is
-  how such things are usually built and which the owner has ruled out
-  for R10. An "invitation" in the app points to (b) or (c); (a) may give
-  most of the use for a fraction of the work.
-- **Learners in a school are often children.** Sharing a child's
-  progress with a teacher touches privacy law and Google Play's rules
-  for apps used by children. That is a legal question I cannot answer;
-  it has to be put to someone qualified before this is offered to a
-  school.
-- **Consent can be withdrawn**, and the learner must be able to see at
-  any time who can see what.
-- **Tests and the rule of authentic Latin.** A test made from the
-  course's own sentences keeps decision 1. A test in which a teacher
-  types Latin of their own is the teacher's text, not the course's; the
-  owner decides whether the app allows it, and it must then be plain on
-  screen whose Latin it is.
-- **Not monetised**, so the non-commercial sources stay usable
-  (decision 10).
+- **Data travels person to person.** The learner gets a share button
+  that hands the right file to whatever the phone sends files with (a
+  messenger, mail, Google Drive); the teacher's tab gets an upload
+  button that opens such a file. We keep nothing and touch nothing, and
+  the app needs no account and no permission for it. So R11 does not
+  depend on R10 and does not take the app online.
+- **Who the learners are.** Latin is mostly learnt at university, so the
+  learners are adults; and since the sharing is theirs, from their phone
+  to their teacher, nothing of it passes through us.
+- **Tests are built from the course's material**, by a wizard: the
+  teacher chooses topics, level, length (by time or by number of
+  sentences) and kinds of question, and the app builds the test. No
+  Latin is typed by anyone, so decision 1 holds without exception.
 
-Order: after the phone, R8 and R9, and after 1.0 is on Google Play; R10
-before R11 if R11 goes through accounts.
+What follows from those answers, and is still to be worked out when the
+item is taken up:
+
+- **There is no invitation in the app.** The first wording spoke of
+  invitations; with files, the learner's act of sending is the consent,
+  given each time. To withdraw is to stop sending. What a teacher
+  already holds stays with the teacher, and the share screen should say
+  so before the file goes.
+- **The file names its learner.** A teacher with thirty files has to
+  tell them apart, so the learner gives a name when sharing. It is the
+  first personal datum the app ever asks for; it goes into the file and
+  nowhere else.
+- **A file can be edited on the way.** With no server nothing can prove
+  that a score is the one the app gave. For following a class this does
+  not matter; for marks that count it does. A seal on the file would
+  stop the casual case, not a determined one, and the teacher's tab
+  should say plainly what its figures can be trusted for.
+- **The test's road.** The wizard's test must reach the learners and
+  the results come back: the same two buttons, in the other direction.
+  Whether a test is taken at a set time, and what the learner sees of
+  the answers afterwards, are the teacher's choices in the wizard.
+- **Both phones must hold the same course.** A test names sentences of
+  the course, so the file carries the version of the content it was
+  built from, and a phone with another version says so.
+- **The store's declared audience.** The listing says "13 and over"
+  (`docs/store/listing.md`). The owner's view is that the learners are
+  adults. The two should agree before the teacher's tab is released;
+  which way is the owner's to say.
+
+Order: after the phone, R8 and R9, and after 1.0 is on Google Play. R10
+and R11 no longer depend on each other; R11 is the larger and keeps the
+app's promise as it is, R10 changes it.
 
 #### Under study: a tutor that runs on the phone
 
@@ -677,3 +698,4 @@ Made on 2026-12-04.
 | 13 | An AI tutor in the app? (2026-12-06) | Not for now. The experiment (section 8, "Under study: a tutor that runs on the phone") showed the smaller model is not good enough and the larger one only promising for one task. Nothing is built; the item is not on the roadmap. |
 | 14 | Sound? (2026-12-08) | Yes, both kinds, as modules: short sounds for an answer (R8) and the Latin read aloud (R9), in section 8. The owner listens before either is kept: a session cannot hear. |
 | 15 | Features that go online, after version 1? (2026-12-10) | Two are wanted: sync to the learner's own Google account (R10), with nothing kept by us, and a teacher's tab for academic use, not monetised (R11); both in section 8. As modules: the course works offline and signed out as it does now. Decision 8 stands for version 1. Until one of them is built the rule "offline only, no permission, no account" holds everywhere, and building one changes the privacy policy, the listing and the data safety form with it. |
+| 16 | How does the teacher's tab move data, who is it for, and who writes its tests? (2026-12-10) | By file, person to person: a share button for the learner, an upload button in the teacher's tab; we keep and touch nothing. So R11 does not go online, against what decision 15 first supposed: of the two, only R10 does. It is for university teaching, so the learners are adults. Tests are built by a wizard from the course's own material (topics, level, length by time or by sentences, kinds of question); nobody types Latin. |
