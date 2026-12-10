@@ -561,11 +561,36 @@ item is taken up:
   tell them apart, so the learner gives a name when sharing. It is the
   first personal datum the app ever asks for; it goes into the file and
   nowhere else.
-- **A file can be edited on the way.** With no server nothing can prove
-  that a score is the one the app gave. For following a class this does
-  not matter; for marks that count it does. A seal on the file would
-  stop the casual case, not a determined one, and the teacher's tab
-  should say plainly what its figures can be trusted for.
+- **A file can be edited on the way, so it is sealed** (asked for by
+  the owner on 2026-12-10). With no server the seal has to be made on
+  the learner's phone and checked on the teacher's, both offline. Three
+  strengths, each resting on the one before; **none of this is checked
+  against Google's documentation yet**:
+  1. *A signature by a key that never leaves the phone.* The learner's
+     phone makes a key pair in its secure hardware (Android's Keystore)
+     and signs every file. The teacher's tab remembers each learner's
+     public key from the first file and checks every later one against
+     it. A file edited on the way, or made up on a computer, fails. This
+     needs no permission and no network.
+  2. *The phone vouches for the key.* Android can attach a certificate,
+     signed in the end by Google's root, which says that the key lives
+     in real hardware, in this app as we signed it, on a phone whose
+     system has not been unlocked. The teacher's tab carries the root
+     and checks the chain offline. A file from a changed copy of the app
+     or from a rooted phone is then not refused but marked: the teacher
+     sees "sealed by the app on an unmodified phone", "sealed, but the
+     phone could not vouch for it" (some phones cannot), or "the seal is
+     broken".
+  3. *A result answers one test.* The test file carries a number the
+     teacher's phone drew by chance, and the result is signed together
+     with it, so an old result, or another learner's, cannot be sent
+     again as a new one.
+
+  A secret key hidden in the app, the usual cheap seal, is not worth
+  building: the code is published, and a key can be read out of any
+  app. What no seal can show is who held the phone, or whether a
+  dictionary lay beside it. The teacher's tab says what its figures can
+  be trusted for, and no more.
 - **The test's road.** The wizard's test must reach the learners and
   the results come back: the same two buttons, in the other direction.
   Whether a test is taken at a set time, and what the learner sees of
