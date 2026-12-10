@@ -7,13 +7,17 @@ ran in the cloud: it could reach no phone and no emulator, and it cannot
 hear. So the sound has been measured and has been heard by nobody, the app
 with its play buttons has been tested on the JVM and has not run on a
 device, and no Latinist has looked at a vowel length or at the
-pronunciation. The work is on the branch `claude/serene-lamport-80hryq`
-and is not merged: the plan is that a local session merges it after the
-device check. What the owner and that session must do is at the end.
+pronunciation. The work was built on the branch
+`claude/serene-lamport-80hryq` and **merged into `main` on 2026-12-10 at
+the owner's word, before the device check**, which the plan had put
+first. So `main` holds a version that no device has run and nobody has
+heard. What the owner and the next session must do is at the end.
 
 ## Decisions that wait for the owner
 
-The licence questions come first, because the brief left them open.
+The licence questions come first, because the brief left them open. The
+owner answered the second on 2026-12-10, after reading this report: it
+stands in its place below, with the answer.
 
 1. **Where the vowel lengths come from, and under what licence.** They
    come from sources the course already ships under, and from one new
@@ -44,33 +48,73 @@ The licence questions come first, because the brief left them open.
      analysis of its words, and `LICENSE.md` says the whole is for
      non-commercial use. Whether the two licences may be combined in one
      derived annotation is a question I cannot settle, and the reviewer
-     raised it too. It is the owner's.
-2. **The voice is eSpeak NG, a program under GPL 3.0.** The program is not
-   in the app: the sound was made on a build machine and the app holds
-   only sound files. I have taken the licence of a program not to cover
-   what the program produces, which is the usual reading. One thing weighs
-   against it and the owner should weigh it: eSpeak NG makes its vowels
-   and *m*, *n*, *l*, *w* and *j* (the *v* of *vir* and the *i* of *iam*)
-   from tables of formants, but it plays every stop and fricative (*p*,
-   *b*, *t*, *d*, *k*, *g*, *f*, *s*, *h*) and the *r*, wholly or in part,
-   from short recorded sounds that are part of its data. That is about two
-   thirds of the consonants spoken, in all but two of the 2,957 files, so
-   the files do contain sounds that came with the program. (My first
-   wording named five consonants and called it "a little"; the reviewer
-   read the program's phoneme tables and counted, and a test now holds the
-   sentence in `LICENSE.md` against the count.) I found no statement by
-   its authors about what the program speaks; the licence itself says only
-   that output is covered where it is itself a covered work. This is a
-   reading and not legal advice. The files are offered under the terms of
-   the course content (CC BY-NC-SA 4.0), since they are made from the
-   vowel lengths. If the owner reads the GPL differently, another voice is
-   one setting (`VOICE` in `pipeline/speak.py`); the candidates and their
-   licences are under "Step 2". Three texts change with this decision and
-   with the voice: "The reading aloud" in `LICENSE.md`, the module
-   `espeak-ng` in `pipeline/modules.json`, and the string
-   `sources_read_aloud_text`, which is what the app's Sources screen says
-   of the voice and of the terms of the sound. A test fails if the string
-   does not name the tool that made the pack.
+     raised it too. It is the owner's. The owner said on 2026-12-10 that
+     the app keeps the licences it has; the question itself is as open as
+     it was.
+2. **Decided by the owner on 2026-12-10: the sound is offered under the
+   GPL, and the app keeps its licences.** The voice is eSpeak NG, a
+   program under the GNU General Public License, version 3 or later. The
+   program is not in the app: the sound was made on a build machine and
+   the app holds only sound files. The usual reading is that the licence
+   of a program does not cover what the program produces. One thing
+   weighs against it here: eSpeak NG makes its vowels and *m*, *n*, *l*,
+   *w* and *j* (the *v* of *vir* and the *i* of *iam*) from tables of
+   formants, but it plays every stop and fricative (*p*, *b*, *t*, *d*,
+   *k*, *g*, *f*, *s*, *h*) and the *r*, wholly or in part, from short
+   recorded sounds that are part of its data. That is about two thirds of
+   the consonants spoken, in all but two of the 2,957 files, so the files
+   do contain sounds that came with the program. (My first wording named
+   five consonants and called it "a little"; the reviewer read the
+   program's phoneme tables and counted, and a test now holds the sentence
+   in `LICENSE.md` against the count.) I found no statement by its authors
+   about what the program speaks; the licence itself says only that
+   output is covered where it is itself a covered work.
+
+   As first written, this report offered the files under the terms of the
+   course (CC BY-NC-SA 4.0) and left the question to the owner. The owner
+   was told what the GPL asks and what the choices were (ask eSpeak NG's
+   authors, another voice, a person's recording, or leave the sound out),
+   and decided: the app stays under its present licences, and the sound
+   goes under the GPL. So the pack, and the files of the voices `espeak`
+   and `espeak-text` on the listening page, are now offered under the GNU
+   General Public License, version 3 or later. What changed with that:
+   - "The reading aloud" in `LICENSE.md`, and the row of the table at its
+     head;
+   - the licence's text, `app/packs/readAloud/readaloud/COPYING`, which
+     is the file eSpeak NG's own source carries. It lies in the folder a
+     pack-carrying build takes in, so it goes into that app with the
+     sound; a test of the pipeline holds it there, and a test of the app
+     holds it in the app's assets;
+   - the module `espeak-ng` in `pipeline/modules.json`;
+   - what the listening page says of the voice (`VOICES` in
+     `pipeline/speak.py`);
+   - the string `sources_read_aloud_text`, which is what the app's Sources
+     screen says of the voice and of the terms of the sound. A test fails
+     if the string does not name the tool that made the pack.
+
+   The app's software stays MIT, the part that plays the sound included,
+   and the course stays CC BY-NC-SA 4.0. The pack is taken to be a set of
+   files that a build carries beside them, not a part that brings the app
+   under the GPL. That, too, is a reading and not legal advice.
+
+   **What the decision leaves open, and the owner decided with it in
+   view:** the sound is made from the vowel lengths, and the lengths rest
+   in part on LASLA, whose licence allows no commercial use of what is
+   adapted from it, while the GPL allows no restriction beyond its own.
+   If the sound counts as adapted from LASLA's data, the two do not
+   agree. Nobody qualified has said whether it does. The owner's words
+   on deciding were: "I doubt anyone would even care. It's a niche
+   project anyway". Another voice is still one setting (`VOICE` in
+   `pipeline/speak.py`); the candidates and their licences are under
+   "Step 2".
+
+   **What the decision asks for, and is not done:** the GPL asks whoever
+   gives a pack-carrying build to someone else to give the source too,
+   or an offer of it. The source of the sound is this repository (the
+   scripts and the vowel lengths), and the repository is private. Until
+   it is public, or the source goes with the build, a build with the
+   pack should go to nobody but the owner. The reviewer raised this
+   after the decision; the owner has not yet been asked about it.
 3. **The sound pack is in the repository, and it is 24.7 MB.** It lies in
    `app/packs/readAloud/` in a commit of its own, 2,957 sound files and a
    list. (The listening page beside it, `studies/voices/`, is 3.3 MB.) It
@@ -90,7 +134,8 @@ The licence questions come first, because the brief left them open.
    the list from that commit by hand. That state was tried once in a
    copy: the pipeline's tests of the sounds passed, the app's four tests
    that read the list or the pack passed, and the build with the flag
-   refused.
+   refused. **The owner said on 2026-12-10 to merge everything, and the
+   pack was merged with the rest**: the sound is in the history of `main`.
 4. **The voice was chosen without hearing it.** Of six candidates,
    `espeak` is the one that could be shown, by measuring, to hold a long
    vowel longer than a short one every time. It sounds like a machine: the
@@ -129,12 +174,14 @@ code of the player.
 
 | Build | 1.0-rc13 | 1.0-rc14, default | 1.0-rc14 with `-PreadAloudPack` |
 |---|---|---|---|
-| Debug APK (`assembleDebug`) | 22.1 MB | 22.2 MB | 47.3 MB |
+| Debug APK (`assembleDebug`) | 22.1 MB | 22.2 MB | 47.4 MB |
 | Release APK, shrunk (`assembleRelease -PdebugSigned`) | 12.5 MB | 12.7 MB | 37.8 MB |
-| Release bundle (`bundleRelease`) | 5.3 MB | 5.4 MB | 30.3 MB |
+| Release bundle (`bundleRelease`) | 5.3 MB | 5.4 MB | 30.4 MB |
 
-In bytes: 22,221,417, 12,667,364 and 5,435,268 by default; 47,337,010,
-37,781,825 and 30,349,225 with the pack. The course database grew by
+In bytes: 22,221,617, 12,667,564 and 5,435,348 by default; 47,351,548,
+37,794,271 and 30,361,591 with the pack, which since the owner's decision
+on its licence carries the text of the GPL as well (35,147 bytes before
+it is packed). The course database grew by
 122,880 bytes with the vowel lengths (11.06 to 11.18 MB). The debug APKs
 were weighed after packaging afresh: Gradle, repackaging in place after
 the database had changed, had left one of them 11 MB larger than what is
@@ -571,11 +618,14 @@ one and a half times its size).
   In `pipeline/modules.json` as `espeak-ng`, in `LICENSE.md` under "The
   reading aloud", and named on the Sources screen when the pack is on the
   phone. See decision 2.
-- **The sound files** (`app/packs/readAloud/`, `studies/voices/`): offered
-  under CC BY-NC-SA 4.0, the terms of the course content, because they are
-  made from the vowel lengths. The files of the other voices on the
-  listening page keep the terms in the table of step 2: those of `mms`
-  are for non-commercial use with credit to Meta's MMS project.
+- **The sound files** (`app/packs/readAloud/`, and the voices `espeak`
+  and `espeak-text` in `studies/voices/`): offered under the GNU General
+  Public License, version 3 or later, by the owner's decision of
+  2026-12-10, with the licence's text beside the pack. (As first written,
+  this report offered them under the terms of the course.) The files of
+  the other voices on the listening page keep the terms in the table of
+  step 2: those of `mms` are for non-commercial use with credit to Meta's
+  MMS project.
 - **The other tools of the page** (Piper, Kokoro, the MMS model,
   transformers, ffmpeg) are not in the repository and nothing of them is
   in the app.
@@ -653,7 +703,8 @@ one and a half times its size).
     cannot be read is no pack: no button anywhere.
 13. **Elision is spoken only where the app's scansion marks it.** In verse
     the app does not scan, and in prose, every word is spoken whole.
-14. **The pack is committed on the branch.** Decision 3 at the top.
+14. **The pack is committed on the branch**, and was merged with it.
+    Decision 3 at the top.
 15. **Version 1.0-rc14, versionCode 24.**
 
 ## How it was checked
@@ -672,10 +723,12 @@ committed. Nothing was run on a device and nothing was heard.
 - The player's tests again in a build that carries the pack
   (`-PreadAloudPack`): 13, none failed. One of them then reads the pack
   through the app's own assets, the list and two files.
-- The pipeline's suite: 165 tests with the downloaded sources, none
+- The pipeline's suite: 166 tests with the downloaded sources, none
   failed and none skipped; without them 24 are skipped. It was 81 with 19
-  skipped: `test_lengths.py` (51 tests) and `test_phonemes.py` (33) are
-  new.
+  skipped: `test_lengths.py` (51 tests) and `test_phonemes.py` (34) are
+  new. (165 and 33 until the owner's decision on the licence of the
+  sound, which brought one test: that the licence's text lies beside
+  the pack.)
 - `ManifestTest` passes unchanged, and `aapt2 dump permissions` on the
   four APKs (debug and shrunk release, each with and without the pack)
   shows only the app's own `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`,
@@ -962,6 +1015,84 @@ cannot hear either.
   That was so before
   this work, `content/` is not part of it, and it was not looked into.
 
+## After the owner's decision of 2026-12-10
+
+The owner read the final message of this work, asked what the GPL is and
+what it means here, and then decided two things the same day: the sound
+goes under the GPL while the app keeps its licences (decision 2 at the
+top), and everything is merged into `main` without waiting for the
+device. The owner also said that they cannot judge how Latin should be
+spoken. So the listening that the plan asks for can say whether the
+voice is pleasant enough to keep; whether it is right still waits for a
+Latinist.
+
+What was changed for the licence is listed under decision 2. No sound
+file, no vowel length and no code of the player changed. The listening
+page was not made again, because Piper's files would come out different:
+the one sentence of its table that changed was replaced in place by what
+the script now writes, and the test that holds the page against the
+script passes.
+
+How it was checked, on the code as committed:
+
+- The app's suite: 105 tests, none failed, the accessibility list empty;
+  with `-Pfeatures=none` the same 105; the player's tests in a build that
+  carries the pack, 13, none failed. One of those now reads the licence's
+  text through the app's assets and holds it against the file in the
+  pack.
+- The pipeline's suite: 166 tests with the downloaded sources, none
+  failed and none skipped; 24 skipped without them. The new test holds
+  that the text beside the pack is the GPL's, version 3, as eSpeak NG's
+  source carries it, and that `LICENSE.md` names the licence and the
+  file.
+- All the builds again: `compileDebugKotlin -Pfeatures=none`,
+  `assembleDebug`, `bundleRelease`, `assembleRelease -PdebugSigned`, and
+  the last three with `-PreadAloudPack`. The two APKs with the pack hold
+  `assets/readaloud/COPYING` beside the 2,957 sounds; the two without
+  hold neither. The permissions are as before. The sizes are in "What
+  each build weighs".
+- Each new check was made to fail once: with the licence's text taken
+  away, the pipeline's two tests of the pack fail and so does the app's
+  test in a pack-carrying build; with one letter of it changed, the
+  pipeline's test fails; with the sentence of `LICENSE.md` changed back
+  to the terms of the course, it fails.
+- One check was widened and should be named: where the repository keeps
+  the pack's list without the sound, the test asked that the folder hold
+  the list alone, and now lets the licence's text lie beside it. Any
+  other file there still fails it; the reviewer tried.
+- Left as it is: the build with `-PreadAloudPack` refuses a pack with a
+  sound missing, and does not refuse one whose licence text is missing.
+  The tests hold the text in place (the pipeline's always, the app's in
+  a pack-carrying run); a line in the build's guard would hold it at the
+  build too, and was not added, so as not to change the build after its
+  review.
+
+What the review found. The reviewer read this change once more than the
+thirteen reviews above, and said *fix first, in the documents only*. It
+found the code, the tests, the licence file and the page right: the
+licence's text is byte for byte the file in eSpeak NG's source at the
+commit the module names, the page differs from the committed one by the
+one sentence and that sentence is what the script writes, and nothing
+else in the repository depends on what the pack's folder holds. It found
+wrong or missing:
+
+- three places that still gave the old terms of the sound or still asked
+  the owner what the owner had answered: two in the handoff and one in
+  `docs/store/release.md`. Mended;
+- that nobody had written down what the GPL asks about the source while
+  the repository is private. It is now in decision 2, under "What was
+  not checked", in the handoff and in `docs/store/release.md`, and it is
+  a thing the owner has still to be told;
+- that `main` had gained three commits of documents since this work
+  began (roadmap items R10 and R11, decisions 15 and 16 of the plan), so
+  that the merge joins two versions of the plan and the handoff by hand.
+  The decision on the licence is therefore number 17;
+- smaller things, all mended: a heading here that said both licence
+  questions were decided, a sentence of the plan that was not one, the
+  owner's reason given in my words and not in theirs, a stale line about
+  R9 in the handoff's list of studies, and the widened check and the
+  build's guard, which are named above.
+
 ## What was not checked
 
 - **Nobody has heard anything.** Not a voice of the page, not a file of
@@ -988,9 +1119,22 @@ cannot hear either.
   dictionary, by shape and by spelling, and every word that does not
   decline; the words found exactly in the verse, in the tables or by
   their tags were checked by the measures above and by samples only.
-- **The licence questions at the top are not settled**: the combination
-  of CC BY-SA and CC BY-NC-SA in the lengths, and the GPL and the output
-  of eSpeak NG.
+- **No question of licence was read by anyone qualified.** The owner
+  decided the second of the two at the top: the sound is offered under
+  the GPL since 2026-12-10. The first is as open as it was. Whether the
+  GPL in fact covers what eSpeak NG speaks, whether a sound made from
+  lengths that rest on LASLA (non-commercial) may be offered under it,
+  whether an app under other licences may carry such a pack, what
+  exactly the GPL asks of someone who hands a pack-carrying build to
+  another person, and whether CC BY-SA and CC BY-NC-SA may be combined
+  in the lengths: no lawyer has looked at any of the five.
+- **The source of the sound cannot be reached by anyone but the owner.**
+  The GPL asks that it go with the sound or be offered; it is this
+  repository, and the repository is private. The app's Sources screen
+  names eSpeak NG's address and no address of the app's own. Nothing was
+  built for this: `docs/store/release.md` and the handoff say that a
+  pack-carrying build goes to nobody else before the repository is
+  public or the source goes with it.
 - **The on-demand module for Google Play is not built**, so nothing is
   known about how the pack would arrive on a phone from the store.
 - **`pipeline/fetch_voices.sh` was run in part.** Its building of eSpeak
@@ -1025,7 +1169,8 @@ cannot hear either.
 
 In this order, on a machine with a device:
 
-1. Check out `claude/serene-lamport-80hryq`. Build the app that speaks:
+1. Check out `main`, which holds this work since 2026-12-10. Build the
+   app that speaks:
    `./gradlew :app:assembleDebug -PreadAloudPack`, install it, and run
    `bash .claude/skills/verify/device.sh smoke`.
 2. The same for the shrunk build: `./gradlew :app:assembleRelease
@@ -1040,5 +1185,7 @@ In this order, on a machine with a device:
 4. The owner decides what is at the top of this report. If no voice is
    good enough, the item is dropped, as the plan says: `-Pfeatures` without
    `readAloud`, and the lengths stay for their own sake.
-5. Only then is the branch merged into `main`, with or without the commit
-   that holds the pack.
+5. The merge does not wait for this any more. The plan was that the
+   branch is merged only after these steps; the owner had it merged on
+   2026-12-10, before them, as with R8. The steps are owed all the more,
+   and until they are done the item is built and not done.

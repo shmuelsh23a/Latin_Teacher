@@ -384,7 +384,8 @@ follows is in the order I would take it; nothing here is started. (R1 to
 R7 were done by 2026-12-07. On 2026-12-08 the owner asked for sound, and
 R8 and R9 were added. R8 was built the same day and waits for the owner's
 ear and a device: it is not done until both have happened. R9 was built on
-2026-12-10, on a branch, and waits for the same two things.)
+2026-12-10 and merged into `main` the same day at the owner's word, and
+waits for the same two things.)
 
 **First: what the phone shows.** The app has never run on a device. Whatever
 the first days of use turn up comes before anything below. (On 2026-12-07 it
@@ -453,7 +454,7 @@ The table's last column says how each item meets this.
 | R6 | **Latin marked as Latin** (done 2026-12-07, version 1.0-rc9; [report](reports/roadmap-r6.md): today's TalkBack on Android 14 and later ignores the mark) | Each piece of Latin on screen carries its language, so that a screen reader does not pronounce it as English. | Found in the accessibility pass. Android has no Latin voice of its own on most phones, so what is gained has to be heard on a device first. | Small, after a device test. | Not a feature: a property of the text on screen. |
 | R7 | **Code shrinking** (done 2026-12-07, version 1.0-rc10; [report](reports/roadmap-r7.md): the bundle went from 9.0 to 5.2 MB) | R8 switched on for the release build. | A smaller download. The course is most of the size, so the gain is modest. | Small, but needs a device to test the result. | Not a feature: a build setting. |
 | R8 | **Sounds for an answer** (asked for by the owner on 2026-12-08; built the same day, version 1.0-rc13, and **awaiting the owner's ear and a device**: tested on a computer, not run on a phone or an emulator, and heard by nobody; [report](reports/roadmap-r8.md)) | A short sound for a right answer, another for a wrong one, and one when a lesson is finished. Quiet when the phone is set to silent, and a switch in Profile turns them off. | The verdict then reaches the ear as well as the eye, and a finished lesson feels finished. | Small: three or four short files and one place that plays them. The sounds must be made for the app or be free to use, each named in LICENSE.md, and **the owner has to hear them**: I cannot, so a few candidates for each are put before the owner first, as a page to listen to. | A feature named `sounds` in the build's list, reached through `extras/Extras.kt`: without it nothing plays and Profile has no switch. The files are a few tens of kilobytes, so they stay in the base install. No permission and no library: Android plays a short sound by itself. The wrong answer's sound is mild; nothing is taken from the learner (decision 2). |
-| R9 | **The Latin read aloud** (asked for by the owner on 2026-12-08; built on 2026-12-10, version 1.0-rc14, on the branch `claude/serene-lamport-80hryq`, and **awaiting the owner's ear and a device**: tested and measured on a computer, not run on a phone or an emulator, heard by nobody, and its vowel lengths and pronunciation checked by no Latinist; [report](reports/roadmap-r9.md); what was found before and what was built is below, under "R9 in detail") | A button on a sentence or a line of verse that speaks it, and speaks it again. | A learner who never hears Latin learns it as marks on a page; stress and vowel length, which verse depends on, are learnt by ear. | Large, in three steps, each of use by itself: (1) the pipeline gives every word its vowel lengths; (2) twenty sentences in each candidate voice for the owner to hear, and the item is dropped if none is good enough; (3) the sound of the whole course, made when the content is built. | A sound pack, delivered as an on-demand feature module (see the table above), and a play button that appears only when the pack is on the phone. Without the pack no screen changes. It adds no permission. |
+| R9 | **The Latin read aloud** (asked for by the owner on 2026-12-08; built on 2026-12-10, version 1.0-rc14, merged into `main` the same day at the owner's word, and **awaiting the owner's ear and a device**: tested and measured on a computer, not run on a phone or an emulator, heard by nobody, and its vowel lengths and pronunciation checked by no Latinist; [report](reports/roadmap-r9.md); what was found before and what was built is below, under "R9 in detail") | A button on a sentence or a line of verse that speaks it, and speaks it again. | A learner who never hears Latin learns it as marks on a page; stress and vowel length, which verse depends on, are learnt by ear. | Large, in three steps, each of use by itself: (1) the pipeline gives every word its vowel lengths; (2) twenty sentences in each candidate voice for the owner to hear, and the item is dropped if none is good enough; (3) the sound of the whole course, made when the content is built. | A sound pack, delivered as an on-demand feature module (see the table above), and a play button that appears only when the pack is on the phone. Without the pack no screen changes. It adds no permission. |
 
 #### R9 in detail: the Latin read aloud
 
@@ -510,10 +511,16 @@ What was built on 2026-12-10, in the three steps of the table:
   `-PreadAloudPack` carries it; the default build does not, and shows no
   button. The module is the feature `readAloud`. On Google Play the pack
   still has to become an on-demand feature module, which is not built.
+- **The licence of the sound.** The owner decided on 2026-12-10
+  (decision 17 in section 10): the sound pack is offered under the GNU
+  General Public License, version 3 or later, the licence of eSpeak NG,
+  because its files hold short recordings that are part of that program.
+  The app and the course keep their licences.
 - **What is open.** The licence of the vowel lengths' sources taken
-  together and of eSpeak NG's output are questions for the owner, at the
-  top of the report. No Latinist has checked the lengths or the
-  pronunciation.
+  together, and whether a sound made from them may go under the GPL, have
+  been read by nobody qualified: the top of the report says what was
+  open when the owner decided. No Latinist has checked the lengths or
+  the pronunciation.
 
 #### Under study: a tutor that runs on the phone
 
@@ -607,6 +614,9 @@ and [ML Kit Prompt API](https://developers.google.com/ml-kit/genai/prompt/androi
   are non-commercial (CC BY-NC-SA, checked in their repositories on
   2026-12-04).
 - Wheelock's *Latin* is treated as under copyright and is used only as a check.
+- The sound of the Latin read aloud (roadmap R9) is made by eSpeak NG (GPL 3.0
+  or later) and is offered under that licence (decision 17). The program is
+  not in the app. The app's software and the course are not under the GPL.
 
 The module table in section 4 is how these are kept separable.
 
@@ -630,3 +640,4 @@ Made on 2026-12-04.
 | 12 | The credits (2026-12-06) | "Conceived and directed by Shmuel Shmuel. The app, the course and its translations were written by Claude, an AI model made by Anthropic." In the app (Sources and licences), the README and the store description. |
 | 13 | An AI tutor in the app? (2026-12-06) | Not for now. The experiment (section 8, "Under study: a tutor that runs on the phone") showed the smaller model is not good enough and the larger one only promising for one task. Nothing is built; the item is not on the roadmap. |
 | 14 | Sound? (2026-12-08) | Yes, both kinds, as modules: short sounds for an answer (R8) and the Latin read aloud (R9), in section 8. The owner listens before either is kept: a session cannot hear. |
+| 17 | Under what licence is the sound of the Latin read aloud? (2026-12-10) | The GNU General Public License, version 3 or later, for the sound pack: it is made by eSpeak NG and holds short recordings that are part of that program. The app and the course keep the licences they have (MIT and CC BY-NC-SA 4.0). The owner says they cannot judge how Latin should be spoken: the listening of decision 14 can say whether the voice is pleasant enough to keep, not whether it is right, and that still waits for a Latinist. |

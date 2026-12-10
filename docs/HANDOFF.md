@@ -14,8 +14,8 @@ lesson is kept when Android ends the app"; the commits between R7
 and no code of the app. Then came **1.0-rc12** (see the phone, below)
 and **1.0-rc13**, with the sounds for an answer, which is on `main` and
 still waits for a device (see R8, below). **1.0-rc14**, with the Latin
-read aloud, is on the branch `claude/serene-lamport-80hryq` and not on
-`main`; it waits for the same (see R9, below).
+read aloud, was built on the branch `claude/serene-lamport-80hryq` and is
+on `main` too since 2026-12-10; it waits for the same (see R9, below).
 
 What that session did, each with its report:
 
@@ -93,18 +93,22 @@ the feature `readAloud`. Like R8 it was built by a session in the cloud
 that could reach no phone and no emulator and cannot hear, so it is
 **tested and measured and nothing more: nobody has heard a voice, it has
 not run on a device, shrunk or not, and no Latinist has checked the vowel
-lengths or the pronunciation.** It is on the branch
-`claude/serene-lamport-80hryq`, **not merged**: the plan is that a local
-session merges it after the device check. The report begins with the
-decisions that wait for the owner, the licence questions first.
+lengths or the pronunciation.** It was built on the branch
+`claude/serene-lamport-80hryq` and **merged into `main` the same day at
+the owner's word, before the device check**, as R8 was: the plan had been
+that a local session merges it after that check. So `main` holds two
+items that no device has run and nobody has heard. The report begins
+with the decisions that are the owner's, the licence questions first; the
+owner answered one of them that day (the sound is offered under the GPL,
+version 3 or later, and the app keeps its licences), and said they cannot
+judge how Latin should be spoken, so the listening can say whether the
+voice is pleasant enough to keep and not whether it is right.
 
 **What the next session does first:**
 
 0. **R8 and R9 come before everything below, together.** On the owner's
-   computer, with the machine proved (step 1). R8 is on `main`; R9 is on
-   the branch `claude/serene-lamport-80hryq`, which holds R8 as well, so
-   check both from the branch: `git fetch origin
-   claude/serene-lamport-80hryq` and check it out.
+   computer, with the machine proved (step 1). Both are on `main`:
+   `git pull` and check both from there.
    - Build the debug app **with the sound pack** and install it on a
      device, the phone if it can be reached and the emulator otherwise:
      `./gradlew :app:assembleDebug -PreadAloudPack`, then `bash
@@ -157,17 +161,22 @@ decisions that wait for the owner, the licence questions first.
      `pipeline/fetch_voices.sh` fetches. If no voice is good enough, the
      plan says R9 is dropped: the vowel lengths stay, the feature comes
      out of `allFeatures` and the pack out of the repository.
-   - **Put the report's open decisions before the owner**, the two
-     licence questions first: under what terms the vowel lengths' sources
-     may be joined, and whether the sound that eSpeak NG (GPL 3.0) makes
-     may be shipped. They are at the top of `reports/roadmap-r9.md`.
+   - **Put the report's open decisions before the owner.** They are at
+     the top of `reports/roadmap-r9.md`. One is answered: on 2026-12-10
+     the owner decided that the sound eSpeak NG makes is offered under
+     the GPL, version 3 or later, and that the app and the course keep
+     their licences (`LICENSE.md`, "The reading aloud"; the licence's
+     text is `app/packs/readAloud/readaloud/COPYING` and must stay
+     beside the sound). Still open, and read by nobody qualified: under
+     what terms the vowel lengths' sources may be joined, and whether a
+     sound made from them may go under the GPL.
    - Write what was seen and heard into `reports/roadmap-r8.md` and
      `reports/roadmap-r9.md`, under "What was not checked", striking out
      only what was really checked, and mark each item done in the plan
-     only when both the device and the owner's ear have said yes. Merge
-     the branch into `main` when the owner says so.
+     only when both the device and the owner's ear have said yes. (The
+     branch is merged already: the owner said so on 2026-12-10.)
 1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 105
-   app tests, about six minutes, and 165 pipeline tests, of which 24 skip
+   app tests, about six minutes, and 166 pipeline tests, of which 24 skip
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
@@ -205,19 +214,19 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc14** (versionCode 24) on the branch
-  `claude/serene-lamport-80hryq`; `main` is at 1.0-rc13 (versionCode 23).
-  Both are release candidates. The course has
+- **Version 1.0-rc14** (versionCode 24), on `main` since 2026-12-10. It
+  is a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
-- Everything but R9 is on `main` and pushed; R9 is pushed on its branch. The build on GitHub
+- Everything is on `main` and pushed. The build on GitHub
   (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10;
   the push of 1.0-rc11 started it again and that of 1.0-rc12 does too;
   neither run was watched. A push to a branch other than `main` does not
-  start it, so 1.0-rc13 was first built on GitHub when it was merged;
-  that run is on the Actions page. It
+  start it, so 1.0-rc13 and 1.0-rc14 were each first built on GitHub
+  when they were merged; those runs are on the Actions page, and the one
+  for 1.0-rc14 had not been watched when this was written. It
   runs the pipeline tests and the app tests and builds a debug APK and a
   release bundle on every push. The bundle it built is the shrunk one, and
   is unsigned: no upload key is in the repository's secrets yet.
@@ -228,15 +237,27 @@ an email address. See the working rules in section 2.
   On 2026-12-08 the owner added two: **R8, sounds for an answer**, and
   **R9, the Latin read aloud**. R8 is built and tested and **awaits the
   owner's ear and a device** ([report](reports/roadmap-r8.md)); it is not
-  done. R9 is built on its branch and awaits the same
+  done. R9 is built, merged at the owner's word, and awaits the same
   ([report](reports/roadmap-r9.md)); it is not done either.
 - The licence is in [LICENSE.md](../LICENSE.md): software MIT, and with
   it the app's sounds, which a script in the repository makes; course and
   documents CC BY-NC-SA 4.0, every source under its own terms. The vowel
   lengths are part of the course content. The sound of the reading aloud
-  is offered under the same terms, **subject to two questions the owner
-  has not answered**, which stand at the top of the R9 report.
-- The repository is private. Making it public is the owner's step.
+  (the pack, and the two eSpeak voices of the listening page) is under
+  the **GNU General Public License, version 3 or later**, by the owner's
+  decision of 2026-12-10; the licence's text is
+  `app/packs/readAloud/readaloud/COPYING`. The app and the course keep
+  their licences. One question is open and read by nobody qualified:
+  whether a sound made from vowel lengths that rest on LASLA
+  (non-commercial) may go under the GPL. It stands at the top of the R9
+  report.
+- The repository is private. Making it public is the owner's step. **It
+  bears on the sound now:** the GPL asks whoever gives a build that
+  carries the pack to someone else to give the source too, or an offer
+  of it, and the source of the sound is this repository (the scripts and
+  the vowel lengths). While the repository is private, a person handed
+  such a build can reach none of it. So a pack-carrying build goes to
+  nobody else until the repository is public or the source goes with it.
 
 **Two things have never been done, and every report must go on saying so:**
 
@@ -403,7 +424,7 @@ while Gradle is testing: the tests read the same file.
 cd pipeline && LATIN_SOURCES=/path/to/sources python3 -m pytest -q tests
 ```
 
-runs the pipeline tests (165). Without `LATIN_SOURCES` those that need the
+runs the pipeline tests (166). Without `LATIN_SOURCES` those that need the
 sources skip themselves, which is what CI does. CI also has no `lxml`: a
 test that loads the source readers (`latin.analysis`, `export_app`) must
 skip itself when the import fails, as `tests/test_copies.py` does.
@@ -630,7 +651,10 @@ and every surprise of the last one.
   - **The Sources screen names the voice in a string**
     (`sources_read_aloud_text`), and a test fails if it does not name the
     tool in the pack's `index.json`. A change of voice changes the
-    string, `LICENSE.md` and `pipeline/modules.json` together.
+    string, `LICENSE.md`, `pipeline/modules.json`, what `VOICES` in
+    `pipeline/speak.py` says of the voice's files (and with it the
+    listening page), and the licence's text beside the pack (`COPYING`,
+    which is the GPL's because the voice is eSpeak NG's) together.
   - In the walkthrough a list stands in the phone's place
     (`ReadAloud.makeVoice`); `ReadAloudTest` runs the player's worker by
     hand (`Held` in `app/src/test`) and drives the real player against
@@ -656,7 +680,7 @@ and every surprise of the last one.
   40,780 bytes smaller and has neither the sounds nor their code. At
   1.0-rc14, built in the cloud and installed nowhere: debug APK 22.2
   MB, release APK 12.7 MB, bundle 5.4 MB; with `-PreadAloudPack`
-  47.3, 37.8 and 30.3 MB. The vowel lengths add
+  47.4, 37.8 and 30.4 MB. The vowel lengths add
   0.12 MB to the course database.
 - **Start** on the emulator: first picture after 1.7 to 2.5 seconds on the
   first start of a debug build, 1.6 seconds for the shrunk build.
@@ -727,10 +751,11 @@ the owner's verification kit, which was not at hand.
 
 Two studies are written up in PLAN.md:
 
-- **The Latin read aloud**: on the roadmap since 2026-12-08 as R9; the
-  voice is not decided. One thing is now known: Google's speech engine
-  has no Latin voice, so the question is which other voice, if any, reads
-  Latin bearably. That still needs a phone and ears.
+- **The Latin read aloud**: on the roadmap since 2026-12-08 as R9, and
+  built on 2026-12-10 (the top of this file). Google's speech engine has
+  no Latin voice, so the sound is made beforehand, in eSpeak NG's voice
+  for now. Whether that voice, or any, reads Latin bearably still needs
+  a phone and ears, and whether it reads Latin rightly needs a Latinist.
 - **A tutor that runs on the phone**: decided on 2026-12-06, left out for
   now (PLAN.md, decision 13). The experiment is in
   [reports/tutor-experiment.md](reports/tutor-experiment.md), with its
@@ -768,16 +793,22 @@ Smaller things left open:
   `studies/voices/index.html` in a browser and hear the twenty sentences
   in each voice; then hear the app read on the phone. Say whether the
   voice used now will do, whether another is better, or that none is
-  good enough. And **answer the questions at the top of
-  `reports/roadmap-r9.md`**: the two about licences first, then whether
-  25 MB of sound may lie in the repository, whether one text in ten
-  without a button is acceptable, and the others listed there.
+  good enough. The owner has said they cannot judge how Latin should be
+  spoken, so this listening is for whether the voice is pleasant enough
+  to keep. And **answer what is still open at the top of
+  `reports/roadmap-r9.md`**: whether one text in ten without a button is
+  acceptable, what a tap does while the phone is silent, and the others
+  listed there. Two are answered since 2026-12-10: the sound is under
+  the GPL, and the 25 MB of sound are in the repository, merged at the
+  owner's word.
 - Make the repository public, then, if wanted, add a ruleset on `main` that
   forbids deletion and force pushes. "Require a pull request" would also
   block direct pushes from a working session.
-- Confirm the licence of the software. MIT was a default choice; GPL-3.0
-  would oblige forks to stay open, and is a change to one section of
-  LICENSE.md.
+- The licence of the software stays MIT: on 2026-12-10 the owner said
+  the app keeps its current licence, which is taken here as the
+  confirmation this list used to ask for. (MIT was a default choice;
+  GPL-3.0 would oblige forks to stay open, and is a change to one section
+  of LICENSE.md.)
 - For Google Play: a developer account, a developer name and contact
   address, an upload key in the repository's secrets, a closed test. The
   steps are in [store/release.md](store/release.md). Search the store for

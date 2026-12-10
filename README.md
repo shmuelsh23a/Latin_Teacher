@@ -100,7 +100,7 @@ texts in ten, read by a machine's voice, with a button to hear each. It is
 tested and measured; nobody has heard a voice, it has not run on a device, and
 no Latinist has checked the vowel lengths or the pronunciation. The candidate
 voices wait for the owner in `studies/voices/index.html`, and the report
-begins with the decisions that are the owner's, two questions of licence
+begins with the decisions that are the owner's, the questions of licence
 first. Earlier versions ran on an emulator ([device test
 1](docs/reports/device-1.md)) and, for ten minutes and driven by `adb`, on one
 real phone ([device test 2](docs/reports/device-2.md)); no person has used the
@@ -165,7 +165,9 @@ bank, or a word has no glossary entry.
 Free to use, copy and change for non-commercial purposes, teaching and
 research included. The software is under the MIT licence; the course and
 the documents are under CC BY-NC-SA 4.0; the texts and data of others keep
-their own licences. The whole is in [LICENSE.md](LICENSE.md).
+their own licences. The sound of the Latin read aloud, which only a build
+made with `-PreadAloudPack` carries, is under the GNU General Public
+License, version 3 or later. The whole is in [LICENSE.md](LICENSE.md).
 
 Texts are provided by the [Perseus Digital Library](https://www.perseus.tufts.edu/hopper/),
 Tufts University. See [corpus/README.md](corpus/README.md) for the licences
