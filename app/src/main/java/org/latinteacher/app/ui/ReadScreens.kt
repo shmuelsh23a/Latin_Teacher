@@ -43,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.latinteacher.app.R
+import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.model.Passage
 import org.latinteacher.app.model.ReadingSentence
@@ -127,6 +128,8 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
     }
     var allEnglish by rememberOnScreen("all-english", passage.id) { mutableStateOf(false) }
     var scanned by rememberOnScreen("scanned", passage.id) { mutableStateOf(false) }
+    // what the extras put beside the lines of a poem is asked for by the reader, and takes room from the lines
+    val beside = rememberOnScreen("beside-lines", passage.id) { mutableStateOf(false) }
     val token = selected?.let { place -> passage.sentences[place.sentence].tokens.firstOrNull { it.n == place.token } }
 
     Column(Modifier.fillMaxSize()) {
@@ -150,8 +153,9 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
                         selected = null
                     }
                 }
+                if (passage.verse) Extras.PassageLinesSwitch(passage.id, beside)
                 if (passage.verse && scanned) {
-                    Scansion(passage)
+                    Scansion(passage, beside.value)
                     EnglishToggle(allEnglish) { allEnglish = !allEnglish }
                     if (allEnglish) {
                         for (s in passage.sentences) English(s.translation)
@@ -165,7 +169,18 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
                             lines.last().add(piece)
                         }
                     }
-                    for (line in lines) Words(line, selected, verse = true) { selected = if (selected == it) null else it }
+                    for ((n, line) in lines.withIndex()) {
+                        if (beside.value) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Box(Modifier.weight(1f)) {
+                                    Words(line, selected, verse = true) { selected = if (selected == it) null else it }
+                                }
+                                Extras.BesidePassageLine(passage.id, n)
+                            }
+                        } else {
+                            Words(line, selected, verse = true) { selected = if (selected == it) null else it }
+                        }
+                    }
                     EnglishToggle(allEnglish) { allEnglish = !allEnglish }
                     if (allEnglish) {
                         for (s in passage.sentences) English(s.translation)
@@ -174,7 +189,11 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
                     for ((i, s) in passage.sentences.withIndex()) {
                         Words(pieces(i, s), selected) { selected = if (selected == it) null else it }
                         val shown = i in english
-                        EnglishToggle(shown) { if (shown) english.remove(i) else english.add(i) }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            EnglishToggle(shown) { if (shown) english.remove(i) else english.add(i) }
+                            Spacer(Modifier.weight(1f))
+                            Extras.BesidePassageSentence(s.id)
+                        }
                         if (shown) English(s.translation)
                         Spacer(Modifier.height(10.dp))
                     }
@@ -232,7 +251,7 @@ private fun Words(pieces: List<Piece>, selected: Place?, verse: Boolean = false,
  * is printed plainly and said to be one.
  */
 @Composable
-private fun Scansion(passage: Passage) {
+private fun Scansion(passage: Passage, beside: Boolean) {
     Text(stringResource(R.string.scansion_key), style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 10.dp))
     for ((i, line) in passage.lines.withIndex()) {
@@ -244,13 +263,24 @@ private fun Scansion(passage: Passage) {
                 // to the middle of the third foot, where both metres commonly pause
                 val split = verse.halfway(line.text)
                 VerseSyllables(line.text, verse, marks, bars = true, part = 0 until split)
-                Box(Modifier.padding(start = 16.dp)) {
-                    VerseSyllables(line.text, verse, marks, bars = true, part = split..verse.syllables.lastIndex)
+                if (beside) {
+                    // the lines here are those the reader prints, in the same order
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f).padding(start = 16.dp)) {
+                            VerseSyllables(line.text, verse, marks, bars = true, part = split..verse.syllables.lastIndex)
+                        }
+                        Extras.BesidePassageLine(passage.id, i)
+                    }
+                } else {
+                    Box(Modifier.padding(start = 16.dp)) {
+                        VerseSyllables(line.text, verse, marks, bars = true, part = split..verse.syllables.lastIndex)
+                    }
                 }
             } else {
                 Text(latin(line.text), fontSize = 18.sp, lineHeight = 24.sp)
                 Text(stringResource(R.string.scansion_licence), style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (beside) Extras.BesidePassageLine(passage.id, i)
             }
         }
     }

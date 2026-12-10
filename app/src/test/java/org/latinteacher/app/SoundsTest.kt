@@ -20,8 +20,6 @@ import org.latinteacher.app.ui.Moment
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import java.util.concurrent.AbstractExecutorService
-import java.util.concurrent.TimeUnit
 
 /**
  * The sounds for an answer, below the screen: what the phone's player is asked for, when it stays quiet, and
@@ -32,24 +30,6 @@ import java.util.concurrent.TimeUnit
 class SoundsTest {
     private val app: Application get() = ApplicationProvider.getApplicationContext()
     private val audio get() = app.getSystemService(AudioManager::class.java)
-
-    /** The worker of the phone's player, for a test: it keeps the work it is handed until [run] is called. */
-    private class Held : AbstractExecutorService() {
-        val waiting = ArrayList<Runnable>()
-        private var closed = false
-        override fun execute(work: Runnable) {
-            if (closed) throw java.util.concurrent.RejectedExecutionException()
-            waiting += work
-        }
-        fun run() {
-            while (waiting.isNotEmpty()) waiting.removeAt(0).run()
-        }
-        override fun shutdown() { closed = true }
-        override fun shutdownNow(): List<Runnable> = waiting.toList().also { closed = true }
-        override fun isShutdown() = closed
-        override fun isTerminated() = closed && waiting.isEmpty()
-        override fun awaitTermination(timeout: Long, unit: TimeUnit) = isTerminated
-    }
 
     private val worker = Held()
     private var pool: SoundPool? = null

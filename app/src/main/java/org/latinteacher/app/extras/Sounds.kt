@@ -18,10 +18,10 @@ import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
 
 /** The app's three sounds. Each is a file made by tools/make_sounds.py (LICENSE.md, "The sounds"). */
-internal enum class Sound(@param:RawRes val file: Int) {
-    RIGHT(R.raw.sound_right),
-    WRONG(R.raw.sound_wrong),
-    LESSON(R.raw.sound_lesson),
+internal enum class Sound(@param:RawRes val file: Int, /** How long the file lasts, in thousandths of a second. */ val millis: Int) {
+    RIGHT(R.raw.sound_right, 220),
+    WRONG(R.raw.sound_wrong, 260),
+    LESSON(R.raw.sound_lesson, 750),
 }
 
 /** What plays a sound: the phone ([PhoneSounds]), or in a test a list of what was asked for. */
@@ -50,13 +50,16 @@ internal class Sounds(context: Context) {
         kept.edit().putBoolean(ON, on).apply()
     }
 
-    fun play(moment: Moment) {
-        if (!on) return
-        player.play(when (moment) {
+    /** Plays the sound of this moment, unless switched off. Returns how long it lasts: 0 if nothing was asked for. */
+    fun play(moment: Moment): Int {
+        if (!on) return 0
+        val sound = when (moment) {
             Moment.RIGHT -> Sound.RIGHT
             Moment.WRONG -> Sound.WRONG
             Moment.LESSON_DONE -> Sound.LESSON
-        })
+        }
+        player.play(sound)
+        return sound.millis
     }
 
     fun close() = player.close()

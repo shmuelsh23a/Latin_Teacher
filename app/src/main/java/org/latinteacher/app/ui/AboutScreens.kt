@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import org.latinteacher.app.R
+import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.model.Content
 
 /**
@@ -34,7 +35,6 @@ import org.latinteacher.app.model.Content
  */
 @Composable
 fun SourcesScreen(vm: AppViewModel, content: Content) {
-    val links = LocalUriHandler.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp).testTag("sources")) {
         TextButton(onClick = { vm.back() }, modifier = Modifier.padding(start = 8.dp, top = 4.dp)) {
             Text(stringResource(R.string.back))
@@ -54,23 +54,15 @@ fun SourcesScreen(vm: AppViewModel, content: Content) {
                     Text(credit.credit, style = MaterialTheme.typography.bodyMedium)
                     Text(stringResource(R.string.licence, credit.licence), style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(
-                        credit.url,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        textDecoration = TextDecoration.Underline,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(role = Role.Button) { runCatching { links.openUri(credit.url) } }
-                            .heightIn(min = 48.dp)
-                            .wrapContentHeight(Alignment.CenterVertically)
-                            .testTag("link-$i"),
-                    )
+                    Address(credit.url, "link-$i")
                 }
             }
 
             Part(stringResource(R.string.sources_changes))
             Paragraph(stringResource(R.string.sources_changes_text))
+
+            // what the extras of this build have to credit: without them, nothing
+            Extras.Sources(part = { Part(it) }, paragraph = { Paragraph(it) }, address = { Address(it, "link-extra") })
 
             Part(stringResource(R.string.sources_course))
             Paragraph(stringResource(R.string.sources_course_text))
@@ -111,6 +103,24 @@ private fun Part(title: String) {
     HorizontalDivider(Modifier.padding(top = 18.dp))
     Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(top = 14.dp, bottom = 4.dp).heading())
+}
+
+/** An address of the web, which opens in the phone's browser when tapped. */
+@Composable
+private fun Address(url: String, tag: String) {
+    val links = LocalUriHandler.current
+    Text(
+        url,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.primary,
+        textDecoration = TextDecoration.Underline,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button) { runCatching { links.openUri(url) } }
+            .heightIn(min = 48.dp)
+            .wrapContentHeight(Alignment.CenterVertically)
+            .testTag(tag),
+    )
 }
 
 @Composable

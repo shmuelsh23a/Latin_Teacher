@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.latinteacher.app.R
+import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.model.Block
 import org.latinteacher.app.model.Card
 import org.latinteacher.app.model.Content
@@ -217,11 +218,12 @@ private fun WordDetail(vm: AppViewModel, content: Content, word: Word) {
         // the examples: real sentences of the course with this word, then the passages
         val lessons = remember(word.lemma) {
             content.sentences.filter { s -> s.tokens.any { it.lemma == word.lemma } }
-                .take(3).map { Triple(it.text, it.translation, it.citation) }
+                .take(3).map { Example(it.text, it.translation, it.citation, sentence = it.id) }
         }
         val readings = remember(word.lemma) {
             content.passages.flatMap { p ->
-                p.sentences.filter { s -> s.tokens.any { it.lemma == word.lemma } }.map { Triple(it.text, it.translation, p.citation) }
+                p.sentences.filter { s -> s.tokens.any { it.lemma == word.lemma } }
+                    .map { Example(it.text, it.translation, p.citation, passageSentence = it.id) }
             }.take(3 - lessons.size)
         }
         val examples = lessons + readings
@@ -229,13 +231,20 @@ private fun WordDetail(vm: AppViewModel, content: Content, word: Word) {
             Text(stringResource(R.string.word_no_examples), style = MaterialTheme.typography.bodySmall, color = ink,
                 modifier = Modifier.padding(top = 6.dp))
         }
-        for ((text, english, citation) in examples) {
-            Text(latin(text), style = MaterialTheme.typography.bodyLarge, color = ink, modifier = Modifier.padding(top = 8.dp))
-            Text(english, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = ink)
-            Text(citation, style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.7f))
+        for (example in examples) {
+            Text(latin(example.text), style = MaterialTheme.typography.bodyLarge, color = ink, modifier = Modifier.padding(top = 8.dp))
+            Text(example.english, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = ink)
+            Text(example.citation, style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.7f))
+            // what the extras put beside a sentence: a sentence of a poem has nothing, its lines have
+            example.sentence?.let { Extras.BesideSentence(it) }
+            example.passageSentence?.let { Extras.BesidePassageSentence(it, labelled = true) }
         }
     }
 }
+
+/** A sentence shown with a word: a sentence of the lessons or of a passage, by its number there. */
+private class Example(val text: String, val english: String, val citation: String,
+                      val sentence: Int? = null, val passageSentence: Int? = null)
 
 /** One grammar card, opened from the reference. */
 @Composable

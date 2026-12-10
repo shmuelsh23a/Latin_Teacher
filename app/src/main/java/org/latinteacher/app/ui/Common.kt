@@ -39,6 +39,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.latinteacher.app.R
+import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.model.Paradigm
 import org.latinteacher.app.model.Sentence
@@ -64,6 +65,11 @@ fun LatinSentence(
     filled: String? = null,
     /** In a smaller hand, for a long sentence of a passage. */
     small: Boolean = false,
+    /**
+     * Whether the sentence may be heard now, in a build that reads aloud: not while hearing it would answer
+     * the question that is being asked of it.
+     */
+    aloud: Boolean = false,
 ) {
     var hint by remember(sentence.id) { mutableStateOf<Token?>(null) }
     Column(modifier) {
@@ -91,6 +97,7 @@ fun LatinSentence(
                 )
             }
         }
+        if (aloud) Extras.BesideSentence(sentence.id)
         val t = hint
         if (t != null) {
             val word = content.words[t.lemma]

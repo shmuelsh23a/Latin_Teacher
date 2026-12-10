@@ -58,6 +58,8 @@ import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.PassageExercise
 import org.latinteacher.app.exercise.QuestionKind
 import org.latinteacher.app.exercise.TableExercise
+import org.latinteacher.app.exercise.heardAfterAnswer
+import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.exercise.TranslateExercise
 import org.latinteacher.app.model.Content
@@ -142,6 +144,8 @@ private fun ExerciseHost(
                 is ScanExercise -> ScanView(ex, answer, result)
                 is SyllableExercise -> SyllableView(content, ex, answer, result)
             }
+            // what the extras put beside the sentence once it is answered, where it could not stand before
+            if (result != null) ex.heardAfterAnswer?.let { Extras.BesideSentence(it.id) }
         }
         val r = result
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {

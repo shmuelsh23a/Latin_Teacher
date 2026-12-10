@@ -102,7 +102,8 @@ object ContentLoader {
             "p" -> Block.Para(b["text"] as String)
             "li" -> Block.Item(b["text"] as String)
             "table" -> Block.Table(b["id"] as String)
-            "ex" -> Block.Example(b["la"] as String, b["en"] as String, b["cite"] as String, b["note"] as String)
+            "ex" -> Block.Example(b["la"] as String, b["en"] as String, b["cite"] as String, b["note"] as String,
+                (b["sentence"] as? Number)?.toInt())
             else -> error("unknown card block: ${b["t"]}")
         }
     }
