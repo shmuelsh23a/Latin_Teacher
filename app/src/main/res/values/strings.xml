@@ -365,7 +365,7 @@
     <string name="read_aloud_lines">Listen line by line</string>
     <string name="read_aloud_lines_off">Hide the listening buttons</string>
     <string name="read_aloud_title">Reading aloud</string>
-    <string name="read_aloud_hint">Where a sentence has a button to listen, the Latin is read by a machine\'s voice in the restored classical pronunciation. It follows the media volume and is not played while the phone is set to silent or to vibrate.</string>
+    <string name="read_aloud_hint">Where a sentence has a button to listen, the Latin is read by a machine\'s voice in the restored classical pronunciation. It follows the media volume alone: because it is read only when you ask for it, it is read while the phone is set to silent or to vibrate too.</string>
     <string name="sources_read_aloud">The reading aloud</string>
     <string name="sources_read_aloud_text">The Latin is read aloud by eSpeak NG 1.52.0, a speech synthesiser published under the GNU General Public License, version 3 or later. It was given the sounds of the restored classical pronunciation and the length of every vowel, as worked out for this course. It is a machine\'s voice and not a person\'s, and no Latinist has checked it. A sentence with a word whose vowel lengths are not known is not read. The sound files hold short recordings that are part of eSpeak NG, and are offered under its licence, the GNU General Public License, version 3 or later; a copy of the licence is among the app\'s files beside them. The app itself and the course keep their own licences.</string>
     <string name="sources_read_aloud_address" translatable="false">https://github.com/espeak-ng/espeak-ng</string>

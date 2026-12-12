@@ -16,6 +16,8 @@ and **1.0-rc13**, with the sounds for an answer, which is on `main` and
 still waits for a device (see R8, below). **1.0-rc14**, with the Latin
 read aloud, was built on the branch `claude/serene-lamport-80hryq` and is
 on `main` too since 2026-12-10; it waits for the same (see R9, below).
+**1.0-rc15** (2026-12-12) changes one thing: the Latin is read aloud
+whatever the phone's ringer is set to (decision 18 of the plan).
 
 What that session did, each with its report:
 
@@ -115,28 +117,70 @@ answer's sound starts once with each verdict and once at the end of the
 lesson, and not with the switch in Profile off; "Listen" plays on a
 grammar card, in a lesson and in the dictionary, plays again, and is cut
 by the next exercise, by another tab and by Home; on vibrate nothing
-plays. **The session cannot hear, and what the owner heard beside it is
-not written down**: R8 and R9 stay "awaiting the owner's ear". Three
-things the check turned up are the owner's to answer: the owner's phone
-is kept on vibrate, where "Listen" is a dead button (decision 6 of the
-report on R9; I would let the reading follow the media volume alone);
-the phone showed lesson 1 done and 10 XP before any answer was given
-there, most likely Android's restore of the other phone's record, which
-was not proved; and coming back to the dictionary opens the keyboard
-again. The session's lesson added 5 XP and a day of streak to the owner's
-record on that phone. The first phone still has 1.0-rc11.
+played, in 1.0-rc14. **The session cannot hear.** The owner, who was
+beside the phone, said one thing afterwards: **the voice is "very
+robotic"**, and asked what can be done. The answer given is in the
+report ("After the check"): the five other voices of
+`studies/voices/index.html`, a voice not among the six, a person's
+recording, or dropping R9 as the plan says. **The owner then listened
+to the page and chose `kokoro-it`, and asked for it in a man's and a
+woman's voice (decision 19 of the plan)**: Kokoro's Italian voices
+Nicola (`im_nicola`, the one on the page) and Sara (`if_sara`). The
+owner said yes to a session in the cloud that makes the pack in both,
+with a choice in Profile. It is to be started once this commit is
+pushed; if no branch and no report of it can be found, it was not
+started, and starting it is the first thing to do about the voice. Its
+work is not on `main` until it is merged. The pack on `main` is still eSpeak
+NG's. The owner has said nothing yet of the three sounds for an answer:
+in the plan R8 stays "awaiting the owner's ear".
+
+**The owner's phone is kept on vibrate, where "Listen" was a dead
+button, and the owner decided the same day that the reading plays
+whenever the media volume is up (decision 18 of the plan): 1.0-rc15.**
+`PhoneVoice` in `extras/ReadAloud.kt` no longer asks how the ringer is
+set; `PhoneSounds` still does, so the sounds for an answer are quiet on
+silent and on vibrate as before. It was seen on the emulator in the
+shrunk release (ringer on vibrate, silent and sound: the reading plays
+in all three, the answer's sound only in the last) and **not on the
+phone, which could no longer be reached and still has 1.0-rc14**. The
+owner's words named vibrate; that silent is treated the same is my
+reading, and is still to be put to the owner.
+
+Two other things the check turned up: the phone showed lesson 1 done and
+10 XP before any answer was given there, most likely Android's restore
+of the other phone's record, which was not proved; and coming back to
+the dictionary opens the keyboard again. The session's lesson added 5 XP
+and a day of streak to the owner's record on that phone. The first phone
+still has 1.0-rc11.
 
 **What the next session does first:**
 
-0. **R8 and R9: what is left is the owner's ear, and the list below.**
+0. **R8 and R9: what is left is the pack in the voice the owner chose,
+   the owner's ear for the rest, and the list below.**
    Both ran on a phone on 2026-12-12 (above). On the phone use
    "Wireless debugging": `adb mdns services` shows the port, which
-   changes; the phone locks after 30 seconds, so ask before lengthening
-   its screen timeout, and before switching its ringer from vibrate, and
-   put both back. The button has no text: `device.sh tapt "Listen to the
-   Latin"`.
-   - **Ask the owner what was heard on 2026-12-12**, and write it into
-     `reports/device-3.md` and the two roadmap reports.
+   changes, and the phone drops off the network when it is left alone;
+   it locks after 30 seconds, so ask before lengthening its screen
+   timeout, and before switching its ringer from vibrate (needed now
+   only to hear the sounds for an answer), and put both back. The button
+   has no text: `device.sh tapt "Listen to the Latin"`.
+   - **Put 1.0-rc15 on the phone and tap "Listen" with the phone on
+     vibrate, as the owner keeps it**: `./gradlew :app:assembleRelease
+     -PdebugSigned -PreadAloudPack`, `device.sh smoke release`, then the
+     tap, and read `dumpsys audio` for a player of the app. This is the
+     one thing of 1.0-rc15 not seen where it matters.
+   - **The voice.** The owner found `espeak` very robotic and chose
+     `kokoro-it`, a man's and a woman's voice. A session in the cloud
+     is to be started for it once 1.0-rc15 is pushed: look for its
+     branch and its report before doing anything about the voice here,
+     and if there is none, start it. When it is
+     merged, the owner hears both voices on the phone, and decision 17
+     (the sound under the GPL) has to be read again, since the sound is
+     then no longer eSpeak NG's.
+   - **Ask the owner whether the phone set to silent should read too**
+     (it does now, like vibrate), and what the three sounds for an
+     answer were like; write the answers into `reports/device-3.md` and
+     the two roadmap reports.
    - Not reached on the phone, for R8: silent and "Do not disturb"; the
      volume keys; that the switch in Profile is still off after the app
      is closed and opened; turning the phone at the end of a lesson.
@@ -165,7 +209,9 @@ record on that phone. The first phone still has 1.0-rc11.
      plan says R9 is dropped: the vowel lengths stay, the feature comes
      out of `allFeatures` and the pack out of the repository.
    - **Put the report's open decisions before the owner.** They are at
-     the top of `reports/roadmap-r9.md`. One is answered: on 2026-12-10
+     the top of `reports/roadmap-r9.md`. Three are answered: the voice
+     (above), that the reading plays whatever the ringer is set to
+     (decision 18 of the plan), and this: on 2026-12-10
      the owner decided that the sound eSpeak NG makes is offered under
      the GPL, version 3 or later, and that the app and the course keep
      their licences (`LICENSE.md`, "The reading aloud"; the licence's
@@ -217,7 +263,7 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc14** (versionCode 24), on `main` since 2026-12-10. It
+- **Version 1.0-rc15** (versionCode 25), on `main` since 2026-12-12. It
   is a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
@@ -231,7 +277,8 @@ an email address. See the working rules in section 2.
   when they were merged; those runs are on the Actions page. The one
   that the merge of 1.0-rc14 started (commit `e36d88b`) was watched and
   was green: the pipeline's tests, the build without the extras, the
-  app's tests, the debug APK and the release bundle. It
+  app's tests, the debug APK and the release bundle. The run that the
+  push of 1.0-rc15 started was not watched. It
   runs the pipeline tests and the app tests and builds a debug APK and a
   release bundle on every push. The bundle it built is the shrunk one, and
   is unsigned: no upload key is in the repository's secrets yet.
@@ -243,7 +290,8 @@ an email address. See the working rules in section 2.
   **R9, the Latin read aloud**. R8 is built and tested, ran on a phone on
   2026-12-12 and **awaits the owner's ear**
   ([report](reports/roadmap-r8.md)); it is not done. R9 is built, merged
-  at the owner's word, and awaits the same
+  at the owner's word, ran on the same phone, and waits for the pack in
+  the voice the owner chose that day
   ([report](reports/roadmap-r9.md)); it is not done either. On 2026-12-10
   the owner added two more, for after 1.0: **R10, sync to the learner's
   Google account**, and **R11, a teacher's tab**. Neither is started.
@@ -276,8 +324,11 @@ an email address. See the working rules in section 2.
    is tested on the JVM with Robolectric, where tests play it like a
    learner and picture each screen, and it has been driven by `adb` on one
    emulator. (On 2026-12-08 it ran on the owner's phone for ten minutes,
-   driven by `adb`: [device test 2](reports/device-2.md). No person has
-   used it yet, and this stands until one has.)
+   driven by `adb`: [device test 2](reports/device-2.md). On 2026-12-12
+   it ran on a second phone of the owner's for an hour, driven by `adb`
+   again, with the owner listening:
+   [device test 3](reports/device-3.md). No person has used it as a
+   learner yet, and this stands until one has.)
 2. Nobody who knows Latin has reviewed the course. The second readings were
    done by other instances of the same AI model that wrote it.
 
@@ -727,9 +778,10 @@ owner on 2026-12-08: **R8, sounds for an answer** (small; a module named
 `sounds`), and **R9, the Latin read aloud** (large; a sound pack). Both
 turn on something for the owner to listen to, since a session cannot
 hear. **R8 is built and waits for exactly that**: nine candidate sounds
-on a page, and a build that has run on no device (the top of this file
-says what to do). **R9 is built and waits for the same**: six voices on a
-page, a sound pack, and a build that has run on no device. R1 to R7 are
+on a page, and a build that has run on a phone and been judged by nobody
+(the top of this file says what to do). **R9 is built, and the owner has
+heard it and chosen another voice**: the pack has to be made again in
+it, and the owner has said yes to a session in the cloud for that. R1 to R7 are
 done. **R10 (sync to the learner's Google account) and R11 (a teacher's
 tab)** were added on 2026-12-10 for after 1.0. R11 is settled in outline
 (files from person to person, a wizard that builds tests from the course)
@@ -810,14 +862,18 @@ Smaller things left open:
   `studies/voices/index.html` in a browser and hear the twenty sentences
   in each voice; then hear the app read on the phone. Say whether the
   voice used now will do, whether another is better, or that none is
-  good enough. The owner has said they cannot judge how Latin should be
+  good enough. (Done on 2026-12-12 for the choice: `espeak` is "very
+  robotic", `kokoro-it` is best, in a man's and a woman's voice. What is
+  left is to hear the app once the pack is made in them.) The owner has said they cannot judge how Latin should be
   spoken, so this listening is for whether the voice is pleasant enough
   to keep. And **answer what is still open at the top of
   `reports/roadmap-r9.md`**: whether one text in ten without a button is
-  acceptable, what a tap does while the phone is silent, and the others
-  listed there. Two are answered since 2026-12-10: the sound is under
-  the GPL, and the 25 MB of sound are in the repository, merged at the
-  owner's word.
+  acceptable, and the others listed there. Three are answered: since
+  2026-12-10 the sound is under the GPL, and the 25 MB of sound are in
+  the repository, merged at the owner's word; since 2026-12-12 the
+  reading plays whatever the ringer is set to (it was "what a tap does
+  while the phone is silent"). Of that last one a part waits: the
+  owner's words named vibrate, and silent was taken with it.
 - Make the repository public, then, if wanted, add a ruleset on `main` that
   forbids deletion and force pushes. "Require a pull request" would also
   block direct pushes from a working session.

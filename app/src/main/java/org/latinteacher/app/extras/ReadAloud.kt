@@ -132,15 +132,17 @@ internal class AssetsPack(context: Context) : Pack {
 /**
  * Reads a text with Android's own player of media files, which needs no library and no permission.
  *
- * - Everything is done on a thread of its own, one thing after another: looking at the pack, asking the
- *   phone whether it is silent, opening the file, playing and stopping. The thread that draws the screen
- *   only hands the work over, so the reading can never hold the screen up.
+ * - Everything is done on a thread of its own, one thing after another: looking at the pack, opening the
+ *   file, playing and stopping. The thread that draws the screen only hands the work over, so the reading
+ *   can never hold the screen up.
  * - A file that is missing or cannot be played is a text not heard, and nothing more: every failure ends
  *   here.
  * - One text at a time: a text asked for stops the one being read, and the same text asked for again is
  *   read again from its beginning.
- * - The reading is played as media, at the volume the phone's volume keys set, and not at all while the
- *   phone is set to silent or to vibrate.
+ * - The reading is played as media, at the volume the phone's volume keys set, and at that volume alone:
+ *   the phone set to silent or to vibrate does not silence it, as it silences the sounds of an answer
+ *   ([PhoneSounds]). A text is read only when the learner asks for it, and on the first phone that had
+ *   the reading, which is kept on vibrate, the button did nothing (docs/PLAN.md, decision 18).
  * - While a text is read the phone is asked to turn other sound down (music, a podcast), and is told when
  *   the reading has ended. If the phone refuses, as it does during a call, the text is not read; if
  *   something else takes the phone's sound while a text is read, the reading stops.
@@ -175,7 +177,6 @@ internal class PhoneVoice(
         val mine = asked.incrementAndGet()
         later {
             halt()
-            if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return@later
             // a sound for an answer may still be sounding: the reading waits for its end, but never long
             val wait = (notBefore - ReadAloud.clock()).coerceAtMost(LONGEST_WAIT)
             if (wait > 0) sleep(wait)

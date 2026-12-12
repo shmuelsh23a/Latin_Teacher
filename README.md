@@ -87,29 +87,34 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc14 is a release candidate: the release work of the plan is done,
+Version 1.0-rc15 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). Version 1.0-rc13 added a short
 sound for a right answer, for a wrong one and for a finished lesson ([roadmap
 R8](docs/reports/roadmap-r8.md)); it is tested, and what the sounds are like to hear is not yet written down: the
 candidates wait for the owner in
-`studies/sounds/index.html`. This version adds the Latin read aloud ([roadmap
+`studies/sounds/index.html`. Version 1.0-rc14 added the Latin read aloud ([roadmap
 R9](docs/reports/roadmap-r9.md)): the vowel lengths of 98 words in 100 are
 worked out, and a build made with `-PreadAloudPack` carries the sound of nine
 texts in ten, read by a machine's voice, with a button to hear each. It is
-tested and measured; what the voice is like to hear is not yet written down, and
-no Latinist has checked the vowel lengths or the pronunciation. The candidate
+tested and measured. The owner heard the voice on a phone and found it very
+robotic, and chose another from the page of candidates, an Italian voice of
+Kokoro's, which is not in the pack yet; no Latinist has checked the vowel lengths or the pronunciation. The candidate
 voices wait for the owner in `studies/voices/index.html`, and the report
 begins with the decisions that are the owner's, the questions of licence
 first. Earlier versions ran on an emulator ([device test
 1](docs/reports/device-1.md)) and, for ten minutes and driven by `adb`, on one
-real phone ([device test 2](docs/reports/device-2.md)). On 2026-12-12 this
-version, with its sounds and with the sound pack, ran on a second phone with
-Android 17, again driven by `adb`: the sounds and the readings start and stop
-when they should by the phone's own record, and what they sound like is not
-written down yet ([device test 3](docs/reports/device-3.md)). No person has used the
-app yet, and nobody who knows Latin has reviewed the content.
+real phone ([device test 2](docs/reports/device-2.md)). On 2026-12-12
+version 1.0-rc14, with its sounds and with the sound pack, ran on a second
+phone with Android 17, again driven by `adb`: the sounds and the readings
+start and stop when they should by the phone's own record; of what they
+sound like, only what the owner said of the voice is written down ([device test
+3](docs/reports/device-3.md)). That phone is kept on vibrate, where the button
+to listen did nothing; since 1.0-rc15 (seen on an emulator, not yet on that
+phone) the Latin is read whenever the media
+volume is up, and only the sounds for an answer are quiet while the phone is
+set to silent or to vibrate. No person has used the app yet, and nobody who knows Latin has reviewed the content.
 
 ## Install the app on a phone
 

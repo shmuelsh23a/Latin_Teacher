@@ -112,7 +112,7 @@ installed. After 14 days the Console lets you apply for production access.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc14`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc15`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 
@@ -144,8 +144,10 @@ a few hours to a few days.
   `studies/sounds/index.html` and to the app on a phone, with the phone
   set to silent too, before an upload.
 - The Latin read aloud, new in 1.0-rc14, ran on the same phone that day
-  in a build with the pack; what the voice is like to hear is not written
-  down yet ([roadmap R9](../reports/roadmap-r9.md)). A bundle
+  in a build with the pack. The owner found its voice very robotic and
+  chose another, Kokoro's Italian voice, in a man's and a woman's
+  version; the pack is not yet made in it
+  ([roadmap R9](../reports/roadmap-r9.md)). A bundle
   built as this file says does not carry the sound and shows no button:
   the sound is a pack of 24.7 MB, which only a build made with
   `-PreadAloudPack` carries. **For Google Play the pack has to become an

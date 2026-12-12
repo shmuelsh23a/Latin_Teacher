@@ -145,18 +145,18 @@ class ReadAloudTest {
     }
 
     @Test
-    fun thePhoneIsQuietWhenItIsSetToSilentOrToVibrate() {
+    fun aTextAskedForIsReadWhenThePhoneIsSetToSilentOrToVibrate() {
+        // the reading follows the media volume alone (docs/PLAN.md, decision 18): unlike the sound of an
+        // answer it is asked for, and on a phone kept on vibrate the button did nothing
         val voice = phone()
-        for (mode in listOf(AudioManager.RINGER_MODE_SILENT, AudioManager.RINGER_MODE_VIBRATE)) {
+        val modes = listOf(AudioManager.RINGER_MODE_SILENT, AudioManager.RINGER_MODE_VIBRATE, AudioManager.RINGER_MODE_NORMAL)
+        for ((asked, mode) in modes.withIndex()) {
             audio.ringerMode = mode
             voice.speak("s1", 0)
             run()
-            assertEquals("ringer mode $mode", 0, players.size)
+            assertEquals("ringer mode $mode", asked + 1, players.size)
+            assertEquals("ringer mode $mode", State.STARTED, state(players.last()))
         }
-        audio.ringerMode = AudioManager.RINGER_MODE_NORMAL
-        voice.speak("s1", 0)
-        run()
-        assertEquals(listOf(State.STARTED), players.map(::state))
     }
 
     @Test

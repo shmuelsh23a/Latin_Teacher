@@ -17,7 +17,8 @@ heard. What the owner and the next session must do is at the end.
 
 The licence questions come first, because the brief left them open. The
 owner answered the second on 2026-12-10, after reading the final message
-of this work: it stands in its place below, with the answer.
+of this work, and the sixth on 2026-12-12, after the app had run on a
+phone: each stands in its place below, with the answer.
 
 1. **Where the vowel lengths come from, and under what licence.** They
    come from sources the course already ships under, and from one new
@@ -137,7 +138,13 @@ of this work: it stands in its place below, with the answer.
    that read the list or the pack passed, and the build with the flag
    refused. **The owner said on 2026-12-10 to merge everything, and the
    pack was merged with the rest**: the sound is in the history of `main`.
-4. **The voice was chosen without hearing it.** Of six candidates,
+4. **The voice was chosen without hearing it, and the owner, on hearing
+   it in the app on 2026-12-12, called it "very robotic".** That is the
+   first thing anyone has said of how it sounds. The owner then heard
+   the page and chose `kokoro-it`, and asked for it in a man's and a
+   woman's voice: decision 19 of the plan, and "After the check" in the
+   report on the device. The pack is not yet made in it. What stood here
+   before: Of six candidates,
    `espeak` is the one that could be shown, by measuring, to hold a long
    vowel longer than a short one every time. It sounds like a machine: the
    plan said so in advance. The owner listens to
@@ -148,14 +155,31 @@ of this work: it stands in its place below, with the answer.
    the 3,296 texts. The other choice, to speak the unknown word with every
    vowel short, would teach a guess in a confident voice, and the rule of
    this work is that nothing is guessed: the script does not offer it.
-6. **When the phone is set to silent or to vibrate, a tap on the button
-   plays nothing and says nothing.** The profile screen says so in a
-   sentence. A learner who does not read the profile may think the button
-   is broken. A short message at the button would cure it; I did not add
-   one unasked. The reviewer adds that Android probably tells an app that
-   the phone is silent while Do Not Disturb is on as well, so the button
-   would be dead then too, and the profile's sentence does not name that
-   case. It is on the list for the device.
+6. **Decided by the owner on 2026-12-12: the reading follows the media
+   volume alone.** Device test 3 met this at once: the owner's phone is
+   kept on vibrate, and there the button did nothing. Since 1.0-rc15 the
+   player no longer asks whether the phone is set to silent or to
+   vibrate, the sentence in Profile says that the Latin is read then
+   too, and the test that held the silence now holds the reading in all
+   three settings. The sounds for an answer are not changed, and for
+   them Do Not Disturb is as untried as it was. To the reading it no
+   longer matters: what Do Not Disturb does to media is the phone's own
+   affair. **The owner's words named vibrate**: yes to "plays whenever
+   the media volume is up, even with the phone on vibrate". That the
+   phone set to silent is treated the same is my reading of them
+   (decision 18 of the plan), and silent is where it could cost
+   something, a tap by mistake in a quiet room: it is to be put to the
+   owner. What stood here before the
+   decision, and is no longer so:
+
+   > *When the phone is set to silent or to vibrate, a tap on the button
+   > plays nothing and says nothing.* The profile screen says so in a
+   > sentence. A learner who does not read the profile may think the
+   > button is broken. A short message at the button would cure it; I
+   > did not add one unasked. The reviewer adds that Android probably
+   > tells an app that the phone is silent while Do Not Disturb is on as
+   > well, so the button would be dead then too, and the profile's
+   > sentence does not name that case. It is on the list for the device.
 7. **Where the button waits for the answer.** In an exercise where hearing
    the sentence would help to answer (which word is the subject, which
    form fills the gap, how the line scans), the button appears with the
@@ -681,7 +705,12 @@ one and a half times its size).
    which its file is made ready does not begin.
 8. **Quiet when the phone is.** Nothing is played while the phone is set
    to silent or to vibrate, as with R8. Decision 6 at the top says what
-   that costs.
+   that costs. (Reversed by the owner on 2026-12-12, in 1.0-rc15: see
+   decision 6 at the top. One thing is left of it and was let be: a
+   verdict tells the reader how long its sound lasts whether or not the
+   phone lets that sound play, so on a phone set to silent or to vibrate
+   a reading asked for within about a quarter of a second of a verdict waits
+   that long for a sound that is not playing.)
 9. **It asks Android for the sound while it speaks** (audio focus, of the
    kind that lets music play on more softly), and gives it back at the
    end. If Android refuses, it does not speak.
@@ -1120,13 +1149,20 @@ at a tap on "Listen" on a grammar card, in a lesson and in the
 dictionary, playing again at a second tap, and being cut when the next
 exercise comes, when another tab is chosen and when the app goes to the
 background; and nothing playing with the phone on vibrate. So the second
-and the third item below no longer hold as written. **The session that
-did it cannot hear, and what the owner heard is not written down yet**:
-the first item stands, and so does every other. Not reached on the
+and the third item below no longer hold as written, and the first
+holds only in part: **the session that did it cannot hear**, but the
+owner heard the app and then the page, and chose (decision 4 at the
+top). No Latinist has heard anything. Every other item stands. Not
+reached on the
 phone: the Read tab (its passages are locked there), a poem's lines,
 silent and Do Not Disturb, TalkBack, a call. Decision 6 at the top was
 met at once: the owner's phone is kept on vibrate, and there the button
-does nothing.
+did nothing. The owner decided it the same day, and 1.0-rc15 reads the
+Latin whatever the ringer is set to. That was seen on the emulator, in
+the shrunk release, with the ringer on vibrate, on silent and on sound,
+and **not on the phone**, which could no longer be reached: the section
+"After the check" of the report on the device says so. The same section
+has what the owner said of the voice: "very robotic".
 
 - **Nobody has heard anything.** Not a voice of the page, not a file of
   the pack, not the app. Every statement here about how the Latin sounds
@@ -1185,7 +1221,9 @@ does nothing.
   tests scroll to it.
 - **Do Not Disturb.** The player asks the phone whether it is set to
   silent or to vibrate. What Android answers while Do Not Disturb is on
-  was not tried.
+  was not tried. (Since 1.0-rc15 the player no longer asks: decision 6
+  at the top. What Do Not Disturb does to media on a phone is still
+  untried.)
 - **Marks the published scansion prints in an unusual way** (a breve and
   an underscore together) are read as the code expects; I did not find
   every such case by eye.

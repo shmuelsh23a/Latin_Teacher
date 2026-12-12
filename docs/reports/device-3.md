@@ -16,8 +16,8 @@ and the phone's own record of which app started a player and when
 or "was cut" is read from that record. It says that a player of the app
 began and ended; it does not say that the sound was pleasant, that it was
 the right sound, or how the Latin was spoken. The owner was at the phone
-while it played. What the owner heard is the owner's to say, and is not in
-this report yet.
+while it played. Of what the owner heard, only what the owner said of the
+voice is recorded, under "After the check".
 
 ## Getting to the phone
 
@@ -100,7 +100,8 @@ this report yet.
    presses in order to hear, it is likely to be taken for a fault. What I
    would do: let the reading follow the media volume alone, as a music or
    a language app does, and keep the answers' sounds as they are. Nothing
-   was changed; it is the owner's decision.
+   was changed during the check. The owner decided it afterwards: see
+   "After the check", below.
 2. **The phone already showed lesson 1 done once and 10 XP before the
    lesson above was played**, with no XP for the day and no streak. The
    app had never been installed on this phone before that afternoon, and
@@ -117,13 +118,63 @@ this report yet.
    description ("Listen to the Latin"). `device.sh tapt "Listen"` therefore
    does not find it; `tapt "Listen to the Latin"` does.
 
+## After the check: what the owner heard, and 1.0-rc15
+
+**The owner said of the voice: "the sound was very robotic", and asked
+whether anything can be done.** It is the first thing anyone has said of
+how the reading sounds. The answer given was that the voice (eSpeak NG)
+makes speech by formula and cannot be tuned out of sounding so; that the
+page of voices has five others, four of them a person's voice in sound,
+each of which gives up some of the vowel lengths or the restored
+pronunciation; that a voice not among the six, or a person's recording,
+are further ways; and that the plan drops the item if no voice will do.
+
+**The owner listened to the page and chose: "kokoro-it is best", and
+asked for it in a man's and a woman's voice** (decision 19 of the plan).
+Kokoro's Italian voices are two, Nicola, who is on the page, and Sara.
+The owner was told what the choice costs: a pack about twice the size
+for two voices; a voice in which a long vowel was longer than a short
+one in 4 pairs of 8, which is chance, the woman's voice not yet
+measured; and that the sound would then no longer be eSpeak NG's, so no
+longer under the GPL. The owner said yes to a session in the cloud that
+makes the pack in both voices, with a choice between them in Profile.
+**None of that is in 1.0-rc15**, whose pack is still eSpeak NG's. Of the
+three sounds for an answer the owner has said nothing yet.
+
+**The owner decided that "Listen" plays whenever the media volume is up,
+even with the phone on vibrate** (decision 18 of the plan). Version
+1.0-rc15 does that: the reading no longer asks how the ringer is set.
+The sounds for an answer are as they were. That the phone set to silent
+is treated like vibrate is my reading of the owner's words, and is to
+be put to the owner.
+
+**1.0-rc15 was not seen on the phone.** After the check the phone no
+longer answered on the network, so it still has 1.0-rc14, where the
+button does nothing on vibrate. What was run instead:
+
+- On the computer: the 105 tests of the app, of which the one that held
+  the silence now holds the reading with the ringer on silent, on
+  vibrate and on sound, and was seen to fail with the old check put
+  back; the build without the extras; the debug build and the shrunk
+  release with the pack; the 166 tests of the pipeline (24 skipped).
+- On the emulator (Android 16), in the shrunk release of 1.0-rc15 with
+  the pack: the smoke test passed in 89 seconds. With the ringer set to
+  vibrate, to silent and to sound in turn, a tap on "Listen" on a
+  grammar card started the app's player each time, and it ran to its
+  end (1.1 to 1.3 seconds). On the board of pairs a right pair started
+  no answer sound on vibrate, none on silent and one on sound. The
+  crash log was empty.
+
 ## What was not checked
 
-- **Nothing was heard by the session**, as said above, and the owner's
-  judgement of the three sounds and of the voice is not recorded here.
+- **1.0-rc15 on a phone**, as said above: on the owner's phone, kept on
+  vibrate, the button has not been seen to play.
+- **Nothing was heard by the session**, as said above. Of the owner's
+  judgement only the one remark on the voice is recorded here.
   The nine candidate sounds (`studies/sounds/index.html`) and the six
   candidate voices (`studies/voices/index.html`) were not listened to.
-  Items R8 and R9 stay "awaiting the owner's ear" in the plan.
+  In the plan R8 stays "awaiting the owner's ear", and R9 waits for the
+  pack in the voice the owner chose.
 - **Whether a sound comes with the verdict or a moment after it**, and
   whether five sounds in a row on the board are bearable, are for an ear.
   The record gives the time a player started, not the time the verdict
