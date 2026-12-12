@@ -4,7 +4,7 @@ Written 2026-12-07 for whoever picks the project up next, a person or an AI
 session starting from a fresh clone. Read this, then
 [PLAN.md](PLAN.md), sections 8 (roadmap) and 10 (the owner's decisions).
 
-## Start here: the app has run on an emulator and, briefly, on a phone; nobody has used it
+## Start here: the app has run on an emulator and, driven by `adb`, on two phones; nobody has used it
 
 The first session on the owner's computer was on 2026-12-07. No phone was
 connected, so everything it saw, it saw on an emulator (a Pixel 8 with
@@ -104,45 +104,48 @@ version 3 or later, and the app keeps its licences), and said they cannot
 judge how Latin should be spoken, so the listening can say whether the
 voice is pleasant enough to keep and not whether it is right.
 
+**On 2026-12-12 both were put on a phone, together:
+[reports/device-3.md](reports/device-3.md).** It is a second phone of the
+owner's, a Samsung with Android 17, which the app had never run on. The
+smoke test passed in the debug build and in the shrunk release, both made
+with `-PreadAloudPack`; the shrunk release is what that phone has now. A
+session then played one lesson of unit 1 through and read the phone's own
+record of players (`dumpsys audio`, the lines of the app's uid): the
+answer's sound starts once with each verdict and once at the end of the
+lesson, and not with the switch in Profile off; "Listen" plays on a
+grammar card, in a lesson and in the dictionary, plays again, and is cut
+by the next exercise, by another tab and by Home; on vibrate nothing
+plays. **The session cannot hear, and what the owner heard beside it is
+not written down**: R8 and R9 stay "awaiting the owner's ear". Three
+things the check turned up are the owner's to answer: the owner's phone
+is kept on vibrate, where "Listen" is a dead button (decision 6 of the
+report on R9; I would let the reading follow the media volume alone);
+the phone showed lesson 1 done and 10 XP before any answer was given
+there, most likely Android's restore of the other phone's record, which
+was not proved; and coming back to the dictionary opens the keyboard
+again. The session's lesson added 5 XP and a day of streak to the owner's
+record on that phone. The first phone still has 1.0-rc11.
+
 **What the next session does first:**
 
-0. **R8 and R9 come before everything below, together.** On the owner's
-   computer, with the machine proved (step 1). Both are on `main`:
-   `git pull` and check both from there.
-   - Build the debug app **with the sound pack** and install it on a
-     device, the phone if it can be reached and the emulator otherwise:
-     `./gradlew :app:assembleDebug -PreadAloudPack`, then `bash
-     .claude/skills/verify/device.sh smoke`. The pack is in the repository
-     (`app/packs/readAloud/`), so nothing has to be made first.
-   - The same for the shrunk release: `./gradlew :app:assembleRelease
-     -PdebugSigned -PreadAloudPack`, then `bash
-     .claude/skills/verify/device.sh smoke release`. The tests do not see
-     the shrunk build. R8 has three files in `res/raw` and a class that
-     plays them; R9 has a player, a list it reads with `org.json` and
-     2,957 sound files among the assets, stored uncompressed. That all of
-     these are still there after shrinking was read from the package, not
-     heard.
-   - Play a lesson by hand in each build and check what no test can. For
-     R8: that a sound comes at all, and comes with the verdict and not
-     after it; that a board of five pairs with five sounds is bearable;
-     that nothing plays with the phone set to silent and to vibrate, and
-     with "Do not disturb" on; that the volume keys change it; that the
-     switch in Profile silences it and is still off after the app is
-     closed and opened; that turning the phone at the end of a lesson
-     does not play the lesson's sound twice.
-   - For R9, in the same lesson and then in the Read tab: that "Listen"
-     speaks at all, and speaks again when pressed again; that it stops
-     when the next exercise comes, when the screen is left and when the
-     app goes to the background; that a verdict's sound and a reading do
-     not play over each other; that nothing is read with the phone set to
-     silent or to vibrate (the button then does nothing, and says nothing:
-     decision 6 of the report asks whether that will do); that the volume
-     keys change it; that in an exercise that asks for a form, a role or
-     a scansion the button comes only with the verdict; that a poem shows
-     "Listen line by line" and the lines then have their buttons; that the
-     screen is not held up while the list of sounds is read on the first
-     start; and that a build without `-PreadAloudPack` shows no button
-     anywhere and no gap where one would be.
+0. **R8 and R9: what is left is the owner's ear, and the list below.**
+   Both ran on a phone on 2026-12-12 (above). On the phone use
+   "Wireless debugging": `adb mdns services` shows the port, which
+   changes; the phone locks after 30 seconds, so ask before lengthening
+   its screen timeout, and before switching its ringer from vibrate, and
+   put both back. The button has no text: `device.sh tapt "Listen to the
+   Latin"`.
+   - **Ask the owner what was heard on 2026-12-12**, and write it into
+     `reports/device-3.md` and the two roadmap reports.
+   - Not reached on the phone, for R8: silent and "Do not disturb"; the
+     volume keys; that the switch in Profile is still off after the app
+     is closed and opened; turning the phone at the end of a lesson.
+   - Not reached, for R9: the Read tab (every passage is locked on that
+     phone; "Open all units" is the owner's setting), so a passage's
+     sentence, "Listen line by line" in a poem and a long reading cut by
+     Home; a reading under way when a verdict's sound comes, measured;
+     the volume keys; a build without `-PreadAloudPack`, to see no button
+     and no gap.
    - With TalkBack on, listen to a verdict and to a sentence read aloud:
      R8's sound is played at half strength then, and whether it gets in
      the way of the voice is the question; R9's reading starts when the
@@ -170,11 +173,11 @@ voice is pleasant enough to keep and not whether it is right.
      beside the sound). Still open, and read by nobody qualified: under
      what terms the vowel lengths' sources may be joined, and whether a
      sound made from them may go under the GPL.
-   - Write what was seen and heard into `reports/roadmap-r8.md` and
-     `reports/roadmap-r9.md`, under "What was not checked", striking out
-     only what was really checked, and mark each item done in the plan
-     only when both the device and the owner's ear have said yes. (The
-     branch is merged already: the owner said so on 2026-12-10.)
+   - Write what is heard into `reports/roadmap-r8.md` and
+     `reports/roadmap-r9.md`, under "What was not checked" (each has a
+     note of 2026-12-12 at its head), striking out only what was really
+     checked, and mark each item done in the plan only when the owner's
+     ear has said yes.
 1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 105
    app tests, about six minutes, and 166 pipeline tests, of which 24 skip
    where the sources are not at hand. Both should pass before anything is
@@ -237,9 +240,10 @@ an email address. See the working rules in section 2.
   Read tab), R5 (the streak freeze), R6 (Latin marked as Latin) and R7
   (code shrinking) are done; each has a report in [reports/](reports/).
   On 2026-12-08 the owner added two: **R8, sounds for an answer**, and
-  **R9, the Latin read aloud**. R8 is built and tested and **awaits the
-  owner's ear and a device** ([report](reports/roadmap-r8.md)); it is not
-  done. R9 is built, merged at the owner's word, and awaits the same
+  **R9, the Latin read aloud**. R8 is built and tested, ran on a phone on
+  2026-12-12 and **awaits the owner's ear**
+  ([report](reports/roadmap-r8.md)); it is not done. R9 is built, merged
+  at the owner's word, and awaits the same
   ([report](reports/roadmap-r9.md)); it is not done either. On 2026-12-10
   the owner added two more, for after 1.0: **R10, sync to the learner's
   Google account**, and **R11, a teacher's tab**. Neither is started.

@@ -137,13 +137,15 @@ a few hours to a few days.
   emulator ([device test 1](../reports/device-1.md)) and, for ten minutes
   and driven by `adb`, on one phone
   ([device test 2](../reports/device-2.md)), which is not the same thing.
-- The sounds for an answer, new in 1.0-rc13, have been heard by nobody and
-  that version has run on no device, shrunk or not
+- The sounds for an answer, new in 1.0-rc13, ran on a phone on 2026-12-12,
+  shrunk and not ([device test 3](../reports/device-3.md)); what they are
+  like to hear is not written down yet
   ([roadmap R8](../reports/roadmap-r8.md)). Listen to the candidates in
   `studies/sounds/index.html` and to the app on a phone, with the phone
   set to silent too, before an upload.
-- The Latin read aloud, new in 1.0-rc14, has been heard by nobody and has
-  run on no device ([roadmap R9](../reports/roadmap-r9.md)). A bundle
+- The Latin read aloud, new in 1.0-rc14, ran on the same phone that day
+  in a build with the pack; what the voice is like to hear is not written
+  down yet ([roadmap R9](../reports/roadmap-r9.md)). A bundle
   built as this file says does not carry the sound and shows no button:
   the sound is a pack of 24.7 MB, which only a build made with
   `-PreadAloudPack` carries. **For Google Play the pack has to become an

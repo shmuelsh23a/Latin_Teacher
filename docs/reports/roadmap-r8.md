@@ -401,6 +401,16 @@ device.
 
 ## What was not checked
 
+**Added on 2026-12-12, after [device test 3](device-3.md).** The app with
+its sounds has now run on a phone (a Samsung with Android 17), in the
+debug build and in the shrunk release, and the phone's own record shows
+the answer's sound starting once with each verdict and once at the end
+of a lesson, nothing starting with the switch in Profile off, and
+nothing starting with the phone on vibrate. So the first and the fourth
+item below no longer hold as written, and of the third, vibrate was
+seen. **The session that did it cannot hear, and what the owner heard is
+not written down yet**: every other item stands, the second above all.
+
 - **The app with its sounds has not run on a phone or on an emulator.**
   Not the debug build and not the release. Everything above is the JVM.
 - **Nobody has heard a sound.** Not the nine candidates, not the three in

@@ -51,8 +51,9 @@ of others, credited in the app under "Sources and licences" and in
   [roadmap R7, code shrinking](docs/reports/roadmap-r7.md);
   [a lesson is kept when Android ends the app](docs/reports/lesson-kept.md);
   [device test 2: the app on a phone, for a few minutes](docs/reports/device-2.md);
-  [roadmap R8, sounds for an answer: built and tested, not yet heard or run on a device](docs/reports/roadmap-r8.md);
-  [roadmap R9, the Latin read aloud: built, tested and measured, not yet heard or run on a device](docs/reports/roadmap-r9.md).
+  [roadmap R8, sounds for an answer: built and tested, run on a phone, not yet heard](docs/reports/roadmap-r8.md);
+  [roadmap R9, the Latin read aloud: built, tested and measured, run on a phone, not yet heard](docs/reports/roadmap-r9.md);
+  [device test 3: the sounds and the voice on a second phone, run and not yet heard](docs/reports/device-3.md).
 - **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
   where it stands, how to set up, the method, the traps, what is next.
 - **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an
@@ -91,19 +92,23 @@ and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). Version 1.0-rc13 added a short
 sound for a right answer, for a wrong one and for a finished lesson ([roadmap
-R8](docs/reports/roadmap-r8.md)); it is tested, and it has not yet run on a
-device, nor has anyone heard the sounds: the candidates wait for the owner in
+R8](docs/reports/roadmap-r8.md)); it is tested, and what the sounds are like to hear is not yet written down: the
+candidates wait for the owner in
 `studies/sounds/index.html`. This version adds the Latin read aloud ([roadmap
 R9](docs/reports/roadmap-r9.md)): the vowel lengths of 98 words in 100 are
 worked out, and a build made with `-PreadAloudPack` carries the sound of nine
 texts in ten, read by a machine's voice, with a button to hear each. It is
-tested and measured; nobody has heard a voice, it has not run on a device, and
+tested and measured; what the voice is like to hear is not yet written down, and
 no Latinist has checked the vowel lengths or the pronunciation. The candidate
 voices wait for the owner in `studies/voices/index.html`, and the report
 begins with the decisions that are the owner's, the questions of licence
 first. Earlier versions ran on an emulator ([device test
 1](docs/reports/device-1.md)) and, for ten minutes and driven by `adb`, on one
-real phone ([device test 2](docs/reports/device-2.md)); no person has used the
+real phone ([device test 2](docs/reports/device-2.md)). On 2026-12-12 this
+version, with its sounds and with the sound pack, ran on a second phone with
+Android 17, again driven by `adb`: the sounds and the readings start and stop
+when they should by the phone's own record, and what they sound like is not
+written down yet ([device test 3](docs/reports/device-3.md)). No person has used the
 app yet, and nobody who knows Latin has reviewed the content.
 
 ## Install the app on a phone

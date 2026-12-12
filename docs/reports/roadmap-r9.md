@@ -1113,6 +1113,21 @@ steps, and two of what followed the owner's decision.
 
 ## What was not checked
 
+**Added on 2026-12-12, after [device test 3](device-3.md).** A build with
+the pack has now run on a phone (a Samsung with Android 17), debug and
+shrunk release. The phone's own record shows a file of the pack playing
+at a tap on "Listen" on a grammar card, in a lesson and in the
+dictionary, playing again at a second tap, and being cut when the next
+exercise comes, when another tab is chosen and when the app goes to the
+background; and nothing playing with the phone on vibrate. So the second
+and the third item below no longer hold as written. **The session that
+did it cannot hear, and what the owner heard is not written down yet**:
+the first item stands, and so does every other. Not reached on the
+phone: the Read tab (its passages are locked there), a poem's lines,
+silent and Do Not Disturb, TalkBack, a call. Decision 6 at the top was
+met at once: the owner's phone is kept on vibrate, and there the button
+does nothing.
+
 - **Nobody has heard anything.** Not a voice of the page, not a file of
   the pack, not the app. Every statement here about how the Latin sounds
   is a measure or a rule, not a hearing. The voice was chosen without
