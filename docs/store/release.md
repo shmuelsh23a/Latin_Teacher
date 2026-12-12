@@ -155,7 +155,9 @@ a few hours to a few days.
   remains. Until then an upload is the app without the reading aloud.
   The sound is under the GNU General Public License, version 3 or later,
   since the owner's decision of 2026-12-10 (`LICENSE.md`, "The reading
-  aloud"). **Before a build with the pack is given to anyone else**, two
+  aloud"); that decision was about eSpeak NG's sound and has to be read
+  again once the pack is made in the voice the owner chose on
+  2026-12-12. **Before a build with the pack is given to anyone else**, two
   things: the GPL asks that the source go with it or be offered, and the
   source of the sound is this repository, which is private, so make the
   repository public first or give the source with the build (the

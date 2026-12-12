@@ -12,10 +12,10 @@ Android 16). The state it left was version 1.0-rc11, at the commit "A
 lesson is kept when Android ends the app"; the commits between R7
 (`50d2705`) and that one change documents and the scaffold for checking,
 and no code of the app. Then came **1.0-rc12** (see the phone, below)
-and **1.0-rc13**, with the sounds for an answer, which is on `main` and
-still waits for a device (see R8, below). **1.0-rc14**, with the Latin
-read aloud, was built on the branch `claude/serene-lamport-80hryq` and is
-on `main` too since 2026-12-10; it waits for the same (see R9, below).
+and **1.0-rc13**, with the sounds for an answer, which is on `main`
+(see R8, below). **1.0-rc14**, with the Latin read aloud, was built on
+the branch `claude/serene-lamport-80hryq` and is on `main` too since
+2026-12-10 (see R9, below). Both ran on a phone on 2026-12-12.
 **1.0-rc15** (2026-12-12) changes one thing: the Latin is read aloud
 whatever the phone's ringer is set to (decision 18 of the plan).
 
@@ -195,23 +195,19 @@ still has 1.0-rc11.
      the way of the voice is the question; R9's reading starts when the
      button is activated, and whether TalkBack's own voice talks over its
      beginning is the question.
-   - **Have the owner listen, to R8 and R9 together**: first to the nine
-     candidates in `studies/sounds/index.html`, then to the six voices in
-     `studies/voices/index.html` (both opened from disk in a browser),
-     then to the app on the phone. R8's build uses `right-1`, `wrong-1`
-     and `lesson-1`, chosen without hearing them; another choice is one
-     line in `tools/make_sounds.py` (`CHOSEN`) and a run of the script.
-     R9's sound is in the voice `espeak`, chosen by measuring and without
-     hearing; another voice is one setting (`VOICE` in
-     `pipeline/speak.py`) and a run of `pipeline/speak.py course
-     app/packs/readAloud/readaloud`, which needs the tools that
-     `pipeline/fetch_voices.sh` fetches. If no voice is good enough, the
-     plan says R9 is dropped: the vowel lengths stay, the feature comes
-     out of `allFeatures` and the pack out of the repository.
+   - **Have the owner listen to R8**: to the nine candidates in
+     `studies/sounds/index.html` (opened from disk in a browser), then
+     to the app on the phone. R8's build uses `right-1`, `wrong-1` and
+     `lesson-1`, chosen without hearing them; another choice is one line
+     in `tools/make_sounds.py` (`CHOSEN`) and a run of the script. For
+     R9 the owner has chosen (above): what is left is to hear the app
+     once the pack is made in the two chosen voices. Do not make a pack
+     here in another voice meanwhile.
    - **Put the report's open decisions before the owner.** They are at
-     the top of `reports/roadmap-r9.md`. Three are answered: the voice
+     the top of `reports/roadmap-r9.md`. Four are answered: the voice
      (above), that the reading plays whatever the ringer is set to
-     (decision 18 of the plan), and this: on 2026-12-10
+     (decision 18 of the plan), that the pack is in the repository, and
+     this: on 2026-12-10
      the owner decided that the sound eSpeak NG makes is offered under
      the GPL, version 3 or later, and that the app and the course keep
      their licences (`LICENSE.md`, "The reading aloud"; the licence's
@@ -868,11 +864,11 @@ Smaller things left open:
   spoken, so this listening is for whether the voice is pleasant enough
   to keep. And **answer what is still open at the top of
   `reports/roadmap-r9.md`**: whether one text in ten without a button is
-  acceptable, and the others listed there. Three are answered: since
+  acceptable, and the others listed there. Four are answered: since
   2026-12-10 the sound is under the GPL, and the 25 MB of sound are in
   the repository, merged at the owner's word; since 2026-12-12 the
-  reading plays whatever the ringer is set to (it was "what a tap does
-  while the phone is silent"). Of that last one a part waits: the
+  voice is chosen, and the reading plays whatever the ringer is set to
+  (it was "what a tap does while the phone is silent"). Of that last one a part waits: the
   owner's words named vibrate, and silent was taken with it.
 - Make the repository public, then, if wanted, add a ruleset on `main` that
   forbids deletion and force pushes. "Require a pull request" would also

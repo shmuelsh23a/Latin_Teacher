@@ -16,9 +16,10 @@ heard. What the owner and the next session must do is at the end.
 ## Decisions that wait for the owner
 
 The licence questions come first, because the brief left them open. The
-owner answered the second on 2026-12-10, after reading the final message
-of this work, and the sixth on 2026-12-12, after the app had run on a
-phone: each stands in its place below, with the answer.
+owner answered the second and the third on 2026-12-10, after reading
+the final message of this work, and the fourth and the sixth on
+2026-12-12, after the app had run on a phone: each stands in its place
+below, with the answer.
 
 1. **Where the vowel lengths come from, and under what licence.** They
    come from sources the course already ships under, and from one new
@@ -144,12 +145,13 @@ phone: each stands in its place below, with the answer.
    the page and chose `kokoro-it`, and asked for it in a man's and a
    woman's voice: decision 19 of the plan, and "After the check" in the
    report on the device. The pack is not yet made in it. What stood here
-   before: Of six candidates,
-   `espeak` is the one that could be shown, by measuring, to hold a long
-   vowel longer than a short one every time. It sounds like a machine: the
-   plan said so in advance. The owner listens to
-   `studies/voices/index.html` and decides whether any voice is good
-   enough; the plan says the item is dropped if none is.
+   before, and is no longer so:
+
+   > Of six candidates, `espeak` is the one that could be shown, by
+   > measuring, to hold a long vowel longer than a short one every time.
+   > It sounds like a machine: the plan said so in advance. The owner
+   > listens to `studies/voices/index.html` and decides whether any
+   > voice is good enough; the plan says the item is dropped if none is.
 5. **One text in ten has no sound.** A sentence with a word whose vowel
    lengths are not known is not spoken at all, and has no button: 339 of
    the 3,296 texts. The other choice, to speak the unknown word with every

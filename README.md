@@ -101,7 +101,7 @@ texts in ten, read by a machine's voice, with a button to hear each. It is
 tested and measured. The owner heard the voice on a phone and found it very
 robotic, and chose another from the page of candidates, an Italian voice of
 Kokoro's, which is not in the pack yet; no Latinist has checked the vowel lengths or the pronunciation. The candidate
-voices wait for the owner in `studies/voices/index.html`, and the report
+voices are in `studies/voices/index.html`, and the report
 begins with the decisions that are the owner's, the questions of licence
 first. Earlier versions ran on an emulator ([device test
 1](docs/reports/device-1.md)) and, for ten minutes and driven by `adb`, on one
