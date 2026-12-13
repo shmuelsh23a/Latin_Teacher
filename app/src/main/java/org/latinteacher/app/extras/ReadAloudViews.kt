@@ -2,13 +2,19 @@ package org.latinteacher.app.extras
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -96,7 +102,13 @@ internal fun AloudLinesSwitch(aloud: ReadAloud, passage: String, on: MutableStat
     }
 }
 
-/** What the profile says of the reading aloud, where the phone has the sound: there is no switch to explain it. */
+/**
+ * What the profile says of the reading aloud, where the phone has the sound: there is no switch to explain
+ * it. Where the phone has the sound in more than one voice, the learner chooses here which of them reads;
+ * with one voice there is nothing to choose and nothing is offered. Beside each name is a button that reads
+ * one sentence in that voice and chooses nothing, so that a voice can be heard before it is chosen; what it
+ * reads stops when the profile is left.
+ */
 @Composable
 internal fun AloudNote(aloud: ReadAloud) {
     if (aloud.onPhone.isEmpty()) return
@@ -104,6 +116,30 @@ internal fun AloudNote(aloud: ReadAloud) {
         modifier = Modifier.padding(top = 12.dp).testTag("read-aloud"))
     Text(stringResource(R.string.read_aloud_hint), style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val readers = aloud.readers
+    if (readers.size < 2) return
+    Text(stringResource(R.string.read_aloud_voice), style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+    DisposableEffect(aloud) { onDispose { aloud.left(ReadAloud.SAMPLE) } }
+    // one of them is chosen at any time: each row is the whole choice, its name read with it
+    Column(Modifier.selectableGroup()) {
+        for (reader in readers) {
+            Row(verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    .selectable(reader == aloud.reader, role = Role.RadioButton) { aloud.choose(reader) }
+                    .testTag("read-aloud-voice-${reader.folder}")) {
+                RadioButton(selected = reader == aloud.reader, onClick = null)
+                Text(stringResource(reader.label), style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f).padding(start = 12.dp))
+                // a button of its own inside the row: it reads and does not choose, and a screen reader names it apart
+                if (aloud.hasSample(reader)) {
+                    IconButton(onClick = { aloud.sample(reader) }, modifier = Modifier.testTag("read-aloud-sample-${reader.folder}")) {
+                        Icon(Play, contentDescription = stringResource(reader.sample), tint = MaterialTheme.colorScheme.primary)
+                    }
+                }
+            }
+        }
+    }
 }
 
 /** What the screen of sources says of the reading aloud, where the phone has the sound. */

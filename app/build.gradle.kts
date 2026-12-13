@@ -29,8 +29,8 @@ android {
         applicationId = "org.latinteacher.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 25
-        versionName = "1.0-rc15"
+        versionCode = 26
+        versionName = "1.0-rc16"
         buildConfigField("boolean", "STREAK_FREEZE", ("streakFreeze" in features).toString())
         buildConfigField("boolean", "SOUNDS", ("sounds" in features).toString())
         buildConfigField("boolean", "READ_ALOUD", ("readAloud" in features).toString())
@@ -80,15 +80,36 @@ android {
     // installed from a file: the folder packs/readAloud becomes part of the app's assets.
     if (readAloudPack) {
         require("readAloud" in features) { "-PreadAloudPack needs the feature readAloud" }
+        // The pack holds a folder for each voice, with the list of its sounds. Which voices the app offers is
+        // the app's to say (extras/ReadAloud.kt, Reader); what is held here is that each voice of the pack is whole
         val pack = file("packs/readAloud/readaloud")
-        require(pack.resolve("index.json").isFile) { "the pack is not in app/packs/readAloud: pipeline/speak.py makes it" }
-        // the list alone would build an app with a button on every sentence and no sound behind any. The
-        // list is read as an input of the configuration, so that a changed list is looked at again
-        val list = providers.fileContents(layout.projectDirectory.file("packs/readAloud/readaloud/index.json")).asText.get()
-        val named = (groovy.json.JsonSlurper().parseText(list) as Map<*, *>)["names"] as? List<*>
-            ?: error("the pack's list names no sounds: pipeline/speak.py makes it")
-        val missing = named.count { !pack.resolve("$it.ogg").isFile }
-        require(missing == 0) { "not in app/packs/readAloud: $missing of the sounds that the pack's list names (pipeline/speak.py makes them)" }
+        val inside = (pack.listFiles() ?: emptyArray()).sortedBy { it.name }
+        // everything in the folder goes into the app, so nothing may lie there but the voices: not a file of a
+        // voice the pack no longer has, not a voice half made, which has no list yet, and not the text of a
+        // licence, since the pack is under the terms of the course (docs/PLAN.md, decision 20)
+        val strays = inside.filter { !it.isDirectory || !it.resolve("index.json").isFile }
+        require(strays.isEmpty()) {
+            "in app/packs/readAloud/readaloud, and not a voice with its list: " +
+                strays.take(5).joinToString { it.name } + (if (strays.size > 5) " and ${strays.size - 5} more" else "")
+        }
+        val voices = inside.filter { it.isDirectory }
+        require(voices.isNotEmpty()) { "the pack is not in app/packs/readAloud: pipeline/speak.py makes it" }
+        for (voice in voices) {
+            // the list alone would build an app with a button on every sentence and no sound behind any. The
+            // list is read as an input of the configuration, so that a changed list is looked at again
+            val list = providers.fileContents(layout.projectDirectory.file("packs/readAloud/readaloud/${voice.name}/index.json")).asText.get()
+            val named = ((groovy.json.JsonSlurper().parseText(list) as Map<*, *>)["names"] as? List<*>)?.takeIf { it.isNotEmpty() }
+                ?: error("the list of ${voice.name} names no sounds: pipeline/speak.py makes it")
+            val missing = named.count { !voice.resolve("$it.ogg").isFile }
+            require(missing == 0) { "not in app/packs/readAloud/readaloud/${voice.name}: $missing of the sounds that its list names (pipeline/speak.py makes them)" }
+            // and nothing lies beside them: a sound of a text the course no longer has would go into the app unseen
+            val wanted = named.mapTo(HashSet()) { "$it.ogg" } + "index.json"
+            val others = (voice.list() ?: emptyArray()).filter { it !in wanted }.sorted()
+            require(others.isEmpty()) {
+                "in app/packs/readAloud/readaloud/${voice.name}, and not a sound that its list names: " +
+                    others.take(5).joinToString() + (if (others.size > 5) " and ${others.size - 5} more" else "")
+            }
+        }
         sourceSets["main"].assets.srcDir("packs/readAloud")
     }
     testOptions {
@@ -101,8 +122,8 @@ android {
                 it.systemProperty("roborazzi.test.record", "true")
                 it.systemProperty("a11y.strict", providers.gradleProperty("a11yStrict").getOrElse("true"))
                 it.systemProperty("readAloudPack", readAloudPack.toString())      // ReadAloudTest then reads the pack
-                // the walk through the app reads the pack's list from where it lies, in every build
-                it.inputs.files(fileTree("packs/readAloud/readaloud") { include("index.json") })
+                // the walk through the app reads the lists of the pack from where they lie, in every build
+                it.inputs.files(fileTree("packs/readAloud/readaloud") { include("*/index.json") })
                 it.maxHeapSize = "2g"
             }
         }

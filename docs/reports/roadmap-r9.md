@@ -2,6 +2,17 @@
 
 Version 1.0-rc14, 2026-12-10.
 
+**Added on 2026-12-12: the sound was made again in the two voices the
+owner chose**, Kokoro's Nicola and Sara, with a choice between them in
+the app, in version 1.0-rc16 on a branch that is not merged; it ran on
+an emulator and on the owner's phone on 2026-12-13, and what it
+sounds like is not yet written down. That work has a report
+of its own, [the sound in two voices of
+Kokoro's](roadmap-r9-voices.md), which begins with the decisions it
+left to the owner and the answers the owner gave on 2026-12-13; one of
+them puts that pack under the terms of the course. What this report says of the pack, its size, its
+voice and its licence is how they were with eSpeak NG's voice.
+
 **Built and tested, not finished.** This item was built in a session that
 ran in the cloud: it could reach no phone and no emulator, and it cannot
 hear. So the sound has been measured and has been heard by nobody, the app
@@ -144,7 +155,9 @@ below, with the answer.
    first thing anyone has said of how it sounds. The owner then heard
    the page and chose `kokoro-it`, and asked for it in a man's and a
    woman's voice: decision 19 of the plan, and "After the check" in the
-   report on the device. The pack is not yet made in it. What stood here
+   report on the device. The pack was made in both the same day, on a
+   branch that is not merged: [the sound in two voices of
+   Kokoro's](roadmap-r9-voices.md). What stood here
    before, and is no longer so:
 
    > Of six candidates, `espeak` is the one that could be shown, by

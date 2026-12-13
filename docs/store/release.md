@@ -112,7 +112,7 @@ installed. After 14 days the Console lets you apply for production access.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc15`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc16`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 
@@ -146,25 +146,30 @@ a few hours to a few days.
 - The Latin read aloud, new in 1.0-rc14, ran on the same phone that day
   in a build with the pack. The owner found its voice very robotic and
   chose another, Kokoro's Italian voice, in a man's and a woman's
-  version; the pack is not yet made in it
-  ([roadmap R9](../reports/roadmap-r9.md)). A bundle
+  version. **Version 1.0-rc16 has the pack in both and a choice between
+  them in Profile; it is on a branch that is not merged, has run on no
+  device and has been heard by nobody**
+  ([the two voices](../reports/roadmap-r9-voices.md);
+  [roadmap R9](../reports/roadmap-r9.md)). A bundle
   built as this file says does not carry the sound and shows no button:
-  the sound is a pack of 24.7 MB, which only a build made with
+  the sound is a pack of 53.4 MB, which only a build made with
   `-PreadAloudPack` carries. **For Google Play the pack has to become an
   on-demand feature module, and that is not built**; the report says what
   remains. Until then an upload is the app without the reading aloud.
-  The sound is under the GNU General Public License, version 3 or later,
-  since the owner's decision of 2026-12-10 (`LICENSE.md`, "The reading
-  aloud"); that decision was about eSpeak NG's sound and has to be read
-  again once the pack is made in the voice the owner chose on
-  2026-12-12. **Before a build with the pack is given to anyone else**, two
-  things: the GPL asks that the source go with it or be offered, and the
-  source of the sound is this repository, which is private, so make the
-  repository public first or give the source with the build (the
-  licence's text is in the build already); and one question about the
-  sound stands at the top of the report that nobody qualified has read,
-  whether a sound made from vowel lengths that rest on a non-commercial
-  source may go under the GPL.
+  On `main` the sound is eSpeak NG's and under the GNU General Public
+  License, version 3 or later, since the owner's decision of 2026-12-10
+  (`LICENSE.md`, "The reading aloud"). **Before a build of `main` with
+  that pack is given to anyone else**: the GPL asks that the source go
+  with it or be offered, and the source of the sound is this
+  repository, which is private, so make the repository public first or
+  give the source with the build (the licence's text is in the build
+  already). On the branch with 1.0-rc16 the sound is Kokoro's and under
+  the terms of the course, CC BY-NC-SA 4.0, since the owner's decision
+  of 2026-12-13: a build with that pack owes no source and carries no
+  licence text, and asks what the course asks. One question stands at
+  the top of the R9 report that nobody qualified has read, whether the
+  sources of the vowel lengths may be joined, and it is the same for
+  the course and for the sound.
 - Nobody who knows Latin has reviewed the content. The listing and the app
   both say so.
 - Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.4 MB, of which

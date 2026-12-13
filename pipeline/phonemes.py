@@ -38,8 +38,11 @@ STOPS = ("p", "b", "t", "d", "k", "g", "ph", "th", "kh", "f")
 #: Seianus, Seius) would lose its double i; the course has none.
 LONG_PREFIXES = ("e", "de", "pro", "se", "di", "tra", "prae")
 SHORT_PREFIXES = ("bi", "tri", "quadri")
-#: words that have lost a last syllable and keep the stress where it was. Allen & Greenough, 12, exception a,
-#: names illic among them; adhuc, posthac and antehac are put here by the same reasoning, not on their word
+#: words that have lost a last syllable and keep the stress where it was. Allen & Greenough, section 12, names
+#: illic among the exceptions of this kind; adhuc, posthac and antehac are put here by the same reasoning,
+#: not on their word. (Of the grammar's three kinds of exception this is one and the genitive and vocative in
+#: -i, below, another; the third, compounds of facio such as benefacit, is not here: the course has no such
+#: word with sound.)
 FINAL_STRESS = {"illic", "illuc", "illac", "istic", "istuc", "istac", "adhuc", "posthac", "antehac"}
 #: the enclitics that draw the stress to the syllable before them
 DRAWING = ("que", "ne", "ue")
@@ -167,7 +170,7 @@ class Word:
             host = sum(1 for _, place in self.sounds if place < cut)
         lemma = lengths.letters(lengths.bare_lemma(token.get("lemma")))
         # Vergili, ingeni: the genitive and vocative in -i of a word in -ius or -ium keep the stress of the
-        # longer form (Allen & Greenough, section 12, exception b)
+        # longer form (Allen & Greenough, section 12, among the exceptions)
         short_i = lemma[-3:] in ("ius", "ium") and self.key == lemma[:-2] and token.get("gcase") in ("gen", "voc")
         self.stress = stressed(self.sounds, host, self.key, short_i)
         if len(syllables(self.sounds)) == 1 and token.get("pos") in LEANING:

@@ -7,12 +7,13 @@ This repository holds five kinds of thing, and each has its own terms.
 | The software, and the sounds it plays for an answer | `app/` (except `app/src/main/assets/content.db` and `app/packs/`), `pipeline/`, `tools/`, the build files, `studies/sounds/` | MIT, below; for the sounds see "The sounds" |
 | The course | `content/`, and the course's own writing inside `app/src/main/assets/content.db`: grammar explanations, translations, notes, questions, dictionary entries | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | The documents | `README.md`, `docs/` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| The Latin read aloud | `app/packs/readAloud/`, `studies/voices/` | The pack: GNU General Public License, version 3 or later, with one question open; each voice of the listening page under its own terms: see "The reading aloud" |
+| The Latin read aloud | `app/packs/readAloud/`, `studies/voices/` | The pack: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), by the owner's decision of 2026-12-13; each voice of the listening page under its own terms: see "The reading aloud" |
 | Texts and data made by others | `corpus/`, and what comes from them inside `content.db` | Each keeps its own licence: see "The work of others" |
 
 In short: you may copy, fork, study and change all of it, and share your
-version, as long as you give credit, do not use the course or the texts
-commercially, and share what you build on the course under the same terms.
+version, as long as you give credit, do not use the course, the texts or
+the sound pack commercially, and share what you build on the course
+under the same terms.
 
 ## The software: MIT
 
@@ -61,69 +62,117 @@ makes the same files again, byte for byte.
 
 The app can read its Latin aloud. The sound is a pack,
 `app/packs/readAloud/`: one file for each sentence and each line of a
-passage whose words all have their vowel lengths. A default build does not
-carry it; a build made with `-PreadAloudPack` does.
+passage whose words all have their vowel lengths, in each of two voices, a
+man's (`readaloud/kokoro-it/`) and a woman's (`readaloud/kokoro-it-sara/`).
+A default build does not carry it; a build made with `-PreadAloudPack`
+does.
 
-The files were made by the script `pipeline/speak.py` with **eSpeak NG
-1.52.0**, a speech synthesiser published under the GNU General Public
-License, version 3 or later (<https://github.com/espeak-ng/espeak-ng>). The
-program is not in this repository and not in the app; `pipeline/fetch_voices.sh`
-builds it from its source. What it is told to say, every sound, length and
-stress, comes from the course's vowel lengths (`pipeline/phonemes.py`).
+The files were made by the script `pipeline/speak.py` with **Kokoro 1.0**,
+a speech model of 82 million parameters, in its Italian voices Nicola
+(`im_nicola`) and Sara (`if_sara`), run with the program **kokoro-onnx
+0.6.1**. The model and its voices are published under the Apache License
+2.0 (<https://huggingface.co/hexgrad/Kokoro-82M>) and kokoro-onnx under
+the MIT licence (<https://github.com/thewh1teagle/kokoro-onnx>). Neither is
+in this repository or in the app; `pipeline/fetch_voices.sh` fetches them.
+What the voices are told to say, every sound, length and stress, comes
+from the course's vowel lengths (`pipeline/phonemes.py`). Until
+2026-12-12 the pack was made with eSpeak NG; nothing that eSpeak NG made
+is in it now.
 
-The pack is offered under the **GNU General Public License, version 3 or
-later**. The licence's text lies beside the files,
-`app/packs/readAloud/readaloud/COPYING`, and goes with them into a build
-that carries the pack. The owner of this repository decided so on
-2026-12-10, and this is why:
+What the makers of the model publish about it, as read on 2026-12-12 and
+not looked into further:
 
-- The GPL covers what a program produces only where the output is itself a
-  covered work. eSpeak NG makes its vowels and *m*, *n*, *l*, *w* and *j*
-  (the *v* of *vir* and the *i* of *iam*) from tables of formants, but it
-  plays every stop and fricative (*p*, *b*, *t*, *d*, *k*, *g*, *f*, *s*,
-  *h*) and the *r*, wholly or in part, from short recordings that are
-  part of its data: about two thirds of the consonants spoken, in all but
-  two of the 2,957 files. Whether that makes the files a covered work has
-  not been read by anyone qualified to read it. Offered under the GPL,
-  the files may be given out whichever way that reading falls.
+- The model's weights and its voices are under the Apache License 2.0.
+  (As read here, and by nobody qualified, that licence puts no condition
+  on what the model speaks.)
+- They say the model was trained only on sound that is free to use or is
+  no one's: recordings in the public domain, recordings under licences
+  such as Apache and MIT, and speech made by the speech models of large
+  providers. They credit two sets of recordings under Creative Commons
+  Attribution, one Japanese (Koniwa, CC BY 3.0) and one French (SIWIS,
+  CC BY 4.0); neither is Italian.
+- They do not name the recordings the two Italian voices were made from.
+  They say only how much there was: between ten and a hundred minutes
+  for each voice.
+- The file of the model that kokoro-onnx runs is a conversion of Kokoro's
+  own, published by the author of kokoro-onnx. The two voices in it were
+  held once, on 2026-12-12, number for number against the files Kokoro's
+  makers publish, and were the same; `docs/reports/roadmap-r9-voices.md`
+  says how. No script in this repository does it again.
+
+The pack is offered under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/),
+the terms of the course, by the owner's decision of 2026-12-13
+(`docs/PLAN.md`, decision 20). A build that carries the pack asks of
+whoever is given it what the course in it already asks: credit, no
+commercial use, and the same terms for what is built on it.
+
+It was not always so. The owner decided on 2026-12-10 that the pack is
+offered under the GNU General Public License, version 3 or later,
+because the pack was then made by eSpeak NG and held short recordings
+that are part of that program (decision 17). Nothing that eSpeak NG made
+is in the pack now, and the licence of Kokoro and its voices, as read
+here and by nobody qualified, puts no condition on what the model
+speaks, so the terms of the pack are the owner's to choose. The text of the GPL, which lay beside the files and
+went with them into a build, has left the pack. The pack that eSpeak NG
+made, which the versions 1.0-rc14 and 1.0-rc15 carried and the history
+of this repository still holds, stays under the GPL as it was offered.
+The history holds one thing more. Of the two commits of 2026-12-12 in
+which Kokoro's pack was first made, the first carries the pack's two
+lists and the second the sound files the pack holds now, both beside the text of the
+GPL, with this file saying that the pack is offered under the GPL until
+the owner has decided again. Those commits are not rewritten. What they mean for the terms the owner chose the day after
+has not been read by anyone qualified, and is not claimed here either
+way.
 
 What the files are made from is in this repository, under the terms of
 its own part: the scripts `pipeline/speak.py` and `pipeline/phonemes.py`
 (MIT), the course's vowel lengths, and `pipeline/fetch_voices.sh`, which
-builds eSpeak NG from its source at the commit it names. Whoever gives
-a build that carries the pack to someone else owes them, by the GPL, the
-licence's text, which the build holds, and this source or an offer of
-it.
+fetches the model, its voices and kokoro-onnx in the versions it names.
+The part of the app that plays the files
+(`app/src/main/java/org/latinteacher/app/extras/ReadAloud.kt` and
+`ReadAloudViews.kt`) is software like the rest, under the MIT licence.
 
-The app is not under the GPL. Its software stays under the MIT licence
-and the course under CC BY-NC-SA 4.0, as before; the pack is a set of
-files that a build may carry beside them, and the part of the app that
-plays them (`app/src/main/java/org/latinteacher/app/extras/ReadAloud.kt`
-and `ReadAloudViews.kt`) is software like the rest.
-
-**One thing about the pack is not settled**, and the owner decided with
-it in view; `docs/reports/roadmap-r9.md` sets it out:
+**One thing about the pack is not settled**, and it is the course's
+question and no longer the sound's alone:
 
 - The files are made from the course's vowel lengths, and those are
   worked out from two sources under CC BY-SA 4.0 (the scansion, and Lewis
   and Short) and one under CC BY-NC-SA 4.0 (LASLA) together: see "The
-  work of others". The GPL allows no restriction beyond its own on what
-  it covers, and LASLA's licence allows no commercial use of what is
-  adapted from it. If the sound counts as adapted from those sources, the
-  two licences do not agree, and nobody qualified has said whether it
-  does. Nothing here is legal advice.
+  work of others". Whether sources under those two licences may be
+  joined in one annotation has not been read by anyone qualified, for
+  the course or for the sound (`docs/reports/roadmap-r9.md`, decision
+  1). The second question that report raised, whether a sound made from
+  LASLA's data may go under a licence that forbids any restriction on
+  commercial use, went with the GPL: CC BY-NC-SA 4.0 is LASLA's own
+  licence. Nothing here is legal advice.
 
 The listening page, `studies/voices/`, holds twenty sentences of the
-course in each of six voices, for the owner to choose from. Its files in
-the voices `espeak` and `espeak-text` are under the GPL as the pack is.
-The others were made with tools that have terms of their own, and those
-files keep them:
+course in each of seven voices, for the owner to choose from. Its files
+in the voices `espeak` and `espeak-text` were made by eSpeak NG 1.52.0
+(<https://github.com/espeak-ng/espeak-ng>), a speech synthesiser under
+the GNU General Public License, version 3 or later, and are offered under
+that licence by the owner's decision of 2026-12-10. The licence's text
+lies beside them, `studies/voices/COPYING`. The reason:
+
+- The GPL covers what a program produces only where the output is itself
+  a covered work. eSpeak NG makes its vowels and *m*, *n*, *l*, *w* and
+  *j* (the *v* of *vir* and the *i* of *iam*) from tables of formants,
+  but it plays every stop and fricative (*p*, *b*, *t*, *d*, *k*, *g*,
+  *f*, *s*, *h*) and the *r*, wholly or in part, from short recordings
+  that are part of its data: about two thirds of the consonants spoken,
+  in each of the twenty sentences. Whether that makes the files a covered
+  work has not been read by anyone qualified to read it. Offered under
+  the GPL, the files may be given out whichever way that reading falls.
+
+The other voices of the page were made with tools that have terms of
+their own, and those files keep them:
 
 | Voice | Made with | Terms that bear on the files |
 |---|---|---|
 | `mms` | Meta's MMS Latin model (`facebook/mms-tts-lat`) | CC BY-NC 4.0: non-commercial use only, with credit to the MMS project |
 | `piper-it`, `piper-fi` | Piper 1.9.0 (GPL 3.0) with the voices Paola and Harri (MIT; trained on recordings under CC0, Paola from a base model trained on the Hi-Fi TTS recordings, believed CC BY 4.0) | None known beyond credit |
-| `kokoro-it` | Kokoro 1.0 with the voice Nicola (Apache 2.0) | None |
+| `kokoro-it`, `kokoro-it-sara` | Kokoro 1.0 with the voices Nicola and Sara (Apache 2.0), run with kokoro-onnx 0.6.1 (MIT) | None known |
 
 None of these tools or models is in the repository or in the app.
 
@@ -178,8 +227,9 @@ text and are worked out from the scansion, LASLA, the course's own tables
 and Lewis and Short together (`pipeline/lengths.py`). The word list of the
 Latin Macronizer (GPL 3.0) is downloaded too. It is used only to check the
 scansion and to be measured against the vowel lengths: nothing from it is
-in the app. eSpeak NG, the program that makes the sound of the reading
-aloud, is a tool and not a source: see "The reading aloud".
+in the app. Kokoro, the model that makes the sound of the reading aloud,
+and eSpeak NG, which speaks on the listening page, are tools and not
+sources: see "The reading aloud".
 
 Because PROIEL, LASLA and the digital Allen and Greenough allow
 non-commercial use only, and the Hopper texts likewise, **the app and its

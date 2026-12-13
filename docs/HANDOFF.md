@@ -18,6 +18,10 @@ the branch `claude/serene-lamport-80hryq` and is on `main` too since
 2026-12-10 (see R9, below). Both ran on a phone on 2026-12-12.
 **1.0-rc15** (2026-12-12) changes one thing: the Latin is read aloud
 whatever the phone's ringer is set to (decision 18 of the plan).
+**1.0-rc16** (the same day) has the sound in the two voices the owner
+chose and a choice between them; it is on the branch
+`claude/confident-cori-3zauul` and **not on `main`** (see "the two
+voices", below).
 
 What that session did, each with its report:
 
@@ -127,12 +131,39 @@ to the page and chose `kokoro-it`, and asked for it in a man's and a
 woman's voice (decision 19 of the plan)**: Kokoro's Italian voices
 Nicola (`im_nicola`, the one on the page) and Sara (`if_sara`). The
 owner said yes to a session in the cloud that makes the pack in both,
-with a choice in Profile. It is to be started once this commit is
-pushed; if no branch and no report of it can be found, it was not
-started, and starting it is the first thing to do about the voice. Its
-work is not on `main` until it is merged. The pack on `main` is still eSpeak
+with a choice in Profile. The pack on `main` is still eSpeak
 NG's. The owner has said nothing yet of the three sounds for an answer:
 in the plan R8 stays "awaiting the owner's ear".
+
+**The two voices: that session ran on 2026-12-12, and its work is
+version 1.0-rc16 on the branch `claude/confident-cori-3zauul`, not
+merged: [reports/roadmap-r9-voices.md](reports/roadmap-r9-voices.md).**
+The pack is made by Kokoro 1.0 in its Italian voices Nicola and Sara,
+each in a folder of its own (53.4 MB together); eSpeak NG's files left
+the pack. Under "Reading aloud" in Profile the learner chooses who
+reads, Nicola until they do. Sara is a seventh voice on the listening
+page. Like R8 and R9 it was built by a session in the cloud that could
+reach no phone and no emulator and cannot hear, so it is **tested and
+measured and nothing more: nobody has heard Sara at all, nobody has
+heard either voice in the app, it had not run on a device, shrunk or
+not, until 2026-12-13 (step 0 below), and in these voices a long vowel is hardly longer than a short
+one**, which the owner knew on choosing and the app now says. This
+time the plan is kept: **the branch is not merged until a local
+session has checked it on a phone and the owner has heard it and said
+so.** The report begins with what waited for the owner, and **the
+owner answered all seven points on 2026-12-13, without having heard
+Sara or either voice in the app** (decisions 20 and 21 of the plan;
+"After the owner's answers" in the report). Two answers changed the
+branch that day: the pack is offered under the terms of the course,
+CC BY-NC-SA 4.0, and the text of the GPL left it for
+`studies/voices/COPYING`, beside the two eSpeak voices of the
+listening page; and beside each voice's name in Profile a button
+reads one sentence in that voice and chooses nothing. The other five
+left the branch as it was: Sara stored at 0.57 of what her model
+gives, both voices kept, the sentence about vowel length as written,
+the sound in the repository, the short texts with their sound. What
+the owner has not done is listen, and whether the branch is merged
+waits for that.
 
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
@@ -155,28 +186,68 @@ still has 1.0-rc11.
 
 **What the next session does first:**
 
-0. **R8 and R9: what is left is the pack in the voice the owner chose,
-   the owner's ear for the rest, and the list below.**
-   Both ran on a phone on 2026-12-12 (above). On the phone use
+0. **R8 and R9: what is left is a device and the owner's ear for the
+   two voices, the owner's ear for the rest, and the list below.**
+   Both ran on a phone on 2026-12-12 (above); the two voices have run
+   nowhere. On the phone use
    "Wireless debugging": `adb mdns services` shows the port, which
    changes, and the phone drops off the network when it is left alone;
    it locks after 30 seconds, so ask before lengthening its screen
    timeout, and before switching its ringer from vibrate (needed now
    only to hear the sounds for an answer), and put both back. The button
    has no text: `device.sh tapt "Listen to the Latin"`.
-   - **Put 1.0-rc15 on the phone and tap "Listen" with the phone on
-     vibrate, as the owner keeps it**: `./gradlew :app:assembleRelease
-     -PdebugSigned -PreadAloudPack`, `device.sh smoke release`, then the
-     tap, and read `dumpsys audio` for a player of the app. This is the
-     one thing of 1.0-rc15 not seen where it matters.
-   - **The voice.** The owner found `espeak` very robotic and chose
-     `kokoro-it`, a man's and a woman's voice. A session in the cloud
-     is to be started for it once 1.0-rc15 is pushed: look for its
-     branch and its report before doing anything about the voice here,
-     and if there is none, start it. When it is
-     merged, the owner hears both voices on the phone, and decision 17
-     (the sound under the GPL) has to be read again, since the sound is
-     then no longer eSpeak NG's.
+   - **Done on 2026-12-13, on the emulator and then on the owner's
+     phone**: the branch's tests; on the emulator both builds with the
+     pack and the build without it; on the phone the shrunk release
+     with the pack, which is what the phone has now (1.0-rc16); the
+     smoke tests, the choice in Profile, the two buttons there,
+     "Listen" in the voice chosen and on vibrate, and the choice kept
+     over a restart. It is in the report on the two voices, "On the
+     emulator" and "On the owner's phone", with how a voice was told
+     from the other without hearing: by the length of what played.
+     The next two points are done as far as those sections say; what
+     is left is the owner's ear, the places "Listen" was not tapped
+     (a lesson, a passage, a poem, the dictionary), and the merge,
+     which is the owner's to say.
+   - **The two voices: check out the branch
+     `claude/confident-cori-3zauul` (1.0-rc16) and do not merge it.**
+     Prove the machine on it first (step 1). Then, on the phone and on
+     the emulator: `./gradlew :app:assembleDebug -PreadAloudPack`,
+     install, `device.sh smoke`; `./gradlew :app:assembleRelease
+     -PdebugSigned -PreadAloudPack`, `device.sh smoke release`. In each
+     build open Profile: under "Reading aloud" stands "Who reads:" with
+     "Nicola, a man's voice" chosen and "Sara, a woman's voice" under
+     it. Press the button at the right of Sara's name (`device.sh
+     tapt "Hear a sentence in Sara's voice"`) and read `dumpsys audio`
+     for a player of the app, with Nicola still chosen; press it again
+     and leave Profile, and the player ends. Tap "Listen" on a sentence
+     and read `dumpsys audio` again; choose Sara, tap "Listen" on the same sentence
+     and read it again; close the app, open it and see that Sara is
+     still chosen. `dumpsys` cannot tell one voice from the other: that
+     is for the owner's ear. Then a build without the pack
+     (`./gradlew :app:assembleDebug`): no button anywhere, and nothing
+     about the reading in Profile.
+   - **Tap "Listen" with the phone on vibrate, as the owner keeps
+     it**, in the same shrunk build, and read `dumpsys audio` for a
+     player of the app. This is the one thing of 1.0-rc15 not seen
+     where it matters: so far it was seen on an emulator.
+   - **The owner hears both voices**: Sara on
+     `studies/voices/index.html` first (nobody has), then both in the
+     app, and first of all a few of the shortest texts and those that
+     `studies/voices/heard.json` names under `least_heard` and
+     `ends_not_heard`. A recogniser of sounds heard Sara's short texts
+     less well than Nicola's, and in most of the dozen it heard least
+     of it wrote a sound before the text begins: listen to the very
+     start and the very end of a text of two or three words, in both
+     voices. In Profile, press the button beside each name:
+     it reads *brevis a natura vita nobis data est* in that voice, and
+     nobody has heard it there. The sentence was chosen by the session
+     that built the button and not by the owner: ask whether it will
+     do. The owner answered the seven points at
+     the top of `reports/roadmap-r9-voices.md` on 2026-12-13, before
+     hearing anything (decisions 20 and 21); what is left for the
+     owner's ear is whether those answers stand once the voices are
+     heard, Sara's above all, and whether the branch is merged.
    - **Ask the owner whether the phone set to silent should read too**
      (it does now, like vibrate), and what the three sounds for an
      answer were like; write the answers into `reports/device-3.md` and
@@ -201,28 +272,32 @@ still has 1.0-rc11.
      `lesson-1`, chosen without hearing them; another choice is one line
      in `tools/make_sounds.py` (`CHOSEN`) and a run of the script. For
      R9 the owner has chosen (above): what is left is to hear the app
-     once the pack is made in the two chosen voices. Do not make a pack
+     in the two chosen voices, on the branch. Do not make a pack
      here in another voice meanwhile.
-   - **Put the report's open decisions before the owner.** They are at
+   - **Put the reports' open decisions before the owner.** Those of
+     the two voices, at the top of `reports/roadmap-r9-voices.md`, are
+     answered (above). The older ones are at
      the top of `reports/roadmap-r9.md`. Four are answered: the voice
      (above), that the reading plays whatever the ringer is set to
      (decision 18 of the plan), that the pack is in the repository, and
-     this: on 2026-12-10
-     the owner decided that the sound eSpeak NG makes is offered under
-     the GPL, version 3 or later, and that the app and the course keep
-     their licences (`LICENSE.md`, "The reading aloud"; the licence's
-     text is `app/packs/readAloud/readaloud/COPYING` and must stay
-     beside the sound). Still open, and read by nobody qualified: under
-     what terms the vowel lengths' sources may be joined, and whether a
-     sound made from them may go under the GPL.
-   - Write what is heard into `reports/roadmap-r8.md` and
-     `reports/roadmap-r9.md`, under "What was not checked" (each has a
-     note of 2026-12-12 at its head), striking out only what was really
+     the licence of the sound: on 2026-12-10 the owner decided that the
+     sound eSpeak NG makes is offered under the GPL, version 3 or
+     later, and on 2026-12-13 that the pack Kokoro speaks is offered
+     under the terms of the course (`LICENSE.md`, "The reading aloud";
+     the GPL's text is `studies/voices/COPYING` now and must stay
+     beside the page's two eSpeak voices). Still open, and read by
+     nobody qualified: under what terms the vowel lengths' sources may
+     be joined, for the course and for the sound alike.
+   - Write what is heard into `reports/roadmap-r8.md`,
+     `reports/roadmap-r9.md` and `reports/roadmap-r9-voices.md`, under
+     "What was not checked" (the first two have a
+     note of 2026-12-12 at their head), striking out only what was really
      checked, and mark each item done in the plan only when the owner's
      ear has said yes.
-1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)): 105
-   app tests, about six minutes, and 166 pipeline tests, of which 24 skip
-   where the sources are not at hand. Both should pass before anything is
+1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)):
+   114 app tests, about six minutes, and 173 pipeline tests, of which 24 skip
+   where the sources are not at hand (on `main`, which has 1.0-rc15:
+   105 and 166, of which 24 skip). Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
    On the owner's phone use Wi-Fi ("Wireless debugging"; the phone is
@@ -259,13 +334,16 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc15** (versionCode 25), on `main` since 2026-12-12. It
+- **Version 1.0-rc15** (versionCode 25), on `main` since 2026-12-12;
+  **version 1.0-rc16** (versionCode 26) on the branch
+  `claude/confident-cori-3zauul`, where this file was last changed. It
   is a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
-- Everything is on `main` and pushed. The build on GitHub
+- Everything but 1.0-rc16 is on `main` and pushed; 1.0-rc16 is pushed
+  to its branch, which the build on GitHub does not run for. The build on GitHub
   (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10;
   the push of 1.0-rc11 started it again and that of 1.0-rc12 does too;
   neither run was watched. A push to a branch other than `main` does not
@@ -286,9 +364,11 @@ an email address. See the working rules in section 2.
   **R9, the Latin read aloud**. R8 is built and tested, ran on a phone on
   2026-12-12 and **awaits the owner's ear**
   ([report](reports/roadmap-r8.md)); it is not done. R9 is built, merged
-  at the owner's word, ran on the same phone, and waits for the pack in
-  the voice the owner chose that day
-  ([report](reports/roadmap-r9.md)); it is not done either. On 2026-12-10
+  at the owner's word, ran on the same phone, and has the pack in
+  the voices the owner chose that day on a branch that is not merged,
+  which ran on an emulator and on that phone on 2026-12-13
+  ([report](reports/roadmap-r9.md), [the two
+  voices](reports/roadmap-r9-voices.md)); it is not done either. On 2026-12-10
   the owner added two more, for after 1.0: **R10, sync to the learner's
   Google account**, and **R11, a teacher's tab**. Neither is started.
   R10 is the first thing that would take the app online; R11 moves its
@@ -297,22 +377,30 @@ an email address. See the working rules in section 2.
 - The licence is in [LICENSE.md](../LICENSE.md): software MIT, and with
   it the app's sounds, which a script in the repository makes; course and
   documents CC BY-NC-SA 4.0, every source under its own terms. The vowel
-  lengths are part of the course content. The sound of the reading aloud
-  (the pack, and the two eSpeak voices of the listening page) is under
-  the **GNU General Public License, version 3 or later**, by the owner's
-  decision of 2026-12-10; the licence's text is
-  `app/packs/readAloud/readaloud/COPYING`. The app and the course keep
-  their licences. One question is open and read by nobody qualified:
-  whether a sound made from vowel lengths that rest on LASLA
-  (non-commercial) may go under the GPL. It stands at the top of the R9
-  report.
-- The repository is private. Making it public is the owner's step. **It
-  bears on the sound now:** the GPL asks whoever gives a build that
-  carries the pack to someone else to give the source too, or an offer
-  of it, and the source of the sound is this repository (the scripts and
-  the vowel lengths). While the repository is private, a person handed
-  such a build can reach none of it. So a pack-carrying build goes to
-  nobody else until the repository is public or the source goes with it.
+  lengths are part of the course content. **On `main`**, where the pack
+  is eSpeak NG's, the sound of the reading aloud (the pack, and the two
+  eSpeak voices of the listening page) is under the **GNU General
+  Public License, version 3 or later**, by the owner's decision of
+  2026-12-10, with the licence's text beside the pack. **On the branch
+  with 1.0-rc16**, where the pack is Kokoro's, the pack is under the
+  terms of the course, **CC BY-NC-SA 4.0**, by the owner's decision of
+  2026-12-13 (decision 20), and carries no licence text; the GPL's text
+  is `studies/voices/COPYING`, beside the page's two eSpeak voices,
+  which stay under the GPL. One question is open and read by nobody
+  qualified: whether sources under CC BY-SA 4.0 and under CC BY-NC-SA
+  4.0 may be joined in the vowel lengths, for the course and for the
+  sound alike. It stands at the top of the R9 report. The question
+  beside it there, whether a sound that rests on LASLA may go under
+  the GPL, goes with the GPL when the branch is merged.
+- The repository is private. Making it public is the owner's step. **On
+  `main` it bears on the sound:** the GPL asks whoever gives a build
+  that carries eSpeak NG's pack to someone else to give the source too,
+  or an offer of it, and the source of the sound is this repository
+  (the scripts and the vowel lengths). So a build of `main` that
+  carries the pack goes to nobody else until the repository is public
+  or the source goes with it. A build of the branch with Kokoro's pack
+  owes no source: it asks for credit, no commercial use and the same
+  terms, as the course in it does.
 
 **Two things have never been done, and every report must go on saying so:**
 
@@ -482,7 +570,7 @@ while Gradle is testing: the tests read the same file.
 cd pipeline && LATIN_SOURCES=/path/to/sources python3 -m pytest -q tests
 ```
 
-runs the pipeline tests (166). Without `LATIN_SOURCES` those that need the
+runs the pipeline tests (173). Without `LATIN_SOURCES` those that need the
 sources skip themselves, which is what CI does. CI also has no `lxml`: a
 test that loads the source readers (`latin.analysis`, `export_app`) must
 skip itself when the import fails, as `tests/test_copies.py` does.
@@ -668,28 +756,63 @@ and every surprise of the last one.
   `extras/ReadAloudViews.kt`; the screens ask `Extras` for a button and
   get nothing where the feature or the sound is absent. Things to know:
   - **The sound is a pack, and the default build does not carry it.**
-    `app/packs/readAloud/readaloud/` holds one Ogg Opus file for each text
-    and `index.json`, the list the app reads. `-PreadAloudPack` adds the
-    directory to the assets. A text has a button only if its name is in
-    the list.
+    `app/packs/readAloud/readaloud/` holds a folder for each voice
+    (`kokoro-it`, `kokoro-it-sara`), and each folder one Ogg Opus file
+    for each text and `index.json`, the list the app reads.
+    `-PreadAloudPack` adds the directory to the assets. A text has a
+    button only if its name is in the list of the voice that reads.
+  - **The voices are named in two places that must agree**:
+    `COURSE_VOICES` in `pipeline/speak.py`, which names the folders,
+    and `Reader` in `extras/ReadAloud.kt`, which names them again with
+    the string each is shown by. `ReadAloudTest` holds the two
+    together against the pack in the repository. The app reads in the
+    voice the learner chose (kept in the preferences file `readAloud`,
+    not in `progress.db`), or in the first voice the phone has; a pack
+    with one voice offers no choice.
   - **The names are made in two places that must agree**:
     `texts_of` in `pipeline/speak.py` and `ReadAloud.kt` (`s<id>` for a
     sentence, `r<id>` for a sentence of a prose passage,
     `p-<passage>-<n>` for line n of a poem as the reader prints it).
     `ReadAloudTest` and the walkthrough hold the app to the pack's own
-    list, **so `index.json` must be in the repository even if the sound
-    is not**: three tests of the walkthrough and `PackTest` read it. Run
+    lists, **so each voice's `index.json` must be in the repository even
+    if the sound is not**: five tests of the walkthrough, one of
+    `ReadAloudTest` and `PackTest` read them. Run
     with `-PreadAloudPack`, `ReadAloudTest` also reads the pack through
     the app's own assets.
   - **The pack is made from the database by a script and goes stale with
     it.** After a change to `pipeline/lengths.py` the course is exported
     again (`CourseTest` in `test_lengths.py` fails until it is); after a
     new export, or a change to `pipeline/phonemes.py`, the pack is made
-    again (`PackTest` in `test_phonemes.py` fails until it is): `python3
-    pipeline/speak.py course app/packs/readAloud/readaloud`, nine
-    minutes, with eSpeak NG built by `pipeline/fetch_voices.sh` and
-    ffmpeg on the path. **Even a changed comment in either file does
-    this**: the files' own hashes are what is compared.
+    again (`PackTest` in `test_phonemes.py` fails until it is):
+    `LATIN_VOICES=DIR DIR/venv/bin/python pipeline/speak.py course
+    app/packs/readAloud/readaloud`, with Kokoro fetched by
+    `pipeline/fetch_voices.sh DIR course` and ffmpeg on the path. **That
+    takes about two and a half hours on four processors for the two voices**
+    (eSpeak NG took nine minutes), so do not touch those files lightly.
+    **Even a changed comment in either file does
+    this**: the files' own hashes are what is compared. The list also
+    records what the voice was given (`given`), so a change in
+    `speak.py` to what a voice is told to say is caught as well.
+  - **Kokoro drops a sound it does not know and says nothing.**
+    `KOKORO_SOUNDS` in `speak.py` is the list of what the course gives
+    it; the voice refuses to start if its model lacks one of them and
+    refuses a text with any other. A new sound in `phonemes.py`, or a
+    new name for one in `ITALIAN`, has to be added to that list, and
+    the test that holds the list to what is used will say so.
+  - **Sara is stored at 0.57 of what her model gives** (`level` in
+    `VOICES`): as given she is louder than a file can hold. Nicola is
+    stored as given. A text whose loudest sample would still stand
+    above 0.99 of what a file holds is turned down as a whole
+    (`levelled` in `speak.py`), and the run that makes the sound names
+    it; the list does not. In the run of 2026-12-12 that was
+    three of Sara's texts and none of Nicola's (the report names
+    them). `PackTest` holds that no sample of the pack is cut off or
+    stands above 0.99.
+  - **`pipeline/heard.py` is the nearest thing to an ear a session
+    has**: it gives the pack to a recogniser of sounds and counts what
+    was heard of what was given (`studies/voices/heard.json`). It needs
+    `fetch_voices.sh DIR all` and about twenty minutes. It is a
+    machine's hearing: see the report.
   - **A text with a word whose lengths are not known has no sound and no
     button**: one text in ten. Nothing is guessed (`UNKNOWN` in
     `speak.py`).
@@ -711,8 +834,15 @@ and every surprise of the last one.
     tool in the pack's `index.json`. A change of voice changes the
     string, `LICENSE.md`, `pipeline/modules.json`, what `VOICES` in
     `pipeline/speak.py` says of the voice's files (and with it the
-    listening page), and the licence's text beside the pack (`COPYING`,
-    which is the GPL's because the voice is eSpeak NG's) together.
+    listening page) together. On the branch with 1.0-rc16 the pack
+    holds no licence text and the build refuses one there; the GPL's
+    text lies in `studies/voices/`, for the page's two eSpeak voices.
+  - **The sentence a voice reads where it is chosen** is named once,
+    `ReadAloud.SAMPLE` in `extras/ReadAloud.kt`, by its number in the
+    course. Tests hold that the course has it and that each voice of
+    the pack has its sound. If that sentence ever leaves the course,
+    the button beside the names is not drawn and those tests fail:
+    name another.
   - In the walkthrough a list stands in the phone's place
     (`ReadAloud.makeVoice`); `ReadAloudTest` runs the player's worker by
     hand (`Held` in `app/src/test`) and drives the real player against
@@ -739,7 +869,10 @@ and every surprise of the last one.
   1.0-rc14, built in the cloud and installed nowhere: debug APK 22.2
   MB, release APK 12.7 MB, bundle 5.4 MB; with `-PreadAloudPack`
   47.4, 37.8 and 30.4 MB. The vowel lengths add
-  0.12 MB to the course database.
+  0.12 MB to the course database. At 1.0-rc16, on its branch, built in
+  the cloud and installed nowhere: debug APK 22.2
+  MB, release APK 12.7 MB, bundle 5.4 MB; with `-PreadAloudPack`, which
+  now carries two voices, 76.6, 67.1 and 59.8 MB.
 - **Start** on the emulator: first picture after 1.7 to 2.5 seconds on the
   first start of a debug build, 1.6 seconds for the shrunk build.
 - **TalkBack 16.0 on Android 14 and later speaks a whole window in the
@@ -776,8 +909,9 @@ turn on something for the owner to listen to, since a session cannot
 hear. **R8 is built and waits for exactly that**: nine candidate sounds
 on a page, and a build that has run on a phone and been judged by nobody
 (the top of this file says what to do). **R9 is built, and the owner has
-heard it and chosen another voice**: the pack has to be made again in
-it, and the owner has said yes to a session in the cloud for that. R1 to R7 are
+heard it and chosen another voice**: the pack is made in it, a man's
+and a woman's, on a branch that waits for a device and the owner's
+ear (the top of this file). R1 to R7 are
 done. **R10 (sync to the learner's Google account) and R11 (a teacher's
 tab)** were added on 2026-12-10 for after 1.0. R11 is settled in outline
 (files from person to person, a wizard that builds tests from the course)
@@ -819,8 +953,9 @@ Two studies are written up in PLAN.md:
 - **The Latin read aloud**: on the roadmap since 2026-12-08 as R9, and
   built on 2026-12-10 (the top of this file). Google's speech engine has
   no Latin voice, so the sound is made beforehand, in eSpeak NG's voice
-  for now. Whether that voice, or any, reads Latin bearably still needs
-  a phone and ears, and whether it reads Latin rightly needs a Latinist.
+  on `main` and in two voices of Kokoro's on the branch with 1.0-rc16.
+  Whether those voices read Latin bearably in the app still needs
+  a phone and ears, and whether they read Latin rightly needs a Latinist.
 - **A tutor that runs on the phone**: decided on 2026-12-06, left out for
   now (PLAN.md, decision 13). The experiment is in
   [reports/tutor-experiment.md](reports/tutor-experiment.md), with its
@@ -860,12 +995,30 @@ Smaller things left open:
   voice used now will do, whether another is better, or that none is
   good enough. (Done on 2026-12-12 for the choice: `espeak` is "very
   robotic", `kokoro-it` is best, in a man's and a woman's voice. What is
-  left is to hear the app once the pack is made in them.) The owner has said they cannot judge how Latin should be
+  left is to hear the woman's voice, which nobody has, and the app in
+  both, on the branch with 1.0-rc16, and to say, having heard, whether
+  the answers of 2026-12-13 stand (decisions 20 and 21). One more
+  thing for the owner before the repository is made public: of the
+  first two commits of that branch, the first holds the lists of
+  Kokoro's pack and the second its 5,914 sound files, both beside the
+  text of the GPL and a `LICENSE.md` that offers the pack under the
+  GPL. They stay in the history of the branch, which is pushed;
+  whether the second also reaches `main` is the owner's to choose at
+  the merge, since the sound is in a commit of its own. An ordinary
+  merge of the branch takes it there, because the later commits stand
+  on top of it: to leave it out, the other commits are picked onto
+  `main` one by one, and the sound is made again with
+  `pipeline/speak.py`. What those
+  commits mean for the terms the owner has now chosen has been read by
+  nobody qualified
+  (`reports/roadmap-r9-voices.md`, "What was not checked").) The owner has said they cannot judge how Latin should be
   spoken, so this listening is for whether the voice is pleasant enough
   to keep. And **answer what is still open at the top of
   `reports/roadmap-r9.md`**: whether one text in ten without a button is
   acceptable, and the others listed there. Four are answered: since
-  2026-12-10 the sound is under the GPL, and the 25 MB of sound are in
+  2026-12-10 the sound eSpeak NG made is under the GPL (and since
+  2026-12-13 the sound Kokoro makes, on its branch, under the terms of
+  the course), and the 25 MB of sound are in
   the repository, merged at the owner's word; since 2026-12-12 the
   voice is chosen, and the reading plays whatever the ringer is set to
   (it was "what a tap does while the phone is silent"). Of that last one a part waits: the

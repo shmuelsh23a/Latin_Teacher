@@ -105,7 +105,7 @@ object Extras {
     class Running(context: Context) {
         private val app = context.applicationContext
         private var made: Sounds? = null
-        private var reader: ReadAloud? = null
+        private var readsAloud: ReadAloud? = null
 
         /**
          * The sounds, if the build has them. They are made when first wanted, and the build is asked each
@@ -114,7 +114,7 @@ object Extras {
         private fun sounds(): Sounds? = if (!Extras.sounds) null else made ?: Sounds(app).also { made = it }
 
         /** What reads the Latin aloud, if the build has it: made when first wanted, like the sounds. */
-        private fun aloud(): ReadAloud? = if (!Extras.readAloud) null else reader ?: ReadAloud(app).also { reader = it }
+        private fun aloud(): ReadAloud? = if (!Extras.readAloud) null else readsAloud ?: ReadAloud(app).also { readsAloud = it }
 
         /** At the start of the app: whatever takes time to make ready is begun now. */
         fun start() {
@@ -141,7 +141,7 @@ object Extras {
         fun Shown(screens: @Composable () -> Unit) {
             val owner = LocalLifecycleOwner.current
             DisposableEffect(owner) {
-                val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) reader?.quiet() }
+                val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) readsAloud?.quiet() }
                 owner.lifecycle.addObserver(observer)
                 onDispose { owner.lifecycle.removeObserver(observer) }
             }
@@ -175,8 +175,8 @@ object Extras {
         fun close() {
             made?.close()
             made = null
-            reader?.close()
-            reader = null
+            readsAloud?.close()
+            readsAloud = null
         }
     }
 }

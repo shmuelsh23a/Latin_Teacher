@@ -388,7 +388,8 @@ ear and a device: it is not done until both have happened. R9 was built on
 waits for the same two things. On 2026-12-12 both ran on a phone, debug
 and shrunk ([device test 3](reports/device-3.md)). R8 still waits for the
 owner's ear. Of R9 the owner said that the voice is very robotic, and
-chose another: decision 19.)
+chose another: decision 19. The pack was made in that voice, a man's and
+a woman's, the same day, on a branch that is not merged.)
 
 **First: what the phone shows.** The app has never run on a device. Whatever
 the first days of use turn up comes before anything below. (On 2026-12-07 it
@@ -457,7 +458,7 @@ The table's last column says how each item meets this.
 | R6 | **Latin marked as Latin** (done 2026-12-07, version 1.0-rc9; [report](reports/roadmap-r6.md): today's TalkBack on Android 14 and later ignores the mark) | Each piece of Latin on screen carries its language, so that a screen reader does not pronounce it as English. | Found in the accessibility pass. Android has no Latin voice of its own on most phones, so what is gained has to be heard on a device first. | Small, after a device test. | Not a feature: a property of the text on screen. |
 | R7 | **Code shrinking** (done 2026-12-07, version 1.0-rc10; [report](reports/roadmap-r7.md): the bundle went from 9.0 to 5.2 MB) | R8 switched on for the release build. | A smaller download. The course is most of the size, so the gain is modest. | Small, but needs a device to test the result. | Not a feature: a build setting. |
 | R8 | **Sounds for an answer** (asked for by the owner on 2026-12-08; built the same day, version 1.0-rc13, and **awaiting the owner's ear**: tested on a computer, run on a phone on 2026-12-12, debug and shrunk ([device test 3](reports/device-3.md)), and what the owner heard not yet written down; [report](reports/roadmap-r8.md)) | A short sound for a right answer, another for a wrong one, and one when a lesson is finished. Quiet when the phone is set to silent, and a switch in Profile turns them off. | The verdict then reaches the ear as well as the eye, and a finished lesson feels finished. | Small: three or four short files and one place that plays them. The sounds must be made for the app or be free to use, each named in LICENSE.md, and **the owner has to hear them**: I cannot, so a few candidates for each are put before the owner first, as a page to listen to. | A feature named `sounds` in the build's list, reached through `extras/Extras.kt`: without it nothing plays and Profile has no switch. The files are a few tens of kilobytes, so they stay in the base install. No permission and no library: Android plays a short sound by itself. The wrong answer's sound is mild; nothing is taken from the learner (decision 2). |
-| R9 | **The Latin read aloud** (asked for by the owner on 2026-12-08; built on 2026-12-10, version 1.0-rc14, merged into `main` the same day at the owner's word, and **awaiting the pack in the voice the owner chose**: tested and measured on a computer, run on a phone on 2026-12-12, debug and shrunk ([device test 3](reports/device-3.md)), where the owner found the voice "very robotic" and then chose Kokoro's Italian voice, a man's and a woman's (decision 19), in which the pack is not yet made, and its vowel lengths and pronunciation checked by no Latinist; [report](reports/roadmap-r9.md); what was found before and what was built is below, under "R9 in detail") | A button on a sentence or a line of verse that speaks it, and speaks it again. | A learner who never hears Latin learns it as marks on a page; stress and vowel length, which verse depends on, are learnt by ear. | Large, in three steps, each of use by itself: (1) the pipeline gives every word its vowel lengths; (2) twenty sentences in each candidate voice for the owner to hear, and the item is dropped if none is good enough; (3) the sound of the whole course, made when the content is built. | A sound pack, delivered as an on-demand feature module (see the table above), and a play button that appears only when the pack is on the phone. Without the pack no screen changes. It adds no permission. |
+| R9 | **The Latin read aloud** (asked for by the owner on 2026-12-08; built on 2026-12-10, version 1.0-rc14, merged into `main` the same day at the owner's word, and **awaiting the owner's ear and a device for the voices the owner chose**: tested and measured on a computer, run on a phone on 2026-12-12, debug and shrunk ([device test 3](reports/device-3.md)), where the owner found the voice "very robotic" and then chose Kokoro's Italian voice, a man's and a woman's (decision 19); the pack was made in both that day, with the choice between them in Profile, version 1.0-rc16, on the branch `claude/confident-cori-3zauul`, which is **not merged**, ran on an emulator and on the owner's phone on 2026-12-13, and of whose sound nothing is yet written down ([report](reports/roadmap-r9-voices.md)); its vowel lengths and pronunciation checked by no Latinist; [report](reports/roadmap-r9.md); what was found before and what was built is below, under "R9 in detail") | A button on a sentence or a line of verse that speaks it, and speaks it again. | A learner who never hears Latin learns it as marks on a page; stress and vowel length, which verse depends on, are learnt by ear. | Large, in three steps, each of use by itself: (1) the pipeline gives every word its vowel lengths; (2) twenty sentences in each candidate voice for the owner to hear, and the item is dropped if none is good enough; (3) the sound of the whole course, made when the content is built. | A sound pack, delivered as an on-demand feature module (see the table above), and a play button that appears only when the pack is on the phone. Without the pack no screen changes. It adds no permission. |
 | R10 | **Sync to the learner's Google account** (asked for by the owner on 2026-12-10; not started; what has to be settled first is below, under "R10 and R11 in detail") | The learner may sign in with a Google account, and the progress record is then kept in that account and is the same on every phone signed in to it. Nothing is kept by us: there is no server of ours. | A learner who changes phones, or has two, keeps the streak, the reviews and the units reached. Part of this exists: Android's own backup already carries the progress record to the learner's Google account where phone backup is on, and restores it on a new phone. What is new is a sign-in the learner sees, and two phones kept in step. | Medium to large, and the first thing in the app that goes online: a sign-in, a place in the learner's own account, and a rule for two records that differ. It also changes the privacy policy, the store's data safety form and the listing, which all say today that the app asks for no permission and sends nothing. | A feature named `sync`. The core stays as it is and works signed out, for good, with nothing lost. A build without the feature has no sign-in and **no network permission**; whether a build with it can keep the permission out of the core is one of the things to settle. |
 | R11 | **A teacher's tab** (asked for by the owner on 2026-12-10, for academic use; it will not be monetised; not started; the owner's answers of the same day are below, under "R10 and R11 in detail") | A learner sends a teacher their progress as a file, with a share button, by whatever the phone already sends files with. The teacher opens it with an upload button in the teacher's tab and follows scores, strengths and difficulties, for one learner and for a class. A wizard builds the teacher a test out of the course's own material: which topics, which level, how long (by time or by number of sentences), which kinds of question. | The course is then usable in a classroom: a teacher sees who is stuck on what, and can test what was taught. | Large. Its parts: the progress file and what it holds; what a teacher sees from many of them; the wizard and the test it builds; the test's road to the learners and the results' road back. | A feature named `teacher`: without it there is no tab and no share button. **It does not go online**: data travels person to person, as files, and we touch none of it. No account, no permission, no server; it does not need R10. A learner who sends nothing shares nothing. What it stores is kept apart from the progress record. |
 
@@ -467,9 +468,10 @@ A button on a sentence or a line of verse that speaks it, and speaks it
 again. It was under study until 2026-12-08, when the owner put it on the
 roadmap as R9. It was built on 2026-12-10 ([report](reports/roadmap-r9.md))
 and is not done: it ran on a phone on 2026-12-12, where the owner heard
-the voice it was built with and chose another (decision 19), in which
-the pack is not yet made. What was found on 2026-12-06 comes first,
-and after it what was built.
+the voice it was built with and chose another (decision 19). The pack
+was made in that voice the same day, on a branch that is not merged:
+the last point below. What was found on 2026-12-06 comes first, and
+after it what was built.
 
 - **The texts must first carry their vowel lengths.** Classical pronunciation
   and its stress depend on which vowels are long, and the sentences are
@@ -527,6 +529,32 @@ What was built on 2026-12-10, in the three steps of the table:
   been read by nobody qualified: the top of the report says what was
   open when the owner decided. No Latinist has checked the lengths or
   the pronunciation.
+
+What was built on 2026-12-12, after the owner chose the voice
+([report](reports/roadmap-r9-voices.md)), in version 1.0-rc16 on the
+branch `claude/confident-cori-3zauul`, **not merged**:
+
+- **The pack in two voices.** The sound of the course is made by Kokoro
+  1.0 in its Italian voices Nicola and Sara, each in a folder of its own
+  in the pack, 53.4 MB together. eSpeak NG's files left the pack; its two
+  voices stay on the listening page, which has Sara as a seventh voice.
+  Nobody has heard Sara.
+- **The choice.** Under "Reading aloud" in Profile the learner chooses
+  who reads; Nicola reads until they do. A pack with one voice offers no
+  choice.
+- **What it gives up.** In these voices a long vowel is hardly longer
+  than a short one (1.01 and 1.04 times, where eSpeak NG's was 1.13),
+  and the app says so.
+- **The licence of the sound.** The owner decided on 2026-12-13
+  (decision 20): the pack that Kokoro speaks is offered under the terms
+  of the course, CC BY-NC-SA 4.0, and the text of the GPL has left it
+  for the folder of the listening page, where eSpeak NG's two voices
+  stay under the GPL.
+- **A voice can be heard where it is chosen.** Beside each name in
+  Profile a button reads one sentence of the course in that voice and
+  chooses nothing (decision 21, which also records what the owner left
+  as it was built: Sara's level, both voices, the sentence about vowel
+  length, the sound in the repository and the short texts).
 
 #### R10 and R11 in detail: sync, and the teacher's tab
 
@@ -737,9 +765,15 @@ and [ML Kit Prompt API](https://developers.google.com/ml-kit/genai/prompt/androi
   are non-commercial (CC BY-NC-SA, checked in their repositories on
   2026-12-04).
 - Wheelock's *Latin* is treated as under copyright and is used only as a check.
-- The sound of the Latin read aloud (roadmap R9) is made by eSpeak NG (GPL 3.0
+- The sound of the Latin read aloud (roadmap R9) was made by eSpeak NG (GPL 3.0
   or later) and is offered under that licence (decision 17). The program is
   not in the app. The app's software and the course are not under the GPL.
+  On the branch that holds 1.0-rc16 the sound is made by Kokoro 1.0 (Apache
+  2.0, which puts no condition on what the model speaks), run with
+  kokoro-onnx (MIT); neither is in the app. That sound is offered under
+  the terms of the course, CC BY-NC-SA 4.0 (decision 20), and decision 17
+  stands for what eSpeak NG made: the pack of 1.0-rc14 and 1.0-rc15 and
+  the two voices of the listening page.
 
 The module table in section 4 is how these are kept separable.
 
@@ -767,4 +801,6 @@ Made on 2026-12-04.
 | 16 | How does the teacher's tab move data, who is it for, and who writes its tests? (2026-12-10) | By file, person to person: a share button for the learner, an upload button in the teacher's tab; we keep and touch nothing. So R11 does not go online, against what decision 15 first supposed: of the two, only R10 does. It is for university teaching, so the learners are adults. Tests are built by a wizard from the course's own material (topics, level, length by time or by sentences, kinds of question); nobody types Latin. |
 | 17 | Under what licence is the sound of the Latin read aloud? (2026-12-10) | The GNU General Public License, version 3 or later, for the sound pack: it is made by eSpeak NG and holds short recordings that are part of that program. The app and the course keep the licences they have (MIT and CC BY-NC-SA 4.0). The owner says they cannot judge how Latin should be spoken: the listening of decision 14 can say whether the voice is pleasant enough to keep, not whether it is right, and that still waits for a Latinist. |
 | 18 | Is the Latin read aloud while the phone is set to silent or to vibrate? (2026-12-12) | Yes. The reading follows the media volume alone, because it is heard only when the learner presses "Listen": on the owner's phone, which is kept on vibrate, the button did nothing and said nothing ([device test 3](reports/device-3.md)). The sounds for an answer (R8) stay as they were: not played while the phone is set to silent or to vibrate. The owner said yes to "plays whenever the media volume is up, even with the phone on vibrate"; that silent is treated like vibrate is my reading of it. In version 1.0-rc15. |
-| 19 | Which voice reads the Latin? (2026-12-12) | Kokoro's Italian voice (`kokoro-it` on the page of candidates), in a man's and a woman's version, Nicola and Sara, with the choice left to the learner. The owner heard eSpeak NG's voice in the app and called it "very robotic", then listened to the page of candidates and said "kokoro-it is best". The owner was told what it gives up: in this voice a long vowel was longer than a short one in 4 pairs of 8, where eSpeak NG's was in 8 of 8, and two voices make the pack about twice as large. The pack is to be made again by a session in the cloud; until that is merged the pack is eSpeak NG's. Decision 17 was about eSpeak NG's sound and has to be read again when the sound is Kokoro's (Apache 2.0, no restriction on what it speaks). |
+| 19 | Which voice reads the Latin? (2026-12-12) | Kokoro's Italian voice (`kokoro-it` on the page of candidates), in a man's and a woman's version, Nicola and Sara, with the choice left to the learner. The owner heard eSpeak NG's voice in the app and called it "very robotic", then listened to the page of candidates and said "kokoro-it is best". The owner was told what it gives up: in this voice a long vowel was longer than a short one in 4 pairs of 8, where eSpeak NG's was in 8 of 8, and two voices make the pack about twice as large. The pack is to be made again by a session in the cloud; until that is merged the pack is eSpeak NG's. Decision 17 was about eSpeak NG's sound and has to be read again when the sound is Kokoro's (Apache 2.0, no restriction on what it speaks). **Made on 2026-12-12, in version 1.0-rc16 on the branch `claude/confident-cori-3zauul`, and not merged**: the pack in both voices and the choice in Profile, heard by nobody then and run on no device until 2026-12-13, when it ran on an emulator and on the owner's phone ([report](reports/roadmap-r9-voices.md)). The report's first point was a proposal for the reading of decision 17 that this decision asks for; the owner answered it on 2026-12-13 (decision 20). |
+| 20 | Under which terms is the sound offered now that Kokoro speaks it? (2026-12-13) | Under the terms of the course, CC BY-NC-SA 4.0, and the text of the GPL leaves the pack. The owner was shown the proposal at the top of [the report](reports/roadmap-r9-voices.md) and its reasons: Kokoro's licence (Apache 2.0) puts no condition on what the model speaks; the pack is made from the course's vowel lengths and from nothing else of anyone's; CC BY-NC-SA 4.0 is the licence of LASLA, on which the lengths partly rest, so the clash with the GPL goes; and the GPL's duty to give the source with every build that carries the pack goes with it. The owner was told that nobody qualified has read any of it. Decision 17 stands for what eSpeak NG made: the pack that 1.0-rc14 and 1.0-rc15 carried, and the voices `espeak` and `espeak-text` of the listening page, beside which the GPL's text now lies (`studies/voices/COPYING`). Done on 2026-12-13 on the branch `claude/confident-cori-3zauul`, not merged. |
+| 21 | What of the two voices stays as it was built, and what is added? (2026-12-13) | The owner answered the report's other points one by one, without having heard Sara or either voice in the app. **Added:** a button beside each voice's name in Profile that reads one sentence of the course in that voice, so that a voice can be heard before it is chosen; it chooses nothing. The sentence is *brevis a natura vita nobis data est* (Cicero, Philippicae 14.32), which is my choice and not the owner's: it is one of the twenty of the listening page and both voices have it. **Kept as built:** Sara is stored at 0.57 of what her model gives, with a text that would still not fit a file turned down as a whole; the pack holds both voices; the sentence in Profile and Sources that says a long vowel is hardly longer than a short one stays as written; the sound files stay in the repository; and every text with known vowel lengths keeps its sound, the texts of two or three words included, though a recogniser heard those less well. Done on 2026-12-13 on the same branch, not merged. |

@@ -1,10 +1,12 @@
 """The sounds of a sentence (roadmap R9, phonemes.py and speak.py).
 
 The first two classes need nothing. The third reads the database that ships in the app, the fourth the
-sound of the course in app/packs/readAloud, and the fifth the page of voices in studies/voices; no test
-here runs a voice."""
+sound of the course in app/packs/readAloud, and the fifth the page of voices in studies/voices; the sixth
+holds the count that heard.py makes of what a recogniser wrote. No test here runs a voice or the recogniser."""
+import contextlib
 import hashlib, html, json, os, re, sqlite3, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import heard
 import lengths as L
 import phonemes as P
 import speak
@@ -300,14 +302,16 @@ class CourseTest(unittest.TestCase):
     def test_what_is_said_of_the_recordings_in_the_voice_is_so(self):
         # LICENSE.md and the page say how much of what eSpeak NG speaks it plays from recordings in its own
         # data: every stop and fricative and the r (its phoneme tables, phsource/phonemes: WAV and addWav),
-        # not the vowels nor m, n, l, w, j. Counted over what the course gives it.
+        # not the vowels nor m, n, l, w, j. Counted over what the listening page gives it, which is all that
+        # eSpeak NG speaks here since the course's sound is made by another tool: the page's twenty sentences.
         recorded = {"p", "b", "t", "d", "k", "g", "f", "s", "h", "r", "ph", "th", "kh", "kw", "gw"}
         files = without = consonants = of_them = 0
         others = set()
+        twenty = {name for name, _ in voices_page.TWENTY}
         for name, text, tokens, scansion, line_ends, _ in self.texts:
-            spoken, _ = speak.spoken_of(text, tokens, scansion, line_ends)
-            if spoken is None:
+            if name not in twenty:
                 continue
+            spoken, _ = speak.spoken_of(text, tokens, scansion, line_ends)
             mine = [s for kind, parts in P.written(spoken) if kind == "word" for s, _ in parts if not P.is_vowel(s)]
             self.assertLessEqual(set(mine), recorded | {"m", "n", "ng", "l", "w", "j"}, name)
             others |= set(mine) - recorded
@@ -315,8 +319,9 @@ class CourseTest(unittest.TestCase):
             without += not recorded & set(mine)
             consonants += len(mine)
             of_them += sum(s in recorded for s in mine)
-        said_of_it = "about two thirds of the consonants spoken, in all but two of the {:,} files".format(files)
-        self.assertEqual(without, 2)
+        self.assertEqual(files, 20)
+        said_of_it = "about two thirds of the consonants spoken, in each of the twenty sentences"
+        self.assertEqual(without, 0)
         self.assertAlmostEqual(of_them / consonants, 2 / 3, delta=0.03)
         # the consonants it makes without a recording are named too (the n of ng with n)
         self.assertEqual(others, {"m", "n", "ng", "l", "w", "j"})
@@ -328,6 +333,35 @@ class CourseTest(unittest.TestCase):
             self.assertIn(said_of_it, said)
             self.assertIn(the_others, said)
 
+    def test_a_voice_of_the_course_is_given_only_what_its_model_takes(self):
+        # Kokoro drops without a word any sound that is not among those it learned, and cuts what is longer
+        # than it takes in one go into pieces at the marks of punctuation: what the course gives each of its
+        # voices is held against both here, and again by the voice itself when it runs (speak.py, _kokoro),
+        # which also holds these sounds against the list the model came with
+        self.assertEqual(speak.COURSE_VOICES, ("kokoro-it", "kokoro-it-sara"))
+        given = {voice: speak.given_to(voice, DB) for voice in speak.COURSE_VOICES}
+        for voice, texts in given.items():
+            self.assertEqual(speak.VOICES[voice]["kind"], "kokoro")
+            used = set("".join(written for _, written in texts))
+            self.assertLessEqual(used, speak.KOKORO_SOUNDS, voice)
+            # and the list is no wider than what is used: a sound nobody has seen the model take is not in it
+            self.assertEqual(used, speak.KOKORO_SOUNDS, voice)
+            longest = max(texts, key=lambda pair: len(pair[1]))
+            self.assertLessEqual(len(longest[1]), speak.KOKORO_LIMIT, longest[0])
+            self.assertTrue(all(written.strip() for _, written in texts))
+        # the voices differ in who speaks and in nothing they are told to say
+        first = given[speak.COURSE_VOICES[0]]
+        self.assertGreater(len(first), 2000)
+        for voice in speak.COURSE_VOICES[1:]:
+            self.assertEqual(given[voice], first)
+            for what in ("tool", "kind", "input", "names", "flap", "pace"):
+                self.assertEqual(speak.VOICES[voice][what], speak.VOICES[speak.COURSE_VOICES[0]][what], what)
+        self.assertNotEqual(*[speak.VOICES[voice]["model"] for voice in speak.COURSE_VOICES])
+        # the name of what a voice was given changes with any text of it
+        self.assertEqual(len(speak.stamp(first)), 16)
+        self.assertNotEqual(speak.stamp(first), speak.stamp(first[:-1]))
+        self.assertNotEqual(speak.stamp(first), speak.stamp(first[:-1] + [(first[-1][0], first[-1][1] + ".")]))
+
     def test_a_sentence_in_verse_is_given_the_ends_of_its_lines(self):
         # a line of verse that ends without a mark of punctuation ends in a pause all the same: the sentences
         # of the lessons that run over a line's end are given where their lines end
@@ -338,6 +372,20 @@ class CourseTest(unittest.TestCase):
                 differ += P.ipa(spoken) != P.ipa(speak.spoken_of(text, tokens, scansion, [])[0])
         self.assertGreater(differ, 3)
 
+    def test_a_text_louder_than_a_file_holds_is_turned_down_as_a_whole(self):
+        # stored as the model gives it, or at the voice's level, where that fits
+        self.assertEqual(speak.levelled([0.5, -0.25, 0.0], 1.0), ([16383, -8191, 0], 1.0))
+        self.assertEqual(speak.levelled([1.0, -1.7], 0.57), ([18677, -31751], 0.57))
+        self.assertEqual(speak.levelled([], 0.57), ([], 0.57))
+        # and where it does not, quieter, so that its loudest sample stands under the limit and none is cut flat:
+        # the others keep their size beside it
+        samples, level = speak.levelled([1.8, -0.9, 0.45], 0.57)
+        self.assertAlmostEqual(level, 0.55, places=9)
+        self.assertEqual(samples, [int(speak.CEILING * 32767), -int(speak.CEILING * 32767 / 2), int(speak.CEILING * 32767 / 4)])
+        self.assertLess(max(samples), speak.LIMIT)
+        samples, level = speak.levelled([-1.25], 1.0)           # whichever side of silence the loudest is
+        self.assertEqual((samples, round(level, 9)), ([-int(speak.CEILING * 32767)], 0.792))
+
     def test_a_file_is_the_speech_without_the_silence_around_it(self):
         speech = [0] * 400 + [900] * 100 + [0] * 700           # a tenth of a second of speech in silence
         self.assertEqual(speak.trimmed(speech, 1000), speech[350:549])      # a twentieth of a second is kept
@@ -346,8 +394,19 @@ class CourseTest(unittest.TestCase):
         name = next(n for n, text, tokens, scansion, ends, _ in self.texts
                     if speak.spoken_of(text, tokens, scansion, ends)[0] is not None)
 
+        with self.quiet(speech) as kept, tempfile.TemporaryDirectory() as out:
+            self.assertIsNone(speak.course(out, "espeak", only=[name], say=lambda line: None))
+            self.assertEqual(os.listdir(out), [name + ".ogg"])          # and no list: it is not the course's
+        self.assertEqual(kept, {name + ".ogg": speech[350:549]})
+
+    @staticmethod
+    @contextlib.contextmanager
+    def quiet(speech, turned_down=None):
+        """In the place of a voice and of ffmpeg: a voice that says `speech` whatever it is given, and files
+        that are empty. What would have been written into each file is what the caller is handed. The text
+        `turned_down`, if there is one, is the one the voice says it stored quieter than its level."""
         class Quiet:
-            voice = {"tool": "none"}
+            voice = {"tool": "none", "model": "nothing"}
 
             def __init__(self, name):
                 pass
@@ -359,7 +418,14 @@ class CourseTest(unittest.TestCase):
                 return plain
 
             def say(self, given):
+                self.stored_at = 0.5 if given == turned_down else None
                 return speech, 1000
+
+            def pace(self):
+                return 1.0
+
+            def made_with(self):
+                return "nothing at all"
 
         kept = {}
 
@@ -370,12 +436,43 @@ class CourseTest(unittest.TestCase):
         speaker, write = speak.Speaker, speak.write_ogg
         speak.Speaker, speak.write_ogg = Quiet, keep
         try:
-            with tempfile.TemporaryDirectory() as out:
-                self.assertIsNone(speak.course(out, "espeak", only=[name], say=lambda line: None))
-                self.assertEqual(os.listdir(out), [name + ".ogg"])          # and no list: it is not the course's
+            yield kept
         finally:
             speak.Speaker, speak.write_ogg = speaker, write
-        self.assertEqual(kept, {name + ".ogg": speech[350:549]})
+
+    def test_the_list_of_a_voice_says_what_was_made_and_what_is_no_longer_the_course_goes(self):
+        # the whole course in a voice that says one thing: what `course` writes beside the files
+        speech = [0] * 100 + [speak.LIMIT, 900, -speak.LIMIT - 5] + [0] * 100
+        want = [name for name, text, tokens, scansion, ends, _ in self.texts
+                if speak.spoken_of(text, tokens, scansion, ends)[0] is not None]
+        said = []
+        loud = next(text for name, text, *_ in self.texts if name == want[700])
+        with self.quiet(speech, turned_down=loud) as kept, tempfile.TemporaryDirectory() as out:
+            for stale in ("s1.ogg", "r1.ogg", "p-no-such-passage-3.ogg", "notes.txt", "index.json"):
+                open(os.path.join(out, stale), "wb").close()
+            index = speak.course(out, "espeak", say=said.append)
+            with open(os.path.join(out, "index.json"), encoding="utf-8") as f:
+                self.assertEqual(json.load(f), index)
+            # a file of a text the course no longer has is gone; what is no sound of the course is not touched
+            self.assertEqual(sorted(os.listdir(out)), sorted([name + ".ogg" for name in want] + ["index.json", "notes.txt"]))
+        self.assertEqual(sorted(kept), sorted(name + ".ogg" for name in want))
+        self.assertEqual(sorted(index), sorted(LISTED))
+        self.assertEqual(index["names"], want)
+        self.assertEqual((index["files"], index["left_out"]), (len(want), len(self.texts) - len(want)))
+        self.assertEqual((index["voice"], index["tool"], index["model"]), ("espeak", "none", "nothing"))
+        self.assertEqual((index["pace"], index["level"], index["made_with"]), (1.0, 1.0, "nothing at all"))
+        self.assertEqual(index["given"], speak.stamp([(name, text) for name, text, *_ in self.texts if name in set(want)]))
+        self.assertEqual((index["lengths"], index["sounds"]), (L.code_version(), P.code_version()))
+        # two samples of each file stand at the limit of what a file holds or beyond it, and the loudest is
+        # the one furthest from silence, whichever side of it
+        self.assertEqual((index["clipped"], index["loudest"]), (2 * len(want), speak.LIMIT + 5))
+        self.assertEqual((index["bytes"], index["seconds"]), (0, round(len(want) * len(speak.trimmed(speech, 1000)) / 1000)))
+        # and the run says how it goes: after each 500 files, with what was cut off so far, and at the end; and
+        # it names a text that the voice stored quieter than its level, where it comes
+        self.assertEqual(len(said), len(want) // 500 + 2)
+        self.assertEqual(said[0], "500 files, 1000 samples at the limit, the loudest %d" % (speak.LIMIT + 5))
+        self.assertEqual(said[1], "%s would stand above 0.99 of what a file holds: it is stored at 0.500 of what the model gives" % want[700])
+        self.assertIn(", 1 turned down as a whole, ", said[-1])
 
     def test_an_elision_the_app_shows_is_one_the_voice_makes(self):
         elided = heard = 0
@@ -400,77 +497,116 @@ class CourseTest(unittest.TestCase):
         self.assertEqual(heard, elided)
 
 
+def folders_of_the_pack():
+    """The folders of the pack, one for each voice it holds."""
+    return sorted(name for name in os.listdir(PACK) if os.path.isdir(os.path.join(PACK, name))) if os.path.isdir(PACK) else []
+
+
+#: what the list of a voice says, `index.json` in its folder: nothing more and nothing less
+LISTED = ("voice", "tool", "model", "format", "pace", "level", "made_with", "unknown", "lengths", "sounds", "given",
+          "clipped", "loudest", "files", "left_out", "seconds", "bytes", "names")
+
+
 def sound_is_kept():
-    """Whether the repository holds the sound itself. It may keep the pack's list alone: the app's tests read
-    the list, the pack-carrying build asks for every file, and the tests of the files have nothing to hold."""
-    return os.path.isdir(PACK) and any(name.endswith(".ogg") for name in os.listdir(PACK))
+    """Whether the repository holds the sound itself. It may keep the pack's lists alone: the app's tests read
+    the lists, the pack-carrying build asks for every file, and the tests of the files have nothing to hold."""
+    return any(name.endswith(".ogg") for voice in folders_of_the_pack() for name in os.listdir(os.path.join(PACK, voice)))
 
 
-@unittest.skipUnless(os.path.isfile(os.path.join(PACK, "index.json")), "the sound of the course has not been made")
+@unittest.skipUnless(folders_of_the_pack(), "the sound of the course has not been made")
 class PackTest(unittest.TestCase):
-    """The sound of the course as the repository keeps it: made by `speak.py course` from this database."""
+    """The sound of the course as the repository keeps it: made by `speak.py course` from this database, in
+    a folder for each voice of the course."""
 
     @classmethod
     def setUpClass(cls):
-        with open(os.path.join(PACK, "index.json"), encoding="utf-8") as f:
-            cls.index = json.load(f)
+        cls.lists = {}
+        for voice in speak.COURSE_VOICES:
+            with open(os.path.join(PACK, voice, "index.json"), encoding="utf-8") as f:
+                cls.lists[voice] = json.load(f)
         db = sqlite3.connect("file:%s?mode=ro" % DB, uri=True)
         cls.texts = speak.texts_of(db)
         db.close()
 
-    def test_the_pack_has_a_file_for_every_text_that_has_sounds_and_no_other(self):
+    def test_the_pack_has_a_file_for_every_text_that_has_sounds_in_each_voice_and_no_other(self):
         want = [name for name, text, tokens, scansion, line_ends, _ in self.texts
                 if speak.spoken_of(text, tokens, scansion, line_ends)[0] is not None]
-        self.assertEqual(self.index["names"], want)
-        self.assertEqual(self.index["files"], len(want))
-        self.assertEqual(self.index["left_out"], len(self.texts) - len(want))
-        if sound_is_kept():                 # all of it or none: the list with half the sound is a fault
-            self.assertEqual(sorted(os.listdir(PACK)),
-                             sorted([name + ".ogg" for name in want] + ["COPYING", "index.json"]))
-        else:
-            self.assertEqual(sorted(set(os.listdir(PACK)) - {"COPYING"}), ["index.json"])
+        # the voices of the course, and nothing else: nothing left of a voice the course no longer has, and no
+        # text of a licence (the pack is under the terms of the course)
+        self.assertEqual(sorted(os.listdir(PACK)), sorted(speak.COURSE_VOICES))
+        kept = sound_is_kept()
+        for voice, index in self.lists.items():
+            self.assertEqual(index["names"], want, voice)
+            self.assertEqual(index["files"], len(want), voice)
+            self.assertEqual(index["left_out"], len(self.texts) - len(want), voice)
+            if kept:                        # all of it or none: a list with half the sound is a fault
+                self.assertEqual(sorted(os.listdir(os.path.join(PACK, voice))),
+                                 sorted([name + ".ogg" for name in want] + ["index.json"]), voice)
+            else:
+                self.assertEqual(os.listdir(os.path.join(PACK, voice)), ["index.json"], voice)
 
-    def test_the_sound_has_its_licence_beside_it(self):
-        # the files are offered under the GPL, version 3 or later (LICENSE.md, "The reading aloud"), and the
-        # GPL asks that its text go with what is given out under it: the folder is what a build takes in
-        if not sound_is_kept():
-            self.skipTest("the repository keeps the pack's list alone")
-        with open(os.path.join(PACK, "COPYING"), "rb") as f:
+    def test_the_pack_is_under_the_terms_of_the_course_and_the_gpl_lies_beside_what_espeak_made(self):
+        # the owner's decision of 2026-12-13 (docs/PLAN.md, decision 20): the pack, which Kokoro speaks, is
+        # offered under the terms of the course, and LICENSE.md says so
+        with open(os.path.join(ROOT, "LICENSE.md"), encoding="utf-8") as f:
+            licence = " ".join(f.read().split())
+        self.assertIn("The pack is offered under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), "
+                      "the terms of the course", licence)
+        self.assertNotIn("The pack is offered under the **GNU General Public License", licence)
+        # the two voices of the listening page that eSpeak NG made stay under the GPL, which asks that its text
+        # go with what is given out under it: it lies beside them now, and no longer in the pack
+        with open(os.path.join(PAGE, "COPYING"), "rb") as f:
             text = f.read()
         self.assertEqual(hashlib.sha256(text).hexdigest(),          # the text as eSpeak NG's own source carries it
                          "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903")
         self.assertEqual(text.decode("utf-8").split()[:7],
                          ["GNU", "GENERAL", "PUBLIC", "LICENSE", "Version", "3,", "29"])
-        with open(os.path.join(ROOT, "LICENSE.md"), encoding="utf-8") as f:
-            licence = " ".join(f.read().split())
-        self.assertIn("The pack is offered under the **GNU General Public License, version 3 or later**", licence)
-        self.assertIn("`app/packs/readAloud/readaloud/COPYING`", licence)
+        self.assertIn("`studies/voices/COPYING`", licence)
+        self.assertFalse(os.path.exists(os.path.join(PACK, "COPYING")))
 
-    def test_the_pack_was_made_from_these_lengths_with_the_voice_of_the_course(self):
-        # after the course is exported again, the sound is made again: pipeline/speak.py course
-        self.assertEqual(self.index["lengths"], L.code_version())
-        # and after a change to the rules of the sounds as well
-        self.assertEqual(self.index["sounds"], P.code_version())
-        self.assertEqual(self.index["rate"], speak.RATE)
-        self.assertEqual(self.index["format"], "Ogg Opus, one channel, " + speak.BITRATE)
-        self.assertEqual(self.index["voice"], speak.VOICE)
-        self.assertEqual(self.index["tool"], speak.VOICES[speak.VOICE]["tool"])     # and the version of the tool
-        self.assertEqual(self.index["unknown"], speak.UNKNOWN)
+    def test_the_pack_was_made_from_these_lengths_with_the_voices_of_the_course(self):
+        for voice, index in self.lists.items():
+            told = speak.VOICES[voice]
+            # after the course is exported again, the sound is made again: pipeline/speak.py course
+            self.assertEqual(index["lengths"], L.code_version(), voice)
+            # and after a change to the rules of the sounds as well
+            self.assertEqual(index["sounds"], P.code_version(), voice)
+            # and after any other change to what the voice is given, whichever file it comes from
+            self.assertEqual(index["given"], speak.stamp(speak.given_to(voice, DB)), voice)
+            self.assertEqual(index["format"], "Ogg Opus, one channel, " + speak.BITRATE, voice)
+            self.assertEqual(index["voice"], voice)
+            self.assertEqual(index["tool"], told["tool"], voice)        # and the version of the tool
+            self.assertEqual(index["model"], told["model"], voice)
+            self.assertEqual(index["pace"], told["pace"], voice)
+            self.assertEqual(index["level"], told.get("level", 1.0), voice)
+            self.assertEqual(index["unknown"], speak.UNKNOWN, voice)
+            # the list is the one `speak.py course` writes at the end of a whole run, and it names what stood
+            # between the sounds and the file
+            self.assertEqual(sorted(index), sorted(LISTED), voice)
+            self.assertRegex(index["made_with"], r"^onnxruntime [\d.]+, ffmpeg version \S+$", voice)
+            # no sample of any file stands at the limit of what a file holds: the voice is not cut off at its loudest
+            self.assertEqual(index["clipped"], 0, voice)
+            # nor near it: a text that would be is turned down as a whole when the sound is made (`levelled`)
+            self.assertLessEqual(index["loudest"], int(speak.CEILING * 32767), voice)
+            self.assertGreater(index["loudest"], speak.LIMIT // 4, voice)
 
-    @unittest.skipUnless(sound_is_kept(), "the repository keeps the list of the pack without its sound")
+    @unittest.skipUnless(sound_is_kept(), "the repository keeps the lists of the pack without its sound")
     def test_every_file_is_a_sound_android_plays_by_itself(self):
-        size = 0
-        for name in self.index["names"]:
-            path = os.path.join(PACK, name + ".ogg")
-            with open(path, "rb") as f:
-                head = f.read(64)
-            self.assertEqual(head[:4], b"OggS", name)           # the Ogg container
-            self.assertIn(b"OpusHead", head, name)              # with Opus in it, which Android plays from 5.0
-            self.assertEqual(head[37], 1, name)                 # one channel
-            self.assertGreater(os.path.getsize(path), 1500, name)
-            size += os.path.getsize(path)
-        self.assertEqual(size, self.index["bytes"])
-        self.assertLess(size, 40e6)                             # the pack is a download: it is not to grow unseen
+        for voice, index in self.lists.items():
+            size = 0
+            for name in index["names"]:
+                path = os.path.join(PACK, voice, name + ".ogg")
+                with open(path, "rb") as f:
+                    head = f.read(64)
+                self.assertEqual(head[:4], b"OggS", name)           # the Ogg container
+                self.assertIn(b"OpusHead", head, name)              # with Opus in it, which Android plays from 5.0
+                self.assertEqual(head[37], 1, name)                 # one channel
+                self.assertGreater(os.path.getsize(path), 1500, name)
+                size += os.path.getsize(path)
+            self.assertEqual(size, index["bytes"], voice)
+            # the pack is a download: it is not to grow unseen. The bound is on each voice, as it was on the
+            # one voice the pack had; with two voices the pack is twice as large, which the owner asked for
+            self.assertLess(size, 40e6, voice)
 
 
 @unittest.skipUnless(os.path.isfile(os.path.join(PAGE, "index.html")), "the page of voices has not been made")
@@ -512,12 +648,90 @@ class PageTest(unittest.TestCase):
             self.assertIn('<p class="latin">%s</p>' % html.escape(text), self.page)
             self.assertIn('<p class="marked">%s</p>' % html.escape(row["marked"]), self.page)
 
-    def test_the_voice_of_the_course_is_one_whose_long_vowels_are_longer(self):
-        chosen = self.measures["voices"][speak.VOICE]
-        self.assertEqual(len(chosen["pairs"]), len(voices_page.PAIRS))
-        self.assertGreaterEqual(len(chosen["pairs"]), 8)
-        self.assertEqual(chosen["pairs_longer"], len(chosen["pairs"]))
-        self.assertEqual(chosen["clipped"], 0)
+    def test_a_voice_asked_for_by_name_is_made_or_refused(self):
+        # `page OUT --voice NAME` keeps the other voices as OUT has them: so there must be a page to keep, and
+        # the voice named must be one this machine can run, or the page would lose it without a word
+        quiet = lambda line: None
+        missing = speak.Speaker.missing
+        speak.Speaker.missing = lambda self: "its tool is not here"
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                with self.assertRaises(SystemExit) as refused:
+                    voices_page.build(out, DB, say=quiet, only=["kokoro-it-sara"])
+                self.assertIn("has no page yet", str(refused.exception))
+                with open(os.path.join(PAGE, "measures.json"), "rb") as f, open(os.path.join(out, "measures.json"), "wb") as g:
+                    g.write(f.read())
+                with self.assertRaises(SystemExit) as refused:
+                    voices_page.build(out, DB, say=quiet, only=["kokoro-it-sara"])
+                self.assertEqual(str(refused.exception), "kokoro-it-sara cannot be run here: its tool is not here")
+                self.assertEqual(os.listdir(out), ["measures.json"])        # and nothing was written
+        finally:
+            speak.Speaker.missing = missing
+
+    def test_the_voices_of_the_course_were_measured_and_are_not_cut_off(self):
+        # The voice of the course was once held to be one whose long vowels are longer in every pair. The owner
+        # chose by ear a voice that hardly marks length (docs/PLAN.md, decision 19), so that can no longer be
+        # held: what is held is that each voice of the course was measured on every pair, that the page marks
+        # it as the course's, that it is not clipped, and that what the app says of its lengths is so
+        rows = {name: row for row, name in re.findall(r"(<tr[^>]*><td><strong>([^<]+)</strong>.*?</tr>)", self.page, re.S)}
+        self.assertEqual(list(rows), list(speak.VOICES))
+        self.assertEqual([name for name, row in rows.items() if row.startswith('<tr class="used">')], list(speak.COURSE_VOICES))
+        for voice in speak.COURSE_VOICES:
+            chosen = self.measures["voices"][voice]
+            self.assertEqual(len(chosen["pairs"]), len(voices_page.PAIRS), voice)
+            self.assertGreaterEqual(len(chosen["pairs"]), 8, voice)
+            self.assertEqual(chosen["clipped"], 0, voice)
+            # "it holds a long vowel hardly longer than a short one" (the app's Profile): by less than a tenth
+            self.assertLess(abs(chosen["long_to_short"] - 1), 0.1, voice)
+        with open(os.path.join(ROOT, "app", "src", "main", "res", "values", "strings.xml"), encoding="utf-8") as f:
+            self.assertIn("it holds a long vowel hardly longer than a short one", f.read())
+        # a voice whose sound is stored quieter than its model gives it says so on the page
+        for voice, told in speak.VOICES.items():
+            self.assertEqual("level" in told, ("stored at %g of" % told.get("level", 1)) in rows[voice], voice)
+
+
+class HeardTest(unittest.TestCase):
+    """How what a recogniser of sounds writes is held against what a voice was given (heard.py)."""
+
+    def test_sounds_that_are_near_each_other_count_as_one_and_length_and_stress_are_left_out(self):
+        self.assertEqual(heard.folded("kwˈiːŋkwɛ puˈɛllai."), list("kwiŋkwepuellai"))
+        # what the recogniser writes in its own names: a v for the w, a figure on a diphthong, a soft r
+        self.assertEqual(heard.folded("kviːŋkveai5rʲ"), list("kwiŋkweair"))
+        # and its names for the sounds of other languages that lie beside a sound of this one
+        self.assertEqual(heard.folded("ɫʋɸʈɖɳɽɨʉχ"), list("lwftdnriuh"))
+        # every sound the course gives a voice is still a sound after it
+        self.assertTrue(all(heard.folded(c) for c in speak.KOKORO_SOUNDS - set(" !,.:;?ˈː")))
+
+    def test_a_sound_counts_where_its_like_was_heard_in_its_place(self):
+        given = list("brewis")
+        self.assertEqual(heard.matched(given, list("brewis")), [True] * 6)
+        self.assertEqual(heard.matched(given, list("breis")), [True, True, True, False, True, True])     # one left out
+        self.assertEqual(heard.matched(given, list("brewi")), [True] * 5 + [False])                     # the end not spoken
+        self.assertEqual(heard.matched(given, list("rewis")), [False] + [True] * 5)
+        self.assertEqual(heard.matched(given, list("brevvis")).count(True), 5)                          # one changed, one added
+        self.assertEqual(heard.matched(given, []), [False] * 6)
+        self.assertEqual(heard.summed([("a", 6, 5, True, False), ("b", 4, 4, True, True)]),
+                         {"files": 2, "sounds": 10, "heard": 90.0, "first_sound_heard": 100.0, "last_sound_heard": 50.0})
+        self.assertEqual(heard.summed([]), {"files": 0, "sounds": 0})       # no file, and nothing to divide by
+
+    @unittest.skipUnless(os.path.isfile(os.path.join(PAGE, "heard.json")), "nothing has been given to the recogniser")
+    def test_what_was_heard_is_of_this_course_and_these_voices(self):
+        with open(os.path.join(PAGE, "heard.json"), encoding="utf-8") as f:
+            said = json.load(f)
+        self.assertEqual((said["recogniser"], said["revision"], said["short"]),
+                         (heard.RECOGNISER, heard.REVISION, heard.SHORT))
+        self.assertEqual(list(said["course"]), list(speak.COURSE_VOICES))
+        self.assertEqual(list(said["page"]), list(speak.VOICES))
+        for voice in speak.COURSE_VOICES:
+            given = speak.given_to(voice, DB)
+            short = sum(1 for _, written in given if len(written) < heard.SHORT)
+            others = len(given) - short
+            # every short text was heard, and one in so many of the others
+            self.assertEqual(said["course"][voice]["short"]["files"], short, voice)
+            self.assertEqual(said["course"][voice]["others"]["files"], -(-others // said["every"]), voice)
+            self.assertLessEqual(set(said["course"][voice]["ends_not_heard"]), {name for name, _ in given}, voice)
+        for voice in speak.VOICES:
+            self.assertEqual(said["page"][voice]["files"], 20, voice)
 
 
 if __name__ == "__main__":

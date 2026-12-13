@@ -5,6 +5,12 @@
 writes the sound files, `index.html` and `measures.json` into that directory. The page loads nothing from
 the network. Its files are MP3, which every browser plays; the app's own files are Opus (speak.py).
 
+    python3 pipeline/speak.py page studies/voices --voice kokoro-it-sara
+
+speaks only the voices named and keeps, for every other voice, the files that lie in the directory and what
+`measures.json` there says of them: a voice that draws its rhythm by lot would not come out the same again,
+and a voice somebody has listened to should stay the one that was heard.
+
 What is measured of each file is what a machine can measure: how long it is, whether it clips, how much of
 it is silence, and how fast it speaks. And of each voice, whether a long vowel is in fact longer in the
 signal: pairs of words that differ in the length of one vowel are spoken alone and their durations compared.
@@ -17,6 +23,7 @@ import os
 import sqlite3
 import struct
 import subprocess
+import sys
 
 import lengths
 import phonemes
@@ -84,7 +91,7 @@ def measure(samples, rate, syllables):
         quiet += level < 32768 * 10 ** (-45 / 20)
     peak = max((abs(x) for x in samples), default=0)
     seconds = len(samples) / rate
-    return {"seconds": round(seconds, 2), "clipped": sum(1 for x in samples if abs(x) >= 32760),
+    return {"seconds": round(seconds, 2), "clipped": sum(1 for x in samples if abs(x) >= speak.LIMIT),
             "peak_db": round(20 * math.log10(peak / 32768), 1) if peak else None,
             "silence": round(quiet / total, 2) if total else 0.0,
             "syllables_a_second": round(syllables / seconds, 2) if seconds else None}
@@ -116,8 +123,16 @@ def pairs_of(speaker):
     return out
 
 
-def build(out, db_path=speak.DB, say=print):
+def build(out, db_path=speak.DB, say=print, only=None):
+    """Make the page in `out`. With `only`, a list of voices, those alone are spoken: the others are kept as
+    `out` has them, files and measures, and a voice that `out` does not have is refused."""
     os.makedirs(out, exist_ok=True)
+    kept = {"voices": {}, "absent": {}, "sentences": []}
+    if only:
+        if not os.path.isfile(os.path.join(out, "measures.json")):
+            sys.exit("%s has no page yet whose other voices could be kept: make the whole page first, without --voice" % out)
+        with open(os.path.join(out, "measures.json"), encoding="utf-8") as f:
+            kept = json.load(f)
     db = sqlite3.connect("file:%s?mode=ro" % db_path, uri=True)
     texts = {name: rest for name, *rest in speak.texts_of(db)}
     cited = dict(db.execute("select 's' || id, citation from sentence"))
@@ -125,8 +140,18 @@ def build(out, db_path=speak.DB, say=print):
     passages = {i: c for i, c in db.execute("select id, citation from passage")}
     db.close()
     speakers = [speak.Speaker(name) for name in speak.VOICES]
-    absent = {s.name: s.missing() for s in speakers if s.missing()}
-    speakers = [s for s in speakers if not s.missing()]
+    spoken_now = {s.name for s in speakers if not only or s.name in only}
+    absent = {s.name: s.missing() for s in speakers if s.name in spoken_now and s.missing()}
+    if only and absent:                 # a voice asked for by name is made or refused, not dropped from the page
+        raise SystemExit("; ".join("%s cannot be run here: %s" % pair for pair in sorted(absent.items())))
+    absent.update({s.name: kept["absent"][s.name] for s in speakers
+                   if s.name not in spoken_now and s.name in kept["absent"]})
+    speakers = [s for s in speakers if s.name not in absent]
+    for s in speakers:
+        if s.name not in spoken_now and s.name not in kept["voices"]:
+            raise SystemExit("%s is not on the page in %s: it cannot be kept, only made" % (s.name, out))
+    if only and [row["name"] for row in kept["sentences"]] != [name for name, _ in TWENTY]:
+        raise SystemExit("the page in %s is not of these twenty sentences: make all of it again" % out)
     measures = {"voices": {}, "absent": absent, "sentences": []}
     blocks = []
     for n, (name, shows) in enumerate(TWENTY, 1):
@@ -141,11 +166,16 @@ def build(out, db_path=speak.DB, say=print):
         row = {"name": name, "text": text, "marked": marked, "sounds": shown, "files": {}}
         buttons = []
         for s in speakers:
-            samples, rate = s.say(s.written(spoken, marked, text))
-            samples = speak.trimmed(samples, rate)
             file = "%02d-%s.mp3" % (n, s.name)
-            write_mp3(os.path.join(out, file), samples, rate)
-            row["files"][s.name] = measure(samples, rate, count_syllables(spoken))
+            if s.name in spoken_now:
+                samples, rate = s.say(s.written(spoken, marked, text))
+                samples = speak.trimmed(samples, rate)
+                write_mp3(os.path.join(out, file), samples, rate)
+                row["files"][s.name] = measure(samples, rate, count_syllables(spoken))
+            else:                       # kept: the file that lies there, and what was measured of it
+                if not os.path.isfile(os.path.join(out, file)):
+                    raise SystemExit("%s is not in %s: it cannot be kept, only made" % (file, out))
+                row["files"][s.name] = kept["sentences"][n - 1]["files"][s.name]
             buttons.append('<button type="button" data-sound="%s">%s</button>' % (file, html.escape(s.name)))
         measures["sentences"].append(row)
         blocks.append(
@@ -157,19 +187,23 @@ def build(out, db_path=speak.DB, say=print):
     rows = []
     for s in speakers:
         files = [r["files"][s.name] for r in measures["sentences"]]
-        pairs = pairs_of(s)
-        ratio = sum(b / a for _, a, b in pairs) / len(pairs) if pairs else None
-        longer = sum(1 for _, a, b in pairs if b > a)
-        m = {"seconds": round(sum(f["seconds"] for f in files), 1), "clipped": sum(f["clipped"] for f in files),
-             "peak_db": max(f["peak_db"] for f in files),
-             "silence": round(sum(f["silence"] for f in files) / len(files), 2),
-             "syllables_a_second": round(sum(f["syllables_a_second"] for f in files) / len(files), 2),
-             "pairs": pairs, "long_to_short": round(ratio, 2) if ratio else None, "pairs_longer": longer}
+        if s.name in spoken_now:
+            pairs = pairs_of(s)
+            ratio = sum(b / a for _, a, b in pairs) / len(pairs) if pairs else None
+            longer = sum(1 for _, a, b in pairs if b > a)
+            m = {"seconds": round(sum(f["seconds"] for f in files), 1), "clipped": sum(f["clipped"] for f in files),
+                 "peak_db": max(f["peak_db"] for f in files),
+                 "silence": round(sum(f["silence"] for f in files) / len(files), 2),
+                 "syllables_a_second": round(sum(f["syllables_a_second"] for f in files) / len(files), 2),
+                 "pairs": pairs, "long_to_short": round(ratio, 2) if ratio else None, "pairs_longer": longer}
+        else:
+            m = kept["voices"][s.name]
+            pairs, longer = m["pairs"], m["pairs_longer"]
         measures["voices"][s.name] = m
         v = s.voice
         rows.append(
             "<tr%s><td><strong>%s</strong><br>%s</td><td>%s<br>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
-            % (' class="used"' if s.name == speak.VOICE else "", html.escape(s.name), html.escape(v["title"]),
+            % (' class="used"' if s.name in speak.COURSE_VOICES else "", html.escape(s.name), html.escape(v["title"]),
                html.escape(v["tool"]), html.escape(v["tool_licence"]), html.escape(v["output"]),
                html.escape(v["restored"]),
                "%.1f s for the twenty; %.1f syllables a second; %d%% silence; loudest sample %.1f dB; %d clipped.<br>%s"
@@ -178,12 +212,14 @@ def build(out, db_path=speak.DB, say=print):
                    "%d pairs; longer in %d of them." % (m["long_to_short"], len(pairs), longer)) if pairs
                   else "It cannot be given a length, so the pairs cannot be measured.")
                  + (" This voice draws its rhythm by lot: made again, its files and these figures are not the same."
-                    if v.get("by_lot") else "")))
+                    if v.get("by_lot") else "")
+                 + ((" Its sound is stored at %g of the loudness its model gives it, and so it is measured here: as "
+                     "the model gives it, it is louder than a file can hold." % v["level"]) if "level" in v else "")))
     with open(os.path.join(out, "measures.json"), "w", encoding="utf-8") as f:
         json.dump(measures, f, ensure_ascii=False, indent=1)
         f.write("\n")
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(PAGE % {"voice": speak.VOICE, "mp3": MP3, "opus": speak.BITRATE, "rows": "\n".join(rows), "blocks": "\n".join(blocks),
+        f.write(PAGE % {"voices": " and ".join("<strong>%s</strong>" % html.escape(v) for v in speak.COURSE_VOICES), "mp3": MP3, "opus": speak.BITRATE, "rows": "\n".join(rows), "blocks": "\n".join(blocks),
                         "absent": ("<p>Not made here, because the tool was missing: %s.</p>"
                                    % html.escape(", ".join("%s (%s)" % kv for kv in sorted(absent.items())))) if absent else ""})
     return measures
@@ -222,11 +258,13 @@ text. Press a button to hear a voice.</p>
 <p>The files beside this page are MP3 at %(mp3)s bits a second, which every browser plays. The app's own
 files are Opus at %(opus)s bits a second, a different coding of the same sound: what is heard here is not
 bit for bit what the phone plays.</p>
-<p>The row marked in green is the voice the app's sound is made in now, <strong>%(voice)s</strong>. That
-choice was made without hearing any of them: the files were made by a script,
-<code>pipeline/speak.py</code>, in a session that cannot hear, and are measured, not listened to. The
-choice is yours. To choose another, name it to a working session, or change <code>VOICE</code> in the
-script and run it. No Latinist has checked the vowel lengths or the pronunciation.</p>
+<p>The rows marked in green are the voices the app's sound is made in now: %(voices)s. The first of them
+was chosen by the owner on hearing this page; the second is the same tool's voice of a woman, added to the
+page afterwards, and nobody had heard it when its files were made. The learner chooses between the two in
+the app. All the files were made by a script, <code>pipeline/speak.py</code>, in sessions that cannot
+hear, and are measured, not listened to. To choose another voice, name it to a working session, or change
+<code>COURSE_VOICES</code> in the script and run it. No Latinist has checked the vowel lengths or the
+pronunciation.</p>
 %(absent)s
 <p id="said" role="status"></p>
 <h2>The voices</h2>

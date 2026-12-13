@@ -53,6 +53,7 @@ of others, credited in the app under "Sources and licences" and in
   [device test 2: the app on a phone, for a few minutes](docs/reports/device-2.md);
   [roadmap R8, sounds for an answer: built and tested, run on a phone, not yet heard](docs/reports/roadmap-r8.md);
   [roadmap R9, the Latin read aloud: built, tested and measured, run on a phone, not yet heard](docs/reports/roadmap-r9.md);
+  [roadmap R9, the sound in two voices of Kokoro's: made, tested and measured, run on an emulator and on a phone, not yet heard, not merged](docs/reports/roadmap-r9-voices.md);
   [device test 3: the sounds and the voice on a second phone, run and not yet heard](docs/reports/device-3.md).
 - **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
   where it stands, how to set up, the method, the traps, what is next.
@@ -87,7 +88,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc15 is a release candidate: the release work of the plan is done,
+Version 1.0-rc16 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). Version 1.0-rc13 added a short
@@ -100,8 +101,16 @@ worked out, and a build made with `-PreadAloudPack` carries the sound of nine
 texts in ten, read by a machine's voice, with a button to hear each. It is
 tested and measured. The owner heard the voice on a phone and found it very
 robotic, and chose another from the page of candidates, an Italian voice of
-Kokoro's, which is not in the pack yet; no Latinist has checked the vowel lengths or the pronunciation. The candidate
-voices are in `studies/voices/index.html`, and the report
+Kokoro's, in a man's and a woman's version. Version 1.0-rc16 has the pack in
+both, Nicola and Sara, and a choice between them in Profile, with a button
+beside each name to hear the voice ([the two
+voices](docs/reports/roadmap-r9-voices.md)): it is tested and measured, ran on an
+emulator and on the second phone on 2026-12-13, driven by `adb`, **has not
+yet been heard as far as anything written down says, and is on a branch that
+is not merged**. In these voices a long vowel is hardly longer than a short one, and
+the app says so. No Latinist has checked the vowel lengths or the
+pronunciation. The candidate
+voices are in `studies/voices/index.html`, and each report
 begins with the decisions that are the owner's, the questions of licence
 first. Earlier versions ran on an emulator ([device test
 1](docs/reports/device-1.md)) and, for ten minutes and driven by `adb`, on one
@@ -111,8 +120,8 @@ phone with Android 17, again driven by `adb`: the sounds and the readings
 start and stop when they should by the phone's own record; of what they
 sound like, only what the owner said of the voice is written down ([device test
 3](docs/reports/device-3.md)). That phone is kept on vibrate, where the button
-to listen did nothing; since 1.0-rc15 (seen on an emulator, not yet on that
-phone) the Latin is read whenever the media
+to listen did nothing; since 1.0-rc15 (seen on that phone on 2026-12-13, in
+1.0-rc16) the Latin is read whenever the media
 volume is up, and only the sounds for an answer are quiet while the phone is
 set to silent or to vibrate. No person has used the app yet, and nobody who knows Latin has reviewed the content.
 
@@ -176,8 +185,9 @@ Free to use, copy and change for non-commercial purposes, teaching and
 research included. The software is under the MIT licence; the course and
 the documents are under CC BY-NC-SA 4.0; the texts and data of others keep
 their own licences. The sound of the Latin read aloud, which only a build
-made with `-PreadAloudPack` carries, is under the GNU General Public
-License, version 3 or later. The whole is in [LICENSE.md](LICENSE.md).
+made with `-PreadAloudPack` carries, is under CC BY-NC-SA 4.0 like the
+course, by the owner's decision of 2026-12-13. The whole is in
+[LICENSE.md](LICENSE.md).
 
 Texts are provided by the [Perseus Digital Library](https://www.perseus.tufts.edu/hopper/),
 Tufts University. See [corpus/README.md](corpus/README.md) for the licences

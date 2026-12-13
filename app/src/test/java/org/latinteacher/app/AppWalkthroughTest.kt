@@ -6,7 +6,12 @@ import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -32,8 +37,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.unit.dp
 import org.latinteacher.app.exercise.ReviewBuilder
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -60,6 +67,7 @@ import org.latinteacher.app.exercise.heardAfterAnswer
 import org.latinteacher.app.extras.PhoneSounds
 import org.latinteacher.app.extras.PhoneVoice
 import org.latinteacher.app.extras.ReadAloud
+import org.latinteacher.app.extras.Reader
 import org.latinteacher.app.extras.Voice
 import org.latinteacher.app.extras.Sound
 import org.latinteacher.app.extras.SoundPlayer
@@ -118,20 +126,29 @@ class AppWalkthroughTest {
     /** The texts the app has asked to have read aloud, in order, each with the time it was not to begin before. */
     private val read = ArrayList<Pair<String, Long>>()
 
+    /** The voice each of them was asked for in, in the same order; never cleared. */
+    private val readBy = ArrayList<Reader>()
+
     /** How often the app has asked for the reading to stop. */
     private var silenced = 0
 
     /**
-     * The texts whose sound is on the phone, as the test says. None at first, as in the app as it is built:
-     * every test but those of the reading aloud runs the app without a pack.
+     * The texts whose sound is on the phone in each voice, as the test says. None at first, as in the app as
+     * it is built: every test but those of the reading aloud runs the app without a pack.
      */
-    private var pack: Set<String> = emptySet()
-    private var tellPack: ((Set<String>) -> Unit)? = null
+    private var pack: Map<Reader, Set<String>> = emptyMap()
+    private var tellPack: ((Map<Reader, Set<String>>) -> Unit)? = null
 
-    /** Puts a pack on the phone, or takes it away, while the app runs. */
-    private fun onPhone(names: Set<String>) {
-        pack = names
-        rule.runOnUiThread { tellPack?.invoke(names) }
+    /** The texts that have a button: those of the pack on the phone, which the tests give each of its voices alike. */
+    private val withSound: Set<String> get() = pack.values.firstOrNull() ?: emptySet()
+
+    /** Puts a pack on the phone, or takes it away, while the app runs: these texts in both voices, as the course's pack has them. */
+    private fun onPhone(names: Set<String>) = onPhone(if (names.isEmpty()) emptyMap() else Reader.entries.associateWith { names })
+
+    /** Puts a pack on the phone that holds these voices. */
+    private fun onPhone(held: Map<Reader, Set<String>>) {
+        pack = held
+        rule.runOnUiThread { tellPack?.invoke(held) }
         rule.waitForIdle()
     }
 
@@ -149,7 +166,7 @@ class AppWalkthroughTest {
                 tellPack = found
                 found(pack)
                 object : Voice {
-                    override fun speak(name: String, notBefore: Long) { read += name to notBefore }
+                    override fun speak(reader: Reader, name: String, notBefore: Long) { read += name to notBefore; readBy += reader }
                     override fun stop() { silenced++ }
                     override fun close() = Unit
                 }
@@ -197,16 +214,24 @@ class AppWalkthroughTest {
             .map { it.config[SemanticsProperties.TestTag].removePrefix("aloud-") }.filter { it != "lines" }
     }
 
+    /** The list of one voice of the course's pack, as pipeline/speak.py wrote it. */
+    private fun packList(reader: Reader) =
+        org.json.JSONObject(java.io.File("packs/readAloud/readaloud/${reader.folder}/index.json").readText())
+
     /**
      * The sound of the course as the repository has it (app/packs/readAloud, made by pipeline/speak.py): the
-     * names of the texts that have a file. The tests put this list on the phone, so that the names the app
-     * asks for are held against the names the files were given.
+     * names of the texts that have a file, which are the same in each voice. The tests put this list on the
+     * phone, so that the names the app asks for are held against the names the files were given.
      */
     private fun packOfTheCourse(): Set<String> {
-        val index = org.json.JSONObject(java.io.File("packs/readAloud/readaloud/index.json").readText())
-        val names = index.getJSONArray("names")
-        assertEquals(index.getInt("files"), names.length())
-        return (0 until names.length()).mapTo(LinkedHashSet()) { names.getString(it) }
+        val lists = Reader.entries.map { reader ->
+            val index = packList(reader)
+            val names = index.getJSONArray("names")
+            assertEquals(reader.folder, index.getInt("files"), names.length())
+            (0 until names.length()).mapTo(LinkedHashSet<String>()) { names.getString(it) }
+        }
+        for (list in lists) assertEquals("each voice has the same texts", lists.first(), list)
+        return lists.first()
     }
 
     /**
@@ -221,7 +246,7 @@ class AppWalkthroughTest {
             ex is TranslateExercise -> ex.sentence
             else -> null
         }
-        val want = sentence?.let { ReadAloud.sentence(it.id) }?.takeIf { Extras.readAloud && it in pack }
+        val want = sentence?.let { ReadAloud.sentence(it.id) }?.takeIf { Extras.readAloud && it in withSound }
         assertEquals("${ex::class.simpleName}, answered: $answered", listOfNotNull(want), aloudShown())
         return want
     }
@@ -646,7 +671,7 @@ class AppWalkthroughTest {
                 if (unit.n in STAGE_TWO_SHOTS) shot("12-unit${unit.n + 1}-card-${i + 1}")
                 // a sentence quoted on a card has its button, where its sound is on the phone
                 val quoted = card.blocks.filterIsInstance<Block.Example>().map { ReadAloud.sentence(it.sentence!!) }
-                    .filter { Extras.readAloud && it in pack }
+                    .filter { Extras.readAloud && it in withSound }
                 assertEquals("card ${i + 1} of unit ${unit.n + 1}", quoted, aloudShown())
                 cardsQuoted += quoted.size
                 val quiet = silenced
@@ -1808,9 +1833,11 @@ class AppWalkthroughTest {
             shot("38-aloud-profile")
             rule.runOnUiThread { vm.open(Screen.Sources) }
             rule.onNodeWithText("The reading aloud").performScrollTo().assertIsDisplayed()
-            // the voice that is credited is the one that made the pack, and its address can be tapped
-            val tool = org.json.JSONObject(java.io.File("packs/readAloud/readaloud/index.json").readText()).getString("tool")
-            assertTrue(tool, tool in rule.activity.getString(R.string.sources_read_aloud_text))
+            // the tool that is credited is the one that made the pack, in each voice, and its address can be tapped
+            for (reader in Reader.entries) {
+                val tool = packList(reader).getString("tool")
+                assertTrue(tool, tool in rule.activity.getString(R.string.sources_read_aloud_text))
+            }
             rule.onNodeWithTag("link-extra").performScrollTo().assertIsDisplayed()
                 .assertTextEquals(rule.activity.getString(R.string.sources_read_aloud_address))
             shot("38-aloud-sources")
@@ -1829,6 +1856,7 @@ class AppWalkthroughTest {
                 rule.runOnUiThread { vm.back(); vm.open(Screen.Profile) }
                 rule.waitForIdle()
                 rule.onAllNodesWithTag("read-aloud").assertCountEquals(0)
+                for (reader in Reader.entries) rule.onAllNodesWithTag("read-aloud-voice-${reader.folder}").assertCountEquals(0)
                 rule.runOnUiThread { vm.back(); vm.tab(Screen.Library) }
                 for (id in listOf("john-1", content.passages.first { it.lines.isNotEmpty() }.id)) {
                     rule.onNodeWithTag("passage-$id").performScrollTo().performClick()
@@ -1929,6 +1957,199 @@ class AppWalkthroughTest {
             assertEquals(lines, aloudShown())
             assertEquals(1, lines.asReversed().map { whole("aloud-$it", atTheRight = true) }.toSet().size)
             shot("a11y-large-narrow-aloud-scanned")
+
+            // the choice of the voice in Profile: the row of each voice is wholly on the screen once it is scrolled
+            // to, and high enough for a finger (the check of the pictures does not hold that: it measures what
+            // answers a touch, which is higher than what is drawn); that no name is cut off is for whoever looks at it
+            rule.runOnUiThread { vm.back(); vm.open(Screen.Profile) }
+            rule.waitForIdle()
+            for (reader in Reader.entries.asReversed()) {
+                whole("read-aloud-voice-${reader.folder}")
+                rule.onNodeWithTag("read-aloud-voice-${reader.folder}").assertHeightIsAtLeast(48.dp)
+                // the button that reads a sentence in this voice keeps its place at the right, whole, however
+                // many lines the name beside it takes; that it is large enough to hit is the check of the picture
+                whole("read-aloud-sample-${reader.folder}", atTheRight = true)
+            }
+            shot("a11y-large-narrow-aloud-voices")
+        } finally {
+            Extras.readAloud = had
+        }
+    }
+
+    /**
+     * The choice between the voices (docs/PLAN.md, decision 19), under "Reading aloud" in Profile. Nicola
+     * reads until the learner chooses Sara; the choice is kept in a file of its own, silences what was being
+     * read, and the next text asked for is read in the voice chosen. A pack that holds one voice offers no
+     * choice and is read in that voice; without a pack, and in a build without the extra, nothing is offered.
+     * Beside each name a button reads one sentence of the course in that voice and chooses nothing (decision 21).
+     */
+    @Test
+    fun theLearnerChoosesWhoReadsTheLatin() {
+        waitForTag("path")
+        val vm = vm()
+        val content = vm.content!!
+        val app = rule.activity.application
+        val had = Extras.readAloud
+        fun row(reader: Reader) = rule.onNodeWithTag("read-aloud-voice-${reader.folder}")
+        fun sample(reader: Reader) = rule.onNodeWithTag("read-aloud-sample-${reader.folder}")
+        fun kept() = app.getSharedPreferences(ReadAloud.FILE, android.content.Context.MODE_PRIVATE).getString(ReadAloud.VOICE, null)
+        val prose = content.passages.first { it.id == "john-1" }
+        /**
+         * Opens the passage, asks for its first sentence that has sound, and comes back: the voice it was asked
+         * for in. The passage is opened as the app opens it, and not by its row in the library, which is closed
+         * until its unit is finished.
+         */
+        fun listen(): Reader {
+            rule.runOnUiThread { vm.open(Screen.Reader(prose.id)) }
+            rule.onNodeWithTag("passage-title").assertTextEquals(prose.title)
+            val first = aloudShown().first()
+            assertEquals(ReadAloud.passageSentence(prose.sentences.first { ReadAloud.passageSentence(it.id) in withSound }.id), first)
+            val before = read.size
+            rule.onNodeWithTag("aloud-$first").performScrollTo().performClick()
+            assertEquals(before + 1, read.size)
+            assertEquals(first, read.last().first)
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+            return readBy.last()
+        }
+        try {
+            Extras.readAloud = true
+            rule.activityRule.scenario.recreate()
+            val names = packOfTheCourse()
+            onPhone(names)
+            assertEquals("until the learner chooses, the first voice reads", Reader.NICOLA, listen())
+
+            // Profile offers the two, by the names the interface gives them, and the first is the one chosen
+            rule.runOnUiThread { vm.open(Screen.Profile) }
+            rule.onNodeWithTag("read-aloud").performScrollTo().assertIsDisplayed()
+            row(Reader.NICOLA).performScrollTo().assertIsDisplayed().assertIsSelected()
+                .assertTextEquals(rule.activity.getString(R.string.read_aloud_voice_nicola))
+            row(Reader.SARA).performScrollTo().assertIsDisplayed().assertIsNotSelected()
+                .assertTextEquals(rule.activity.getString(R.string.read_aloud_voice_sara))
+            assertNull("nothing is kept before the learner chooses", kept())
+            // each row is high enough for a finger
+            for (reader in Reader.entries) row(reader).assertHeightIsAtLeast(48.dp)
+            shot("39-aloud-voices")
+
+            // each voice can be heard before it is chosen: the button beside its name says whose voice it is,
+            // reads one sentence of the course in that voice, and chooses nothing
+            val quoted = content.sentences.single { ReadAloud.sentence(it.id) == ReadAloud.SAMPLE }
+            assertEquals("Cicero, Philippicae 14.32", quoted.citation)
+            assertTrue("the sample has its sound", ReadAloud.SAMPLE in names)
+            val called = mapOf(Reader.NICOLA to R.string.cd_read_aloud_sample_nicola, Reader.SARA to R.string.cd_read_aloud_sample_sara)
+            // the two stand in one column at the right edge, whatever the length of the name beside them
+            val places = Reader.entries.map { sample(it).performScrollTo().fetchSemanticsNode().boundsInRoot }
+            assertEquals(1, places.map { it.left }.toSet().size)
+            assertTrue(rule.onRoot().fetchSemanticsNode().size.width - places.first().right < 40 * rule.activity.resources.displayMetrics.density)
+            for (reader in listOf(Reader.SARA, Reader.NICOLA)) {
+                sample(reader).performScrollTo().assertIsDisplayed().assertHasClickAction()
+                    .assertContentDescriptionEquals(rule.activity.getString(called.getValue(reader)))
+                val before = read.size
+                sample(reader).performClick()
+                assertEquals(before + 1, read.size)
+                assertEquals(ReadAloud.SAMPLE, read.last().first)
+                assertEquals("read in the voice of its row", reader, readBy.last())
+                row(Reader.NICOLA).assertIsSelected()
+                row(Reader.SARA).assertIsNotSelected()
+                assertNull("hearing a voice chooses nothing", kept())
+            }
+            // the profile is left while the sample is read: it stops
+            val stops = silenced
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+            assertTrue(silenced > stops)
+            rule.runOnUiThread { vm.open(Screen.Profile) }
+            row(Reader.SARA).performScrollTo().assertIsDisplayed()
+            // a voice whose pack does not have that sentence has no button, and is still offered
+            onPhone(mapOf(Reader.NICOLA to names, Reader.SARA to names - ReadAloud.SAMPLE))
+            sample(Reader.NICOLA).assertExists()
+            sample(Reader.SARA).assertDoesNotExist()
+            row(Reader.SARA).assertExists()
+            onPhone(names)
+            sample(Reader.SARA).assertExists()
+
+            // the other is chosen: whatever was being read is silenced, and the choice is kept in a file of its own
+            val quiet = silenced
+            val asked = read.size
+            row(Reader.SARA).performClick()
+            row(Reader.SARA).assertIsSelected()
+            row(Reader.NICOLA).assertIsNotSelected()
+            assertTrue(silenced > quiet)
+            assertEquals("choosing reads nothing", asked, read.size)
+            assertEquals(Reader.SARA.folder, kept())
+            ProgressStore(app).let { store ->
+                assertEquals("the record of progress knows nothing of it", "absent", store.setting(ReadAloud.VOICE, "absent"))
+                store.close()
+            }
+            rule.runOnUiThread { vm.back() }
+            assertEquals("the next text asked for is read in the voice chosen", Reader.SARA, listen())
+
+            // the phone is turned: the choice stands
+            rule.activityRule.scenario.recreate()
+            rule.runOnUiThread { vm.open(Screen.Profile) }
+            row(Reader.SARA).performScrollTo().assertIsSelected()
+            row(Reader.NICOLA).assertIsNotSelected()
+            rule.runOnUiThread { vm.back() }
+
+            // a pack with one voice of the two: Profile says what the button is and offers no choice, the one
+            // voice reads, and the learner's choice is left as it was for a pack that has it
+            onPhone(mapOf(Reader.NICOLA to names))
+            rule.runOnUiThread { vm.open(Screen.Profile) }
+            rule.onNodeWithTag("read-aloud").performScrollTo().assertIsDisplayed()
+            for (reader in Reader.entries) {
+                row(reader).assertDoesNotExist()
+                sample(reader).assertDoesNotExist()
+            }
+            rule.runOnUiThread { vm.back() }
+            assertEquals(Reader.NICOLA, listen())
+            assertEquals(Reader.SARA.folder, kept())
+            onPhone(names)
+            assertEquals(Reader.SARA, listen())
+
+            // chosen back, the first voice reads again
+            rule.runOnUiThread { vm.open(Screen.Profile) }
+            row(Reader.NICOLA).performScrollTo().performClick()
+            row(Reader.NICOLA).assertIsSelected()
+            assertEquals(Reader.NICOLA.folder, kept())
+            rule.runOnUiThread { vm.back() }
+            assertEquals(Reader.NICOLA, listen())
+
+            // without the pack, and then without the extra, there is nothing to choose
+            for (without in listOf("pack", "extra")) {
+                if (without == "pack") onPhone(emptySet()) else {
+                    onPhone(names)
+                    Extras.readAloud = false
+                }
+                rule.runOnUiThread { vm.open(Screen.Profile) }
+                rule.waitForIdle()
+                rule.onAllNodesWithTag("read-aloud").assertCountEquals(0)
+                for (reader in Reader.entries) {
+                    row(reader).assertDoesNotExist()
+                    sample(reader).assertDoesNotExist()
+                }
+                rule.runOnUiThread { vm.back() }
+                rule.waitForIdle()
+            }
+        } finally {
+            Extras.readAloud = had
+            app.getSharedPreferences(ReadAloud.FILE, android.content.Context.MODE_PRIVATE).edit().clear().commit()
+        }
+    }
+
+    /** The choice of the voice in the dark, pictured for whoever looks at its colours: no assertion holds them. */
+    @Test
+    @Config(qualifiers = "+night")
+    fun theChoiceOfTheVoiceInTheDark() {
+        waitForTag("path")
+        val vm = vm()
+        val had = Extras.readAloud
+        try {
+            Extras.readAloud = true
+            rule.activityRule.scenario.recreate()
+            onPhone(packOfTheCourse())
+            rule.runOnUiThread { vm.open(Screen.Profile) }
+            rule.onNodeWithTag("read-aloud-voice-${Reader.SARA.folder}").performScrollTo().assertIsDisplayed()
+            shot("a11y-dark-aloud-voices")
         } finally {
             Extras.readAloud = had
         }

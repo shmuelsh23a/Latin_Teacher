@@ -111,14 +111,24 @@
       "credit": "Vowel lengths of dictionary forms from Lewis and Short's Latin Dictionary, text provided by the Perseus Digital Library, Tufts University (http://www.perseus.tufts.edu/)."
     },
     {
+      "id": "kokoro",
+      "provides": ["voice"],
+      "title": "Kokoro 1.0 (82 million parameters), speech model, in its Italian voices Nicola and Sara, run with kokoro-onnx 0.6.1: the voices of the sound pack",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "commit": "f3ff357 (the model's own files, which the two voices were held against once, on 2026-12-12: docs/reports/roadmap-r9-voices.md); the files used are those of kokoro-onnx's release model-files-v1.0, with the checksums in pipeline/fetch_voices.sh",
+      "licence": "Apache 2.0 (the model and its voices); MIT (kokoro-onnx, github.com/thewh1teagle/kokoro-onnx). A tool: it makes the sound files of the pack (app/packs/readAloud) and is not in the app or in the repository. Its licence puts no condition on what it speaks. The pack is offered under the terms of the course, CC BY-NC-SA 4.0, by the owner's decision of 2026-12-13: see LICENSE.md, The reading aloud.",
+      "commercial": true,
+      "credit": "The Latin is read aloud by Kokoro 1.0 in its Italian voices Nicola and Sara (huggingface.co/hexgrad/Kokoro-82M), run with kokoro-onnx (github.com/thewh1teagle/kokoro-onnx)."
+    },
+    {
       "id": "espeak-ng",
       "provides": ["voice"],
-      "title": "eSpeak NG 1.52.0, speech synthesiser: the voice of the sound pack",
+      "title": "eSpeak NG 1.52.0, speech synthesiser: two voices of the listening page, and the voice of the sound pack until 2026-12-12",
       "url": "https://github.com/espeak-ng/espeak-ng",
       "commit": "4870adf",
-      "licence": "GPL 3.0 or later. A tool: it makes the sound files of the pack (app/packs/readAloud) and is not in the app or in the repository. The files it makes hold short recordings from its data, and are offered under the same licence by the owner's decision of 2026-12-10: see LICENSE.md, The reading aloud.",
+      "licence": "GPL 3.0 or later. A tool: it makes the files of two voices of the listening page (studies/voices) and is not in the app or in the repository. The files it makes hold short recordings from its data, and are offered under the same licence by the owner's decision of 2026-12-10, with the licence's text beside them (studies/voices/COPYING): see LICENSE.md, The reading aloud. Nothing it made is in the sound pack now.",
       "commercial": true,
-      "credit": "The Latin is read aloud by eSpeak NG (github.com/espeak-ng/espeak-ng)."
+      "credit": "Two voices of the listening page are eSpeak NG's (github.com/espeak-ng/espeak-ng)."
     }
   ]
 }

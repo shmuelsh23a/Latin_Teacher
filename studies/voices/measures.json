@@ -264,6 +264,57 @@
    ],
    "long_to_short": 1.01,
    "pairs_longer": 4
+  },
+  "kokoro-it-sara": {
+   "seconds": 87.2,
+   "clipped": 0,
+   "peak_db": -3.2,
+   "silence": 0.11,
+   "syllables_a_second": 3.42,
+   "pairs": [
+    [
+     "mālum",
+     1123,
+     1144
+    ],
+    [
+     "vēnit",
+     941,
+     1064
+    ],
+    [
+     "pōpulus",
+     1257,
+     1285
+    ],
+    [
+     "lēvis",
+     1098,
+     1116
+    ],
+    [
+     "līber",
+     1189,
+     1151
+    ],
+    [
+     "rosā",
+     1189,
+     1267
+    ],
+    [
+     "puellā",
+     1223,
+     1288
+    ],
+    [
+     "manūs",
+     1126,
+     1176
+    ]
+   ],
+   "long_to_short": 1.04,
+   "pairs_longer": 7
   }
  },
  "absent": {},
@@ -315,6 +366,13 @@
      "peak_db": -3.7,
      "silence": 0.11,
      "syllables_a_second": 3.6
+    },
+    "kokoro-it-sara": {
+     "seconds": 7.17,
+     "clipped": 0,
+     "peak_db": -5.3,
+     "silence": 0.13,
+     "syllables_a_second": 4.04
     }
    }
   },
@@ -365,6 +423,13 @@
      "peak_db": -4.4,
      "silence": 0.12,
      "syllables_a_second": 3.19
+    },
+    "kokoro-it-sara": {
+     "seconds": 8.4,
+     "clipped": 0,
+     "peak_db": -4.4,
+     "silence": 0.16,
+     "syllables_a_second": 3.33
     }
    }
   },
@@ -415,6 +480,13 @@
      "peak_db": -5.4,
      "silence": 0.11,
      "syllables_a_second": 3.31
+    },
+    "kokoro-it-sara": {
+     "seconds": 3.71,
+     "clipped": 0,
+     "peak_db": -5.5,
+     "silence": 0.1,
+     "syllables_a_second": 3.5
     }
    }
   },
@@ -465,6 +537,13 @@
      "peak_db": -4.9,
      "silence": 0.12,
      "syllables_a_second": 3.1
+    },
+    "kokoro-it-sara": {
+     "seconds": 3.31,
+     "clipped": 0,
+     "peak_db": -3.2,
+     "silence": 0.1,
+     "syllables_a_second": 3.32
     }
    }
   },
@@ -515,6 +594,13 @@
      "peak_db": -4.6,
      "silence": 0.09,
      "syllables_a_second": 2.73
+    },
+    "kokoro-it-sara": {
+     "seconds": 2.15,
+     "clipped": 0,
+     "peak_db": -4.2,
+     "silence": 0.07,
+     "syllables_a_second": 2.79
     }
    }
   },
@@ -565,6 +651,13 @@
      "peak_db": -4.9,
      "silence": 0.07,
      "syllables_a_second": 3.3
+    },
+    "kokoro-it-sara": {
+     "seconds": 3.58,
+     "clipped": 0,
+     "peak_db": -4.2,
+     "silence": 0.1,
+     "syllables_a_second": 3.35
     }
    }
   },
@@ -615,6 +708,13 @@
      "peak_db": -4.8,
      "silence": 0.07,
      "syllables_a_second": 3.72
+    },
+    "kokoro-it-sara": {
+     "seconds": 3.35,
+     "clipped": 0,
+     "peak_db": -3.2,
+     "silence": 0.08,
+     "syllables_a_second": 3.88
     }
    }
   },
@@ -665,6 +765,13 @@
      "peak_db": -2.6,
      "silence": 0.08,
      "syllables_a_second": 2.61
+    },
+    "kokoro-it-sara": {
+     "seconds": 2.22,
+     "clipped": 0,
+     "peak_db": -4.4,
+     "silence": 0.06,
+     "syllables_a_second": 2.7
     }
    }
   },
@@ -715,6 +822,13 @@
      "peak_db": -5.3,
      "silence": 0.09,
      "syllables_a_second": 3.53
+    },
+    "kokoro-it-sara": {
+     "seconds": 3.81,
+     "clipped": 0,
+     "peak_db": -4.0,
+     "silence": 0.11,
+     "syllables_a_second": 3.68
     }
    }
   },
@@ -765,6 +879,13 @@
      "peak_db": -2.8,
      "silence": 0.11,
      "syllables_a_second": 3.39
+    },
+    "kokoro-it-sara": {
+     "seconds": 3.97,
+     "clipped": 0,
+     "peak_db": -3.7,
+     "silence": 0.11,
+     "syllables_a_second": 3.53
     }
    }
   },
@@ -815,6 +936,13 @@
      "peak_db": -3.3,
      "silence": 0.1,
      "syllables_a_second": 3.44
+    },
+    "kokoro-it-sara": {
+     "seconds": 3.39,
+     "clipped": 0,
+     "peak_db": -5.2,
+     "silence": 0.12,
+     "syllables_a_second": 3.54
     }
    }
   },
@@ -865,6 +993,13 @@
      "peak_db": -4.2,
      "silence": 0.09,
      "syllables_a_second": 3.36
+    },
+    "kokoro-it-sara": {
+     "seconds": 4.2,
+     "clipped": 0,
+     "peak_db": -4.9,
+     "silence": 0.12,
+     "syllables_a_second": 3.57
     }
    }
   },
@@ -915,6 +1050,13 @@
      "peak_db": -3.5,
      "silence": 0.13,
      "syllables_a_second": 3.4
+    },
+    "kokoro-it-sara": {
+     "seconds": 4.17,
+     "clipped": 0,
+     "peak_db": -4.4,
+     "silence": 0.11,
+     "syllables_a_second": 3.6
     }
    }
   },
@@ -965,6 +1107,13 @@
      "peak_db": -3.9,
      "silence": 0.09,
      "syllables_a_second": 2.64
+    },
+    "kokoro-it-sara": {
+     "seconds": 2.69,
+     "clipped": 0,
+     "peak_db": -5.5,
+     "silence": 0.1,
+     "syllables_a_second": 2.61
     }
    }
   },
@@ -1015,6 +1164,13 @@
      "peak_db": -4.1,
      "silence": 0.1,
      "syllables_a_second": 3.3
+    },
+    "kokoro-it-sara": {
+     "seconds": 4.01,
+     "clipped": 0,
+     "peak_db": -3.4,
+     "silence": 0.1,
+     "syllables_a_second": 3.49
     }
    }
   },
@@ -1065,6 +1221,13 @@
      "peak_db": -4.8,
      "silence": 0.14,
      "syllables_a_second": 3.82
+    },
+    "kokoro-it-sara": {
+     "seconds": 3.57,
+     "clipped": 0,
+     "peak_db": -4.6,
+     "silence": 0.12,
+     "syllables_a_second": 3.92
     }
    }
   },
@@ -1115,6 +1278,13 @@
      "peak_db": -3.3,
      "silence": 0.09,
      "syllables_a_second": 3.54
+    },
+    "kokoro-it-sara": {
+     "seconds": 3.51,
+     "clipped": 0,
+     "peak_db": -4.5,
+     "silence": 0.09,
+     "syllables_a_second": 3.71
     }
    }
   },
@@ -1165,6 +1335,13 @@
      "peak_db": -4.0,
      "silence": 0.12,
      "syllables_a_second": 3.45
+    },
+    "kokoro-it-sara": {
+     "seconds": 3.36,
+     "clipped": 0,
+     "peak_db": -4.6,
+     "silence": 0.15,
+     "syllables_a_second": 3.57
     }
    }
   },
@@ -1215,6 +1392,13 @@
      "peak_db": -4.1,
      "silence": 0.09,
      "syllables_a_second": 2.59
+    },
+    "kokoro-it-sara": {
+     "seconds": 1.93,
+     "clipped": 0,
+     "peak_db": -4.4,
+     "silence": 0.08,
+     "syllables_a_second": 2.6
     }
    }
   },
@@ -1265,6 +1449,13 @@
      "peak_db": -3.8,
      "silence": 0.11,
      "syllables_a_second": 3.42
+    },
+    "kokoro-it-sara": {
+     "seconds": 14.67,
+     "clipped": 0,
+     "peak_db": -3.9,
+     "silence": 0.15,
+     "syllables_a_second": 3.75
     }
    }
   }

@@ -2,26 +2,37 @@
 
     python3 pipeline/speak.py voices                      the voices, and which can be run on this machine
     python3 pipeline/speak.py page   studies/voices       twenty sentences in every voice, and a page to hear them
-    python3 pipeline/speak.py course OUT [--voice NAME]   the sound of the whole course, one file for each
-                                                          sentence and each line of a passage
-    python3 pipeline/speak.py course OUT --only NAME ...  those files alone, to try something: nothing else
-                                                          in OUT is touched, and no index is written
+    python3 pipeline/speak.py page   studies/voices --voice NAME ...
+                                                          the same, but only these voices are made again: the
+                                                          others keep the files and the measures they have
+    python3 pipeline/speak.py course OUT [--voice NAME ...]
+                                                          the sound of the whole course, one file for each
+                                                          sentence and each line of a passage, in each voice
+                                                          of the course (or in those named): OUT/NAME/
+    python3 pipeline/speak.py course OUT --voice NAME --only TEXT ...
+                                                          those files alone, to try something: nothing else
+                                                          in OUT/NAME is touched, and no index is written
 
-The voice of the course is one setting: `VOICE` below, or --voice.
+The voices of the course are one setting: `COURSE_VOICES` below, or --voice. Each has a folder of its own
+with its own list, `index.json`, so that a pack may hold one voice or several and the app offers those
+of its voices that it finds (extras/ReadAloud.kt).
 
 The sound of the course is kept in app/packs/readAloud/readaloud, where a build with -PreadAloudPack takes
 it from (app/build.gradle.kts): that is OUT.
 
-The tools and the models are not in the repository. `pipeline/fetch_voices.sh DIR` builds eSpeak NG, and
-with "all" downloads the models of the other voices into DIR; LATIN_VOICES names that directory. The
-neural voices also need the Python packages that script installs, so for the page this file is run with
-DIR/venv/bin/python. ffmpeg must be on the path. A voice whose tool is missing is left out and named.
+The tools and the models are not in the repository. `pipeline/fetch_voices.sh DIR course` fetches what the
+voices of the course need, and with "all" in place of "course" it builds eSpeak NG and fetches the models of
+every voice of the page into DIR; LATIN_VOICES names that directory. The neural voices also need the Python
+packages that script installs, so this file is run with DIR/venv/bin/python. ffmpeg must be on the path. On
+the page a voice whose tool is missing is left out and named; the course's sound is not made without its
+voice.
 
 What a voice is given: the sounds of the sentence from phonemes.py, which come from the vowel lengths of
 lengths.py; or, for a voice that only reads text, the text. A sentence with a word whose lengths are not
 known has no sounds and is left out: see `UNKNOWN`.
 """
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -41,8 +52,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, os.pardir, "app", "src", "main", "assets", "content.db")
 TOOLS = os.environ.get("LATIN_VOICES", "")
 
-#: the voice the course is spoken in
-VOICE = "espeak"
+#: the voices the course is spoken in, each in a folder of its name. The learner chooses between them in
+#: the app, which reads in the first until then (docs/PLAN.md, decision 19)
+COURSE_VOICES = ("kokoro-it", "kokoro-it-sara")
 #: what is done with a sentence that has a word whose vowel lengths are not known: no sound is made for it,
 #: so that the app shows no button there. Nothing else is offered: to say the word with every vowel short
 #: would be a guess. The pack's list records this.
@@ -51,14 +63,39 @@ UNKNOWN = "leave out"
 RATE = 140
 #: the sound as it is stored: Opus in an Ogg file, one channel, this many bits a second
 BITRATE = "20k"
+#: a sample this large is at the limit of what a file holds: the sound was louder and is cut flat there
+LIMIT = 32760
+#: no text spoken by Kokoro is stored with a sample above this part of what a file holds: one that would be
+#: is turned down as a whole (`levelled`), so that none comes near being cut flat. The other voices of the
+#: page are stored as their tools give them
+CEILING = 0.99
 #: the version of eSpeak NG the sound is made with: another version may speak otherwise, and is refused
 ESPEAK_VERSION = "1.52.0"
+#: the version of kokoro-onnx that Kokoro is run with, for the same reason
+KOKORO_ONNX_VERSION = "0.6.1"
+#: Kokoro takes this many sounds in one go (its own count, kokoro-onnx's MAX_PHONEME_LENGTH). A longer text
+#: would be cut into pieces by kokoro-onnx and each piece spoken by itself; no text of the course is as long,
+#: and one that were is refused
+KOKORO_LIMIT = 510
+#: every letter this script gives Kokoro: the sounds as `ITALIAN` writes them, the stress, the length mark,
+#: the space between words and the marks of punctuation. Kokoro leaves a letter it does not know out and
+#: says nothing, so each of these is held against the model's own list when the model is loaded, and
+#: everything the course gives it is held against these (tests/test_phonemes.py)
+KOKORO_SOUNDS = frozenset(" !,.:;?abdefhijklmnoprstuwŋɔɛɡɾʊˈː")
 
 # The neural voices that can be told a pace are told one that brings them near the three and a half syllables
 # a second of eSpeak NG at `RATE`, so that the voices are compared like for like: "pace" in `VOICES` is how
 # much longer than its own pace a Piper voice holds each sound, and the speed Kokoro is asked for. The
 # figures were found by measuring the twenty sentences; MMS is left at its own pace. A Piper voice draws its
 # rhythm and its colour by lot ("by_lot"): made again, its files and its measures are not the same.
+#
+# "level" is how loud a voice is stored, as a part of what its model gives. Kokoro's Sara comes out of the
+# model louder than a file can hold: in sixteen of the twenty sentences of the page her loudest sample was
+# over the limit (up to 1.21 times), and her speech was 4.8 decibels louder than Nicola's. At 0.57 of her
+# level she is as loud as he is and reaches the limit nowhere in those twenty. Nicola is stored as the model
+# gives him. In the whole course a text here and there is louder still, up to 1.8 times what a file holds as
+# the model gives it: a text whose loudest sample would stand above `CEILING` is turned down further, as a
+# whole (`levelled`), and the run that makes the course's sound names each one.
 
 STOPS = ("p", "b", "t", "d", "k", "ɡ")
 #: an Italian voice has seven vowels of one length, no y and no breath after a stop. A long vowel is asked for
@@ -79,6 +116,13 @@ def double(name, flap=False):
     return "rɾ" if name == "r" and flap else name + name
 
 
+KOKORO = "Kokoro 1.0 (82 million parameters), run with kokoro-onnx " + KOKORO_ONNX_VERSION
+KOKORO_LICENCE = "Apache 2.0 (the model and its voices); MIT (kokoro-onnx)"
+KOKORO_OUTPUT = ("No restriction is known: the model and its voices are published under Apache 2.0, which asks "
+                 "nothing of what the model speaks. Its makers say it was trained only on recordings that are "
+                 "free to use or are no one's, and credit two sets under CC BY, neither of them Italian; they do "
+                 "not name the recordings behind the two Italian voices.")
+
 VOICES = {
     "espeak": {
         "title": "eSpeak NG, Latin voice, given the sounds",
@@ -86,8 +130,8 @@ VOICES = {
         "output": "GPL 3.0 or later, by the owner's decision of 2026-12-10. eSpeak NG makes its vowels and m, n, l, w "
                   "and j (the v of vir and the i of iam) from tables of formants, but plays every stop and "
                   "fricative (p, b, t, d, k, g, f, s, h) and the r, wholly or in part, from short recordings in its "
-                  "own data: about two thirds of the consonants spoken, in all but two of the 2,957 files of the "
-                  "course. Whether that makes the files a work the GPL covers has not been read by anyone "
+                  "own data: about two thirds of the consonants spoken, in each of the twenty sentences of this "
+                  "page. Whether that makes the files a work the GPL covers has not been read by anyone "
                   "qualified; they are offered under it so that the question does not have to be answered.",
         "restored": "Yes: its Latin voice follows Allen's Vox Latina, and here each sound, length and stress is "
                     "given to it from the course's vowel lengths.",
@@ -129,13 +173,17 @@ VOICES = {
         "kind": "piper", "input": "sounds", "model": "fi_FI-harri-medium", "names": FINNISH, "flap": False,
         "pace": 1.25, "by_lot": True},
     "kokoro-it": {
-        "title": "Kokoro, Italian voice Nicola, given the sounds",
-        "tool": "Kokoro 1.0 (82 million parameters), run with kokoro-onnx 0.6.1",
-        "tool_licence": "Apache 2.0 (the model and its voices); MIT (kokoro-onnx)",
-        "output": "No restriction: Apache 2.0 asks nothing of what the model speaks.",
+        "title": "Kokoro, Italian voice Nicola (a man's), given the sounds",
+        "tool": KOKORO, "tool_licence": KOKORO_LICENCE, "output": KOKORO_OUTPUT,
         "restored": "In part, as the other Italian voice.",
         "kind": "kokoro", "input": "sounds", "model": "im_nicola", "names": ITALIAN, "flap": True,
         "pace": 0.7},
+    "kokoro-it-sara": {
+        "title": "Kokoro, Italian voice Sara (a woman's), given the sounds",
+        "tool": KOKORO, "tool_licence": KOKORO_LICENCE, "output": KOKORO_OUTPUT,
+        "restored": "In part, as the other Italian voices.",
+        "kind": "kokoro", "input": "sounds", "model": "if_sara", "names": ITALIAN, "flap": True,
+        "pace": 0.7, "level": 0.57},
 }
 
 
@@ -187,7 +235,27 @@ class Speaker:
             __import__({"mms": "transformers", "piper": "piper_tts", "kokoro": "kokoro_onnx"}[kind])
         except ImportError as e:
             return "a Python package is missing (%s)" % e.name
+        if kind == "kokoro":
+            import importlib.metadata
+            if importlib.metadata.version("kokoro-onnx") != KOKORO_ONNX_VERSION:
+                return "kokoro-onnx here is not version " + KOKORO_ONNX_VERSION
         return None
+
+    def made_with(self):
+        """The versions of what stands between the sounds and the file, as far as they can change its bytes:
+        the pack's list records them, so that a file that comes out different elsewhere can be explained."""
+        import importlib.metadata
+        parts = []
+        if self.voice["kind"] == "kokoro":
+            parts.append("onnxruntime " + importlib.metadata.version("onnxruntime"))
+        done = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True)
+        parts.append(" ".join(done.stdout.split()[:3]))             # "ffmpeg version 6.1.1"
+        return ", ".join(parts)
+
+    def pace(self):
+        """How fast the voice is told to speak, in the voice's own measure: eSpeak NG's words a minute, or
+        the figure `VOICES` has for it; None for a voice that cannot be told."""
+        return RATE if self.voice["kind"] == "espeak" else self.voice.get("pace")
 
     def written(self, spoken, marked, plain):
         """What the voice is given for a sentence."""
@@ -236,8 +304,32 @@ class Speaker:
         if self._tool is None:
             base = os.path.join(TOOLS, "models", "kokoro")
             self._tool = Kokoro(os.path.join(base, "kokoro-v1.0.onnx"), os.path.join(base, "voices-v1.0.bin"))
+            # the model's own list of the sounds it knows: it leaves any other out and says nothing
+            strangers = KOKORO_SOUNDS - set(self._tool.tokenizer.vocab)
+            if strangers:
+                raise ValueError("this Kokoro does not know %s" % " ".join(sorted(strangers)))
+            if self.voice["model"] not in self._tool.get_voices():
+                raise ValueError("this Kokoro has no voice " + self.voice["model"])
+        strangers = set(given) - KOKORO_SOUNDS
+        if strangers:
+            raise ValueError("%r has %s, which Kokoro is not known to know" % (given, " ".join(sorted(strangers))))
+        if len(given) > KOKORO_LIMIT:
+            raise ValueError("%r is longer than Kokoro takes in one go (%d sounds)" % (given, KOKORO_LIMIT))
         audio, rate = self._tool.create(given, voice=self.voice["model"], is_phonemes=True, speed=self.voice["pace"])
-        return [int(max(-1.0, min(1.0, float(x))) * 32767) for x in audio.reshape(-1)], rate
+        samples, level = levelled(audio.reshape(-1), self.voice.get("level", 1.0))
+        # for whoever makes the course's sound to say: this text is stored quieter than the voice's level
+        self.stored_at = level if level != self.voice.get("level", 1.0) else None
+        return samples, rate
+
+
+def levelled(audio, level):
+    """The sound of one text as it is stored: at `level` of what the model gives, or, where its loudest sample
+    would then stand above `CEILING` of what a file holds, turned down as a whole until it stands there. No
+    peak is cut flat, and the text keeps its shape. Returns the samples and the level they were stored at."""
+    loudest = max((abs(float(x)) for x in audio), default=0.0) * level
+    if loudest > CEILING:
+        level = level * CEILING / loudest
+    return [int(max(-1.0, min(1.0, float(x) * level)) * 32767) for x in audio], level
 
 
 def trimmed(samples, rate, floor=200, keep=0.05):
@@ -317,16 +409,38 @@ def spoken_of(text, tokens, scansion, line_ends):
     return phonemes.sentence(text, tokens, codes, scansion, line_ends), phonemes.marked_text(text, tokens, codes)
 
 
+def given_to(voice_name, db_path=DB):
+    """What a voice is given for the course: [(name, what it is given)] for each text that has sounds. No
+    tool is needed to say it."""
+    speaker = Speaker(voice_name)
+    db = sqlite3.connect("file:%s?mode=ro" % db_path, uri=True)
+    out = []
+    for name, text, tokens, scansion, line_ends, _ in texts_of(db):
+        spoken, marked = spoken_of(text, tokens, scansion, line_ends)
+        if spoken is not None:
+            out.append((name, speaker.written(spoken, marked, text)))
+    db.close()
+    return out
+
+
+def stamp(given):
+    """A name for everything a voice was given, text by text: the list of a voice's sound records it, so that
+    a sound made from something else is told, whichever file the difference comes from."""
+    return hashlib.sha256("".join("%s\t%s\n" % pair for pair in given).encode("utf-8")).hexdigest()[:16]
+
+
 def course(out, voice_name, db_path=DB, only=None, say=print):
-    """Write the sound of the whole course into `out`, and `index.json` beside it: what was made, with
-    which voice, and what was left out and why. With `only`, a list of names, those files alone are made:
-    nothing else in `out` is touched and no index is written, since it would not be the course's."""
+    """Write the sound of the whole course in one voice into `out`, the voice's own folder, and `index.json`
+    beside it: what was made, with which voice, and what was left out and why. With `only`, a list of names,
+    those files alone are made: nothing else in `out` is touched and no index is written, since it would not
+    be the course's."""
     speaker = Speaker(voice_name)
     if speaker.missing():
         sys.exit("the voice %s cannot be run here: %s" % (voice_name, speaker.missing()))
     os.makedirs(out, exist_ok=True)
     db = sqlite3.connect("file:%s?mode=ro" % db_path, uri=True)
-    made, left, seconds, size = [], [], 0.0, 0
+    made, left, seconds, size, given, clipped, loudest, turned = [], [], 0.0, 0, [], 0, 0, []
+    made_with = speaker.made_with()         # asked before the hours of work, not after them
     texts = texts_of(db)
     strangers = sorted(set(only or ()) - {name for name, *_ in texts})
     if strangers:
@@ -338,15 +452,22 @@ def course(out, voice_name, db_path=DB, only=None, say=print):
         if spoken is None:
             left.append(name)
             continue
-        samples, rate = speaker.say(speaker.written(spoken, marked, text))
+        given.append((name, speaker.written(spoken, marked, text)))
+        samples, rate = speaker.say(given[-1][1])
+        if getattr(speaker, "stored_at", None) is not None:
+            turned.append(name)
+            say("%s would stand above %g of what a file holds: it is stored at %.3f of what the model gives"
+                % (name, CEILING, speaker.stored_at))
         samples = trimmed(samples, rate)
         path = os.path.join(out, name + ".ogg")
         write_ogg(path, samples, rate)
         made.append(name)
+        clipped += sum(1 for x in samples if abs(x) >= LIMIT)
+        loudest = max(loudest, max(abs(x) for x in samples))
         seconds += len(samples) / rate
         size += os.path.getsize(path)
         if len(made) % 500 == 0:
-            say("%d files" % len(made))
+            say("%d files, %d samples at the limit, the loudest %d" % (len(made), clipped, loudest))
     db.close()
     if only:
         say("%d files, %d left out (a word without lengths); no index" % (len(made), len(left)))
@@ -356,15 +477,21 @@ def course(out, voice_name, db_path=DB, only=None, say=print):
         if re.fullmatch(r"(s\d+|r\d+|p-.+-\d+)\.ogg", old):
             os.remove(os.path.join(out, old))
     # `names` is what the app reads: a text has a button if its name is here (extras/ReadAloud.kt)
-    index = {"voice": voice_name, "tool": speaker.voice["tool"], "format": "Ogg Opus, one channel, " + BITRATE,
-             "rate": RATE, "unknown": UNKNOWN, "lengths": lengths.code_version(), "sounds": phonemes.code_version(),
-             "files": len(made), "left_out": len(left),
+    # `given` names everything the voice was given, `pace` how fast it was told to speak and `level` how loud
+    # it is stored, as a part of what its model gives (a text turned down as a whole is stored lower still:
+    # the run names each, the list does not); `clipped` counts the samples at the limit of what a file
+    # holds, in all the files, and `loudest` is the loudest sample of any
+    index = {"voice": voice_name, "tool": speaker.voice["tool"], "model": speaker.voice.get("model"),
+             "format": "Ogg Opus, one channel, " + BITRATE, "pace": speaker.pace(),
+             "level": speaker.voice.get("level", 1.0), "made_with": made_with, "unknown": UNKNOWN,
+             "lengths": lengths.code_version(), "sounds": phonemes.code_version(), "given": stamp(given),
+             "clipped": clipped, "loudest": loudest, "files": len(made), "left_out": len(left),
              "seconds": round(seconds), "bytes": size, "names": made}
     with open(os.path.join(out, "index.json"), "w", encoding="utf-8") as f:
         f.write(json.dumps(index, indent=1).replace(",\n  ", ", "))     # the names on few lines
         f.write("\n")
-    say("%d files, %d left out (a word without lengths), %.1f hours, %.1f MB"
-        % (len(made), len(left), seconds / 3600, size / 1e6))
+    say("%d files, %d left out (a word without lengths), %d turned down as a whole, %.1f hours, %.1f MB"
+        % (len(made), len(left), len(turned), seconds / 3600, size / 1e6))
     return index
 
 
@@ -372,23 +499,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("what", choices=("voices", "page", "course"))
     parser.add_argument("out", nargs="?")
-    parser.add_argument("--voice", default=VOICE, choices=sorted(VOICES))
+    parser.add_argument("--voice", nargs="+", choices=sorted(VOICES), metavar="NAME",
+                        help="with course: these voices and not those of the course; with page: only these "
+                             "are made again. One of: " + ", ".join(sorted(VOICES)))
     parser.add_argument("--db", default=DB)
-    parser.add_argument("--only", nargs="+", metavar="NAME", help="with course: these files alone, and no index")
+    parser.add_argument("--only", nargs="+", metavar="TEXT", help="with course and one voice: these files "
+                                                                  "alone, and no index")
     args = parser.parse_args()
     if args.what == "voices":
         for name in VOICES:
-            print("%-12s %s: %s" % (name, VOICES[name]["title"], Speaker(name).missing() or "can be run here"))
+            print("%-14s %s: %s" % (name, VOICES[name]["title"], Speaker(name).missing() or "can be run here"))
         return
     if not args.out:
         parser.error("where is the sound to be written?")
-    if args.only and args.what != "course":
-        parser.error("--only goes with course")
+    if args.only and (args.what != "course" or len(args.voice or ()) != 1):
+        parser.error("--only goes with course and one --voice")
     if args.what == "course":
-        course(args.out, args.voice, args.db, args.only)
+        for voice in args.voice or COURSE_VOICES:       # each voice in a folder of its name
+            print(voice)
+            course(os.path.join(args.out, voice), voice, args.db, args.only)
     else:
         import voices_page
-        voices_page.build(args.out, args.db)
+        voices_page.build(args.out, args.db, only=args.voice)
 
 
 if __name__ == "__main__":
