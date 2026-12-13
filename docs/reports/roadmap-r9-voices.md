@@ -6,8 +6,9 @@ changed, 2026-12-13.
 **Built, tested and measured; run on an emulator and on the owner's
 phone on 2026-12-13, driven by `adb` (the two sections before "What was
 not checked"); what the voices sound like is not yet written down
-anywhere; and not merged.** What follows is as it was written before
-that run. On 2026-12-12 the owner heard eSpeak NG's voice in the app,
+anywhere.** **On `main` since 2026-12-13, as one commit, at the owner's
+word** ("The merge", near the end). What follows is as it was written
+before that run and before the merge. On 2026-12-12 the owner heard eSpeak NG's voice in the app,
 called it "very robotic", listened to the page of candidates and chose
 Kokoro's Italian voice, in a man's and a woman's version with the choice
 left to the learner (decision 19 of the plan). This is the report of the
@@ -1222,6 +1223,31 @@ answer was given, so nothing was written to the owner's progress. At
 the end a call came in to the phone; nothing was sent to the phone
 after that, and whether a reading gives way to a call was not tried.
 
+## The merge, 2026-12-13
+
+After the run on the phone the session asked the owner to hear Nicola
+and Sara there, by the two buttons in Profile, and then to say whether
+the branch is merged. The owner answered "Yes, merge it". What the
+voices sound like the owner did not say, so this report still holds no
+word of anyone's on the sound, and the three answers given without
+hearing (Sara's level, Sara herself, the short texts) were not gone
+over again.
+
+Asked how, with the point about the branch's history from "What was
+not checked" put before them, the owner chose that `main` gets the
+finished state as one commit (decision 22 of the plan). So it was
+done: `main` holds the branch's files as they are at its last commit,
+file for file, in one commit, "The Latin is read in two voices of
+Kokoro's, Nicola and Sara, and the learner chooses (1.0-rc16)". The
+sound was not made again; the files are the branch's. The branch's
+five commits, of which the first two hold the pack beside the text of
+the GPL and a `LICENSE.md` that offered it under the GPL, are not in
+the history of `main`. They are still on the branch
+`claude/confident-cori-3zauul` on GitHub: nothing was deleted, and
+deleting the branch before the repository is made public is the
+owner's step. What those two commits mean while the branch exists is
+as unread by anyone qualified as before.
+
 ## What was not checked
 
 - **Nobody has heard anything.** Not Sara, on the page or in the app;
@@ -1283,6 +1309,9 @@ after that, and whether a reading gives way to a call was not tried.
   GPL, with a `LICENSE.md` that offers the pack under the GPL until
   the owner has decided again. History is not rewritten here, the
   branch is pushed, and the repository is to be made public one day.
+  (On 2026-12-13 the owner chose that these commits do not reach
+  `main`: "The merge", above. The rest of this point now bears on
+  the branch alone.)
   Whether the commit with the sound also reaches `main` is the owner's
   to choose at the merge: the sound is in a commit of its own for that
   reason, though an ordinary merge of the branch takes it there. Whether those
@@ -1303,7 +1332,9 @@ after that, and whether a reading gives way to a call was not tried.
 ## What the next session does
 
 On a machine with a device, in this order. Nothing here is merged
-until the owner says so.
+until the owner says so. (The owner said so on 2026-12-13: steps 1 to
+5 are done as far as the two sections on the emulator and the phone
+say, and of steps 6 and 7 only the merge is answered.)
 
 1. Check out the branch `claude/confident-cori-3zauul` and prove the
    machine: `python3 -m unittest discover -s pipeline/tests`

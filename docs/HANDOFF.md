@@ -19,9 +19,10 @@ the branch `claude/serene-lamport-80hryq` and is on `main` too since
 **1.0-rc15** (2026-12-12) changes one thing: the Latin is read aloud
 whatever the phone's ringer is set to (decision 18 of the plan).
 **1.0-rc16** (the same day) has the sound in the two voices the owner
-chose and a choice between them; it is on the branch
-`claude/confident-cori-3zauul` and **not on `main`** (see "the two
-voices", below).
+chose and a choice between them; it was built on the branch
+`claude/confident-cori-3zauul`, ran on an emulator and on the owner's
+phone on 2026-12-13, and is **on `main` since that day, as one commit,
+at the owner's word** (see "the two voices", below).
 
 What that session did, each with its report:
 
@@ -136,8 +137,8 @@ NG's. The owner has said nothing yet of the three sounds for an answer:
 in the plan R8 stays "awaiting the owner's ear".
 
 **The two voices: that session ran on 2026-12-12, and its work is
-version 1.0-rc16 on the branch `claude/confident-cori-3zauul`, not
-merged: [reports/roadmap-r9-voices.md](reports/roadmap-r9-voices.md).**
+version 1.0-rc16, built on the branch `claude/confident-cori-3zauul`
+and on `main` since 2026-12-13: [reports/roadmap-r9-voices.md](reports/roadmap-r9-voices.md).**
 The pack is made by Kokoro 1.0 in its Italian voices Nicola and Sara,
 each in a folder of its own (53.4 MB together); eSpeak NG's files left
 the pack. Under "Reading aloud" in Profile the learner chooses who
@@ -148,9 +149,14 @@ measured and nothing more: nobody has heard Sara at all, nobody has
 heard either voice in the app, it had not run on a device, shrunk or
 not, until 2026-12-13 (step 0 below), and in these voices a long vowel is hardly longer than a short
 one**, which the owner knew on choosing and the app now says. This
-time the plan is kept: **the branch is not merged until a local
-session has checked it on a phone and the owner has heard it and said
-so.** The report begins with what waited for the owner, and **the
+time the plan was kept as far as a session can tell: **the work came
+onto `main` only after a local session had run it on an emulator and
+on the owner's phone (2026-12-13), and after the owner, asked to hear
+both voices on the phone first, said "Yes, merge it" (decision 22).
+What the voices sounded like the owner has not said.** It came as one
+commit, by the owner's choice: the branch's first two commits hold
+the pack beside the text of the GPL, and they stay on the branch,
+which is still on GitHub. The report begins with what waited for the owner, and **the
 owner answered all seven points on 2026-12-13, without having heard
 Sara or either voice in the app** (decisions 20 and 21 of the plan;
 "After the owner's answers" in the report). Two answers changed the
@@ -162,8 +168,7 @@ reads one sentence in that voice and chooses nothing. The other five
 left the branch as it was: Sara stored at 0.57 of what her model
 gives, both voices kept, the sentence about vowel length as written,
 the sound in the repository, the short texts with their sound. What
-the owner has not done is listen, and whether the branch is merged
-waits for that.
+the owner thinks of the sound is written down nowhere yet: ask.
 
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
@@ -206,11 +211,14 @@ still has 1.0-rc11.
      emulator" and "On the owner's phone", with how a voice was told
      from the other without hearing: by the length of what played.
      The next two points are done as far as those sections say; what
-     is left is the owner's ear, the places "Listen" was not tapped
-     (a lesson, a passage, a poem, the dictionary), and the merge,
-     which is the owner's to say.
-   - **The two voices: check out the branch
-     `claude/confident-cori-3zauul` (1.0-rc16) and do not merge it.**
+     is left is what the owner says of the sound, and the places
+     "Listen" was not tapped (a lesson, a passage, a poem, the
+     dictionary). The owner had the work brought onto `main` that
+     day.
+   - **The two voices (done on 2026-12-13, as the point above says,
+     and on `main` since; left here for what it asked): check out the
+     branch `claude/confident-cori-3zauul` (1.0-rc16) and do not merge
+     it.**
      Prove the machine on it first (step 1). Then, on the phone and on
      the emulator: `./gradlew :app:assembleDebug -PreadAloudPack`,
      install, `device.sh smoke`; `./gradlew :app:assembleRelease
@@ -247,7 +255,8 @@ still has 1.0-rc11.
      the top of `reports/roadmap-r9-voices.md` on 2026-12-13, before
      hearing anything (decisions 20 and 21); what is left for the
      owner's ear is whether those answers stand once the voices are
-     heard, Sara's above all, and whether the branch is merged.
+     heard, Sara's above all. The work is on `main` (decision 22); what
+     the voices sound like the owner has not said.
    - **Ask the owner whether the phone set to silent should read too**
      (it does now, like vibrate), and what the three sounds for an
      answer were like; write the answers into `reports/device-3.md` and
@@ -271,8 +280,8 @@ still has 1.0-rc11.
      to the app on the phone. R8's build uses `right-1`, `wrong-1` and
      `lesson-1`, chosen without hearing them; another choice is one line
      in `tools/make_sounds.py` (`CHOSEN`) and a run of the script. For
-     R9 the owner has chosen (above): what is left is to hear the app
-     in the two chosen voices, on the branch. Do not make a pack
+     R9 the owner has chosen (above): what is left is to ask what the app sounds like
+     in the two chosen voices, which the phone has since 2026-12-13. Do not make a pack
      here in another voice meanwhile.
    - **Put the reports' open decisions before the owner.** Those of
      the two voices, at the top of `reports/roadmap-r9-voices.md`, are
@@ -334,16 +343,17 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc15** (versionCode 25), on `main` since 2026-12-12;
-  **version 1.0-rc16** (versionCode 26) on the branch
-  `claude/confident-cori-3zauul`, where this file was last changed. It
+- **Version 1.0-rc16** (versionCode 26), on `main` since 2026-12-13
+  (1.0-rc15 was there from 2026-12-12). It
   is a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
-- Everything but 1.0-rc16 is on `main` and pushed; 1.0-rc16 is pushed
-  to its branch, which the build on GitHub does not run for. The build on GitHub
+- Everything is on `main` and pushed. The push that brought 1.0-rc16
+  started the build on GitHub, and that run was not watched. The
+  branch `claude/confident-cori-3zauul` is still on GitHub, with the
+  five commits `main` took as one; deleting it is the owner's step. The build on GitHub
   (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10;
   the push of 1.0-rc11 started it again and that of 1.0-rc12 does too;
   neither run was watched. A push to a branch other than `main` does not
@@ -365,8 +375,8 @@ an email address. See the working rules in section 2.
   2026-12-12 and **awaits the owner's ear**
   ([report](reports/roadmap-r8.md)); it is not done. R9 is built, merged
   at the owner's word, ran on the same phone, and has the pack in
-  the voices the owner chose that day on a branch that is not merged,
-  which ran on an emulator and on that phone on 2026-12-13
+  the voices the owner chose that day which ran on an emulator and on that phone on 2026-12-13 and
+  is on `main` since that day
   ([report](reports/roadmap-r9.md), [the two
   voices](reports/roadmap-r9-voices.md)); it is not done either. On 2026-12-10
   the owner added two more, for after 1.0: **R10, sync to the learner's
@@ -377,12 +387,12 @@ an email address. See the working rules in section 2.
 - The licence is in [LICENSE.md](../LICENSE.md): software MIT, and with
   it the app's sounds, which a script in the repository makes; course and
   documents CC BY-NC-SA 4.0, every source under its own terms. The vowel
-  lengths are part of the course content. **On `main`**, where the pack
-  is eSpeak NG's, the sound of the reading aloud (the pack, and the two
-  eSpeak voices of the listening page) is under the **GNU General
+  lengths are part of the course content. **Until 1.0-rc15**, where the pack
+  was eSpeak NG's, the sound of the reading aloud (the pack, and the two
+  eSpeak voices of the listening page) was under the **GNU General
   Public License, version 3 or later**, by the owner's decision of
-  2026-12-10, with the licence's text beside the pack. **On the branch
-  with 1.0-rc16**, where the pack is Kokoro's, the pack is under the
+  2026-12-10, with the licence's text beside the pack. **Since
+  1.0-rc16**, where the pack is Kokoro's, the pack is under the
   terms of the course, **CC BY-NC-SA 4.0**, by the owner's decision of
   2026-12-13 (decision 20), and carries no licence text; the GPL's text
   is `studies/voices/COPYING`, beside the page's two eSpeak voices,
@@ -391,14 +401,14 @@ an email address. See the working rules in section 2.
   4.0 may be joined in the vowel lengths, for the course and for the
   sound alike. It stands at the top of the R9 report. The question
   beside it there, whether a sound that rests on LASLA may go under
-  the GPL, goes with the GPL when the branch is merged.
-- The repository is private. Making it public is the owner's step. **On
-  `main` it bears on the sound:** the GPL asks whoever gives a build
+  the GPL, went with the GPL's pack on 2026-12-13.
+- The repository is private. Making it public is the owner's step. **Until 1.0-rc15
+  it bore on the sound:** the GPL asks whoever gives a build
   that carries eSpeak NG's pack to someone else to give the source too,
   or an offer of it, and the source of the sound is this repository
-  (the scripts and the vowel lengths). So a build of `main` that
+  (the scripts and the vowel lengths). So a build of 1.0-rc14 or 1.0-rc15 that
   carries the pack goes to nobody else until the repository is public
-  or the source goes with it. A build of the branch with Kokoro's pack
+  or the source goes with it. A build of 1.0-rc16 with Kokoro's pack
   owes no source: it asks for credit, no commercial use and the same
   terms, as the course in it does.
 
@@ -834,7 +844,7 @@ and every surprise of the last one.
     tool in the pack's `index.json`. A change of voice changes the
     string, `LICENSE.md`, `pipeline/modules.json`, what `VOICES` in
     `pipeline/speak.py` says of the voice's files (and with it the
-    listening page) together. On the branch with 1.0-rc16 the pack
+    listening page) together. Since 1.0-rc16 the pack
     holds no licence text and the build refuses one there; the GPL's
     text lies in `studies/voices/`, for the page's two eSpeak voices.
   - **The sentence a voice reads where it is chosen** is named once,
@@ -910,8 +920,8 @@ hear. **R8 is built and waits for exactly that**: nine candidate sounds
 on a page, and a build that has run on a phone and been judged by nobody
 (the top of this file says what to do). **R9 is built, and the owner has
 heard it and chosen another voice**: the pack is made in it, a man's
-and a woman's, on a branch that waits for a device and the owner's
-ear (the top of this file). R1 to R7 are
+and a woman's, and is on `main` since 2026-12-13; what the owner thinks
+of the sound is not written down (the top of this file). R1 to R7 are
 done. **R10 (sync to the learner's Google account) and R11 (a teacher's
 tab)** were added on 2026-12-10 for after 1.0. R11 is settled in outline
 (files from person to person, a wizard that builds tests from the course)
@@ -953,7 +963,7 @@ Two studies are written up in PLAN.md:
 - **The Latin read aloud**: on the roadmap since 2026-12-08 as R9, and
   built on 2026-12-10 (the top of this file). Google's speech engine has
   no Latin voice, so the sound is made beforehand, in eSpeak NG's voice
-  on `main` and in two voices of Kokoro's on the branch with 1.0-rc16.
+  until 1.0-rc15 and in two voices of Kokoro's since 1.0-rc16.
   Whether those voices read Latin bearably in the app still needs
   a phone and ears, and whether they read Latin rightly needs a Latinist.
 - **A tutor that runs on the phone**: decided on 2026-12-06, left out for
@@ -996,13 +1006,18 @@ Smaller things left open:
   good enough. (Done on 2026-12-12 for the choice: `espeak` is "very
   robotic", `kokoro-it` is best, in a man's and a woman's voice. What is
   left is to hear the woman's voice, which nobody has, and the app in
-  both, on the branch with 1.0-rc16, and to say, having heard, whether
+  both, in 1.0-rc16, and to say, having heard, whether
   the answers of 2026-12-13 stand (decisions 20 and 21). One more
   thing for the owner before the repository is made public: of the
   first two commits of that branch, the first holds the lists of
   Kokoro's pack and the second its 5,914 sound files, both beside the
   text of the GPL and a `LICENSE.md` that offers the pack under the
-  GPL. They stay in the history of the branch, which is pushed;
+  GPL. They stay in the history of the branch, which is pushed.
+  **On 2026-12-13 the owner chose that they do not reach `main`**: the
+  work came onto `main` as one commit, with the files as the branch
+  ends, and the sound was not made again. What is left of this for
+  the owner is the branch itself, which is still on GitHub. As it
+  stood before the merge:
   whether the second also reaches `main` is the owner's to choose at
   the merge, since the sound is in a commit of its own. An ordinary
   merge of the branch takes it there, because the later commits stand

@@ -4,7 +4,7 @@ Version 1.0-rc14, 2026-12-10.
 
 **Added on 2026-12-12: the sound was made again in the two voices the
 owner chose**, Kokoro's Nicola and Sara, with a choice between them in
-the app, in version 1.0-rc16 on a branch that is not merged; it ran on
+the app, in version 1.0-rc16, which is on `main` since 2026-12-13; it ran on
 an emulator and on the owner's phone on 2026-12-13, and what it
 sounds like is not yet written down. That work has a report
 of its own, [the sound in two voices of
@@ -156,7 +156,7 @@ below, with the answer.
    the page and chose `kokoro-it`, and asked for it in a man's and a
    woman's voice: decision 19 of the plan, and "After the check" in the
    report on the device. The pack was made in both the same day, on a
-   branch that is not merged: [the sound in two voices of
+   branch, and is on `main` since 2026-12-13: [the sound in two voices of
    Kokoro's](roadmap-r9-voices.md). What stood here
    before, and is no longer so:
 

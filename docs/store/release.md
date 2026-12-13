@@ -147,8 +147,9 @@ a few hours to a few days.
   in a build with the pack. The owner found its voice very robotic and
   chose another, Kokoro's Italian voice, in a man's and a woman's
   version. **Version 1.0-rc16 has the pack in both and a choice between
-  them in Profile; it is on a branch that is not merged, has run on no
-  device and has been heard by nobody**
+  them in Profile; it ran on an emulator and on the owner's phone on
+  2026-12-13 and is on `main` since that day at the owner's word; what
+  the voices sound like is written down nowhere yet**
   ([the two voices](../reports/roadmap-r9-voices.md);
   [roadmap R9](../reports/roadmap-r9.md)). A bundle
   built as this file says does not carry the sound and shows no button:
@@ -156,14 +157,14 @@ a few hours to a few days.
   `-PreadAloudPack` carries. **For Google Play the pack has to become an
   on-demand feature module, and that is not built**; the report says what
   remains. Until then an upload is the app without the reading aloud.
-  On `main` the sound is eSpeak NG's and under the GNU General Public
+  Until 1.0-rc15 the sound was eSpeak NG's and under the GNU General Public
   License, version 3 or later, since the owner's decision of 2026-12-10
-  (`LICENSE.md`, "The reading aloud"). **Before a build of `main` with
+  (`LICENSE.md`, "The reading aloud"). **Before a build of 1.0-rc14 or 1.0-rc15 with
   that pack is given to anyone else**: the GPL asks that the source go
   with it or be offered, and the source of the sound is this
   repository, which is private, so make the repository public first or
   give the source with the build (the licence's text is in the build
-  already). On the branch with 1.0-rc16 the sound is Kokoro's and under
+  already). Since 1.0-rc16 the sound is Kokoro's and under
   the terms of the course, CC BY-NC-SA 4.0, since the owner's decision
   of 2026-12-13: a build with that pack owes no source and carries no
   licence text, and asks what the course asks. One question stands at
