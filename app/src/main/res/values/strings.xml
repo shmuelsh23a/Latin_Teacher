@@ -185,6 +185,7 @@
     <string name="quit_confirm">Leave</string>
     <string name="quit_stay">Stay</string>
     <string name="lesson_complete">Lesson complete</string>
+    <string name="unit_complete">You have finished this unit.</string>
     <string name="review_complete">Review complete</string>
     <string name="drill_complete">Drill complete</string>
     <string name="reading_complete">Passage read</string>
@@ -358,7 +359,7 @@
     </plurals>
     <string name="streak_freeze_used">The last one was used on %1$s.</string>
     <string name="sounds">Sounds</string>
-    <string name="sounds_hint">A short sound for a right answer, for a wrong one and for a finished lesson. They follow the media volume and are not played while the phone is set to silent or to vibrate.</string>
+    <string name="sounds_hint">Short sounds for an answer, right or wrong, and for a finished lesson, a finished unit, the day\'s goal reached and a stage passed in the placement test. They follow the media volume alone, also while the phone is set to silent or to vibrate.</string>
     <string name="read_aloud">Listen</string>
     <string name="cd_read_aloud">Listen to the Latin</string>
     <string name="cd_read_aloud_line">Listen to line %1$d</string>

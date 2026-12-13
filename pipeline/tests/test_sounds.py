@@ -18,12 +18,13 @@ def read(path):
 class SoundsTest(unittest.TestCase):
     def test_the_files_are_what_the_script_makes(self):
         files = M.build()
-        # nine candidates, the page, and the three files of the app
-        self.assertEqual(len(files), 13)
+        # eighteen candidates, the page, and the six files of the app
+        self.assertEqual(len(files), 25)
         self.assertEqual(M.differing(files), [])
 
     def test_the_app_plays_the_chosen_candidate_of_each_kind(self):
-        self.assertEqual(sorted(M.CHOSEN), ["lesson", "right", "wrong"])
+        self.assertEqual(sorted(M.CHOSEN), ["goal", "lesson", "right", "stage", "unit", "wrong"])
+        self.assertEqual(sorted(M.CHOSEN), sorted(kind for kind, _ in M.KINDS))
         for kind, name in M.CHOSEN.items():
             self.assertTrue(name.startswith(kind + "-"), name)
             with open(os.path.join(ROOT, M.CANDIDATES, name + ".wav"), "rb") as chosen, \
@@ -33,8 +34,9 @@ class SoundsTest(unittest.TestCase):
         self.assertEqual(sorted(os.listdir(os.path.join(ROOT, M.APP))), sorted(M.APP_FILES.values()))
 
     def test_every_candidate_is_short_and_does_not_click(self):
-        longest = {"right": 0.4, "wrong": 0.4, "lesson": 1.0}
-        self.assertEqual(len(M.SOUNDS), 9)
+        longest = {"right": 0.4, "wrong": 0.4, "lesson": 1.0, "unit": 1.3, "goal": 0.8, "stage": 0.6}
+        self.assertEqual(len(M.SOUNDS), 18)
+        self.assertEqual({kind: 3 for kind in longest}, {kind: sum(1 for s in M.SOUNDS if s[1] == kind) for kind in longest})
         for name, kind, _, _ in M.SOUNDS:
             seconds, samples = read(f"{M.CANDIDATES}/{name}.wav")
             self.assertLess(seconds, longest[kind], name)
@@ -45,9 +47,13 @@ class SoundsTest(unittest.TestCase):
         # the wrong answer's sound is the mild one
         self.assertLess(M.PEAK["wrong"], M.PEAK["right"])
 
-    def test_the_apps_three_files_are_a_few_tens_of_kilobytes(self):
+    def test_the_apps_six_files_are_small(self):
+        # three were 39 KB together; the three added in 1.0-rc18 are longer sounds and bring it to 110,664 bytes
         size = sum(os.path.getsize(os.path.join(ROOT, M.APP, name)) for name in M.APP_FILES.values())
-        self.assertLess(size, 50 * 1024)
+        self.assertLess(size, 120 * 1024)
+        # and the two heard at every answer stay the shortest
+        for often in ("right", "wrong"):
+            self.assertLess(os.path.getsize(os.path.join(ROOT, M.APP, M.APP_FILES[often])), 10 * 1024)
 
     def test_the_page_names_every_candidate_and_loads_nothing_from_the_network(self):
         with open(os.path.join(ROOT, M.CANDIDATES, "index.html"), encoding="utf-8") as f:

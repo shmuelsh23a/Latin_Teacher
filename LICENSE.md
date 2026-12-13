@@ -42,17 +42,20 @@ of the Gradle authors under the Apache License 2.0.
 
 ## The sounds: MIT, with the software
 
-The app plays three short sounds, and each is a file of the app:
+The app plays six short sounds, and each is a file of the app:
 
 | File | When it is played |
 |---|---|
 | `app/src/main/res/raw/sound_right.wav` | An answer is right |
 | `app/src/main/res/raw/sound_wrong.wav` | An answer is wrong |
 | `app/src/main/res/raw/sound_lesson.wav` | A lesson, a review, a drill or a reading is finished |
+| `app/src/main/res/raw/sound_unit.wav` | The lesson that was finished was the last of its unit |
+| `app/src/main/res/raw/sound_goal.wav` | The points of what was finished bring the day to its goal |
+| `app/src/main/res/raw/sound_stage.wav` | A stage is passed in the placement test |
 
 They were made for this app by the script `tools/make_sounds.py`, and so
-were the nine candidates they were chosen from, `right-1.wav` to
-`lesson-3.wav` in `studies/sounds/`. Each is a sum of sine waves that the
+were the eighteen candidates they were chosen from, `right-1.wav` to
+`stage-3.wav` in `studies/sounds/`. Each is a sum of sine waves that the
 script works out: no recording, no sample and no sound file from anywhere
 else is in them, so nobody else's terms apply to them. They are part of the
 software and are offered under the MIT licence above. Running the script

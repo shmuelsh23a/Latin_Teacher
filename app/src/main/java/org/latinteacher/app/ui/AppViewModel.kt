@@ -40,8 +40,12 @@ sealed interface Screen {
     data class UnitDetail(val unit: Int) : Screen
     data class Cards(val unit: Int) : Screen
     data object Lesson : Screen
-    /** [label]: the unit, table or passage that was finished; empty for a review. */
-    data class LessonDone(val activity: Activity, val label: String, val xp: Int, val mistakes: Int) : Screen
+    /**
+     * [label]: the unit, table or passage that was finished; empty for a review. [unitDone]: this lesson was the
+     * last of its unit still to be done, so the unit is finished.
+     */
+    data class LessonDone(val activity: Activity, val label: String, val xp: Int, val mistakes: Int,
+                          val unitDone: Boolean = false) : Screen
     data object Profile : Screen
     /** Where the texts and analyses come from, and under which licences. */
     data object Sources : Screen
@@ -63,8 +67,12 @@ enum class Activity { LESSON, REVIEW, DRILL, READING, PLACEMENT }
 /**
  * What has just happened in a lesson. The core says it to the extras ([Extras.Running.mark]) so that one of
  * them may mark it, with a sound for one, and does nothing else with it.
+ *
+ * The end of a lesson, a review, a drill or a reading is one moment and never two: [UNIT_DONE] when the lesson
+ * was the last of its unit still to be done, else [GOAL_REACHED] when its points brought the day to its goal,
+ * else [LESSON_DONE]. [STAGE_PASSED] is said in the placement test, each time enough of a stage is right.
  */
-enum class Moment { RIGHT, WRONG, LESSON_DONE }
+enum class Moment { RIGHT, WRONG, LESSON_DONE, UNIT_DONE, GOAL_REACHED, STAGE_PASSED }
 
 /**
  * A lesson, review or drill in progress. A missed exercise goes to the back of the queue
@@ -325,10 +333,19 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         if (session?.current is PairsExercise) extras.mark(if (right) Moment.RIGHT else Moment.WRONG)
     }
 
-    /** Shows the screen that ends a lesson, a review, a drill or a reading, and says to the extras that it has ended. */
-    private fun finished(done: Screen.LessonDone) {
+    /**
+     * Shows the screen that ends a lesson, a review, a drill or a reading, and says to the extras that it has
+     * ended, and what its end brought ([Moment]). [before] is the progress as it stood before this end was
+     * recorded, and [progress] holds it already.
+     */
+    private fun finished(done: Screen.LessonDone, before: ProgressSnapshot, today: LocalDate) {
         open(done)
-        extras.mark(Moment.LESSON_DONE)
+        val goal = progress.dailyGoal
+        extras.mark(when {
+            done.unitDone -> Moment.UNIT_DONE
+            before.xpOn(today) < goal && progress.xpOn(today) >= goal -> Moment.GOAL_REACHED
+            else -> Moment.LESSON_DONE
+        })
     }
 
     /** Moves to the next exercise, or ends the lesson. */
@@ -352,10 +369,14 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
                 s.passage != null -> store.finishPassage(s.passage, xp, today)
                 else -> store.addXp(xp, today)
             }
+            val before = progress
             progress = readProgress()
             session = null
             stack.removeAt(stack.size - 1)
-            finished(Screen.LessonDone(s.activity, s.label, xp, s.mistakes))
+            // the unit is finished by this lesson, and was not before
+            val unitDone = s.activity == Activity.LESSON &&
+                content?.units?.getOrNull(s.unit)?.let { !before.complete(it) && progress.complete(it) } == true
+            finished(Screen.LessonDone(s.activity, s.label, xp, s.mistakes, unitDone), before, today)
         }
     }
 
@@ -382,6 +403,8 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         val failed = s.stageWrong > LessonBuilder.PLACEMENT_QUESTIONS - LessonBuilder.PLACEMENT_PASS
         if (!passed && !failed && !s.finished) return
         if (passed) {
+            // said for every stage passed, the last one too, where the test ends with it
+            extras.mark(Moment.STAGE_PASSED)
             val more = LessonBuilder(c).placement(s.stage + 1)
             if (more.isNotEmpty()) {
                 // what is left of this stage's questions is not needed
@@ -416,10 +439,12 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             return
         }
         val xp = Streak.readingXp(firstTime = progress.timesRead(passage) == 0)
-        store.finishPassage(id, xp, clock())
+        val today = clock()
+        val before = progress
+        store.finishPassage(id, xp, today)
         progress = readProgress()
         stack.removeAt(stack.size - 1)
-        finished(Screen.LessonDone(Activity.READING, passage.title, xp, 0))
+        finished(Screen.LessonDone(Activity.READING, passage.title, xp, 0), before, today)
     }
 
     fun setDailyGoal(goal: Int) {

@@ -88,14 +88,15 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc17 is a release candidate: the release work of the plan is done,
+Version 1.0-rc18 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). Version 1.0-rc13 added a short
 sound for a right answer, for a wrong one and for a finished lesson ([roadmap
-R8](docs/reports/roadmap-r8.md)); it is tested, and what the sounds are like to hear is not yet written down: the
-candidates wait for the owner in
-`studies/sounds/index.html`. Version 1.0-rc14 added the Latin read aloud ([roadmap
+R8](docs/reports/roadmap-r8.md)); the owner heard the three on a phone and keeps them. Version 1.0-rc18 lets them follow the
+media volume alone, and gives three more moments a sound: a finished unit, the day's goal reached and a stage passed in the
+placement test. Those three are tested and were seen to play on an emulator, and nobody has heard them: their candidates
+wait for the owner in `studies/sounds/index.html`. Version 1.0-rc14 added the Latin read aloud ([roadmap
 R9](docs/reports/roadmap-r9.md)): the vowel lengths of 98 words in 100 are
 worked out, and the app carries the sound of nine
 texts in ten (in the app itself since 1.0-rc17, by the owner's decision of 2026-12-13; before that only in a build made for it), read by a machine's voice, with a button to hear each. It is
@@ -121,8 +122,8 @@ sound like, only what the owner said of the voice is written down ([device test
 3](docs/reports/device-3.md)). That phone is kept on vibrate, where the button
 to listen did nothing; since 1.0-rc15 (seen on that phone on 2026-12-13, in
 1.0-rc16) the Latin is read whenever the media
-volume is up, and only the sounds for an answer are quiet while the phone is
-set to silent or to vibrate. No person has used the app yet, and nobody who knows Latin has reviewed the content.
+volume is up. Until 1.0-rc17 the sounds for an answer were still quiet while the phone was
+set to silent or to vibrate; since 1.0-rc18 they follow the media volume too, which was seen on an emulator and on no phone. No person has used the app yet, and nobody who knows Latin has reviewed the content.
 
 ## Install the app on a phone
 

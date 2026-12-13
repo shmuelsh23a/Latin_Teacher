@@ -193,6 +193,23 @@ class AppWalkthroughTest {
     }
 
     /**
+     * The sound of the end that is on screen, where a test is not about that sound: the one for a finished unit
+     * when the screen says the unit is finished, the one for the day's goal when this end brought the day to
+     * it ([before] is the progress before the last "Continue"), and otherwise the one for a finished lesson.
+     * The test of the moments themselves names each sound outright.
+     */
+    private fun soundOfTheEnd(vm: AppViewModel, before: org.latinteacher.app.progress.ProgressSnapshot): Sound {
+        val today = vm.clock()
+        val done = vm.screen as Screen.LessonDone
+        assertTrue("only a lesson of the path finishes a unit", !done.unitDone || done.activity == Activity.LESSON)
+        return when {
+            done.unitDone -> Sound.UNIT
+            before.xpOn(today) < before.dailyGoal && vm.progress.xpOn(today) >= before.dailyGoal -> Sound.GOAL
+            else -> Sound.LESSON
+        }
+    }
+
+    /**
      * The verdict on [ex], answered through [answer] and checked: one sound for the answer, or one for each
      * pair of a board. A translation in the learner's own words is judged by the learner, and makes no sound.
      */
@@ -713,10 +730,11 @@ class AppWalkthroughTest {
                     withoutSound++
                 }
                 val quiet = silenced
+                val progressBefore = vm.progress
                 rule.onNodeWithTag("continue").performClick()
                 rule.waitForIdle()
                 if (name != null) assertTrue("the reading stops when the learner goes on", silenced > quiet)
-                if (vm.session == null) assertHeard(Sound.LESSON) else assertHeard()
+                if (vm.session == null) assertHeard(soundOfTheEnd(vm, progressBefore)) else assertHeard()
                 steps++
                 assertTrue(steps < 40)
             }
@@ -1050,6 +1068,7 @@ class AppWalkthroughTest {
         assertEquals(Activity.PLACEMENT, session.activity)
         assertEquals(content.units.maxOf { it.stage } * LessonBuilder.PLACEMENT_QUESTIONS, session.total)
         var asked = 0
+        var stagesHeard = 0
         var pictured = false
         while (vm.session != null) {
             val ex = vm.session!!.current!!
@@ -1073,13 +1092,18 @@ class AppWalkthroughTest {
             rule.onNodeWithTag("check").performClick()
             rule.onNodeWithTag(if (stage < 3) "feedback-right" else "feedback-wrong").assertIsDisplayed()
             assertVerdictHeard(ex, correctly = stage < 3)
+            // the sixth right answer of a stage passes it, and going on from it is heard as that
+            val passes = vm.session!!.stageRight == LessonBuilder.PLACEMENT_PASS
+            assertEquals("stage $stage, question ${asked + 1}", stage < 3 && (asked + 1) % LessonBuilder.PLACEMENT_PASS == 0, passes)
             rule.onNodeWithTag("continue").performClick()
             rule.waitForIdle()
-            // the end of the test is not a lesson finished: it has no sound
-            assertHeard()
+            // the end of the test is not a lesson finished: a test that ends on a stage not passed ends in silence
+            if (passes) assertHeard(Sound.STAGE) else assertHeard()
+            if (passes) stagesHeard++
             asked++
             assertTrue(asked < 56)
         }
+        assertEquals("two stages were passed, and each was heard once", 2, stagesHeard)
         // six right answers pass a stage; the third wrong one ends the test
         assertEquals(2 * LessonBuilder.PLACEMENT_PASS + 3, asked)
         val done = vm.screen as Screen.PlacementDone
@@ -1111,12 +1135,18 @@ class AppWalkthroughTest {
         rule.onNodeWithTag("placement-begin").performClick()
         rule.waitForIdle()
         assertEquals(3, vm.session!!.stage)
+        val last = content.units.maxOf { it.stage }
+        heard.clear()
         while (vm.session != null) {
             answer(vm.session!!.current!!, correctly = true)
             rule.onNodeWithTag("check").performClick()
             rule.onNodeWithTag("continue").performClick()
             rule.waitForIdle()
         }
+        // every stage passed is heard, the last one too, with which the test ends
+        rule.waitForIdle()
+        assertEquals(if (Extras.sounds && soundsOn) last - 2 else 0, heard.count { it == Sound.STAGE })
+        assertEquals(emptyList<Sound>(), heard.filter { it != Sound.STAGE && it != Sound.RIGHT })
         assertEquals(null, (vm.screen as Screen.PlacementDone).start)
         assertEquals(content.units.size, vm.progress.placed)
         shot("17-placement-all")
@@ -1282,6 +1312,7 @@ class AppWalkthroughTest {
             }
             rule.onNodeWithTag("continue").performClick()
             rule.waitForIdle()
+            // the first lesson of the day and not the last of its unit: the lesson's own sound
             if (vm.session == null) assertHeard(Sound.LESSON) else assertHeard()
         }
         assertTrue("several kinds of exercise were in hand when the app was ended: $kinds", kinds.size >= 3)
@@ -1478,8 +1509,11 @@ class AppWalkthroughTest {
         assertTrue("answers that name a Latin word were seen", starred > 0)
     }
 
-    /** Plays the session on screen to its end; returns the number of exercises answered. */
-    private fun play(vm: AppViewModel, shots: String? = null, missOnce: Boolean = false): Int {
+    /**
+     * Plays the session on screen to its end; returns the number of exercises answered. [end]: the sound its end
+     * is to make, where the test is about that; otherwise the end is held to [soundOfTheEnd].
+     */
+    private fun play(vm: AppViewModel, shots: String? = null, missOnce: Boolean = false, end: Sound? = null): Int {
         var steps = 0
         var missed = !missOnce
         while (vm.session != null) {
@@ -1497,10 +1531,11 @@ class AppWalkthroughTest {
             assertVerdictHeard(ex, correctly = !wrong)
             // without the sound of the course on the phone, or without the extra, no sentence has a button
             if (!Extras.readAloud || pack.isEmpty()) rule.onAllNodes(aloudButtons).assertCountEquals(0)
+            val progressBefore = vm.progress
             rule.onNodeWithTag("continue").performClick()
             rule.waitForIdle()
             // going on makes no sound, unless it ends the lesson, the review, the drill or the reading
-            if (vm.screen is Screen.LessonDone) assertHeard(Sound.LESSON) else assertHeard()
+            if (vm.screen is Screen.LessonDone) assertHeard(end ?: soundOfTheEnd(vm, progressBefore)) else assertHeard()
             steps++
             assertTrue("the session does not end", steps < 40)
         }
@@ -2279,6 +2314,136 @@ class AppWalkthroughTest {
         }
     }
 
+    /**
+     * The three moments that have a sound of their own since 1.0-rc18 (docs/PLAN.md, decision 25). The end of a
+     * lesson makes one sound and never two: the one for a finished unit when this lesson was the last of its unit
+     * still to be done, else the one for the day's goal when its points brought the day to the goal, else the
+     * lesson's own. (A stage passed in the placement test is in the test of the placement test.)
+     */
+    @Test
+    fun aFinishedUnitAndTheDaysGoalHaveSoundsOfTheirOwn() {
+        waitForTag("path")
+        val vm = vm()
+        val unit = vm.content!!.units[0]
+        assertEquals("this test names the sound of each of the first unit's five lessons", 5, unit.lessons)
+        assertEquals(20, vm.progress.dailyGoal)
+        val had = Extras.sounds
+        val day = LocalDate.of(2026, 12, 13)
+        try {
+            Extras.sounds = true
+            rule.runOnUiThread { vm.clock = { day } }
+            /** Plays a lesson of the first unit without a miss, and holds its end to [end] and the day's points to [xp]. */
+            fun lesson(n: Int, end: Sound, xp: Int, unitDone: Boolean = false) {
+                rule.runOnUiThread { vm.tab(Screen.Path); vm.startLesson(0, n) }
+                rule.waitForIdle()
+                assertTrue(play(vm, end = end) > 3)
+                assertEquals("lesson ${n + 1}", unitDone, (vm.screen as Screen.LessonDone).unitDone)
+                assertEquals("lesson ${n + 1}", xp, vm.progress.xpOn(vm.clock()))
+                rule.onAllNodesWithTag("unit-done").assertCountEquals(if (unitDone) 1 else 0)
+            }
+            lesson(0, Sound.LESSON, 15)
+            // the second lesson brings the day from 15 points to 30, past the goal of 20
+            lesson(1, Sound.GOAL, 30)
+            // the goal is reached once a day: the lessons after it have the lesson's own sound again
+            lesson(2, Sound.LESSON, 45)
+            lesson(3, Sound.LESSON, 60)
+            // the last lesson of the unit still to be done: the unit is finished, and the screen says so
+            lesson(4, Sound.UNIT, 75, unitDone = true)
+            rule.onNodeWithTag("unit-done").assertTextEquals("You have finished this unit.")
+            shot("40-unit-done")
+            // the phone is turned: the screen still says it, and nothing is heard again
+            rule.activityRule.scenario.recreate()
+            rule.onNodeWithTag("unit-done").assertIsDisplayed()
+            assertHeard()
+            // done again, the same lesson finishes nothing: the unit was finished already
+            lesson(4, Sound.LESSON, 85)
+
+            // the next day begins at nothing. A lesson done again is worth 10 points: the second one reaches the
+            // goal. A lesson that both finishes a unit and reaches the goal makes the unit's sound alone.
+            rule.runOnUiThread { vm.clock = { day.plusDays(1) } }
+            lesson(0, Sound.LESSON, 10)
+            lesson(1, Sound.GOAL, 20)
+            lesson(2, Sound.LESSON, 30)
+            rule.runOnUiThread { vm.clock = { day.plusDays(2) }; vm.setUnlockAll(true) }
+            val second = vm.content!!.units[1]
+            for (n in 0 until second.lessons) {
+                rule.runOnUiThread { vm.tab(Screen.Path); vm.startLesson(1, n) }
+                rule.waitForIdle()
+                // 15 points each: the second reaches the goal, the last finishes the unit
+                play(vm, end = when (n) { second.lessons - 1 -> Sound.UNIT; 1 -> Sound.GOAL; else -> Sound.LESSON })
+            }
+            assertTrue("the second unit has more than two lessons", second.lessons > 2)
+            // with a goal of 10 points, the one lesson that finishes a unit also reaches the goal: one sound, the unit's
+            rule.runOnUiThread { vm.clock = { day.plusDays(3) }; vm.setDailyGoal(10) }
+            val third = vm.content!!.units[2]
+            for (n in 0 until third.lessons - 1) {
+                rule.runOnUiThread { vm.tab(Screen.Path); vm.startLesson(2, n) }
+                rule.waitForIdle()
+                play(vm, end = if (n == 0) Sound.GOAL else Sound.LESSON)
+            }
+            rule.runOnUiThread { vm.clock = { day.plusDays(4) }; vm.tab(Screen.Path); vm.startLesson(2, third.lessons - 1) }
+            rule.waitForIdle()
+            assertEquals(0, vm.progress.xpOn(vm.clock()))
+            play(vm, end = Sound.UNIT)
+            assertTrue("the day's goal was reached by the same lesson", vm.progress.xpOn(vm.clock()) >= 10)
+
+            // a build without the sounds: the screen still says that the unit is finished, in silence
+            Extras.sounds = false
+            val fourth = vm.content!!.units[3]
+            for (n in 0 until fourth.lessons) {
+                rule.runOnUiThread { vm.tab(Screen.Path); vm.startLesson(3, n) }
+                rule.waitForIdle()
+                play(vm)
+            }
+            assertTrue((vm.screen as Screen.LessonDone).unitDone)
+            rule.onNodeWithTag("unit-done").assertIsDisplayed()
+        } finally {
+            Extras.sounds = had
+        }
+    }
+
+    /**
+     * The screen that ends a lesson holds one line more when the lesson finished its unit, and two lines for it
+     * on a narrow screen in large text, with the two lines of a lesson in which something was missed. The screen
+     * here is 568 dp high: a phone of 640 dp less the bars at its top and its foot, which this test does not
+     * draw. "Continue" is whole and large enough for a finger, and everything above it can be reached.
+     */
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-480dpi")
+    fun aFinishedUnitInLargeTextOnANarrowScreen() {
+        waitForTag("path")
+        val vm = vm()
+        val unit = vm.content!!.units[0]
+        // every lesson of the first unit but the last, answered without the screen
+        rule.runOnUiThread {
+            for (n in 0 until unit.lessons - 1) {
+                vm.startLesson(0, n)
+                while (vm.session != null) {
+                    vm.answered(true)
+                    vm.next()
+                }
+                vm.tab(Screen.Path)
+            }
+            vm.startLesson(0, unit.lessons - 1)
+        }
+        rule.waitForIdle()
+        assertTrue(play(vm, missOnce = true, end = Sound.UNIT) > 3)
+        val done = vm.screen as Screen.LessonDone
+        assertTrue(done.unitDone)
+        assertEquals(1, done.mistakes)
+        val density = rule.activity.resources.displayMetrics.density
+        val button = rule.onNodeWithTag("continue").assertIsDisplayed().fetchSemanticsNode()
+        assertTrue("Continue is cut off", button.boundsInRoot.width >= button.size.width - 1 && button.boundsInRoot.height >= button.size.height - 1)
+        assertTrue("Continue is ${button.size.height / density} dp high", button.size.height >= 48 * density - 1)
+        assertTrue("Continue stands on the screen", button.boundsInRoot.bottom <= rule.onRoot().fetchSemanticsNode().size.height)
+        for (tag in listOf("done-title", "unit-done", "xp-earned", "streak", "xp-today")) {
+            val node = rule.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().fetchSemanticsNode()
+            assertTrue("$tag is cut off", node.boundsInRoot.height >= node.size.height - 1)
+            assertTrue("$tag lies under Continue", node.boundsInRoot.bottom <= button.boundsInRoot.top + 1)
+        }
+        shot("41-unit-done-narrow-large")
+    }
+
     @Test
     fun constructionsAndScansionComeBackUnlessSwitchedOff() {
         waitForTag("path")
@@ -2377,7 +2542,8 @@ class AppWalkthroughTest {
         // one board of pairs and one table. This line used to ask for five at least, and failed by chance; the
         // builder promises no least number, only never more than its size.
         assertTrue("a review has $planned exercises", planned <= ReviewBuilder.SIZE)
-        val steps = play(vm, shots = "23-review", missOnce = true)
+        // the first points of that day, and fewer than the goal: the review ends with the lesson's sound
+        val steps = play(vm, shots = "23-review", missOnce = true, end = Sound.LESSON)
         assertEquals(planned + 1, steps)
         val done = vm.screen as Screen.LessonDone
         assertEquals(Activity.REVIEW, done.activity)
@@ -2397,7 +2563,9 @@ class AppWalkthroughTest {
         rule.onNodeWithTag("drill-decl1.porta").performScrollTo().performClick()
         rule.waitForIdle()
         assertEquals(Activity.DRILL, vm.session!!.activity)
-        assertEquals(5, play(vm, shots = "26-drill"))
+        // the review's 10 points and the drill's 10 make the day's 20: a drill reaches the goal as a lesson does
+        assertEquals(5, play(vm, shots = "26-drill", end = Sound.GOAL))
+        assertEquals(20, vm.progress.xpOn(later))
         assertEquals(Activity.DRILL, (vm.screen as Screen.LessonDone).activity)
         rule.onNodeWithTag("continue").performClick()
 
@@ -2440,8 +2608,11 @@ class AppWalkthroughTest {
         shot("30-question-missed")
         rule.onNodeWithTag("continue").performClick()
         rule.waitForIdle()
-        assertEquals(questions.total, play(vm))
+        // the day's goal was reached already, by the review and the drill: a reading ends with the lesson's
+        // sound, and finishes no unit
+        assertEquals(questions.total, play(vm, end = Sound.LESSON))
         assertEquals(Activity.READING, (vm.screen as Screen.LessonDone).activity)
+        assertFalse((vm.screen as Screen.LessonDone).unitDone)
         assertEquals(xpBefore + 15, vm.progress.totalXp)
         assertEquals(1, vm.progress.passagesRead["john-1"])
         shot("30-reader-done")

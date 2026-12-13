@@ -116,7 +116,7 @@ installed. After 14 days the Console lets you apply for production access.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc17`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc18`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 
@@ -142,11 +142,14 @@ a few hours to a few days.
   and driven by `adb`, on one phone
   ([device test 2](../reports/device-2.md)), which is not the same thing.
 - The sounds for an answer, new in 1.0-rc13, ran on a phone on 2026-12-12,
-  shrunk and not ([device test 3](../reports/device-3.md)); what they are
-  like to hear is not written down yet
-  ([roadmap R8](../reports/roadmap-r8.md)). Listen to the candidates in
-  `studies/sounds/index.html` and to the app on a phone, with the phone
-  set to silent too, before an upload.
+  shrunk and not ([device test 3](../reports/device-3.md)), and the owner
+  heard its three sounds there and keeps them (2026-12-13). The three
+  sounds added in 1.0-rc18, for a finished unit, the day's goal reached
+  and a stage passed in the placement test, played on an emulator and
+  were heard by nobody ([roadmap R8](../reports/roadmap-r8.md)). Listen
+  to their candidates in `studies/sounds/index.html` and to the app on a
+  phone before an upload. All six now sound while the phone is set to
+  silent or to vibrate, if the media volume is up.
 - The Latin read aloud, new in 1.0-rc14, ran on the same phone that day
   in a build with the pack. The owner found its voice very robotic and
   chose another, Kokoro's Italian voice, in a man's and a woman's

@@ -2,6 +2,11 @@
 
 Version 1.0-rc13, 2026-12-08.
 
+**Heard and kept by the owner on 2026-12-13, and three sounds added
+that day in version 1.0-rc18, which nobody has heard**: the section
+"What the owner said, and what changed" below. What follows here is the
+report as it was written for 1.0-rc13.
+
 **Built and tested, not finished.** This item was built in a session that
 ran in the cloud: it could reach no phone and no emulator, and it cannot
 hear. So the app with its sounds has been tested on the JVM and has not
@@ -399,7 +404,171 @@ was not checked".
 Both rounds said what this report says: the change has not run on a
 device.
 
+## What the owner said, and what changed: 1.0-rc18, 2026-12-13
+
+The owner has had the app with its sounds on the phone since
+2026-12-12. On 2026-12-13 the open questions of this report were put to
+the owner as cards, and each was answered (decision 24 of the plan):
+
+- **The three sounds:** "They will do." They are kept as chosen on
+  paper, `right-1`, `wrong-1` and `lesson-1`. R8 has been heard.
+- **A sound at every pair of the board:** yes, as it is.
+- **The placement test:** its answers keep their sounds, as they are.
+- **The phone on silent:** "use media sound as indicator and not ringtone
+  sound". Asked whether that holds for these sounds as it does for the
+  reading aloud, the owner chose "Yes, media volume alone".
+- **More:** to "can we add some more?" the owner chose "More moments with
+  a sound": new sounds for things that were silent, "for example a unit
+  finished, a streak day reached, or a stage passed in the placement
+  test".
+
+Two things were built from that, in version 1.0-rc18.
+
+**The media volume alone decides.** The app no longer asks the ringer
+before a sound: the line in `PhoneSounds.play` is gone, and with it the
+decision of this report that a silent phone is a quiet app. The sounds
+are played as before, as game sounds at the media volume, with no audio
+focus and at half strength beside a screen reader. The switch in Profile
+turns them off, and its text says that they follow the media volume
+alone, on silent and on vibrate too. The test that held the old rule,
+`thePhoneIsQuietWhenItIsSetToSilentOrToVibrate`, was turned round and
+is now `thePhonePlaysWhateverTheRingerIsSetTo`: a check was changed
+here, and it was changed because the owner changed what is wanted, not
+to make it pass.
+
+**Three more moments have a sound of their own** (decision 25):
+
+| Moment | When | The file | Length |
+|---|---|---|---|
+| A unit finished | The lesson that ends was the last of its unit still to be done. The screen at its end says "You have finished this unit." under the unit's name | `sound_unit.wav` (`unit-1`: four quick notes climbing into a held chord) | 1.12 s |
+| The day's goal reached | The points of the lesson, review, drill or reading that ends bring the day from under the goal set in Profile to it or past it | `sound_goal.wav` (`goal-1`: two short notes and a bell above them) | 0.62 s |
+| A stage passed in the placement test | The learner goes on from the answer that was the sixth right one of the stage | `sound_stage.wav` (`stage-1`: two notes, a wide step up, the second ringing) | 0.48 s |
+
+- **The end of a lesson makes one sound and never two.** The unit's
+  comes before the goal's, and the goal's before the lesson's own. A
+  lesson that both finishes a unit and reaches the goal makes the unit's
+  sound alone.
+- **A unit is finished once.** Done again, its last lesson has the
+  lesson's own sound, and the screen does not say that the unit is
+  finished.
+- **The goal is reached once a day.** The lessons after it have the
+  lesson's sound again.
+- **The placement test still ends in silence when it ends on a stage
+  not passed.** A test that ends because its last stage was passed ends
+  with that stage's sound.
+- **"A streak day reached" became "the day's goal reached": the
+  session's change to one of the owner's examples, for the owner to
+  see.** In this app a day counts for the streak with its first point,
+  so a sound for the streak day would be heard at the first lesson of
+  every day in place of the lesson's own, and a learner who does one
+  lesson a day would never hear the lesson's sound again. The day's
+  goal is a moment the screen already shows, as the bar that fills. If
+  the streak day was meant, it is a change of a few lines in
+  `AppViewModel.finished`.
+- **Nine more candidates** are on the page `studies/sounds/index.html`,
+  three for each of the three new sounds, and the build plays the first
+  of each. That choice was made on paper, as the first was: **nobody
+  has heard any of the nine.** By decision 14 the owner listens before
+  they are kept. The page now says which sounds were heard and kept and
+  which were not.
+- The app's six files are 110,664 bytes together (the three were
+  39,492), and stay in the base install. The two heard at every answer
+  are still the shortest. The pipeline's test of their size held the
+  three under 50 KB; its bound was moved to 120 KB for the six, and it
+  now also holds each of the two answer sounds under 10 KB.
+- The line in Profile was first written at six lines of small print; it
+  was cut to five after it was seen on the emulator.
+- **The screen that ends a lesson now scrolls above its button.** The
+  review reckoned that the new line would leave "Continue" too little
+  room on a small screen in large text. A test was written for a screen
+  320 dp wide and 568 dp high at text size 1.5, with a unit finished and
+  one answer missed, and it failed: "Continue" was 33 dp high. What the
+  lesson brought now stands in a part of the screen that scrolls, and
+  the button keeps its place and its size under it; the test passes
+  (`aFinishedUnitInLargeTextOnANarrowScreen`).
+
+**How it was checked.** On the computer: the app's 116 tests pass
+(`./gradlew :app:testDebugUnitTest`; there were 114. Of the two new
+ones, `aFinishedUnitAndTheDaysGoalHaveSoundsOfTheirOwn` plays the first
+unit through and names the sound of each lesson's end, then a second
+day, a unit whose last lesson also reaches the goal, and a build
+without the sounds; the other is the test of the narrow screen above.
+The walkthrough's helper that plays a session to its end no longer
+names the lesson's sound outright: it works the sound out from the
+points before and after and from what the screen says, and refuses a
+finished unit after anything but a lesson. The tests of a review, a
+drill and a reading name theirs outright: the lesson's sound for the
+review and the reading, the goal's for the drill that brings the day to
+20 points); the placement test's own test now expects the stage's sound at
+each sixth right answer and silence at a test failed; the pipeline's 173
+tests pass (24 skipped), and hold the eighteen candidates, the page and
+the six files to the script; the app compiles without its extras
+(`-Pfeatures=none`). The accessibility report is empty.
+
+On the emulator (Android 16), in the debug build of 1.0-rc18, with the
+ringer first set to silent (the emulator's own setting, read before and
+put back after): the smoke test passed; then the last lesson of unit 1
+still to be done was played to its end. The phone's own record of
+players (`dumpsys audio`) shows one start for a wrong pair, one for
+each of five right pairs, one for each of eleven right answers and one
+at the end: eighteen for eighteen moments, all with the ringer silent.
+The sound system's record (`dumpsys media.audio_flinger`) gives the
+length of each: 3,520 samples for a right answer (0.22 s), 4,160 for
+the wrong pair (0.26 s), and 17,920 at the end (1.12 s), which is the
+unit's sound and not the lesson's. The screen said "You have finished
+this unit.", and the path then offered unit 2. That lesson also brought
+the day from 10 points to 25, past the goal of 20, and one sound was
+played, the unit's. With the switch in Profile off, a wrong and a right
+pair started nothing. With the daily goal set to 30 (and put back to 20
+after), a lesson done again brought the day from 25 to 35, and its end
+was 9,920 samples long (0.62 s): the goal's sound. In the placement
+test the sixth right answer was followed, on "Continue", by a sound of
+7,680 samples (0.48 s): the stage's. The test was then left, which
+records nothing. The shrunk release of 1.0-rc18 passed the smoke test
+on the same emulator, holds six sound files, and played the right and
+the wrong sound on a board of pairs. After the end screen was made to
+scroll, the shrunk release was built again and put on the emulator: a
+review played to its end showed "Review complete" in the middle of the
+screen with "Continue" at its foot, as before, and ended with the
+lesson's sound (12,000 samples; the day's goal had been reached
+already); the smoke test passed again. The crash log was empty
+throughout.
+
 ## What was not checked
+
+**Added on 2026-12-13, with 1.0-rc18.** The owner has heard the three
+sounds of the first build in the app, on a phone, and keeps them: the
+second item below no longer holds for those three. It holds in full for
+the three sounds added in 1.0-rc18:
+
+- **Nobody has heard the three new sounds, or their nine candidates.**
+  A session measured them: short, no louder than the others, no click.
+  Whether the unit's sound is too long or too proud at 1.12 seconds,
+  whether the goal's and the stage's are told apart from the lesson's,
+  and whether six sounds are too many, are for the owner's ear.
+- **The three new sounds were not reached in the shrunk release.** On
+  the emulator they were seen in the debug build. The shrunk release
+  passed the smoke test, holds the six files and played the right and
+  the wrong sound; a unit finished, the goal reached and a stage passed
+  were not played in it.
+- **1.0-rc18 has not run on a phone.** It ran on one emulator. The
+  owner's phone has 1.0-rc17, where the sounds are still quiet on
+  vibrate, which is how that phone is kept.
+- **The ringer was set to silent on the emulator, not to vibrate and
+  not to "Do not disturb"**, and not on a phone. Headphones, a
+  Bluetooth speaker, a call and music playing were not tried, as
+  before.
+- **With TalkBack on, the end of a lesson now has a longer sound** at
+  half strength while the screen reader reads the new screen. That was
+  not listened to.
+- A day's goal reached by a review or a reading was not played, in a
+  test or on a device: the tests reach it by a lesson and by a drill,
+  and the code is the same for all four. On the emulator the goal was
+  reached by a lesson.
+- The new line "You have finished this unit." was seen on the emulator
+  at the ordinary text size on one screen. In large text on a narrow
+  screen, where the end screen now scrolls, it was seen in a test on
+  the computer and its picture, and on no emulator and no phone.
 
 **Added on 2026-12-12, after [device test 3](device-3.md).** The app with
 its sounds has now run on a phone (a Samsung with Android 17), in the
@@ -475,3 +644,11 @@ that. On the owner's computer:
    app, and chooses, or asks for others.
 4. Then this report's last section is brought up to date and R8 is
    marked done in the plan.
+
+**Since 2026-12-13** steps 1 and 3 are done for the first three sounds,
+and the plan says so. What is left is in the section "What the owner
+said, and what changed" and at the head of "What was not checked": the
+owner listens to the nine new candidates and to the app, 1.0-rc18 is
+put on the phone when the owner says so, and of step 2 "Do not
+disturb", the volume keys, the switch kept after the app is closed and
+TalkBack are still to be tried on a phone.

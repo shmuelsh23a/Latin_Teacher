@@ -386,41 +386,52 @@ fun LessonDoneScreen(vm: AppViewModel, content: Content, done: Screen.LessonDone
         Modifier.fillMaxSize().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(Modifier.weight(1f))
-        val headline = when (done.activity) {
-            Activity.LESSON -> R.string.lesson_complete
-            Activity.REVIEW -> R.string.review_complete
-            Activity.DRILL -> R.string.drill_complete
-            Activity.READING -> R.string.reading_complete
-            Activity.PLACEMENT -> R.string.placement_title
+        // What the lesson brought stands in the middle and scrolls where it is taller than the screen (a narrow
+        // screen in large text, a finished unit, a miss); "Continue" keeps its place and its size under it.
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            val headline = when (done.activity) {
+                Activity.LESSON -> R.string.lesson_complete
+                Activity.REVIEW -> R.string.review_complete
+                Activity.DRILL -> R.string.drill_complete
+                Activity.READING -> R.string.reading_complete
+                Activity.PLACEMENT -> R.string.placement_title
+            }
+            Text(stringResource(headline), style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.heading().testTag("done-title"))
+            if (done.label.isNotEmpty()) {
+                Text(done.label, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            }
+            if (done.unitDone) {
+                Text(stringResource(R.string.unit_complete), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp).testTag("unit-done"))
+            }
+            Spacer(Modifier.height(28.dp))
+            Text(stringResource(R.string.xp_earned, done.xp), style = MaterialTheme.typography.displaySmall,
+                fontWeight = FontWeight.Bold, modifier = Modifier.testTag("xp-earned"))
+            if (done.activity != Activity.READING) {
+                Text(
+                    text = if (done.mistakes == 0) stringResource(R.string.no_mistakes)
+                    else stringResource(R.string.mistakes_repeated, done.mistakes),
+                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp),
+                )
+            }
+            if (done.activity == Activity.REVIEW) {
+                val left = progress.due(today).size
+                Text(
+                    text = if (left == 0) stringResource(R.string.review_none_left)
+                    else pluralStringResource(R.plurals.review_left, left, left),
+                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp).testTag("review-left"),
+                )
+            }
+            Spacer(Modifier.height(24.dp))
+            DayBar(progress, today)
         }
-        Text(stringResource(headline), style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.heading().testTag("done-title"))
-        if (done.label.isNotEmpty()) {
-            Text(done.label, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
-        }
-        Spacer(Modifier.height(28.dp))
-        Text(stringResource(R.string.xp_earned, done.xp), style = MaterialTheme.typography.displaySmall,
-            fontWeight = FontWeight.Bold, modifier = Modifier.testTag("xp-earned"))
-        if (done.activity != Activity.READING) {
-            Text(
-                text = if (done.mistakes == 0) stringResource(R.string.no_mistakes)
-                else stringResource(R.string.mistakes_repeated, done.mistakes),
-                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp),
-            )
-        }
-        if (done.activity == Activity.REVIEW) {
-            val left = progress.due(today).size
-            Text(
-                text = if (left == 0) stringResource(R.string.review_none_left)
-                else pluralStringResource(R.plurals.review_left, left, left),
-                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp).testTag("review-left"),
-            )
-        }
-        Spacer(Modifier.height(24.dp))
-        DayBar(progress, today)
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(12.dp))
         Button(onClick = { vm.back() }, modifier = Modifier.fillMaxWidth().testTag("continue")) {
             Text(stringResource(R.string.continue_))
         }

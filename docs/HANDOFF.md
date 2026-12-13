@@ -27,6 +27,10 @@ at the owner's word** (see "the two voices", below).
 the app's code: **the sound is in the app itself**, in every build that
 has the feature `readAloud`, and the switch `-PreadAloudPack` is gone
 (decision 23 of the plan; "the sound in the app itself", below).
+**1.0-rc18** (the same day) follows the owner's answers to the open
+questions (decisions 24 and 25): the sounds for an answer follow the
+media volume alone, and three more moments have a sound ("the owner's
+answers", below).
 
 What that session did, each with its report:
 
@@ -137,8 +141,8 @@ woman's voice (decision 19 of the plan)**: Kokoro's Italian voices
 Nicola (`im_nicola`, the one on the page) and Sara (`if_sara`). The
 owner said yes to a session in the cloud that makes the pack in both,
 with a choice in Profile. The pack on `main` is still eSpeak
-NG's. The owner has said nothing yet of the three sounds for an answer:
-in the plan R8 stays "awaiting the owner's ear".
+NG's. The owner had said nothing then of the three sounds for an answer
+(on 2026-12-13: "They will do"; decision 24).
 
 **The two voices: that session ran on 2026-12-12, and its work is
 version 1.0-rc16, built on the branch `claude/confident-cori-3zauul`
@@ -196,14 +200,43 @@ a messaging app was in front; see the report, and the trap in section
 5.4, and has been uploaded nowhere. The whole is in
 [reports/roadmap-r9-voices.md](reports/roadmap-r9-voices.md), "The
 sound in the app itself". What it leaves: ask the owner whether the
-store's listing should speak of the reading aloud.
+store's listing should speak of the reading aloud. (Asked and answered
+the same day: yes, text and pictures. See the next paragraph.)
+
+**The owner's answers, and 1.0-rc18: 2026-12-13.** The questions that
+the reports had left for the owner were shown as cards, and each was
+answered; decision 24 of the plan has every answer. In short: the three
+sounds for an answer "will do" and are kept, so **R8 is heard**; a sound
+at every pair and the sounds of the placement test stay; the phone's
+media volume decides and not its ringer, for the reading (decision 18,
+now on silent too) and, since 1.0-rc18, for the answer sounds; Sara's
+level, the sentence in Profile and one text in ten without a button
+stand; a lesson half done is to be kept when the app is closed; the
+store's listing is to show the reading aloud; the two old cloud branches
+were deleted on GitHub. To "can we add some more?" the owner chose more
+moments with a sound, and **1.0-rc18 gives three a sound of their own**:
+a unit finished, the day's goal reached, a stage passed in the placement
+test (decision 25; [reports/roadmap-r8.md](reports/roadmap-r8.md), "What
+the owner said, and what changed"). It was tested (116 tests) and **ran
+on the emulator: in the debug build, with the ringer set to silent, each
+of the three new sounds was seen to start at its moment, told from the
+others by its length** (the trap "which sound was it" in section 6 says
+how); the shrunk release passed the smoke test there and played the
+right and the wrong sound, and the three new sounds were not reached in
+it. The screen that ends a lesson now scrolls above its button: the new
+line "You have finished this unit." had squeezed "Continue" on a small
+screen in large text, which the review found and a test now holds. **It has not run on a phone, and nobody has heard the three new
+sounds**: nine candidates wait on `studies/sounds/index.html`. One of
+the owner's examples was changed by the session, "a streak day reached"
+into the day's goal reached, and the owner is to be told (the report
+says why).
 
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
 whenever the media volume is up (decision 18 of the plan): 1.0-rc15.**
 `PhoneVoice` in `extras/ReadAloud.kt` no longer asks how the ringer is
-set; `PhoneSounds` still does, so the sounds for an answer are quiet on
-silent and on vibrate as before. It was seen on the emulator in the
+set; `PhoneSounds` still did then, so the sounds for an answer stayed
+quiet on silent and on vibrate until 1.0-rc18. It was seen on the emulator in the
 shrunk release (ringer on vibrate, silent and sound: the reading plays
 in all three, the answer's sound only in the last) and **not on the
 phone, which could no longer be reached and still has 1.0-rc14**. The
@@ -226,8 +259,9 @@ still has 1.0-rc11.
    "Wireless debugging": `adb mdns services` shows the port, which
    changes, and the phone drops off the network when it is left alone;
    it locks after 30 seconds, so ask before lengthening its screen
-   timeout, and before switching its ringer from vibrate (needed now
-   only to hear the sounds for an answer), and put both back. The button
+   timeout, and before switching its ringer from vibrate (needed for
+   nothing since 1.0-rc18: the sounds for an answer follow the media
+   volume too), and put both back. The button
    has no text: `device.sh tapt "Listen to the Latin"`.
    - **Done on 2026-12-13, on the emulator and then on the owner's
      phone**: the branch's tests; on the emulator both builds with the
@@ -293,10 +327,9 @@ still has 1.0-rc11.
      2026-12-13: "Both voices sound good, much better than before". So
      both voices stay; Sara's level, the short texts and the sentence of
      the button were not spoken of singly.
-   - **Ask the owner whether the phone set to silent should read too**
-     (it does now, like vibrate), and what the three sounds for an
-     answer were like; write the answers into `reports/device-3.md` and
-     the two roadmap reports.
+   - (Asked and answered on 2026-12-13, decision 24: the phone set to
+     silent reads too, the three sounds for an answer "will do", and
+     since 1.0-rc18 they follow the media volume as the reading does.)
    - Not reached on the phone, for R8: silent and "Do not disturb"; the
      volume keys; that the switch in Profile is still off after the app
      is closed and opened; turning the phone at the end of a lesson.
@@ -314,11 +347,14 @@ still has 1.0-rc11.
      the way of the voice is the question; R9's reading starts when the
      button is activated, and whether TalkBack's own voice talks over its
      beginning is the question.
-   - **Have the owner listen to R8**: to the nine candidates in
-     `studies/sounds/index.html` (opened from disk in a browser), then
-     to the app on the phone. R8's build uses `right-1`, `wrong-1` and
-     `lesson-1`, chosen without hearing them; another choice is one line
-     in `tools/make_sounds.py` (`CHOSEN`) and a run of the script. For
+   - **Have the owner listen to the three new sounds of R8**: to their
+     nine candidates in `studies/sounds/index.html` (opened from disk in
+     a browser), then to the app on the phone, which needs 1.0-rc18 put
+     on it. The build uses `unit-1`, `goal-1` and `stage-1`, chosen
+     without hearing them; another choice is one line in
+     `tools/make_sounds.py` (`CHOSEN`) and a run of the script. (The
+     first three, `right-1`, `wrong-1` and `lesson-1`, the owner heard
+     in the app and keeps.) For
      R9 the owner has chosen (above) and has heard the app in the two chosen voices,
      which the phone has since 2026-12-13, and finds both good. Do not make a pack
      here in another voice meanwhile.
@@ -343,9 +379,8 @@ still has 1.0-rc11.
      checked, and mark each item done in the plan only when the owner's
      ear has said yes.
 1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)):
-   114 app tests, about six minutes, and 173 pipeline tests, of which 24 skip
-   where the sources are not at hand (on `main`, which has 1.0-rc15:
-   105 and 166, of which 24 skip). Both should pass before anything is
+   116 app tests, about six minutes, and 173 pipeline tests, of which 24 skip
+   where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
    On the owner's phone use Wi-Fi ("Wireless debugging"; the phone is
@@ -382,8 +417,8 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc17** (versionCode 27), on `main` since 2026-12-13
-  (1.0-rc16 came the same day, 1.0-rc15 on 2026-12-12). It
+- **Version 1.0-rc18** (versionCode 28), on `main` since 2026-12-13
+  (1.0-rc16 and 1.0-rc17 came the same day, 1.0-rc15 on 2026-12-12). It
   is a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
@@ -399,8 +434,9 @@ an email address. See the working rules in section 2.
   took as one, was deleted on GitHub on 2026-12-13 at the owner's
   word; a copy of it is still in the checkout on the owner's computer,
   and nothing needs it. Two older branches of cloud sessions,
-  `claude/kind-wright-zlztwg` and `claude/serene-lamport-80hryq`, are
-  still on GitHub; `main` has every commit of theirs. The build on GitHub
+  `claude/kind-wright-zlztwg` and `claude/serene-lamport-80hryq`, were
+  deleted on GitHub the same day, also at the owner's word; `main` has
+  every commit of theirs. GitHub now holds `main` alone. The build on GitHub
   (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10;
   the push of 1.0-rc11 started it again and that of 1.0-rc12 does too;
   neither run was watched. A push to a branch other than `main` does not
@@ -419,8 +455,9 @@ an email address. See the working rules in section 2.
   (code shrinking) are done; each has a report in [reports/](reports/).
   On 2026-12-08 the owner added two: **R8, sounds for an answer**, and
   **R9, the Latin read aloud**. R8 is built and tested, ran on a phone on
-  2026-12-12 and **awaits the owner's ear**
-  ([report](reports/roadmap-r8.md)); it is not done. R9 is built, merged
+  2026-12-12, and **the owner heard its three sounds and keeps them**
+  (2026-12-13, decision 24); the three sounds that 1.0-rc18 added have
+  been heard by nobody ([report](reports/roadmap-r8.md)). R9 is built, merged
   at the owner's word, ran on the same phone, and has the pack in
   the voices the owner chose that day which ran on an emulator and on that phone on 2026-12-13 and
   is on `main` since that day
@@ -741,7 +778,8 @@ and every surprise of the last one.
 - **The sounds are the second extra** (roadmap R8), and the first that
   lives while the app runs. The view model holds one `Extras.Running`,
   tells it what happens in a lesson (`mark(Moment.RIGHT)`, `WRONG`,
-  `LESSON_DONE`) and closes it at the end; the switches in Profile are
+  `LESSON_DONE` and, since 1.0-rc18, `UNIT_DONE`, `GOAL_REACHED` and
+  `STAGE_PASSED`) and closes it at the end; the switches in Profile are
   drawn through it. An extra that must be made ready and let go belongs
   there; what an extra asks of the screen itself goes through
   `Extras.onScreen` (the sounds ask that the volume keys set the media
@@ -757,8 +795,8 @@ and every surprise of the last one.
   Robolectric's `SoundPool`, which plays nothing: **no test can tell
   whether a sound is heard**.
 - **The sounds are made by a script, byte for byte.** `python3
-  tools/make_sounds.py` writes the nine candidates, the page that plays
-  them (`studies/sounds/`) and the three files the app plays
+  tools/make_sounds.py` writes the eighteen candidates, the page that plays
+  them (`studies/sounds/`) and the six files the app plays
   (`app/src/main/res/raw/`); `pipeline/tests/test_sounds.py` fails when a
   file in the repository is not what the script makes. So a sound is
   changed in the script, never by hand, and never replaced with a file
@@ -963,6 +1001,17 @@ and every surprise of the last one.
   your own ask `device.sh front`, read `dumpsys window` for
   `mCurrentFocus` if the app is not there, take no picture, send
   nothing more, and ask the owner.
+- **Which sound was it: the device can say.** `dumpsys audio` shows
+  that the app's short-sound player started (`player piid:N
+  event:started`, N from the line `new player ... package:org.latinteacher.app
+  type:android.media.SoundPool`), not which sound. `dumpsys
+  media.audio_flinger`, the lines `AT::add` of the app's uid, gives the
+  length of each in samples at 16,000 a second: 3,520 a right answer,
+  4,160 a wrong one, 12,000 a lesson, 17,920 a unit, 9,920 the day's
+  goal, 7,680 a stage (seen on the emulator, 1.0-rc18). On the
+  emulator the ringer is set with `cmd audio set-ringer-mode
+  SILENT|VIBRATE|NORMAL`; the same command printed nothing on the
+  owner's phone, where `settings get global mode_ringer` reads it.
 - **The size of a debug APK is not always what it holds.** Built after
   a build with other contents (another `-Pfeatures`), the file keeps the
   larger size: 76.1 MB for a build that holds 22.2. Sum the entries, or
@@ -1000,9 +1049,9 @@ The roadmap (PLAN.md, section 8) has two items, both asked for by the
 owner on 2026-12-08: **R8, sounds for an answer** (small; a module named
 `sounds`), and **R9, the Latin read aloud** (large; a sound pack). Both
 turn on something for the owner to listen to, since a session cannot
-hear. **R8 is built and waits for exactly that**: nine candidate sounds
-on a page, and a build that has run on a phone and been judged by nobody
-(the top of this file says what to do). **R9 is built, and the owner has
+hear. **R8 is built and heard**: the owner keeps its three sounds
+(decision 24), and asked for more moments with a sound; 1.0-rc18 has
+three, which nobody has heard yet (decision 25; the top of this file). **R9 is built, and the owner has
 heard it and chosen another voice**: the pack is made in it, a man's
 and a woman's, and is on `main` since 2026-12-13; the owner heard both
 that day and finds them good (the top of this file). R1 to R7 are
@@ -1074,15 +1123,16 @@ Smaller things left open:
   developer mode to the computer lets a session do the rest.
 - Switch TalkBack on and listen to one lesson. Everything known about it
   is read from its log.
-- **Listen to the sounds and choose** (R8): open
-  `studies/sounds/index.html` in a browser, play the three candidates for
-  each of the three sounds, and say which to keep, or that none will do.
-  Then hear them in the app, where they follow one another quickly. The
-  report asks five more things of the owner's ear: whether a board of
-  pairs should sound at every pair, whether the sounds should follow the
-  media volume, whether they are welcome beside TalkBack, whether the
-  placement test should be silent, and whether MIT is the licence wanted
-  for them.
+- **Listen to the three new sounds and choose** (R8, decision 25): open
+  `studies/sounds/index.html` in a browser, play the three candidates
+  for a finished unit, for the day's goal reached and for a stage
+  passed in the placement test, and say which to keep, or that none
+  will do, or that a moment should have no sound. Then hear them in the
+  app. Say also whether "a streak day reached" was meant as the day's
+  goal, which is what was built, or as the first lesson of the day.
+  (The first three sounds were heard and kept on 2026-12-13. Still
+  unanswered from the report: whether the sounds are welcome beside
+  TalkBack, and whether MIT is the licence wanted for them.)
 - **Listen to the voices and choose, or drop the item** (R9): open
   `studies/voices/index.html` in a browser and hear the twenty sentences
   in each voice; then hear the app read on the phone. Say whether the

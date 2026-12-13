@@ -16,7 +16,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.latinteacher.app.R
 
-/** The learner's switch for the sounds: what they are, and when the app is quiet all the same. */
+/** The learner's switch for the sounds: what they are, and which volume they follow. */
 @Composable
 internal fun SoundsSetting(on: Boolean, onChange: (Boolean) -> Unit) {
     // the whole row is the switch: its label is read with it, and all of it can be tapped

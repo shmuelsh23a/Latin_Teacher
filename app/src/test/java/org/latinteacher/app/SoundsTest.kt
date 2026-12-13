@@ -58,23 +58,24 @@ class SoundsTest {
             assertEquals(listOf(sound to 1f), played())
             shadowOf(pool!!).clearPlayed()
         }
-        // three different files, so that no two moments sound alike
-        assertEquals(3, Sound.entries.map { it.file }.toSet().size)
+        // six different files, so that no two moments sound alike
+        assertEquals(6, Sound.entries.map { it.file }.toSet().size)
     }
 
+    /**
+     * The media volume alone decides (docs/PLAN.md, decision 24, the owner's on 2026-12-13). Until 1.0-rc17 this
+     * test held the opposite: that nothing is played while the phone is set to silent or to vibrate.
+     */
     @Test
-    fun thePhoneIsQuietWhenItIsSetToSilentOrToVibrate() {
+    fun thePhonePlaysWhateverTheRingerIsSetTo() {
         val phone = phone()
-        for (mode in listOf(AudioManager.RINGER_MODE_SILENT, AudioManager.RINGER_MODE_VIBRATE)) {
+        for (mode in listOf(AudioManager.RINGER_MODE_SILENT, AudioManager.RINGER_MODE_VIBRATE, AudioManager.RINGER_MODE_NORMAL)) {
             audio.ringerMode = mode
             for (sound in Sound.entries) phone.play(sound)
             worker.run()
-            assertEquals("ringer mode $mode", emptyList<Any>(), played())
+            assertEquals("ringer mode $mode", Sound.entries.map { it to 1f }, played())
+            shadowOf(pool!!).clearPlayed()
         }
-        audio.ringerMode = AudioManager.RINGER_MODE_NORMAL
-        phone.play(Sound.WRONG)
-        worker.run()
-        assertEquals(listOf(Sound.WRONG to 1f), played())
     }
 
     @Test
@@ -125,7 +126,7 @@ class SoundsTest {
         Sounds.makePlayer = { PhoneSounds(it, third) { throw RuntimeException("no audio on this phone") } }
         val sounds = Sounds(app)
         Moment.entries.forEach(sounds::play)
-        assertEquals("making ready, and three sounds to play", 4, third.waiting.size)
+        assertEquals("making ready, and six sounds to play", 7, third.waiting.size)
         // each is tried and fails: that this returns, and throws nothing, is the check
         third.run()
     }
@@ -145,7 +146,7 @@ class SoundsTest {
         val sounds = Sounds(app)
         assertTrue("on, until it is switched off", sounds.on)
         Moment.entries.forEach(sounds::play)
-        assertEquals(listOf(Sound.RIGHT, Sound.WRONG, Sound.LESSON), asked.sounds)
+        assertEquals(listOf(Sound.RIGHT, Sound.WRONG, Sound.LESSON, Sound.UNIT, Sound.GOAL, Sound.STAGE), asked.sounds)
 
         sounds.switch(false)
         asked.sounds.clear()

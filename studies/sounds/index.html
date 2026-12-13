@@ -17,12 +17,15 @@
 </head>
 <body>
 <h1>Cicero: the sounds for an answer</h1>
-<p>Three candidates for each of the app's three sounds (roadmap item R8). Press a button to hear one.
-The row marked <strong>in the build now</strong> is the one the app plays today. That choice was made
-without hearing any of them: they were made by a script, <code>tools/make_sounds.py</code>, in a session
-that cannot hear, and are measured, not listened to. The choice is yours.</p>
+<p>Three candidates for each of the app's six sounds (roadmap item R8). Press a button to hear one.
+The row marked <strong>in the build now</strong> is the one the app plays today. All were made by a
+script, <code>tools/make_sounds.py</code>, in a session that cannot hear, and are measured, not listened
+to. The first three kinds (a right answer, a wrong answer, a finished lesson) the owner heard in the app
+on a phone on 2026-12-13 and kept. The other three kinds were added that day at the owner's wish for more
+moments with a sound, and <strong>nobody has heard them</strong>: the row in the build was chosen without
+hearing. The choice is yours.</p>
 <p>To choose another, name it to a working session, or change <code>CHOSEN</code> in the script and run
-it: it writes the app's three files and this page again. Listen on the phone's own speaker as well as
+it: it writes the app's six files and this page again. Listen on the phone's own speaker as well as
 here, since a small speaker carries low notes poorly.</p>
 <p id="said" role="status"></p>
 <h2>A right answer</h2>
@@ -42,6 +45,24 @@ here, since a small speaker carries low notes poorly.</p>
 <tr class=used><td><button type="button" data-sound="lesson-1.wav">Play lesson-1</button></td><td>Four notes climbing, the last one held</td><td>0.75 s, 23.5 KB</td><td><strong class="used">in the build now</strong></td></tr>
 <tr><td><button type="button" data-sound="lesson-2.wav">Play lesson-2</button></td><td>Two notes, then a chord</td><td>0.80 s, 25.0 KB</td><td></td></tr>
 <tr><td><button type="button" data-sound="lesson-3.wav">Play lesson-3</button></td><td>Two notes, the second held</td><td>0.65 s, 20.4 KB</td><td></td></tr>
+</table>
+<h2>A finished unit</h2>
+<table>
+<tr class=used><td><button type="button" data-sound="unit-1.wav">Play unit-1</button></td><td>Four quick notes climbing into a held chord</td><td>1.12 s, 35.0 KB</td><td><strong class="used">in the build now</strong></td></tr>
+<tr><td><button type="button" data-sound="unit-2.wav">Play unit-2</button></td><td>Five notes climbing, then one high bell</td><td>1.10 s, 34.4 KB</td><td></td></tr>
+<tr><td><button type="button" data-sound="unit-3.wav">Play unit-3</button></td><td>Two chords, the second brighter</td><td>1.08 s, 33.8 KB</td><td></td></tr>
+</table>
+<h2>The day&#x27;s goal reached</h2>
+<table>
+<tr class=used><td><button type="button" data-sound="goal-1.wav">Play goal-1</button></td><td>Two short notes and a bell above them</td><td>0.62 s, 19.4 KB</td><td><strong class="used">in the build now</strong></td></tr>
+<tr><td><button type="button" data-sound="goal-2.wav">Play goal-2</button></td><td>Two notes together, then a high one</td><td>0.56 s, 17.5 KB</td><td></td></tr>
+<tr><td><button type="button" data-sound="goal-3.wav">Play goal-3</button></td><td>Two small bells, the second higher</td><td>0.58 s, 18.2 KB</td><td></td></tr>
+</table>
+<h2>A stage passed in the placement test</h2>
+<table>
+<tr class=used><td><button type="button" data-sound="stage-1.wav">Play stage-1</button></td><td>Two notes, a wide step up, the second ringing</td><td>0.48 s, 15.0 KB</td><td><strong class="used">in the build now</strong></td></tr>
+<tr><td><button type="button" data-sound="stage-2.wav">Play stage-2</button></td><td>Three notes rising</td><td>0.50 s, 15.7 KB</td><td></td></tr>
+<tr><td><button type="button" data-sound="stage-3.wav">Play stage-3</button></td><td>A slide up, then a bell</td><td>0.46 s, 14.4 KB</td><td></td></tr>
 </table>
 <script>
   // Each button plays the file named on it, which lies beside this page. Nothing is fetched from anywhere else.

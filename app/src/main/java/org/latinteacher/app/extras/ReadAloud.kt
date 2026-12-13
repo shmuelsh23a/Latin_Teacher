@@ -237,7 +237,7 @@ internal class AssetsPack(context: Context) : Pack {
  * - One text at a time: a text asked for stops the one being read, and the same text asked for again is
  *   read again from its beginning.
  * - The reading is played as media, at the volume the phone's volume keys set, and at that volume alone:
- *   the phone set to silent or to vibrate does not silence it, as it silences the sounds of an answer
+ *   the phone set to silent or to vibrate does not silence it, nor, since 1.0-rc18, the sounds of an answer
  *   ([PhoneSounds]). A text is read only when the learner asks for it, and on the first phone that had
  *   the reading, which is kept on vibrate, the button did nothing (docs/PLAN.md, decision 18).
  * - While a text is read the phone is asked to turn other sound down (music, a podcast), and is told when

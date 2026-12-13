@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Make the app's sounds: one for a right answer, one for a wrong answer, one for a finished lesson.
+"""Make the app's sounds: one for a right answer, one for a wrong answer, one for a finished lesson, and since
+1.0-rc18 one for a finished unit, one for the day's goal reached and one for a stage passed in the placement test.
 
-usage: make_sounds.py            write the candidates, the page to listen to, and the app's three files
+usage: make_sounds.py            write the candidates, the page to listen to, and the app's six files
        make_sounds.py --check    write nothing; say whether the files are what this script makes
 
 Every sound is made here from sine waves and nothing else: no recording, no sample and no file from
 anywhere is used, so the sounds are the app's own (LICENSE.md, "The sounds").
 
-Three candidates are made for each of the three sounds and written to studies/sounds/ beside a page,
+Three candidates are made for each of the six sounds and written to studies/sounds/ beside a page,
 index.html, that plays each from a button. The owner listens and chooses; CHOSEN below names the
 candidate of each kind that the build uses, and that one is copied to app/src/main/res/raw/. To change
 the choice, change CHOSEN, run this script and commit what it wrote.
@@ -25,17 +26,19 @@ APP = "app/src/main/res/raw"
 RATE = 16000
 
 #: The candidate of each kind that the build uses, and the name of its file in the app.
-CHOSEN = {"right": "right-1", "wrong": "wrong-1", "lesson": "lesson-1"}
-APP_FILES = {"right": "sound_right.wav", "wrong": "sound_wrong.wav", "lesson": "sound_lesson.wav"}
+CHOSEN = {"right": "right-1", "wrong": "wrong-1", "lesson": "lesson-1",
+          "unit": "unit-1", "goal": "goal-1", "stage": "stage-1"}
+APP_FILES = {"right": "sound_right.wav", "wrong": "sound_wrong.wav", "lesson": "sound_lesson.wav",
+             "unit": "sound_unit.wav", "goal": "sound_goal.wav", "stage": "sound_stage.wav"}
 
 #: The notes used, in cycles a second (equal temperament, A4 = 440).
-E4, F4, A4 = 329.63, 349.23, 440.00
-C5, E5, G5, A5 = 523.25, 659.25, 783.99, 880.00
-C6 = 1046.50
+E4, F4, G4, A4 = 329.63, 349.23, 392.00, 440.00
+C5, D5, E5, F5, G5, A5 = 523.25, 587.33, 659.25, 698.46, 783.99, 880.00
+C6, E6 = 1046.50, 1318.51
 
 #: How loud the loudest moment of a sound is, as a part of the loudest a file can hold. The wrong
 #: answer's sound is the softest: it is to be mild.
-PEAK = {"right": 0.5, "wrong": 0.35, "lesson": 0.5}
+PEAK = {"right": 0.5, "wrong": 0.35, "lesson": 0.5, "unit": 0.5, "goal": 0.5, "stage": 0.5}
 
 #: The overtones of a note, as (multiple of its pitch, weight). A little of the second and third makes a
 #: plain sine less thin, and lets a small speaker carry a low note.
@@ -138,6 +141,59 @@ def lesson_3(s):
     note(s, 0.15, 0.50, G5, overtones=BELL)
 
 
+def unit_1(s):
+    for n, pitch in enumerate((C5, E5, G5, C6)):
+        note(s, 0.09 * n, 0.16, pitch)
+    for pitch, weight in ((C5, 0.5), (E5, 0.5), (G5, 0.5), (C6, 0.7)):
+        note(s, 0.40, 0.72, pitch, weight=weight, overtones=BELL)
+
+
+def unit_2(s):
+    for n, pitch in enumerate((G4, C5, E5, G5, C6)):
+        note(s, 0.10 * n, 0.18, pitch)
+    note(s, 0.50, 0.60, E6, overtones=BELL, fall=3)
+
+
+def unit_3(s):
+    for pitch in (F4, A4, C5):
+        note(s, 0.00, 0.42, pitch, weight=0.6, attack=0.02)
+    for pitch, weight in ((C5, 0.5), (E5, 0.5), (G5, 0.5), (C6, 0.6)):
+        note(s, 0.38, 0.70, pitch, weight=weight, attack=0.02)
+
+
+def goal_1(s):
+    note(s, 0.00, 0.12, G5)
+    note(s, 0.10, 0.12, A5)
+    note(s, 0.20, 0.42, C6, overtones=BELL, fall=3)
+
+
+def goal_2(s):
+    note(s, 0.00, 0.20, E5, weight=0.7)
+    note(s, 0.00, 0.20, G5, weight=0.7)
+    note(s, 0.16, 0.40, C6, overtones=BELL)
+
+
+def goal_3(s):
+    note(s, 0.00, 0.30, C6, overtones=BELL, fall=3)
+    note(s, 0.18, 0.40, E6, weight=0.8, overtones=BELL, fall=3)
+
+
+def stage_1(s):
+    note(s, 0.00, 0.14, C5)
+    note(s, 0.12, 0.36, G5, overtones=BELL)
+
+
+def stage_2(s):
+    note(s, 0.00, 0.14, D5)
+    note(s, 0.10, 0.14, F5)
+    note(s, 0.20, 0.30, A5)
+
+
+def stage_3(s):
+    note(s, 0.00, 0.18, C5, to=G5)
+    note(s, 0.16, 0.30, C6, overtones=BELL, fall=3)
+
+
 #: Every candidate: its name, its kind, what it is in a few words, and how it is made.
 SOUNDS = [
     ("right-1", "right", "Two notes rising", right_1),
@@ -149,9 +205,20 @@ SOUNDS = [
     ("lesson-1", "lesson", "Four notes climbing, the last one held", lesson_1),
     ("lesson-2", "lesson", "Two notes, then a chord", lesson_2),
     ("lesson-3", "lesson", "Two notes, the second held", lesson_3),
+    ("unit-1", "unit", "Four quick notes climbing into a held chord", unit_1),
+    ("unit-2", "unit", "Five notes climbing, then one high bell", unit_2),
+    ("unit-3", "unit", "Two chords, the second brighter", unit_3),
+    ("goal-1", "goal", "Two short notes and a bell above them", goal_1),
+    ("goal-2", "goal", "Two notes together, then a high one", goal_2),
+    ("goal-3", "goal", "Two small bells, the second higher", goal_3),
+    ("stage-1", "stage", "Two notes, a wide step up, the second ringing", stage_1),
+    ("stage-2", "stage", "Three notes rising", stage_2),
+    ("stage-3", "stage", "A slide up, then a bell", stage_3),
 ]
 
-KINDS = [("right", "A right answer"), ("wrong", "A wrong answer"), ("lesson", "A finished lesson")]
+KINDS = [("right", "A right answer"), ("wrong", "A wrong answer"), ("lesson", "A finished lesson"),
+         ("unit", "A finished unit"), ("goal", "The day's goal reached"),
+         ("stage", "A stage passed in the placement test")]
 
 
 def samples_of(name):
@@ -209,12 +276,15 @@ def page(files):
 </head>
 <body>
 <h1>Cicero: the sounds for an answer</h1>
-<p>Three candidates for each of the app's three sounds (roadmap item R8). Press a button to hear one.
-The row marked <strong>in the build now</strong> is the one the app plays today. That choice was made
-without hearing any of them: they were made by a script, <code>tools/make_sounds.py</code>, in a session
-that cannot hear, and are measured, not listened to. The choice is yours.</p>
+<p>Three candidates for each of the app's six sounds (roadmap item R8). Press a button to hear one.
+The row marked <strong>in the build now</strong> is the one the app plays today. All were made by a
+script, <code>tools/make_sounds.py</code>, in a session that cannot hear, and are measured, not listened
+to. The first three kinds (a right answer, a wrong answer, a finished lesson) the owner heard in the app
+on a phone on 2026-12-13 and kept. The other three kinds were added that day at the owner's wish for more
+moments with a sound, and <strong>nobody has heard them</strong>: the row in the build was chosen without
+hearing. The choice is yours.</p>
 <p>To choose another, name it to a working session, or change <code>CHOSEN</code> in the script and run
-it: it writes the app's three files and this page again. Listen on the phone's own speaker as well as
+it: it writes the app's six files and this page again. Listen on the phone's own speaker as well as
 here, since a small speaker carries low notes poorly.</p>
 <p id="said" role="status"></p>
 {chr(10).join(rows)}
