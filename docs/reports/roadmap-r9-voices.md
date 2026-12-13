@@ -7,7 +7,9 @@ changed, 2026-12-13.
 phone on 2026-12-13, driven by `adb` (the two sections before "What was
 not checked"); the owner heard both voices on the phone that day and
 said "Both voices sound good, much better than before" ("What the
-owner heard").** **On `main` since 2026-12-13, as one commit, at the owner's
+owner heard").** Since 1.0-rc17, of the same day, the sound is in the
+app itself and no longer a pack beside it ("The sound in the app
+itself"). **On `main` since 2026-12-13, as one commit, at the owner's
 word** ("The merge", near the end). What follows is as it was written
 before that run and before the merge. On 2026-12-12 the owner heard eSpeak NG's voice in the app,
 called it "very robotic", listened to the page of candidates and chose
@@ -1283,8 +1285,79 @@ texts kept with their sound. Nor did the owner say whether the
 sentence the button reads will do. Nothing in the app or the pack was
 changed for this section.
 
+## The sound in the app itself, 2026-12-13 (1.0-rc17)
+
+Asked whether a session should now build the on-demand module that
+the plan foresaw for Google Play, the owner answered: "let's integrate
+the sound pack directly into the core app. It's only ~50 MB and has
+the same licence" (decision 23 of the plan). So version 1.0-rc17
+changes the build and nothing in the app's code: every build that has
+the feature `readAloud` takes the pack into its assets, after the same
+checks as before (each voice whole, nothing else in the folder), and
+the switch `-PreadAloudPack` is gone. The build refuses it by name, so
+that nobody takes `-PreadAloudPack=false` for a build without the
+sound; such a build is one made with `-Pfeatures` without `readAloud`.
+
+What was run on the owner's computer:
+
+- `./gradlew :app:compileDebugKotlin -PreadAloudPack` is refused with
+  a sentence that says why; `-Pfeatures=none` compiles.
+- The app's tests: 114, no failure, and the accessibility report is
+  empty. `ReadAloudTest` now reads the pack through the app's own
+  assets in every such run. Run once more with `-Pfeatures=none`, its
+  20 tests pass, among them the one that finds no pack in the app.
+- The debug APK (76.6 MB), the shrunk release
+  (67,064,332 bytes) and the bundle for the store (59,769,436) were built
+  with no switch, and each holds 2,958 files in Nicola's folder and
+  2,958 in Sara's, 53.4 MB of each APK and 53.1 MB of the bundle.
+  Without the sound the three were 22.2, 12.7 and 5.4 MB.
+
+What was seen on the emulator (Android 16), driven by `adb`; the
+session cannot hear:
+
+- The smoke test passed in the shrunk release (83 seconds; installed
+  over 1.0-rc16, and the package asks for no permission but its own)
+  and in the debug build (71 seconds). The crash log stayed empty
+  throughout.
+- In the shrunk release Profile shows "Who reads:" with Nicola chosen.
+  The button beside Nicola played for 5.12 seconds, the first reading
+  after the install, and the one beside Sara for 3.87; "Listen" on
+  *Vbi sum?* on a grammar card played for 1.42 seconds.
+- **One lesson of unit 1 was played to its end in the shrunk
+  release**, as the review list asks of a change to the build: twelve
+  exercises, of which the session missed one by its own slip (a tile
+  had moved when the answer ran onto a second line) and met it again;
+  then "Lesson complete", "+10 XP" and "Missed and repeated until
+  right: 1". "Listen" on *Satis est.* inside the lesson played for 1.53
+  seconds. This is the first time "Listen" was tapped in a lesson with
+  these voices.
+- A debug build made with `-Pfeatures=streakFreeze,sounds` holds no
+  file of the pack; on the emulator its Profile says nothing of the
+  reading, and the grammar card with *Vbi sum?* has no button.
+
+One thing met on the way, which is no fault of the app: a debug APK
+built after a build with other contents keeps the size of the larger
+one. The build without the sound was a file of 76.1 MB that holds
+22.2 MB. So the debug build's size is given above in a round figure
+only: its file was 76,637,021 bytes at one build and 76,646,145 at
+another, and what it holds comes to 75.6 MB.
+
 ## What was not checked
 
+- **1.0-rc17 has run on no phone.** The owner's phone was not on the
+  network and still has 1.0-rc16, whose shrunk release holds the same
+  files but for the version's name. Nothing of 1.0-rc17 was heard.
+  The bundle with the sound has been uploaded nowhere: what Google
+  Play makes of its size and what a phone then downloads are not
+  known, nor how long the install takes on a slow phone. The run of
+  the build on GitHub for this version, the first whose tests and
+  builds carry the sound, was not watched; and that build no longer
+  runs the one test of a build without the sound, which was run by
+  hand here. A build with the feature `readAloud` alone was not made,
+  and the build without the feature was looked at in two places, not
+  walked through. The store's listing and its pictures say nothing of
+  the reading aloud, which every upload now has: that is the owner's
+  to say.
 - **Until 2026-12-13 nobody had heard anything; since then the owner
   has heard both voices on the phone and found them good ("What the
   owner heard"), and no more than that sentence is known.** What
@@ -1367,13 +1440,18 @@ changed for this section.
   course without the address of the licence's text. Neither was
   changed.
 - **The on-demand module for Google Play** is not built, as before.
+  (Since 1.0-rc17 it is not to be built: the sound is in the app
+  itself, decision 23.)
 
 ## What the next session does
 
 On a machine with a device, in this order. Nothing here is merged
 until the owner says so. (The owner said so on 2026-12-13: steps 1 to
 5 are done as far as the two sections on the emulator and the phone
-say, and of steps 6 and 7 only the merge is answered.)
+say, and of steps 6 and 7 only the merge is answered. Since 1.0-rc17
+the commands below are to be read without `-PreadAloudPack`, which
+the build refuses: every build has the sound, and a build without it
+is one made with `-Pfeatures=streakFreeze,sounds`.)
 
 1. Check out the branch `claude/confident-cori-3zauul` and prove the
    machine: `python3 -m unittest discover -s pipeline/tests`

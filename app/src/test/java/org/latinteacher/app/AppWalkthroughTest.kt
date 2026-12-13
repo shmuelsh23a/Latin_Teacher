@@ -133,8 +133,8 @@ class AppWalkthroughTest {
     private var silenced = 0
 
     /**
-     * The texts whose sound is on the phone in each voice, as the test says. None at first, as in the app as
-     * it is built: every test but those of the reading aloud runs the app without a pack.
+     * The texts whose sound is on the phone in each voice, as the test says, which stands in the place of the
+     * pack the app carries. None at first: every test but those of the reading aloud runs the app without a pack.
      */
     private var pack: Map<Reader, Set<String>> = emptyMap()
     private var tellPack: ((Map<Reader, Set<String>>) -> Unit)? = null

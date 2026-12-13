@@ -19,7 +19,13 @@ val features = providers.gradleProperty("features").orNull
     ?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() && it != "none" }
     ?.onEach { require(it in allFeatures) { "unknown feature $it: the features are $allFeatures" } }
     ?: allFeatures
-val readAloudPack = providers.gradleProperty("readAloudPack").orNull.let { it != null && it != "false" }
+// The sound of the course is part of every build that has the feature readAloud (docs/PLAN.md, decision 23).
+// Until 1.0-rc16 a build carried it only when asked to with -PreadAloudPack: that switch is gone, and is
+// refused, so that nobody takes -PreadAloudPack=false for a build without the sound.
+require(providers.gradleProperty("readAloudPack").orNull == null) {
+    "-PreadAloudPack is no more: every build with the feature readAloud carries the sound, and -Pfeatures without readAloud leaves it out"
+}
+val readAloudPack = "readAloud" in features
 
 android {
     namespace = "org.latinteacher.app"
@@ -29,8 +35,8 @@ android {
         applicationId = "org.latinteacher.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 26
-        versionName = "1.0-rc16"
+        versionCode = 27
+        versionName = "1.0-rc17"
         buildConfigField("boolean", "STREAK_FREEZE", ("streakFreeze" in features).toString())
         buildConfigField("boolean", "SOUNDS", ("sounds" in features).toString())
         buildConfigField("boolean", "READ_ALOUD", ("readAloud" in features).toString())
@@ -75,11 +81,10 @@ android {
         // a file of the read-aloud pack is played from where it lies in the APK, so it is stored as it is
         noCompress += listOf("db", "ogg")
     }
-    // The sound of the course (roadmap R9) is not in the app as built: it is a pack of its own, which the
-    // store is to deliver on demand. -PreadAloudPack builds an app that carries the pack inside it, to be
-    // installed from a file: the folder packs/readAloud becomes part of the app's assets.
+    // The sound of the course (roadmap R9) is in the app itself, in the base install, by the owner's decision
+    // of 2026-12-13 (docs/PLAN.md, decision 23): the folder packs/readAloud becomes part of the app's assets
+    // in every build that has the feature readAloud. A build without the feature carries no sound.
     if (readAloudPack) {
-        require("readAloud" in features) { "-PreadAloudPack needs the feature readAloud" }
         // The pack holds a folder for each voice, with the list of its sounds. Which voices the app offers is
         // the app's to say (extras/ReadAloud.kt, Reader); what is held here is that each voice of the pack is whole
         val pack = file("packs/readAloud/readaloud")
@@ -121,7 +126,7 @@ android {
                 it.systemProperty("robolectric.dependency.dir", robolectricSdkDir.get().asFile.path)
                 it.systemProperty("roborazzi.test.record", "true")
                 it.systemProperty("a11y.strict", providers.gradleProperty("a11yStrict").getOrElse("true"))
-                it.systemProperty("readAloudPack", readAloudPack.toString())      // ReadAloudTest then reads the pack
+                it.systemProperty("readAloudPack", readAloudPack.toString())      // ReadAloudTest reads the pack the app carries
                 // the walk through the app reads the lists of the pack from where they lie, in every build
                 it.inputs.files(fileTree("packs/readAloud/readaloud") { include("*/index.json") })
                 it.maxHeapSize = "2g"

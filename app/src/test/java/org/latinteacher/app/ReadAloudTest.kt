@@ -253,9 +253,9 @@ class ReadAloudTest {
     }
 
     /**
-     * The pack inside the app. The app as it is built for the tests carries none: there is nothing to read,
-     * and nothing fails. Built with -PreadAloudPack it carries the sound of the course, and then the list is
-     * the one pipeline/speak.py wrote and a file is found by the name of its text.
+     * The pack inside the app. A build with the feature readAloud carries the sound of the course (the build
+     * tells the tests so): the list is the one pipeline/speak.py wrote and a file is found by the name of its
+     * text. A build without the feature carries none: there is nothing to read, and nothing fails.
      */
     @Test
     fun thePackInsideTheAppIsFoundWhereTheBuildPutsIt() {

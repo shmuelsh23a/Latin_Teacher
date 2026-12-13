@@ -112,7 +112,7 @@ installed. After 14 days the Console lets you apply for production access.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc16`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc17`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 
@@ -152,12 +152,15 @@ a few hours to a few days.
   owner heard both voices on the phone and said "Both voices sound
   good, much better than before"**
   ([the two voices](../reports/roadmap-r9-voices.md);
-  [roadmap R9](../reports/roadmap-r9.md)). A bundle
-  built as this file says does not carry the sound and shows no button:
-  the sound is a pack of 53.4 MB, which only a build made with
-  `-PreadAloudPack` carries. **For Google Play the pack has to become an
-  on-demand feature module, and that is not built**; the report says what
-  remains. Until then an upload is the app without the reading aloud.
+  [roadmap R9](../reports/roadmap-r9.md)). **Since 1.0-rc17 a bundle
+  built as this file says carries the sound, in both voices, and every
+  learner gets it with the app**: the owner decided on 2026-12-13 that
+  the pack of 53.4 MB is part of the app itself and not a download of
+  its own (`docs/PLAN.md`, decision 23). The on-demand feature module
+  that was planned for Google Play is not built and not needed, and the
+  switch `-PreadAloudPack` is gone. That bundle has been uploaded
+  nowhere: what Google Play says of its size, and what a phone then
+  downloads, are not known.
   Until 1.0-rc15 the sound was eSpeak NG's and under the GNU General Public
   License, version 3 or later, since the owner's decision of 2026-12-10
   (`LICENSE.md`, "The reading aloud"). **Before a build of 1.0-rc14 or 1.0-rc15 with
@@ -174,7 +177,9 @@ a few hours to a few days.
   the course and for the sound.
 - Nobody who knows Latin has reviewed the content. The listing and the app
   both say so.
-- Code shrinking (R8) is on since 1.0-rc10: the bundle is 5.4 MB, of which
-  the course itself is most. The shrunk build was run on an emulator, not
-  on a phone. To try it on a device before an upload:
+- Code shrinking (R8) is on since 1.0-rc10. Since 1.0-rc17 the bundle is
+  59.8 MB, of which the sound is 53.1 MB; without the sound it was 5.4 MB,
+  of which the course itself is most. The shrunk build of 1.0-rc17 was
+  run on an emulator, not on a phone; that of 1.0-rc16, which holds the
+  same files but for the version's name, ran on the owner's phone. To try it on a device before an upload:
   `./gradlew :app:assembleRelease -PdebugSigned`.

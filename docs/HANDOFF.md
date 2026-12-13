@@ -23,6 +23,10 @@ chose and a choice between them; it was built on the branch
 `claude/confident-cori-3zauul`, ran on an emulator and on the owner's
 phone on 2026-12-13, and is **on `main` since that day, as one commit,
 at the owner's word** (see "the two voices", below).
+**1.0-rc17** (2026-12-13) changes one thing, in the build and not in
+the app's code: **the sound is in the app itself**, in every build that
+has the feature `readAloud`, and the switch `-PreadAloudPack` is gone
+(decision 23 of the plan; "the sound in the app itself", below).
 
 What that session did, each with its report:
 
@@ -175,6 +179,22 @@ stay. Of Sara's level, of the short texts and of the sentence the
 button in Profile reads the owner has not spoken singly; do not ask
 again unless the owner raises it or something in the sound changes.
 
+**The sound in the app itself: 1.0-rc17, 2026-12-13.** Asked whether a
+session should build the on-demand module for Google Play, the owner
+said: "let's integrate the sound pack directly into the core app. It's
+only ~50 MB and has the same licence" (decision 23). The change is in
+`app/build.gradle.kts` alone: every build that has the feature
+`readAloud` carries both voices, and `-PreadAloudPack` is refused. It
+was tested (114 tests; `ReadAloudTest` also with `-Pfeatures=none`) and
+**ran on the emulator, in the debug build and the shrunk release, where
+one lesson was played to its end; it has run on no phone**, and the
+owner's phone still has 1.0-rc16. The store bundle is now 59.8 MB, was
+5.4, and has been uploaded nowhere. The whole is in
+[reports/roadmap-r9-voices.md](reports/roadmap-r9-voices.md), "The
+sound in the app itself". What it leaves: put 1.0-rc17 on the phone
+when it is reachable (ask first), and ask the owner whether the store's
+listing should speak of the reading aloud.
+
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
 whenever the media volume is up (decision 18 of the plan): 1.0-rc15.**
@@ -198,8 +218,8 @@ still has 1.0-rc11.
 
 0. **R8 and R9: what is left is a device and the owner's ear for the
    two voices, the owner's ear for the rest, and the list below.**
-   Both ran on a phone on 2026-12-12 (above); the two voices have run
-   nowhere. On the phone use
+   Both ran on a phone on 2026-12-12 (above), and the two voices on
+   2026-12-13 (the first point below). On the phone use
    "Wireless debugging": `adb mdns services` shows the port, which
    changes, and the phone drops off the network when it is left alone;
    it locks after 30 seconds, so ask before lengthening its screen
@@ -224,6 +244,8 @@ still has 1.0-rc11.
      and on `main` since; left here for what it asked): check out the
      branch `claude/confident-cori-3zauul` (1.0-rc16) and do not merge
      it.**
+     (Since 1.0-rc17 leave `-PreadAloudPack` out of these commands: the
+     build refuses it, and every build has the sound.)
      Prove the machine on it first (step 1). Then, on the phone and on
      the emulator: `./gradlew :app:assembleDebug -PreadAloudPack`,
      install, `device.sh smoke`; `./gradlew :app:assembleRelease
@@ -238,7 +260,9 @@ still has 1.0-rc11.
      and read it again; close the app, open it and see that Sara is
      still chosen. `dumpsys` cannot tell one voice from the other: that
      is for the owner's ear. Then a build without the pack
-     (`./gradlew :app:assembleDebug`): no button anywhere, and nothing
+     (`./gradlew :app:assembleDebug` until 1.0-rc16; since 1.0-rc17
+     a build without the sound is `./gradlew :app:assembleDebug
+     -Pfeatures=streakFreeze,sounds`): no button anywhere, and nothing
      about the reading in Profile.
    - **Tap "Listen" with the phone on vibrate, as the owner keeps
      it**, in the same shrunk build, and read `dumpsys audio` for a
@@ -276,8 +300,11 @@ still has 1.0-rc11.
      phone; "Open all units" is the owner's setting), so a passage's
      sentence, "Listen line by line" in a poem and a long reading cut by
      Home; a reading under way when a verdict's sound comes, measured;
-     the volume keys; a build without `-PreadAloudPack`, to see no button
-     and no gap.
+     the volume keys; a build without the sound, to see no button
+     and no gap (seen on the emulator on 2026-12-13, twice: in 1.0-rc16
+     a build with the feature and no pack, and in 1.0-rc17 a build
+     without the feature, made with `-Pfeatures=streakFreeze,sounds`;
+     on no phone).
    - With TalkBack on, listen to a verdict and to a sentence read aloud:
      R8's sound is played at half strength then, and whether it gets in
      the way of the voice is the question; R9's reading starts when the
@@ -351,15 +378,18 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc16** (versionCode 26), on `main` since 2026-12-13
-  (1.0-rc15 was there from 2026-12-12). It
+- **Version 1.0-rc17** (versionCode 27), on `main` since 2026-12-13
+  (1.0-rc16 came the same day, 1.0-rc15 on 2026-12-12). It
   is a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
-- Everything is on `main` and pushed. The push that brought 1.0-rc16
-  started the build on GitHub, and that run was not watched. The
+- Everything is on `main` and pushed. The build on GitHub was green
+  for 1.0-rc16 and for the commits of documents after it, the last of
+  them "The handoff's later sections also say that the owner has heard
+  the voices"; the run for 1.0-rc17, the first whose tests and builds
+  carry the sound, was not watched. The
   branch `claude/confident-cori-3zauul`, with the five commits `main`
   took as one, was deleted on GitHub on 2026-12-13 at the owner's
   word; a copy of it is still in the checkout on the owner's computer,
@@ -777,11 +807,16 @@ and every surprise of the last one.
   `readAloud`. Its player is `extras/ReadAloud.kt` and its buttons
   `extras/ReadAloudViews.kt`; the screens ask `Extras` for a button and
   get nothing where the feature or the sound is absent. Things to know:
-  - **The sound is a pack, and the default build does not carry it.**
+  - **The sound is a pack, and since 1.0-rc17 every build that has the
+    feature carries it** (decision 23): `-PreadAloudPack` is gone and the
+    build refuses it by name; a build without `readAloud` in
+    `-Pfeatures` carries no sound. Until 1.0-rc16 the default build did
+    not carry it.
     `app/packs/readAloud/readaloud/` holds a folder for each voice
     (`kokoro-it`, `kokoro-it-sara`), and each folder one Ogg Opus file
     for each text and `index.json`, the list the app reads.
-    `-PreadAloudPack` adds the directory to the assets. A text has a
+    The build adds the directory to the assets, after checking that
+    each voice is whole and nothing else lies there. A text has a
     button only if its name is in the list of the voice that reads.
   - **The voices are named in two places that must agree**:
     `COURSE_VOICES` in `pipeline/speak.py`, which names the folders,
@@ -798,9 +833,10 @@ and every surprise of the last one.
     `ReadAloudTest` and the walkthrough hold the app to the pack's own
     lists, **so each voice's `index.json` must be in the repository even
     if the sound is not**: five tests of the walkthrough, one of
-    `ReadAloudTest` and `PackTest` read them. Run
-    with `-PreadAloudPack`, `ReadAloudTest` also reads the pack through
-    the app's own assets.
+    `ReadAloudTest` and `PackTest` read them, and since 1.0-rc17 the
+    build itself needs the sound as well. `ReadAloudTest` also reads the
+    pack through the app's own assets, in every run of the tests that
+    has the feature.
   - **The pack is made from the database by a script and goes stale with
     it.** After a change to `pipeline/lengths.py` the course is exported
     again (`CourseTest` in `test_lengths.py` fails until it is); after a
@@ -811,6 +847,16 @@ and every surprise of the last one.
     `pipeline/fetch_voices.sh DIR course` and ffmpeg on the path. **That
     takes about two and a half hours on four processors for the two voices**
     (eSpeak NG took nine minutes), so do not touch those files lightly.
+    **Since 1.0-rc17 make the pack in a folder outside the repository and
+    move it in when it is whole**: `speak.py` writes the sound files
+    first and each voice's list last, and while a voice lies in
+    `app/packs/readAloud/readaloud` without its list, or holds a file
+    its old list does not name, the build refuses every Gradle command
+    that has the feature, the tests included
+    (`-Pfeatures=streakFreeze,sounds` builds meanwhile). **Worse, where
+    a voice is made again over itself and its old list still fits, the
+    build does not refuse: it carries old sound and new mixed**, and
+    only `PackTest` in the pipeline's tests says so.
     **Even a changed comment in either file does
     this**: the files' own hashes are what is compared. The list also
     records what the voice was given (`given`), so a change in
@@ -894,7 +940,16 @@ and every surprise of the last one.
   0.12 MB to the course database. At 1.0-rc16, on its branch, built in
   the cloud and installed nowhere: debug APK 22.2
   MB, release APK 12.7 MB, bundle 5.4 MB; with `-PreadAloudPack`, which
-  now carries two voices, 76.6, 67.1 and 59.8 MB.
+  now carries two voices, 76.6, 67.1 and 59.8 MB. At 1.0-rc17, built
+  on the owner's computer, every build carries the sound and the
+  figures are those: debug APK 76.6 MB (its exact size wanders: the
+  next point), release APK 67,064,332 bytes, bundle 59,769,436; the sound is 53.4 MB of each APK and
+  53.1 MB of the bundle, in 5,916 files. A debug build made with
+  `-Pfeatures=streakFreeze,sounds` holds 22.2 MB.
+- **The size of a debug APK is not always what it holds.** Built after
+  a build with other contents (another `-Pfeatures`), the file keeps the
+  larger size: 76.1 MB for a build that holds 22.2. Sum the entries, or
+  build twice alike, before writing a size down.
 - **Start** on the emulator: first picture after 1.7 to 2.5 seconds on the
   first start of a debug build, 1.6 seconds for the shrunk build.
 - **TalkBack 16.0 on Android 14 and later speaks a whole window in the

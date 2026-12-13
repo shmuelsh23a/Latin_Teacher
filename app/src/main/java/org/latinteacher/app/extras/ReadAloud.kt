@@ -194,7 +194,7 @@ internal class ReadAloud(context: Context) {
     }
 }
 
-/** The pack inside the app: the folder [ReadAloud.FOLDER] of its assets, where a build that carries the pack puts it. */
+/** The pack inside the app: the folder [ReadAloud.FOLDER] of its assets, where a build that has the reading aloud puts it. */
 internal class AssetsPack(context: Context) : Pack {
     private val assets = context.applicationContext.assets
 

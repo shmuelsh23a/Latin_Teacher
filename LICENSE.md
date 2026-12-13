@@ -64,8 +64,10 @@ The app can read its Latin aloud. The sound is a pack,
 `app/packs/readAloud/`: one file for each sentence and each line of a
 passage whose words all have their vowel lengths, in each of two voices, a
 man's (`readaloud/kokoro-it/`) and a woman's (`readaloud/kokoro-it-sara/`).
-A default build does not carry it; a build made with `-PreadAloudPack`
-does.
+Since 1.0-rc17 every build of the app carries it, by the owner's decision
+of 2026-12-13 (`docs/PLAN.md`, decision 23), except a build made without
+the feature `readAloud`; until 1.0-rc16 only a build made with
+`-PreadAloudPack` did.
 
 The files were made by the script `pipeline/speak.py` with **Kokoro 1.0**,
 a speech model of 82 million parameters, in its Italian voices Nicola
@@ -103,7 +105,7 @@ not looked into further:
 The pack is offered under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/),
 the terms of the course, by the owner's decision of 2026-12-13
-(`docs/PLAN.md`, decision 20). A build that carries the pack asks of
+(`docs/PLAN.md`, decision 20). The app, which carries the pack, asks of
 whoever is given it what the course in it already asks: credit, no
 commercial use, and the same terms for what is built on it.
 
@@ -117,11 +119,15 @@ speaks, so the terms of the pack are the owner's to choose. The text of the GPL,
 went with them into a build, has left the pack. The pack that eSpeak NG
 made, which the versions 1.0-rc14 and 1.0-rc15 carried and the history
 of this repository still holds, stays under the GPL as it was offered.
-The history holds one thing more. Of the two commits of 2026-12-12 in
+One thing more was made and is not on `main`. Of the two commits of 2026-12-12 in
 which Kokoro's pack was first made, the first carries the pack's two
 lists and the second the sound files the pack holds now, both beside the text of the
 GPL, with this file saying that the pack is offered under the GPL until
-the owner has decided again. Those commits are not rewritten. What they mean for the terms the owner chose the day after
+the owner has decided again. Those commits were on a branch of their own and are not in the history of
+`main`: the work came onto `main` on 2026-12-13 as one commit, with the
+pack already under the terms of the course, and the branch was deleted
+on GitHub the same day at the owner's word (`docs/PLAN.md`, decision
+22). What they mean for the terms the owner chose the day after
 has not been read by anyone qualified, and is not claimed here either
 way.
 

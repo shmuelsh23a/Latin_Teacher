@@ -88,7 +88,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc16 is a release candidate: the release work of the plan is done,
+Version 1.0-rc17 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). Version 1.0-rc13 added a short
@@ -97,8 +97,8 @@ R8](docs/reports/roadmap-r8.md)); it is tested, and what the sounds are like to 
 candidates wait for the owner in
 `studies/sounds/index.html`. Version 1.0-rc14 added the Latin read aloud ([roadmap
 R9](docs/reports/roadmap-r9.md)): the vowel lengths of 98 words in 100 are
-worked out, and a build made with `-PreadAloudPack` carries the sound of nine
-texts in ten, read by a machine's voice, with a button to hear each. It is
+worked out, and the app carries the sound of nine
+texts in ten (in the app itself since 1.0-rc17, by the owner's decision of 2026-12-13; before that only in a build made for it), read by a machine's voice, with a button to hear each. It is
 tested and measured. The owner heard the voice on a phone and found it very
 robotic, and chose another from the page of candidates, an Italian voice of
 Kokoro's, in a man's and a woman's version. Version 1.0-rc16 has the pack in
@@ -183,8 +183,8 @@ bank, or a word has no glossary entry.
 Free to use, copy and change for non-commercial purposes, teaching and
 research included. The software is under the MIT licence; the course and
 the documents are under CC BY-NC-SA 4.0; the texts and data of others keep
-their own licences. The sound of the Latin read aloud, which only a build
-made with `-PreadAloudPack` carries, is under CC BY-NC-SA 4.0 like the
+their own licences. The sound of the Latin read aloud, which the app
+carries since 1.0-rc17, is under CC BY-NC-SA 4.0 like the
 course, by the owner's decision of 2026-12-13. The whole is in
 [LICENSE.md](LICENSE.md).
 

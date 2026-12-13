@@ -17,8 +17,8 @@ The voices of the course are one setting: `COURSE_VOICES` below, or --voice. Eac
 with its own list, `index.json`, so that a pack may hold one voice or several and the app offers those
 of its voices that it finds (extras/ReadAloud.kt).
 
-The sound of the course is kept in app/packs/readAloud/readaloud, where a build with -PreadAloudPack takes
-it from (app/build.gradle.kts): that is OUT.
+The sound of the course is kept in app/packs/readAloud/readaloud, where every build that has the feature
+readAloud takes it from (app/build.gradle.kts): that is OUT.
 
 The tools and the models are not in the repository. `pipeline/fetch_voices.sh DIR course` fetches what the
 voices of the course need, and with "all" in place of "course" it builds eSpeak NG and fetches the models of
