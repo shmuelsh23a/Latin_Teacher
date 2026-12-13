@@ -559,8 +559,8 @@ the three sounds added in 1.0-rc18:
   owner's word, one pair of a matching exercise was matched rightly
   and one wrongly with the ringer on vibrate and the media volume at 6
   of 15: the phone started the right sound and then the wrong one,
-  each told by its length. The three new sounds were not reached
-  there, and what was heard only the owner can say.)
+  each told by its length. The owner heard both. The three new
+  sounds were not reached there.)
 - **The ringer was set to silent on the emulator, not to vibrate and
   not to "Do not disturb"**, and not on a phone. Headphones, a
   Bluetooth speaker, a call and music playing were not tried, as

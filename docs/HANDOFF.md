@@ -232,7 +232,7 @@ how); the shrunk release passed the smoke test there and played the
 right and the wrong sound, and the three new sounds were not reached in
 it. The screen that ends a lesson now scrolls above its button: the new
 line "You have finished this unit." had squeezed "Continue" on a small
-screen in large text, which the review found and a test now holds. **On the phone the right and the wrong sound were started on vibrate in 1.0-rc19; the three new sounds were not reached there, and nobody has heard them**: nine candidates wait on `studies/sounds/index.html`. One of
+screen in large text, which the review found and a test now holds. **On the phone the owner heard the right and the wrong sound on vibrate in 1.0-rc19; the three new sounds were not reached there, and nobody has heard them**: nine candidates wait on `studies/sounds/index.html`. One of
 the owner's examples was changed by the session, "a streak day reached"
 into the day's goal reached, and the owner is to be told (the report
 says why).
@@ -296,8 +296,9 @@ names the app nowhere. **The lesson was left in hand on the phone**,
 for the owner to finish or leave, so the smoke test will stop there
 until it is ended. Not reached on the phone: the three new sounds (a
 unit finished, the day's goal, a stage passed), a restart of the phone
-and an update with a lesson in hand. Whether the sounds were heard,
-and how they sound, only the owner can say. Putting a build on the
+and an update with a lesson in hand. **The owner heard both sounds**
+("Yes, both", the same evening), so the answer sounds on a phone kept
+on vibrate are settled. Putting a build on the
 phone needs the owner's yes each time, and so does an answer given
 there. The emulator `cicero36` was left with the
 debug 1.0-rc19, the first unit and one lesson of the second done, 70 XP
@@ -1239,11 +1240,10 @@ Smaller things left open:
   phone" stands beside Android's own backup, which the privacy policy
   describes. The line on the voices says that no Latinist has checked
   them.
-- **Say how 1.0-rc19 is on the phone**, which has it since
-  2026-12-13: whether the right and the wrong sound were heard with the
-  phone on vibrate (the phone started both), and finish or leave the
-  lesson that the check left in hand (lesson 1 of unit 1, one pair
-  matched).
+- **Finish or leave the lesson that the check of 2026-12-13 left in
+  hand on the phone** (lesson 1 of unit 1, one pair matched). The
+  owner heard the right and the wrong sound there with the phone on
+  vibrate.
 - **Listen to the three new sounds and choose** (R8, decision 25): open
   `studies/sounds/index.html` in a browser, play the three candidates
   for a finished unit, for the day's goal reached and for a stage
