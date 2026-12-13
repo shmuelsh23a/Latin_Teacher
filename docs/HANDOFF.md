@@ -232,8 +232,7 @@ how); the shrunk release passed the smoke test there and played the
 right and the wrong sound, and the three new sounds were not reached in
 it. The screen that ends a lesson now scrolls above its button: the new
 line "You have finished this unit." had squeezed "Continue" on a small
-screen in large text, which the review found and a test now holds. **On the phone only the smoke test of 1.0-rc19 has run, which plays no sound, and nobody has heard the three new
-sounds**: nine candidates wait on `studies/sounds/index.html`. One of
+screen in large text, which the review found and a test now holds. **On the phone the right and the wrong sound were started on vibrate in 1.0-rc19; the three new sounds were not reached there, and nobody has heard them**: nine candidates wait on `studies/sounds/index.html`. One of
 the owner's examples was changed by the session, "a streak day reached"
 into the day's goal reached, and the owner is to be told (the report
 says why).
@@ -251,8 +250,8 @@ itself"). It was tested (118 tests) and **ran on the emulator, debug and
 shrunk**: the lesson came back after a forced stop in the background,
 after the emulator was restarted, after the shrunk build was installed
 over the debug build, and after the app was removed from the recent
-apps, and was then recorded once. **On the phone it passed the smoke
-test and no more: no lesson was left half done there.** What
+apps, and was then recorded once. **On the phone, in the shrunk build, a lesson came back once after
+the app was removed from the recent apps.** What
 the session decided, for the owner to see: it is written when the app
 leaves the screen and not at every answer, so an app that dies in front
 brings back an older state of the lesson or none; a note from the phone
@@ -282,15 +281,25 @@ shrunk 1.0-rc19 since the evening of 2026-12-13**, put there at the
 owner's word ("phone is ready, no lesson in hand") over 1.0-rc17: the
 smoke test passed in 118 seconds (the package asks for no permission,
 the four tabs, the dictionary, a lesson opened and left without an
-answer, the crash log empty, no class missing). **That is all that ran
-there.** What 1.0-rc18 and 1.0-rc19 brought was not reached on the
-phone: the answer sounds following the media volume on a phone kept on
-vibrate, the three new sounds, and a lesson half done coming back.
-Putting a build on the phone needs the owner's yes each time, and so
-does an answer given there. So the next thing, when the owner says so:
-at the owner's ear, a right and a wrong answer with the phone on
-vibrate, and the three new sounds; then a lesson begun, the app swiped
-away and opened again. The emulator `cicero36` was left with the
+answer, the crash log empty, no class missing). Then, at the owner's
+second yes, two things that 1.0-rc18 and 1.0-rc19 brought were seen
+there. **The answer sounds on vibrate:** the phone's ringer was on
+vibrate and its media volume at 6 of 15 (read, not changed); in lesson
+1 of unit 1, opened with "Practise again", one pair of a matching
+exercise was matched rightly and one wrongly, and the phone started
+the right sound and then the wrong one, each told by its length (3,520
+and 4,160 samples). **A lesson half done:** with that one pair matched
+the app was sent to the background and removed from the recent apps,
+which ended its process; opened again it showed the same exercise,
+its words in the same order and the pair still matched. The crash log
+names the app nowhere. **The lesson was left in hand on the phone**,
+for the owner to finish or leave, so the smoke test will stop there
+until it is ended. Not reached on the phone: the three new sounds (a
+unit finished, the day's goal, a stage passed), a restart of the phone
+and an update with a lesson in hand. Whether the sounds were heard,
+and how they sound, only the owner can say. Putting a build on the
+phone needs the owner's yes each time, and so does an answer given
+there. The emulator `cicero36` was left with the
 debug 1.0-rc19, the first unit and one lesson of the second done, 70 XP
 on 2026-12-13, no lesson in hand. One thing was seen in passing and not
 mended, because it is the course's text and means building `content.db`
@@ -1230,10 +1239,11 @@ Smaller things left open:
   phone" stands beside Android's own backup, which the privacy policy
   describes. The line on the voices says that no Latinist has checked
   them.
-- **Try 1.0-rc19 on the phone**, which has it since 2026-12-13: with
-  the phone on vibrate and the media volume up, an answer should now
-  have its sound; and a lesson begun, the app swiped away from the
-  recent apps and opened again, should come back where it was.
+- **Say how 1.0-rc19 is on the phone**, which has it since
+  2026-12-13: whether the right and the wrong sound were heard with the
+  phone on vibrate (the phone started both), and finish or leave the
+  lesson that the check left in hand (lesson 1 of unit 1, one pair
+  matched).
 - **Listen to the three new sounds and choose** (R8, decision 25): open
   `studies/sounds/index.html` in a browser, play the three candidates
   for a finished unit, for the day's goal reached and for a stage

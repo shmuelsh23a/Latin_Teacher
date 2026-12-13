@@ -555,9 +555,12 @@ the three sounds added in 1.0-rc18:
   owner's phone has 1.0-rc17, where the sounds are still quiet on
   vibrate, which is how that phone is kept. (Later on 2026-12-13 the
   shrunk 1.0-rc19, which holds all of 1.0-rc18, went on that phone at
-  the owner's word and passed the smoke test. The smoke test gives no
-  answer, so no sound was played there: that the sounds are heard on
-  vibrate is still to be seen on a phone.)
+  the owner's word and passed the smoke test. Then, at the
+  owner's word, one pair of a matching exercise was matched rightly
+  and one wrongly with the ringer on vibrate and the media volume at 6
+  of 15: the phone started the right sound and then the wrong one,
+  each told by its length. The three new sounds were not reached
+  there, and what was heard only the owner can say.)
 - **The ringer was set to silent on the emulator, not to vibrate and
   not to "Do not disturb"**, and not on a phone. Headphones, a
   Bluetooth speaker, a call and music playing were not tried, as

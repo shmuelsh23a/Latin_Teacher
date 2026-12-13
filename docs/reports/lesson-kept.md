@@ -364,8 +364,14 @@ note would go one start later.
 
 **Not checked for 1.0-rc19.** No phone: the emulator only. (Later on
 2026-12-13 the shrunk build went on the owner's phone at the owner's
-word, with no lesson in hand, and passed the smoke test; no lesson was
-left half done there, so nothing of this report was seen on a phone.) An app left
+word, with no lesson in hand, and passed the smoke test. Then, at the owner's
+word, lesson 1 of unit 1 was opened there, one pair of a matching
+exercise matched, the app sent to the background and removed from the
+recent apps, which ended its process; opened again it showed the same
+exercise with its words in the same order and the pair still matched.
+That is one way of ending the app, once, on one phone; a restart of
+the phone and an update were not tried there, and the lesson was left
+in hand for the owner.) An app left
 before the course is loaded was seen in a test; on the emulator the app
 was sent Home at once after opening, and whether that came before the
 load ended cannot be told. A file that cannot be read, or is too long to
