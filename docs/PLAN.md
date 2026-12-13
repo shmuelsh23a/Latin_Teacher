@@ -581,7 +581,8 @@ What changed on 2026-12-13, in version 1.0-rc17, at the owner's word:
   on-demand module, its library, the sentence in the privacy policy
   about a pack fetched by Google Play, and a state of the app in
   which the sound has not arrived yet. It ran on an emulator that day,
-  in the debug build and the shrunk one, and on no phone
+  in the debug build and the shrunk one, and then on the owner's
+  phone in the shrunk one, for a few minutes
   ([report](reports/roadmap-r9-voices.md), "The sound in the app
   itself").
 

@@ -185,6 +185,6 @@ a few hours to a few days.
 - Code shrinking (R8) is on since 1.0-rc10. Since 1.0-rc17 the bundle is
   59.8 MB, of which the sound is 53.1 MB; without the sound it was 5.4 MB,
   of which the course itself is most. The shrunk build of 1.0-rc17 was
-  run on an emulator, not on a phone; that of 1.0-rc16, which holds the
-  same files but for the version's name, ran on the owner's phone. To try it on a device before an upload:
+  run on an emulator, where one lesson was played to its end, and for
+  a few minutes on the owner's phone (2026-12-13). To try it on a device before an upload:
   `./gradlew :app:assembleRelease -PdebugSigned`.

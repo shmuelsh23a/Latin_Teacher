@@ -119,7 +119,7 @@ voice is pleasant enough to keep and not whether it is right.
 [reports/device-3.md](reports/device-3.md).** It is a second phone of the
 owner's, a Samsung with Android 17, which the app had never run on. The
 smoke test passed in the debug build and in the shrunk release, both made
-with `-PreadAloudPack`; the shrunk release is what that phone has now. A
+with `-PreadAloudPack`; the shrunk release was what that phone had then. A
 session then played one lesson of unit 1 through and read the phone's own
 record of players (`dumpsys audio`, the lines of the app's uid): the
 answer's sound starts once with each verdict and once at the end of the
@@ -187,13 +187,16 @@ only ~50 MB and has the same licence" (decision 23). The change is in
 `readAloud` carries both voices, and `-PreadAloudPack` is refused. It
 was tested (114 tests; `ReadAloudTest` also with `-Pfeatures=none`) and
 **ran on the emulator, in the debug build and the shrunk release, where
-one lesson was played to its end; it has run on no phone**, and the
-owner's phone still has 1.0-rc16. The store bundle is now 59.8 MB, was
+one lesson was played to its end, and then on the owner's phone, in
+the shrunk release, which is what the phone has now**: the smoke test
+passed there at the second run, and both voices and "Listen" played
+on vibrate. (The first run failed four checks while a conversation of
+a messaging app was in front; see the report, and the trap in section
+6.) The store bundle is now 59.8 MB, was
 5.4, and has been uploaded nowhere. The whole is in
 [reports/roadmap-r9-voices.md](reports/roadmap-r9-voices.md), "The
-sound in the app itself". What it leaves: put 1.0-rc17 on the phone
-when it is reachable (ask first), and ask the owner whether the store's
-listing should speak of the reading aloud.
+sound in the app itself". What it leaves: ask the owner whether the
+store's listing should speak of the reading aloud.
 
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
@@ -229,7 +232,8 @@ still has 1.0-rc11.
    - **Done on 2026-12-13, on the emulator and then on the owner's
      phone**: the branch's tests; on the emulator both builds with the
      pack and the build without it; on the phone the shrunk release
-     with the pack, which is what the phone has now (1.0-rc16); the
+     with the pack (1.0-rc16; the phone has 1.0-rc17 since the same
+     day, the paragraph on the sound in the app itself above); the
      smoke tests, the choice in Profile, the two buttons there,
      "Listen" in the voice chosen and on vibrate, and the choice kept
      over a restart. It is in the report on the two voices, "On the
@@ -951,6 +955,14 @@ and every surprise of the last one.
   next point), release APK 67,064,332 bytes, bundle 59,769,436; the sound is 53.4 MB of each APK and
   53.1 MB of the bundle, in 5,916 files. A debug build made with
   `-Pfeatures=streakFreeze,sounds` holds 22.2 MB.
+- **A phone in use answers back.** On 2026-12-13 the smoke test failed
+  on the owner's phone because another app's conversation came to the
+  front in the middle of it: the owner opened it, or a banner took a
+  tap meant for a tab at the top of the screen. The test stops tapping
+  when the app is not in front. Do as it does: before every tap of
+  your own ask `device.sh front`, read `dumpsys window` for
+  `mCurrentFocus` if the app is not there, take no picture, send
+  nothing more, and ask the owner.
 - **The size of a debug APK is not always what it holds.** Built after
   a build with other contents (another `-Pfeatures`), the file keeps the
   larger size: 76.1 MB for a build that holds 22.2. Sum the entries, or

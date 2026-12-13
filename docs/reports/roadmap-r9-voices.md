@@ -1335,6 +1335,34 @@ session cannot hear:
   file of the pack; on the emulator its Profile says nothing of the
   reading, and the grammar card with *Vbi sum?* has no button.
 
+What was seen on the owner's phone later the same day (the Samsung
+with Android 17 of device test 3, kept on vibrate), after the owner
+said it was ready; driven by `adb`, and nothing was heard by the
+session:
+
+- The shrunk release of 1.0-rc17 was installed over 1.0-rc16. **The
+  first run of the smoke test failed four of its checks, and not by a
+  fault of the app that was found**: partway through, a conversation
+  of a messaging app was the window in front. Either the owner opened
+  it, or a banner came down as the test tapped the "Dictionary" tab
+  beneath it; which, is not known. The test taps nothing once the app
+  is not in front, and typed nothing; the session sent nothing more,
+  took no picture and asked the owner. Three of the four checks follow
+  from it (the dictionary's count, its search field, the app not in
+  front); the fourth, "Practise: the review is shown", failed before
+  it and was not explained.
+- **Run again at the owner's word, the smoke test passed in 73
+  seconds**, the review in Practise among its checks; the package asks
+  for no permission but its own, and the crash log is empty.
+- In Profile "Who reads:" stands with Nicola chosen. The button beside
+  Nicola played for 4.19 seconds and the one beside Sara for 3.93, as
+  in 1.0-rc16 on this phone (4.19 and 3.95). "Listen" on *Vbi sum?* on
+  a grammar card played for 1.53 seconds, twice, as it did then.
+- The ringer stayed on vibrate and the screen timeout at 30 seconds:
+  both were read before and after and not changed. No answer was
+  given, so the owner's progress is as it was. The app was left on
+  the Learn tab.
+
 One thing met on the way, which is no fault of the app: a debug APK
 built after a build with other contents keeps the size of the larger
 one. The build without the sound was a file of 76.1 MB that holds
@@ -1344,9 +1372,12 @@ another, and what it holds comes to 75.6 MB.
 
 ## What was not checked
 
-- **1.0-rc17 has run on no phone.** The owner's phone was not on the
-  network and still has 1.0-rc16, whose shrunk release holds the same
-  files but for the version's name. Nothing of 1.0-rc17 was heard.
+- **1.0-rc17 ran on the owner's phone for a few minutes, in the
+  shrunk release, and that is all** (above): no lesson was played
+  there in this version, "Listen" was tapped on one grammar card and
+  nowhere else, the debug build was not put on it, and why the first
+  run of the smoke test failed at "Practise" is not known. Nothing of
+  1.0-rc17 was heard by anyone the session knows of.
   The bundle with the sound has been uploaded nowhere: what Google
   Play makes of its size and what a phone then downloads are not
   known, nor how long the install takes on a slow phone. The run of
