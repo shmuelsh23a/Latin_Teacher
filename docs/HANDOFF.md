@@ -444,13 +444,17 @@ an email address. See the working rules in section 2.
   sound alike. It stands at the top of the R9 report. The question
   beside it there, whether a sound that rests on LASLA may go under
   the GPL, went with the GPL's pack on 2026-12-13.
-- The repository is private. Making it public is the owner's step. **Until 1.0-rc15
-  it bore on the sound:** the GPL asks whoever gives a build
+- **The repository is public.** GitHub said so on 2026-12-13 (`gh repo
+  view`); these documents said "private" until that day, and when the
+  owner made it public is recorded nowhere here. So everything pushed
+  can be read by anyone, the history included, and so can the builds a
+  signed-in visitor takes from the Build runs. **Until 1.0-rc15
+  whether it was public bore on the sound:** the GPL asks whoever gives a build
   that carries eSpeak NG's pack to someone else to give the source too,
   or an offer of it, and the source of the sound is this repository
   (the scripts and the vowel lengths). So a build of 1.0-rc14 or 1.0-rc15 that
-  carries the pack goes to nobody else until the repository is public
-  or the source goes with it. A build of 1.0-rc16 with Kokoro's pack
+  carries the pack went to nobody else until the repository was public
+  or the source went with it; it is public now. A build of 1.0-rc16 with Kokoro's pack
   owes no source: it asks for credit, no commercial use and the same
   terms, as the course in it does.
 
@@ -1077,7 +1081,8 @@ Smaller things left open:
   the answers of 2026-12-13 stand (decisions 20 and 21): the owner
   heard both on 2026-12-13 and finds them good, as the top of this
   file says. One more
-  thing for the owner before the repository is made public: of the
+  thing was the owner's before the repository was made public (it is
+  public: section 1): of the
   first two commits of that branch, the first holds the lists of
   Kokoro's pack and the second its 5,914 sound files, both beside the
   text of the GPL and a `LICENSE.md` that offers the pack under the
@@ -1110,7 +1115,7 @@ Smaller things left open:
   voice is chosen, and the reading plays whatever the ringer is set to
   (it was "what a tap does while the phone is silent"). Of that last one a part waits: the
   owner's words named vibrate, and silent was taken with it.
-- Make the repository public, then, if wanted, add a ruleset on `main` that
+- The repository is public (seen on 2026-12-13). If wanted, add a ruleset on `main` that
   forbids deletion and force pushes. "Require a pull request" would also
   block direct pushes from a working session.
 - The licence of the software stays MIT: on 2026-12-10 the owner said

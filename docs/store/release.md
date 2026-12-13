@@ -7,7 +7,9 @@ says where to find it.
 
 ## 1. Try it on a real phone
 
-The app has only ever been run by tests on a computer. Before anything else,
+The app has been run by tests on a computer, on an emulator and, for
+minutes and driven by `adb`, on two phones ("What is still open", below);
+nobody has used it as a learner. Before anything else,
 install the APK from the latest **Build** run on GitHub (the artifact
 `latin-teacher-debug-apk`) and use it for a few days. Things worth looking
 at, because tests cannot judge them:
@@ -31,7 +33,8 @@ targets, has only been checked by reading the code.
   both publicly on the store page.
 - **Whether the repository is public.** The privacy policy link in the
   listing points at `docs/privacy.md` in it. If the repository stays
-  private, the policy must be published somewhere else.
+  private, the policy must be published somewhere else. (It is public:
+  GitHub said so on 2026-12-13.)
 - **The licence of the course's own writing.** The terms of every part of
   the repository are set out in [LICENSE.md](../../LICENSE.md): the software
   under MIT, the course under CC BY-NC-SA 4.0, each source under its own
@@ -52,7 +55,8 @@ targets, has only been checked by reading the code.
   is small; before any commercial use, ask someone qualified.
 - **A contact that works.** The privacy policy names the repository's
   issues and the contact email on the store page. If the repository stays
-  private, only the email works, so it must be one you read.
+  private, only the email works, so it must be one you read. (It is
+  public, so both work.)
 
 ## 3. Open a Play developer account
 
@@ -166,7 +170,8 @@ a few hours to a few days.
   (`LICENSE.md`, "The reading aloud"). **Before a build of 1.0-rc14 or 1.0-rc15 with
   that pack is given to anyone else**: the GPL asks that the source go
   with it or be offered, and the source of the sound is this
-  repository, which is private, so make the repository public first or
+  repository, which was private then and is public now (seen on
+  2026-12-13), so the source is offered where anyone can read it; or
   give the source with the build (the licence's text is in the build
   already). Since 1.0-rc16 the sound is Kokoro's and under
   the terms of the course, CC BY-NC-SA 4.0, since the owner's decision
