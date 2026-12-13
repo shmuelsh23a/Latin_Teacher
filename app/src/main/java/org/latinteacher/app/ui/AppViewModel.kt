@@ -140,8 +140,31 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     private val store = ProgressStore(app)
     private val scheduler = Scheduler()
 
-    /** A lesson that Android kept and handed back, until the course is loaded and it can be read. */
+    /**
+     * A lesson that was kept and handed back, until the course is loaded and it can be read: by Android, or,
+     * when Android kept nothing, by the file on the phone.
+     */
     private var kept: String? = (saved.get<Any>(KEPT) as? Bundle)?.getString(KEPT)
+
+    /** The same note on the phone itself, which outlasts the app being closed, a restart and an update. */
+    private val lessonFile = LessonFile(app)
+
+    /**
+     * Whether the file has been looked at in this run of the app. Until then it is left as it lies: an app that
+     * is left again before the course is loaded has no lesson in hand yet, and must not take away the one that
+     * waits there. Once looked at, the file is taken away, and written again when the app next leaves the
+     * screen: a note is tried once, so that one that is read and then cannot be shown does not end the app at
+     * every start. (What Android keeps is dropped by Android itself after such an end.)
+     */
+    private var fileRead = false
+
+    /**
+     * Whether the app left the screen before the file was looked at. Android was then handed nothing, and will
+     * not ask again while the app stays in the background: the lesson taken up from the file is nowhere but in
+     * this run of the app, so the file is left where it lies. (A note that cannot be shown then ends the app
+     * twice, not once: the next start has the app in front, and takes the file away.)
+     */
+    private var askedEarly = false
 
     /**
      * This run of the app. The screens in hand live here and are gone when Android starts the app afresh, all
@@ -159,8 +182,16 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         private set
     var progress by mutableStateOf(ProgressSnapshot())
         private set
-    var session by mutableStateOf<LessonSession?>(null)
-        private set
+    private val sessionInHand = mutableStateOf<LessonSession?>(null)
+
+    /** The lesson in hand. When it ends, finished or left, the note of it on the phone goes with it. */
+    var session: LessonSession?
+        get() = sessionInHand.value
+        private set(value) {
+            val ended = value == null && sessionInHand.value != null
+            sessionInHand.value = value
+            if (ended && fileRead) lessonFile.write(null)
+        }
     val stack = mutableStateListOf<Screen>(Screen.Path)
 
     val screen: Screen get() = stack.last()
@@ -170,13 +201,26 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
 
     init {
         extras.start()
-        // Android asks for this each time the app leaves the screen
-        saved.setSavedStateProvider(KEPT) { Bundle().apply { lessonToKeep()?.let { putString(KEPT, it) } } }
+        // Android asks for this each time the app leaves the screen: the note goes to Android and to the file
+        saved.setSavedStateProvider(KEPT) {
+            val note = lessonToKeep()
+            if (fileRead) lessonFile.write(note) else askedEarly = true
+            Bundle().apply { note?.let { putString(KEPT, it) } }
+        }
         viewModelScope.launch {
             try {
                 val (loaded, snapshot) = withContext(Dispatchers.IO) { ContentStore.load(getApplication()) to readProgress() }
+                val onPhone = withContext(Dispatchers.IO) { lessonFile.read() }
                 progress = snapshot
+                // the two are written together; when Android handed its own back, that is the one taken
+                if (kept == null) kept = onPhone
+                // read or not, the note on the phone is tried this once, and is gone before the lesson is shown
+                // (nothing is shown until the course is set, below), unless the app was asked what to keep
+                // before this: the note may then be all that holds the lesson
+                fileRead = true
+                if (onPhone != null && !askedEarly) lessonFile.write(null)
                 takeUpLesson(loaded)
+                if (onPhone != null && askedEarly && session == null) lessonFile.write(null)
                 content = loaded
             } catch (e: Exception) {
                 loadError = e.message ?: e.toString()
@@ -184,16 +228,17 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         }
     }
 
-    /** The lesson in hand as a note for Android to keep; null when there is none. */
+    /** The lesson in hand as a note to keep; null when there is none. */
     private fun lessonToKeep(): String? {
         kept?.let { return it }     // handed back and not yet read: it is passed on as it came
         val s = session ?: return null
+        val course = content ?: return null
         if (screen != Screen.Lesson || s.finished) return null
         // a note too long to keep is not kept: the lesson is then lost, as every lesson was before
-        return KeptLesson.write(stack, s).takeIf { it.length <= KeptLesson.LONGEST }
+        return KeptLesson.write(stack, s, course.stamp).takeIf { it.length <= KeptLesson.LONGEST }
     }
 
-    /** After Android has ended the app and started it afresh: the lesson that was in hand, where it stood. */
+    /** After the app was ended, by Android or by the learner, and started afresh: the lesson that was in hand, where it stood. */
     private fun takeUpLesson(content: Content) {
         val note = kept ?: return
         kept = null
@@ -357,6 +402,9 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             return
         }
         if (s.finished) {
+            // The note on the phone goes before the lesson is recorded. An app ended between the two has then
+            // lost the end of a lesson; the other way round, the lesson would come back and be recorded twice.
+            if (fileRead) lessonFile.write(null)
             val today = clock()
             val xp = when (s.activity) {
                 Activity.REVIEW -> Streak.reviewXp(s.mistakes)

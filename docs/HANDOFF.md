@@ -30,7 +30,10 @@ has the feature `readAloud`, and the switch `-PreadAloudPack` is gone
 **1.0-rc18** (the same day) follows the owner's answers to the open
 questions (decisions 24 and 25): the sounds for an answer follow the
 media volume alone, and three more moments have a sound ("the owner's
-answers", below).
+answers", below). **1.0-rc19** (the same day) keeps a lesson half done
+when the app is closed from the recent apps, the phone is restarted or
+the app is updated (decision 26; "a lesson kept on the phone itself",
+below).
 
 What that session did, each with its report:
 
@@ -211,7 +214,8 @@ at every pair and the sounds of the placement test stay; the phone's
 media volume decides and not its ringer, for the reading (decision 18,
 now on silent too) and, since 1.0-rc18, for the answer sounds; Sara's
 level, the sentence in Profile and one text in ten without a button
-stand; a lesson half done is to be kept when the app is closed; the
+stand; a lesson half done is to be kept when the app is closed (done in
+1.0-rc19, below); the
 store's listing is to show the reading aloud; the two old cloud branches
 were deleted on GitHub. To "can we add some more?" the owner chose more
 moments with a sound, and **1.0-rc18 gives three a sound of their own**:
@@ -230,6 +234,43 @@ sounds**: nine candidates wait on `studies/sounds/index.html`. One of
 the owner's examples was changed by the session, "a streak day reached"
 into the day's goal reached, and the owner is to be told (the report
 says why).
+
+**A lesson kept on the phone itself, 1.0-rc19: 2026-12-13.** The owner
+asked that a lesson half done be kept when the app is closed from the
+recent apps, the phone is restarted or the app is updated (decision 26).
+The note that Android was given since 1.0-rc11 is now also written to a
+file of the app's own, `lesson.json` beside `content.db`, each time the
+app leaves the screen, and taken away when the lesson is finished or
+left; it names the course it was begun in (a sum of `content.db`) and
+no longer the version of the app
+([reports/lesson-kept.md](reports/lesson-kept.md), "Kept on the phone
+itself"). It was tested (118 tests) and **ran on the emulator, debug and
+shrunk**: the lesson came back after a forced stop in the background,
+after the emulator was restarted, after the shrunk build was installed
+over the debug build, and after the app was removed from the recent
+apps, and was then recorded once. **It has not run on a phone.** What
+the session decided, for the owner to see: it is written when the app
+leaves the screen and not at every answer, so an app that dies in front
+brings back an older state of the lesson or none; a note from the phone
+is tried once (taken away as it is read, written again when the app
+next leaves the screen), so that one that cannot be shown does not end
+the app at every start; it has no age limit; it is outside the backup.
+**The note holds what was entered, a typed translation too, so the
+privacy page in the app and `docs/privacy.md` were changed** (they said
+such a text "is not saved"): the owner should read both.
+**The smoke test now stops when a lesson half done comes back at its
+start** (exit code 2, "a lesson half done is on the screen"): before
+running it on the owner's phone, ask whether a lesson is in hand. The
+review: round 1 found no fault in the code and four statements that were
+no longer true (the privacy texts, "nothing is recorded before a lesson
+is finished", the smoke test's cold start, a pointer to nothing), and
+its smaller points led to the note being tried once, to its going before
+a finished lesson is recorded, and to a plainer way of writing the file.
+Round 2 found a fault in "tried once" itself: an app opened and left
+again while the course was still loading took the note away with nobody
+holding the lesson, and a test had been written to expect just that. The
+note is now left in that one case, and the test turned round. Round 3
+could not break it and said it can go in.
 
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
@@ -379,7 +420,7 @@ still has 1.0-rc11.
      checked, and mark each item done in the plan only when the owner's
      ear has said yes.
 1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)):
-   116 app tests, about six minutes, and 173 pipeline tests, of which 24 skip
+   118 app tests, about six minutes, and 173 pipeline tests, of which 24 skip
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
@@ -417,8 +458,9 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc18** (versionCode 28), on `main` since 2026-12-13
-  (1.0-rc16 and 1.0-rc17 came the same day, 1.0-rc15 on 2026-12-12). It
+- **Version 1.0-rc19** (versionCode 29), on `main` since 2026-12-13
+  (1.0-rc16, 1.0-rc17 and 1.0-rc18 came the same day, 1.0-rc15 on
+  2026-12-12). It
   is a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
   passages. The store name is "Cicero: Learn Latin"; the repository, the
@@ -813,20 +855,40 @@ and every surprise of the last one.
   ended the app in the background (a card "6 of 3"). The reference tab
   still uses plain `rememberSaveable` for its section and its search, as
   it did before; that is harmless only because a tab takes back its own.
-- **A lesson in hand is kept by Android, not by the app's database.**
-  `ui/KeptLesson.kt` writes it as a note when the app leaves the screen
-  and reads it when Android has ended the app and starts it again; the
-  view model holds it through `SavedStateHandle`. Three things follow.
+- **A lesson in hand is kept as a note, not in the app's database.**
+  `ui/KeptLesson.kt` writes it when the app leaves the screen and reads
+  it when the app starts again; the view model hands it to Android
+  through `SavedStateHandle` and, since 1.0-rc19, also writes it to
+  `lesson.json` in the folder that is not backed up (`ui/LessonFile.kt`),
+  from which it is read when Android hands nothing back. Three things
+  follow.
   A new kind of exercise must be written and read there (the compiler
   asks for the writing, `KeptLessonTest` for the rest), and a new thing a
   learner can enter must be added to `AnswerState`, to the note, and to
-  `told()` in that test, or it is lost in silence. The note names its
-  version of the app and another version does not read it, so its form
-  can change freely. And `MainActivity` hands the view model no extras of
+  `told()` in that test, or it is lost in silence. **The note outlives
+  the version of the app that wrote it** (it names the course, by the
+  sum of `content.db`, and is read in no other): whoever changes what an
+  exercise or an answer is made of, what a field of the note means, or
+  how the course is read from an unchanged database (the note counts in
+  a sentence's words, a verse's lines and syllables, a table's rows and
+  cells) **raises `KeptLesson.FORMAT`**, or a learner who updates in the
+  middle of a lesson is shown an exercise read wrongly. No test holds
+  that rule. A note from the phone is tried once: it is taken away as it
+  is read, so that one that cannot be shown does not end the app at
+  every start, and written again when the app next leaves the screen
+  (it is left where it lies only when the app left the screen before
+  the course was loaded: `askedEarly` in the view model). And `MainActivity` hands the view model no extras of
   the intent that opened it: without that, any app could send a lesson in
   from outside (the report says how the review found this). To see it on
   a device: Home, `adb shell am kill org.latinteacher.app`, and open the
-  app again; `pidof` shows that the process went and another came.
+  app again; `pidof` shows that the process went and another came. For
+  the file: Home, `am force-stop`, and open the app again; in a debug
+  build `adb shell run-as org.latinteacher.app ls no_backup` shows the
+  note from the moment the app has left the screen with a lesson in
+  hand, and no longer once the lesson was taken up from it. The tests
+  run on Windows too, where Android's `AtomicFile` loses every second
+  write (a file cannot take the name of one that exists by a plain
+  rename): `LessonFile` uses `Files.move`, which replaces on both.
 - **Latin on screen is marked as Latin** (R6): `latin(text)` for a word or
   a sentence, `markup()` for the course's texts, where italics are Latin.
   In `strings.xml` a Latin word that is filled in is written `*%1$s*` or
@@ -1066,7 +1128,7 @@ emulator showed and the session of 2026-12-07 left:
 
 | | What | Note |
 |---|---|---|
-| 1 | A lesson is lost when the app is closed from the recent apps, the phone is restarted or the app is updated | Since 1.0-rc11 it is kept when Android itself ends the app ([report](reports/lesson-kept.md)). To keep it across these too means storing the lesson with the progress: for the owner to ask for or not |
+| 1 | A lesson was lost when the app was closed from the recent apps, the phone was restarted or the app was updated | **Mended in 1.0-rc19** at the owner's word (decision 26; [report](reports/lesson-kept.md)), and seen on the emulator only. Still lost: a lesson in an app that dies while it is in front and never left the screen |
 | 2 | TalkBack is told nothing when the next exercise appears | Wants someone who uses a screen reader to say what they expect |
 | 3 | About twenty English words in italics on the cards are marked as Latin, and about nine names of uses quote Latin unmarked | Needs a second markup in `content/` and a rebuild of the course, so the sources (section 3) |
 | 4 | Word tiles accept one order of the English words | The exercise has only the course's translation to compare with |

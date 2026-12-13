@@ -116,7 +116,7 @@ installed. After 14 days the Console lets you apply for production access.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc18`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc19`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 

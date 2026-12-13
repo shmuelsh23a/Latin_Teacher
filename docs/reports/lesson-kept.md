@@ -1,5 +1,13 @@
 # A lesson is kept when Android ends the app
 
+**Added on 2026-12-13, with 1.0-rc19.** The owner asked for the lesson to
+be kept also when the app is closed from the recent apps, the phone is
+restarted or the app is updated (decisions 24 and 26 of the plan). The
+section "Kept on the phone itself: 1.0-rc19" below says what was done and
+how it was checked; the sections before it tell of 1.0-rc11 and are left
+as they were written, so where they say that a lesson is lost in those
+three cases, that was true until 1.0-rc18.
+
 Version 1.0-rc11, 2026-12-07.
 
 ## What was wrong
@@ -161,7 +169,224 @@ refusal test to choose its exercise by kind. All were done. The reviewer
 had said it need not see the code again if only these lines changed, and
 only these did.
 
+## Kept on the phone itself: 1.0-rc19, 2026-12-13
+
+**What was done.** The note that the app hands to Android is now also
+written to a file, `lesson.json`, in the app's own folder that Android
+does not back up (`ui/LessonFile.kt`). It is written each time the app
+leaves the screen, which is when Android asks the app what to keep, and
+it is taken away at once when the lesson is finished or left. When the
+app starts and Android hands nothing back, the file is read, and the
+lesson is taken up as before: the same exercise, what was entered, the
+verdict, the count of mistakes, the screens under it. **A note from the
+phone is tried once**: read or not, it is taken away before the lesson
+is shown, and written again when the app next leaves the screen. (One
+case apart: when the app left the screen before the course was loaded,
+Android was handed nothing and does not ask again, so the note is left
+where it lies.) A note
+that could be read and then not shown would otherwise end the app at
+every start, and the only way out would be to clear the app's storage,
+which deletes the progress. (What Android keeps, Android drops by itself
+after such an end.) And when a lesson is finished, the note goes before
+the lesson is recorded: an app ended between the two has then lost the
+end of a lesson, where the other order would bring the lesson back to be
+recorded twice.
+
+The note used to name the version of the app, and another version would
+not read it. A note on the phone outlives the version that wrote it, so
+it now names **the course**: the app sums up `content.db` while it
+copies it at the start (the first 16 bytes of its SHA-256), and a note
+is read only in the course it was begun in. An update that leaves the
+course as it was keeps the lesson; one that changes the course loses it,
+once. The note's form went from 1 to 2, and a note of form 1 is left
+unread. Whoever changes what an exercise or an answer is made of, what a
+field of the note means, or how the course is read from an unchanged
+database (the note counts in a sentence's words, a verse's lines and
+syllables, a table's rows and cells) raises the form
+(`KeptLesson.FORMAT`). That rule is in words only; no test holds it.
+
+The file is written whole or not at all: the text goes to a file beside
+it, which then takes its name in one step. Android's own class for this
+was tried first and dropped, because the tests run on Windows too, where
+it lost every second write; a test showed that.
+
+**The note holds what the learner had entered**, a typed translation
+too, and the app's page on privacy said that such a text "is not saved".
+The page in the app and `docs/privacy.md` now say what is kept while a
+lesson is half done, and the date of the policy is 13 December 2026.
+The owner should read both.
+
+In passing, the lines of the screen that ends a lesson are centred where
+they wrap (the headline, the missed answers, what is left to review):
+the review of 1.0-rc18 had seen one stand to the left.
+
+**What comes back now.** The lesson comes back after the learner closed
+the app from the recent apps, after the phone was restarted, after the
+app was stopped by force while it was in the background, and after an
+update that left the course as it was. It still does not come back when
+the app dies **while it is in front** (a crash, a forced stop, a battery
+that runs out) and has not left the screen since it was started; if it
+had, the lesson comes back as it stood when it last left the screen, and
+the exercises since are done again.
+
+**What is recorded when.** A lesson is counted, and earns its points,
+once, when it is finished; that did not change, and it was seen. Each
+answer is remembered for review as it is given, as it was before lessons
+were kept at all (the older part of this report says so). So exercises
+that are done again after the app died in front are answered again: the
+sentence is counted as shown again, and on a later day the word is
+graded again. That is what leaving a lesson and beginning it again
+always did.
+
+**How it was checked.** On the computer: the app's 118 tests pass
+(`./gradlew :app:testDebugUnitTest`; there were 116). The two new ones
+are in `KeptLessonTest`: one plays a lesson, has the app leave the
+screen, starts the app anew with nothing from Android three times over,
+and sees the note written in the folder that is not backed up and
+nowhere else, read and taken away, written again as the lesson moves on,
+and gone when the lesson is finished and when it is left; the other
+sees a note read whatever version wrote it, left where it lies when the
+app is left before the course is loaded, refused and taken away when it
+names another course, the form before, or nothing at all, and sees that
+what Android hands back is taken before what is on the phone. The
+walkthrough test of a lesson that Android ended now also closes the app
+in the middle of the next lesson with nothing handed back, finds the
+second exercise with what was entered, plays the rest and sees the
+lesson done once and the note gone. The test of a note that does not
+fit the course refuses a note of another course and one that names
+none; its line "a note of another version of the app is refused" was
+taken out, since by decision 26 such a note is read. The pipeline's 173
+tests pass (24 skip without the sources), and the app without its
+extras compiles.
+
+The new tests were seen to fail. By chance first: with Android's class
+for the file, the second write was lost on Windows and the test said so.
+Then on purpose, with the code put back after each: with the note left
+on the phone after it was read, the first test failed where it looks
+for it gone; with the file written before it had been looked at, the
+second failed where the waiting note must still lie; with a session's
+end not taking the note away, the first failed at "a lesson that was
+left leaves no note". Not tested: a write that fails (a full phone), a
+file left beside the note by a write that was cut short, and the order
+of the two steps at a lesson's end.
+
+On the emulator (a Pixel 8 with Android 16; not a phone), with 1.0-rc19
+put over 1.0-rc18 and its stored progress, in the second unit's first
+lesson. This first run was made before the review, when a note was not
+yet taken away on being read; what the review changed was run again and
+is told after the list:
+
+- In the debug build, the first board done and two of four word tiles
+  chosen: Home. The file was there (1,734 bytes; it had not been there
+  before the app left the screen). `am force-stop`, and the app opened
+  again: the same exercise with the two tiles chosen.
+- The answer finished and checked, Home, and **the emulator restarted**
+  (`adb reboot`): the exercise came back with its verdict.
+- Home, and **the shrunk release installed over the debug build**: the
+  lesson came back in it, so a note written by one build is read by the
+  other.
+- Five exercises on, the app was stopped by force **while it was in
+  front**: the lesson came back as it stood at the last Home, at the
+  second exercise, and the five were done again. (With the final code
+  the app opens on the path here, because it had not left the screen
+  since it was started: the second run saw that.)
+- One answer was then missed. With an answer chosen and not checked:
+  Home, and the app **removed from the recent apps** (`am stack remove`;
+  its process was gone): the exercise came back with the answer chosen.
+- The lesson was finished: "+10 XP", "Missed and repeated until right:
+  1", and the day went from 50 to 60 XP. Stopped and opened again, the
+  app showed the path, and the unit showed "Lesson 1, Done ×1".
+- Another lesson was begun, the app sent Home and brought back, and the
+  lesson left through "Leave now?". Stopped and opened again: the path.
+- The smoke test passed in the shrunk release and in the debug build
+  (`device.sh smoke release`, `device.sh smoke`), and in the debug build
+  the folder then held `content.db` alone. The crash log was empty.
+
+After the review's changes, in the final code, with a drill on a table:
+
+- In the debug build, one cell filled, Home: the file was there. The
+  app was removed from the recent apps and opened: the drill came back
+  with the cell filled, **and the file was gone**. Stopped by force in
+  front and opened: the path, as "tried once" has it.
+- The drill begun again, two cells filled, Home and back in the same
+  run of the app: the file was there. The five rounds were played:
+  "Drill complete", "+10 XP", the day from 60 to 70 XP, and the file was
+  gone as the end was shown.
+- Another drill begun, Home, and `device.sh smoke release` run: it
+  installed the shrunk release over the debug build, started it, found
+  the drill on the screen and **stopped with exit code 2, leaving it
+  alone** (see the review, below). The drill was then left, and the
+  smoke test passed in the shrunk release and in the debug build. The
+  crash log named the app nowhere.
+
+**What the review found.** In round 1 the reviewer found no fault in the code and
+four statements that were no longer true: the two privacy texts ("is
+not saved"); "nothing is recorded of a lesson before it is finished",
+in this report, the plan and two comments; the smoke test's remark that
+its cold start ends a lesson, when with this version the lesson comes
+back and the walk would have failed on the owner's phone with a lesson
+in hand (the script now stops there, a commit of its own made before
+this one); and a pointer to a paragraph not yet written. Its smaller
+points led to four changes in the code: a note is tried once; the note
+goes before a finished lesson is recorded; the file takes its name in
+one step also where a file exists, without a second way that deleted
+the old note first; and a file too long to be a note is not read. An
+assertion that compared a folder with itself now looks through the
+app's whole storage for notes.
+
+Round 2 found a fault in the first of those changes. An app that is
+opened with a lesson waiting on the phone, and leaves the screen again
+before the course is loaded (opened by mistake, a call, the screen
+switched off), hands Android nothing; the load then ended in the
+background, took the note away, and held the lesson in memory alone, so
+that ending the app there lost it. A test had been written to expect the
+note gone. The view model now remembers that it was asked too early and
+leaves the note in that case, and the test was turned round: the note
+still lies there, and a further start takes the lesson up. With the
+guard taken out on purpose the test fails. The walkthrough's line "and
+its note is gone" could no longer fail for its reason, since the note
+had been taken away on reading; the test now has the app leave the
+screen and come back before the lesson is finished. And the note had
+been written only by the debug build in the second emulator run: in the
+shrunk release a drill with one cell filled was sent Home, removed from
+the recent apps and opened, twice over, and then opened and sent Home at
+once, removed and opened; the drill came back each time.
+
+Round 3 tried the new order of steps again (asked early and then
+finished, left, sent Home or ended; Android's own note handed back as
+well; two saves before the load; a turn of the phone during the load; a
+load that fails) and could not break it, and said the change can go in.
+It left three small points. Two were mended in words: decision 26 now
+names the one case apart, and a comment says what the code does. The
+third is left: one line, which takes away a note that could not be read
+when the app was asked early, is held by no test; without it such a
+note would go one start later.
+
+**Not checked for 1.0-rc19.** No phone: the emulator only. An app left
+before the course is loaded was seen in a test; on the emulator the app
+was sent Home at once after opening, and whether that came before the
+load ended cannot be told. A file that cannot be read, or is too long to
+be a note, stays on the phone until a lesson is next kept or ended; it
+does no harm and was not tried. The app was
+not seen to end because a note could not be shown: no such note can be
+made today, and "tried once" is held by the tests only where a note is
+read or refused. An update
+that changes the course was seen in the tests (a note of another course
+is refused and taken away), not as two builds on a device. A phone
+switched off in the ordinary way with the app in front was not tried:
+the emulator was restarted with the app in the background. How long the
+start takes with the summing up of `content.db` was not measured apart;
+the app opened as before to the eye. Only a lesson was closed and taken
+up on the emulator; a review, a drill, a reading's questions and the
+placement test were taken up in the tests of 1.0-rc11, which still
+pass, through the same note. The swipe itself in the recent apps was
+not made by a finger: the task was removed by command.
+
 ## Decisions made here, for the owner to see
+
+(Of these, the first and the third were changed by decision 26 in
+1.0-rc19: the note is also kept in a file of the app's own, and it names
+the course and not the version.)
 
 - **The note is kept by Android, not in the app's database.** That is why
   nothing about stored progress changed and no migration is needed, and

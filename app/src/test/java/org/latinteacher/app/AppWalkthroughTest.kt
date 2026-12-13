@@ -1262,7 +1262,9 @@ class AppWalkthroughTest {
     /**
      * Left in the background in the middle of a lesson, the app may be ended by Android. Coming back, the
      * learner finds the same exercise with what they had entered, checked or not, and the lesson ends with
-     * the same count as if nothing had happened: once done, one mistake.
+     * the same count as if nothing had happened: once done, one mistake. The same holds when the learner
+     * closes the app from the recent apps or restarts the phone, where Android hands nothing back and the
+     * note on the phone itself brings the lesson back (docs/PLAN.md, decision 26).
      */
     @Test
     fun aLessonIsTakenUpAgainAfterAndroidEndsTheApp() {
@@ -1326,11 +1328,50 @@ class AppWalkthroughTest {
         rule.waitForIdle()
         assertEquals("from the end of the lesson, back to its unit", Screen.UnitDetail(0), vm.screen)
 
-        // closed and opened again with nothing kept: the path, and no lesson
+        // Closed from the recent apps in the middle of the next lesson, or the phone restarted: the app left the
+        // screen first, which is when Android asks what to keep, and then hands nothing back to the new run.
+        val onPhone = java.io.File(vm.getApplication<android.app.Application>().noBackupFilesDir, "lesson.json")
+        assertFalse("a finished lesson leaves no note on the phone", onPhone.exists())
+        rule.runOnUiThread { vm.startLesson(0, 1) }
+        rule.waitForIdle()
+        answer(vm.session!!.current!!, correctly = true)
+        if (vm.session!!.current !is PairsExercise) rule.onNodeWithTag("check").performClick()
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+        answer(vm.session!!.current!!, correctly = true)
+        val entered = vm.session!!.told()
+        val closed = vm
+        afresh!!.saveInstanceState(android.os.Bundle()).pause().stop().destroy()
+        assertTrue("the note is on the phone", onPhone.exists())
+        afresh = org.robolectric.Robolectric.buildActivity(MainActivity::class.java).setup()
+        waitForTag("quit")
+        vm = ViewModelProvider(afresh!!.get())[AppViewModel::class.java]
+        assertTrue("it is another run of the app", vm !== closed && vm.life != closed.life)
+        assertEquals(listOf(Screen.Path, Screen.UnitDetail(0), Screen.Lesson), vm.stack.toList())
+        assertEquals("the second exercise, with what was entered", entered, vm.session!!.told())
+        assertEquals("the lesson is not counted yet", 0, vm.progress.times(0, 1))
+        // taken up, the note was tried and is gone from the phone; it is there again once the app leaves the screen
+        assertFalse(onPhone.exists())
+        afresh!!.pause().saveInstanceState(android.os.Bundle()).stop()
+        assertTrue("left again, the note is on the phone again", onPhone.exists())
+        afresh!!.restart().resume()
+        rule.waitForIdle()
+        assertEquals("back in front in the same run of the app, the lesson as it was", entered, vm.session!!.told())
+        val left = vm.session!!.queue.size - vm.session!!.position
+        if (vm.session!!.current !is PairsExercise) rule.onNodeWithTag("check").performClick()
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+        assertEquals("the rest of the lesson, and no more", left - 1, play(vm))
+        assertEquals("the lesson is done once", 1, vm.progress.times(0, 1))
+        assertFalse("and its note is gone", onPhone.exists())
+        rule.onNodeWithTag("continue").performClick()
+        rule.waitForIdle()
+
+        // ended while it was in front, a lesson in hand that was never written anywhere: the path, and no lesson
         rule.runOnUiThread { vm.startLesson(0, 1) }
         rule.waitForIdle()
         assertEquals("a lesson is in hand", Screen.Lesson, vm.screen)
-        val note = org.latinteacher.app.ui.KeptLesson.write(vm.stack.toList(), vm.session!!)
+        val note = org.latinteacher.app.ui.KeptLesson.write(vm.stack.toList(), vm.session!!, vm.content!!.stamp)
         assertTrue("and its note can be read", org.latinteacher.app.ui.KeptLesson.read(note, vm.content!!) != null)
         // then with that very note sent from outside, in the intent that opens the app, as any app can send it:
         // as Android keeps it, and as plain text. Only what Android kept is taken up.

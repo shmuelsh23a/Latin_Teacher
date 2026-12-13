@@ -401,7 +401,8 @@ fun LessonDoneScreen(vm: AppViewModel, content: Content, done: Screen.LessonDone
                 Activity.PLACEMENT -> R.string.placement_title
             }
             Text(stringResource(headline), style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.heading().testTag("done-title"))
+                fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center,
+                modifier = Modifier.heading().testTag("done-title"))
             if (done.label.isNotEmpty()) {
                 Text(done.label, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
@@ -417,7 +418,7 @@ fun LessonDoneScreen(vm: AppViewModel, content: Content, done: Screen.LessonDone
                 Text(
                     text = if (done.mistakes == 0) stringResource(R.string.no_mistakes)
                     else stringResource(R.string.mistakes_repeated, done.mistakes),
-                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp),
+                    style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp),
                 )
             }
             if (done.activity == Activity.REVIEW) {
@@ -425,7 +426,8 @@ fun LessonDoneScreen(vm: AppViewModel, content: Content, done: Screen.LessonDone
                 Text(
                     text = if (left == 0) stringResource(R.string.review_none_left)
                     else pluralStringResource(R.plurals.review_left, left, left),
-                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp).testTag("review-left"),
+                    style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 6.dp).testTag("review-left"),
                 )
             }
             Spacer(Modifier.height(24.dp))

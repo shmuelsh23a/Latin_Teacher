@@ -49,7 +49,7 @@ of others, credited in the app under "Sources and licences" and in
   [device test 1: the app on an emulator](docs/reports/device-1.md);
   [roadmap R6, Latin marked as Latin](docs/reports/roadmap-r6.md);
   [roadmap R7, code shrinking](docs/reports/roadmap-r7.md);
-  [a lesson is kept when Android ends the app](docs/reports/lesson-kept.md);
+  [a lesson is kept when Android ends the app, and since 1.0-rc19 when the app is closed, the phone restarted or the app updated](docs/reports/lesson-kept.md);
   [device test 2: the app on a phone, for a few minutes](docs/reports/device-2.md);
   [roadmap R8, sounds for an answer: built and tested, run on a phone, not yet heard](docs/reports/roadmap-r8.md);
   [roadmap R9, the Latin read aloud: built, tested and measured, run on a phone, not yet heard](docs/reports/roadmap-r9.md);
@@ -88,7 +88,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc18 is a release candidate: the release work of the plan is done,
+Version 1.0-rc19 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). Version 1.0-rc13 added a short

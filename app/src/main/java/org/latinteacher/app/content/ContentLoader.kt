@@ -28,7 +28,7 @@ fun interface Rows {
 /** Reads the whole content database into memory. It is small: a few hundred sentences. */
 object ContentLoader {
 
-    fun load(db: Rows): Content {
+    fun load(stamp: String = "", db: Rows): Content {
         val units = db.query("select * from unit order by n").map {
             CourseUnit(it.int("n"), it.str("id"), it.int("stage"), it.str("title"), it.str("summary"),
                 it.str("refs"), it.int("lessons"))
@@ -93,7 +93,7 @@ object ContentLoader {
                 it.int("verse") != 0, it.str("translator"), readings[it.str("id")] ?: emptyList(),
                 questions[it.str("id")] ?: emptyList(), it.str("pack"), lines(it.opt("lines")))
         }
-        return Content(units, cards, paradigms, words, sentences, explanations, credits, passages)
+        return Content(units, cards, paradigms, words, sentences, explanations, credits, passages, stamp)
     }
 
     private fun blocks(json: String): List<Block> = (Json.parse(json) as List<*>).map { b ->

@@ -1,6 +1,6 @@
 # Privacy policy for Cicero
 
-Last updated: 6 December 2026
+Last updated: 13 December 2026
 
 Cicero is an app for learning Latin. This page says what the app does
 with information about you. The short answer is that it collects none.
@@ -41,7 +41,14 @@ This record stays in the app's private storage on your phone. The app does
 not share it with anyone, and we never see it.
 
 If you write a translation in an exercise, the app compares it with a model
-translation on the phone. Your text is not saved and not sent anywhere.
+translation on the phone. Your text is not sent anywhere.
+
+While a lesson is half done, the app also keeps the lesson as it stands, so
+that you can go on with it after you close the app, restart the phone or
+update the app. This note holds the exercises still to come, your count so
+far and what you had entered in the exercise in hand, a translation you were
+typing included. It stays in the app's private storage, is taken away when
+you finish or leave the lesson, and is not part of Android's backup.
 
 ## Android backup
 
@@ -57,7 +64,7 @@ copy the record across directly.
 ## Deleting your data
 
 Uninstall the app, or clear its storage in the phone's settings under Apps,
-and the progress record is gone. There is nothing else to delete, because
+and the progress record is gone, and the note of a lesson half done with it. There is nothing else to delete, because
 nothing is held anywhere else.
 
 ## Children

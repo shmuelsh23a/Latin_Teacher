@@ -2,7 +2,6 @@ package org.latinteacher.app.ui
 
 import org.json.JSONArray
 import org.json.JSONObject
-import org.latinteacher.app.BuildConfig
 import org.latinteacher.app.exercise.BuildExercise
 import org.latinteacher.app.exercise.CellRef
 import org.latinteacher.app.exercise.Exercise
@@ -24,19 +23,30 @@ import org.latinteacher.app.model.Sentence
 /**
  * A lesson in hand, written down as a short text and read back.
  *
- * Android may end the app while it is in the background and start it afresh when the learner comes back.
- * In between it keeps a small note for the app, and nothing else of the lesson survives: [AppViewModel]
- * hands it this text. Sentences, tables and passages are named by their ids. What an exercise was made
- * of by chance (its answers, its tiles, their order) is written out, so that the learner finds the same
- * exercise, with what they had entered.
+ * Android may end the app while it is in the background and start it afresh when the learner comes back;
+ * the learner may close it, or restart the phone, or an update may replace it. Nothing of the lesson
+ * survives any of these but this text, which [AppViewModel] hands to Android to keep and writes to a file
+ * of its own ([LessonFile]). Sentences, tables and passages are named by their ids. What an exercise was
+ * made of by chance (its answers, its tiles, their order) is written out, so that the learner finds the
+ * same exercise, with what they had entered.
  *
- * This is not stored progress. The note lasts as long as Android keeps the app's place among the recent
- * apps, and is gone when the app is closed there. A note that cannot be read back, as after an update that
- * took a sentence out of the course, makes [read] return null, and the app opens on the path as before.
+ * This is not the record of progress. A lesson is counted, and earns its points, once, when it is finished;
+ * each answer is remembered for review as it is given, as it always was, whether the lesson is taken up
+ * again or not. A note that cannot be read back makes [read] return null, and the app opens on the path as
+ * it did before lessons were kept.
+ *
+ * The note outlives the version of the app that wrote it. Two things keep a later version from showing one
+ * sentence under another's number, or an exercise with another's answer. The note names the course it was
+ * begun in ([Content.stamp]) and is read in no other: an update that changed the course loses the lesson
+ * in hand, once. And it names its [FORMAT]: **whoever changes what an exercise or an answer is made of,
+ * what a field written here means, or how the course is read from an unchanged database (the order of a
+ * sentence's words, a verse's lines and syllables, a table's rows and cells: the note counts in these),
+ * raises it**, and the older notes are then left unread. A note that is read and then cannot be shown would
+ * end the app; [AppViewModel] therefore tries a note from the phone once and takes it away first.
  */
 internal object KeptLesson {
     /** Raised when what is written changes its meaning: an older note is then left unread. */
-    private const val FORMAT = 1
+    private const val FORMAT = 2
 
     /**
      * No note is kept that is longer than this, in characters. Android gives an app about a megabyte for
@@ -47,10 +57,13 @@ internal object KeptLesson {
 
     class Kept(val stack: List<Screen>, val session: LessonSession)
 
-    /** [stack] ends with the lesson. Only what is still to be answered is written: the exercises behind are done. */
-    fun write(stack: List<Screen>, s: LessonSession): String = JSONObject().apply {
+    /**
+     * [stack] ends with the lesson, and [course] is the stamp of the course it is a lesson of. Only what is
+     * still to be answered is written: the exercises behind are done.
+     */
+    fun write(stack: List<Screen>, s: LessonSession, course: String): String = JSONObject().apply {
         put("format", FORMAT)
-        put("app", BuildConfig.VERSION_CODE)
+        put("course", course)
         put("stack", JSONArray(stack.mapNotNull(::screenName)))
         put("activity", s.activity.name)
         put("unit", s.unit)
@@ -73,8 +86,8 @@ internal object KeptLesson {
 
     fun read(text: String, content: Content): Kept? = try {
         val o = JSONObject(text)
-        // another version of the app may have another course: its note names sentences and words by number
-        require(o.getInt("format") == FORMAT && o.getInt("app") == BuildConfig.VERSION_CODE)
+        // another course may have another sentence under the same number, or another answer to the same question
+        require(o.getInt("format") == FORMAT && o.getString("course") == content.stamp)
         val exercises = o.getJSONArray("queue").objects().map { exercise(it, content) }
         require(exercises.isNotEmpty())
         val activity = Activity.valueOf(o.getString("activity"))

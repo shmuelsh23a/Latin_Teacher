@@ -242,6 +242,12 @@ class Content(
     val explanations: Map<String, Explanation>,
     val credits: List<Credit>,
     val passages: List<Passage> = emptyList(),
+    /**
+     * Which course this is: a mark of the database it was read from, the same for the same file and another for
+     * any other. A lesson kept on the phone names its sentences by number, and is taken up again only in the
+     * course it was begun in ([org.latinteacher.app.ui.KeptLesson]). Empty where no file was read.
+     */
+    val stamp: String = "",
 ) {
     val sentencesById: Map<Int, Sentence> = sentences.associateBy { it.id }
 

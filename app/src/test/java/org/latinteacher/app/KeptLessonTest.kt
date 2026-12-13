@@ -7,6 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -43,6 +44,7 @@ import org.latinteacher.app.ui.Screen
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.io.File
 import kotlin.random.Random
 
 /** Everything an [AnswerState] holds that is kept, for comparing two of them. */
@@ -159,7 +161,7 @@ class KeptLessonTest {
                 session.asked = 11
                 val ex = exercises[at]
                 enter(ex, session.answer!!, judged = at % 3 == 0)
-                val note = KeptLesson.write(stack, session)
+                val note = KeptLesson.write(stack, session, content.stamp)
                 val back = KeptLesson.read(note, content)
                 assertNotNull("${ex::class.simpleName} of $activity is read back: $note", back)
                 assertEquals(session.told(), back!!.session.told())
@@ -190,7 +192,7 @@ class KeptLessonTest {
             val session = LessonSession(Activity.LESSON, 0, 0, exercises, firstTime = true, label = "x")
             session.position = at
             enter(exercises[at], session.answer!!, judged = false)
-            return KeptLesson.write(stack, session)
+            return KeptLesson.write(stack, session, content.stamp)
         }
         fun refused(what: String, good: String, old: String, new: String) {
             assertNotNull("as written, the note is read ($what)", KeptLesson.read(good, content))
@@ -205,8 +207,10 @@ class KeptLessonTest {
         refused("a tile the exercise does not have", note(tiles), "\"chosen\":[$high,", "\"chosen\":[${high + 1},")
         refused("the same tile twice", note(tiles), "\"chosen\":[$high,${high - 1}]", "\"chosen\":[$high,$high]")
         refused("a kind of exercise there is not", note(gap), "\"is\":\"gap\"", "\"is\":\"riddle\"")
-        refused("a note of another form", note(gap), "\"format\":1", "\"format\":2")
-        refused("a note of another version of the app", note(gap), "\"app\":${BuildConfig.VERSION_CODE},", "\"app\":${BuildConfig.VERSION_CODE + 1},")
+        refused("a note of another form", note(gap), "\"format\":2", "\"format\":3")
+        refused("a note of the form before", note(gap), "\"format\":2", "\"format\":1")
+        refused("a note of another course", note(gap), "\"course\":\"${content.stamp}\"", "\"course\":\"${"0".repeat(32)}\"")
+        refused("a note that names no course", note(gap), "\"course\":\"${content.stamp}\",", "")
         refused("a lesson the unit does not have", note(gap), "\"lesson\":0,", "\"lesson\":99,")
         refused("a count below nothing", note(gap), "\"mistakes\":0", "\"mistakes\":-1")
         assertNull("nothing left to answer",
@@ -216,7 +220,7 @@ class KeptLessonTest {
         // an exercise that would be read and could not be shown
         fun changed(ex: Exercise, change: (org.json.JSONObject) -> Unit): KeptLesson.Kept? {
             val good = KeptLesson.write(listOf(Screen.Path, Screen.UnitDetail(0), Screen.Lesson),
-                LessonSession(Activity.LESSON, 0, 0, listOf(ex), firstTime = true, label = "x"))
+                LessonSession(Activity.LESSON, 0, 0, listOf(ex), firstTime = true, label = "x"), content.stamp)
             assertNotNull("as written, the note is read", KeptLesson.read(good, content))
             val o = org.json.JSONObject(good)
             change(o.getJSONArray("queue").getJSONObject(0))
@@ -264,7 +268,7 @@ class KeptLessonTest {
         val session = LessonSession(Activity.LESSON, 0, 0, exercises, firstTime = true, label = content.units[0].title)
         session.position = 2
         session.completed = 2
-        val note = KeptLesson.write(listOf(Screen.Path, Screen.UnitDetail(0), Screen.Lesson), session)
+        val note = KeptLesson.write(listOf(Screen.Path, Screen.UnitDetail(0), Screen.Lesson), session, content.stamp)
 
         // Android asks again before the course is loaded: the note goes back as it came
         val early = handle(note)
@@ -305,5 +309,153 @@ class KeptLessonTest {
         val none = loaded(AppViewModel(app, handle(null)))
         assertNull(none.session)
         assertEquals(listOf<Screen>(Screen.Path), none.stack.toList())
+    }
+
+    private val app: Application get() = ApplicationProvider.getApplicationContext()
+
+    /** The note of the lesson in hand on the phone itself. */
+    private fun onPhone() = File(app.noBackupFilesDir, "lesson.json")
+
+    /** What Android does each time the app leaves the screen: it asks the app what to keep. */
+    private fun leaveTheScreen(handle: SavedStateHandle) {
+        handle.savedStateProvider().saveState()
+    }
+
+    /**
+     * The owner's decision 26: a lesson half done is still there after the app was closed from the recent apps,
+     * after the phone was restarted and after the app was updated. In all three Android hands nothing back, and
+     * the note on the phone itself is what brings the lesson back. It goes when the lesson is finished or left.
+     */
+    @Test
+    fun aLessonIsKeptOnThePhoneItselfUntilItIsFinishedOrLeft() {
+        val first = handle(null)
+        val vm = loaded(AppViewModel(app, first))
+        leaveTheScreen(first)
+        assertFalse("no lesson in hand, no note", onPhone().exists())
+        vm.startLesson(0, 0)
+        val session = vm.session!!
+        vm.answered(true)
+        vm.next()
+        vm.answered(false)
+        vm.next()
+        enter(session.current!!, session.answer!!, judged = false)
+        val before = session.told()
+        assertFalse("nothing is written while the app is in front", onPhone().exists())
+
+        // the app leaves the screen: the note is on the phone, outside the record of progress and outside the backup
+        leaveTheScreen(first)
+        assertTrue(onPhone().exists())
+        val notes = app.dataDir.walkTopDown().filter { it.isFile && it.name.startsWith("lesson.json") }.toList()
+        assertEquals("one note, in the folder that Android does not back up", listOf(onPhone()), notes)
+        assertEquals(before, KeptLesson.read(onPhone().readText(), content)!!.session.told())
+        assertEquals("a lesson is not counted before it is finished", 0, vm.progress.lessonsCompleted)
+
+        // closed from the recent apps, or the phone restarted: a new run of the app, and Android hands nothing back
+        val second = handle(null)
+        val again = loaded(AppViewModel(app, second))
+        assertEquals(listOf(Screen.Path, Screen.Lesson), again.stack.toList())
+        assertEquals("the lesson as it stood, with what was entered", before, again.session!!.told())
+        // A note is tried once: it is gone from the phone before the lesson is shown, so that one that could
+        // be read and not shown does not end the app at every start. It is written again as the app leaves.
+        assertFalse(onPhone().exists())
+        leaveTheScreen(second)
+        assertEquals(before, KeptLesson.read(onPhone().readText(), content)!!.session.told())
+        val third = handle(null)
+        val vm3 = loaded(AppViewModel(app, third))
+        assertEquals(before, vm3.session!!.told())
+
+        // the lesson goes on, and the app leaves the screen again: the note is the lesson as it stands now
+        vm3.answered(true)
+        vm3.next()
+        val later = vm3.session!!.told()
+        assertTrue("the lesson has moved on", later != before)
+        leaveTheScreen(third)
+        assertEquals(later, KeptLesson.read(onPhone().readText(), content)!!.session.told())
+
+        // finished, the lesson takes its note with it, at once and not only when the app next leaves the screen
+        while (vm3.session != null) {
+            vm3.answered(true)
+            vm3.next()
+        }
+        assertTrue(vm3.screen is Screen.LessonDone)
+        assertFalse("a finished lesson leaves no note", onPhone().exists())
+        val after = loaded(AppViewModel(app, handle(null)))
+        assertNull(after.session)
+        assertEquals(listOf<Screen>(Screen.Path), after.stack.toList())
+        assertEquals("the lesson was recorded once", 1, after.progress.times(0, 0))
+
+        // left by the learner, a lesson takes its note with it too
+        val fifth = handle(null)
+        val vm5 = loaded(AppViewModel(app, fifth))
+        vm5.startLesson(0, 1)
+        leaveTheScreen(fifth)
+        assertTrue(onPhone().exists())
+        vm5.back()
+        assertNull(vm5.session)
+        assertFalse("a lesson that was left leaves no note", onPhone().exists())
+    }
+
+    /**
+     * The note on the phone outlives the version of the app that wrote it, so it says which course it was begun
+     * in, and is read in no other: after an update that changed the course the app opens on the path, and the
+     * note is taken away. An app that is left again before it has looked at the note leaves it where it lies.
+     */
+    @Test
+    fun theNoteOnThePhoneIsReadOnlyInTheCourseItWasBegunIn() {
+        val exercises = LessonBuilder(content, Random(4)).build(0, 0)
+        val session = LessonSession(Activity.LESSON, 0, 0, exercises, firstTime = true, label = content.units[0].title)
+        session.position = 3
+        session.completed = 3
+        val stack = listOf(Screen.Path, Screen.UnitDetail(0), Screen.Lesson)
+        val note = KeptLesson.write(stack, session, content.stamp)
+        assertTrue("the course says which course it is", Regex("[0-9a-f]{32}").matches(content.stamp))
+        assertEquals("and says the same each time it is read", content.stamp, ContentStore.load(app).stamp)
+
+        // an update that left the course as it was: the note is read, whatever version of the app wrote it
+        assertFalse("the note does not name the version of the app", "\"app\"" in note)
+        onPhone().writeText(note)
+        val early = handle(null)
+        val vm = AppViewModel(app, early)
+        // the app is left again before the course is loaded: the note that waits is not taken away
+        assertNull(vm.content)
+        leaveTheScreen(early)
+        assertEquals(note, onPhone().readText())
+        loaded(vm)
+        assertEquals(stack, vm.stack.toList())
+        assertEquals(session.told(), vm.session!!.told())
+        // The course was loaded behind the learner's back. Android was handed nothing and does not ask again,
+        // so the note on the phone is all that holds the lesson if the app is now ended: it still lies there.
+        assertEquals("the lesson is not lost by a look at the app that was too short", note, onPhone().readText())
+        val ended = loaded(AppViewModel(app, handle(null)))
+        assertEquals(session.told(), ended.session!!.told())
+        assertFalse("read with the app in front, the note is taken away until the app next leaves the screen", onPhone().exists())
+        vm.back()
+
+        // an update that changed the course: the lesson is lost, once, and the note is taken away
+        val other = KeptLesson.write(stack, session, "0".repeat(32))
+        assertNull(KeptLesson.read(other, content))
+        onPhone().writeText(other)
+        val changed = loaded(AppViewModel(app, handle(null)))
+        assertNull(changed.session)
+        assertEquals(listOf<Screen>(Screen.Path), changed.stack.toList())
+        assertFalse("a note that cannot be read is not tried again at every start", onPhone().exists())
+
+        // a note written before the course was named in it (until 1.0-rc18), and a file that is no note at all
+        for (old in listOf(note.replaceFirst("\"format\":2", "\"format\":1"), "{\"format\":1,\"app\":28}", "x", "")) {
+            assertNull(old, KeptLesson.read(old, content))
+            onPhone().writeText(old)
+            val vmOld = loaded(AppViewModel(app, handle(null)))
+            assertNull(old, vmOld.session)
+            assertFalse(old, onPhone().exists())
+        }
+
+        // what Android hands back is taken before what is on the phone: the two are written together, and
+        // Android hands its own back only to the run of the app that follows the one that wrote it
+        val older = LessonSession(Activity.LESSON, 0, 0, exercises, firstTime = true, label = content.units[0].title)
+        older.position = 1
+        older.completed = 1
+        onPhone().writeText(KeptLesson.write(stack, older, content.stamp))
+        val both = loaded(AppViewModel(app, handle(note)))
+        assertEquals(session.told(), both.session!!.told())
     }
 }
