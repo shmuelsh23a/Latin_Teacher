@@ -275,6 +275,22 @@ holding the lesson, and a test had been written to expect just that. The
 note is now left in that one case, and the test turned round. Round 3
 could not break it and said it can go in.
 
+**Where that day's session stopped, and what to pick up.** `main` holds
+1.0-rc19 and the store's listing, pushed. **The owner's phone still has
+the shrunk 1.0-rc17**: neither 1.0-rc18 nor 1.0-rc19 has run on a phone,
+and putting a build there needs the owner's yes each time. So the next
+thing, when the owner says so, is the shrunk 1.0-rc19 on the phone: the
+smoke test (ask first whether a lesson is in hand; see above), then, at
+the owner's ear, the three new sounds; then a lesson begun, the app
+swiped away and opened again. The emulator `cicero36` was left with the
+debug 1.0-rc19, the first unit and one lesson of the second done, 70 XP
+on 2026-12-13, no lesson in hand. One thing was seen in passing and not
+mended, because it is the course's text and means building `content.db`
+again: in `content/stage1/explain.tsv` the explanation "The ending -o
+(or -m in sum) means "I"." has its Latin word unmarked, so it is not in
+italics and not marked as Latin; it now shows on the store's fourth
+picture.
+
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
 whenever the media volume is up (decision 18 of the plan): 1.0-rc15.**
@@ -470,6 +486,9 @@ an email address. See the working rules in section 2.
   package (`org.latinteacher.app`) and the CI artifact names keep the older
   name "Latin Teacher".
 - Everything is on `main` and pushed. The build on GitHub was green
+  for 1.0-rc18 (commit `633b327`); the run for 1.0-rc19 (`924c2fe`) was
+  green too, seen at its end on 2026-12-13; the run that the store's
+  listing (`890ab4b`) and this file start was not watched. Before that it was green
   for 1.0-rc16 and for the commits of documents after it, the last of
   them "The handoff's later sections also say that the owner has heard
   the voices", and for 1.0-rc17, the first whose tests and builds
@@ -1188,6 +1207,23 @@ Smaller things left open:
   developer mode to the computer lets a session do the rest.
 - Switch TalkBack on and listen to one lesson. Everything known about it
   is read from its log.
+- **Read the two privacy texts that 1.0-rc19 changed**: "Privacy" in
+  the app's Profile and `docs/privacy.md`, whose date is now 13 December
+  2026. They used to say that a translation typed in an exercise "is
+  not saved"; they now say that a lesson half done is kept on the phone
+  with what was entered in it, until it is finished or left, outside
+  Android's backup. It is the owner's policy, and a session wrote the
+  words.
+- **Read the store's description once more** (`docs/store/listing.md`),
+  which was brought up to date on 2026-12-13. Two of its sentences are
+  the owner's to weigh: "nine texts in ten have a button to hear them"
+  is true of the whole course (2,957 of 3,296) but of the prose
+  passages' sentences only 74 of 128; and "Your progress stays on your
+  phone" stands beside Android's own backup, which the privacy policy
+  describes. The line on the voices says that no Latinist has checked
+  them.
+- **Say whether 1.0-rc19 may go on the phone**, and whether a lesson is
+  in hand there when it does.
 - **Listen to the three new sounds and choose** (R8, decision 25): open
   `studies/sounds/index.html` in a browser, play the three candidates
   for a finished unit, for the day's goal reached and for a stage
