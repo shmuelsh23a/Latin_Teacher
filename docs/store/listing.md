@@ -27,9 +27,10 @@ The pictures are in [graphics/](graphics/). The steps are in
     WHAT IS IN IT
     • 53 units in seven stages: the cases and declensions, all six tenses, the passive, participles, the ablative absolute, indirect statement, the subjunctive and its uses, conditions, gerund and gerundive, and Latin verse
     • 254 lessons with ten kinds of exercise: name the form, fill the gap, build the sentence, find the word, say what a case is doing, write your own translation, scan a line of verse
-    • 267 grammar cards and 195 tables of forms, all searchable in the Reference tab
-    • 22 passages of continuous Latin to read, from the Gospels and Caesar to Cicero and the opening of the Aeneid, which open one by one as you go through the course: tap any word for its meaning and its form, and answer questions on what you read
+    • 276 grammar cards and 199 tables of forms, all searchable in the Reference tab
+    • 32 passages of continuous Latin to read, from the Gospels and Caesar to Cicero and the opening of the Aeneid, which open one by one as you go through the course: tap any word for its meaning and its form, and answer questions on what you read
     • Verse shown scanned, with long and short syllables marked and the feet divided
+    • The Latin read aloud: nine texts in ten have a button to hear them, in a man's or a woman's voice as you choose. The voices are a machine's: Italian voices given the sounds of the restored classical pronunciation, which no Latinist has checked
     • A review tab that brings words, forms and constructions back just before you would forget them
     • A dictionary of every word in the course
     • A placement test, so that you can start further on if you already have some Latin
@@ -41,7 +42,7 @@ The pictures are in [graphics/](graphics/). The steps are in
     The app works without the internet and has no permission to use it. There are no accounts, no advertising and no tracking. Your progress stays on your phone.
 
     FREE
-    The app is free, with nothing to buy. It is built on openly licensed scholarship: the Perseus Digital Library, the Perseus and PROIEL treebanks, the LASLA corpus, Whitaker's Words, Allen and Greenough's grammar and the scansions of hypotactic.com. All of them are credited in the app, with their licences.
+    The app is free, with nothing to buy. It is built on openly licensed scholarship: the Perseus Digital Library, the Perseus and PROIEL treebanks, the LASLA corpus, Whitaker's Words, Allen and Greenough's grammar and the scansions of hypotactic.com. The voices are those of Kokoro, an openly licensed speech model. All of them are credited in the app, with their licences.
 
     A NOTE ON HOW IT WAS MADE
     Cicero was conceived and directed by Shmuel Shmuel. The app, the translations and the explanations were written by Claude, an AI model made by Anthropic, and checked against the grammar and the annotated sources; the Bible passages use the Douay-Rheims translation. They have not been reviewed by a teacher of Latin. If you find a mistake, please report it.
@@ -54,9 +55,9 @@ The pictures are in [graphics/](graphics/). The steps are in
 
 1. `graphics/phone-1-path.png`: the path of units
 2. `graphics/phone-2-card.png`: a grammar card
-3. `graphics/phone-3-exercise.png`: an exercise
+3. `graphics/phone-3-exercise.png`: an exercise, a sentence to translate, with its button to listen
 4. `graphics/phone-4-feedback.png`: an answer explained
-5. `graphics/phone-5-reader.png`: a poem with a word looked up
+5. `graphics/phone-5-reader.png`: a poem with a word looked up, and the choice to listen line by line
 6. `graphics/phone-6-scanned.png`: the same poem scanned
 7. `graphics/phone-7-tables.png`: the tables of forms
 8. `graphics/phone-8-practice.png`: the review tab
@@ -74,10 +75,10 @@ The pictures are in [graphics/](graphics/). The steps are in
 | Privacy policy | https://github.com/shmuelsh23a/latin_teacher/blob/main/docs/privacy.md |
 
 The privacy policy address only works for visitors if the repository is
-public. If it is private, publish `docs/privacy.md` somewhere public (GitHub
+public. It is: GitHub said so on 2026-12-13. Should it be made private, publish `docs/privacy.md` somewhere public (GitHub
 Pages will do) and give that address instead. The policy's contact section
 points at the repository's issues, which a visitor cannot open either while
-the repository is private: the contact email on the store page then has to
+a repository is private: the contact email on the store page then has to
 serve, and the policy says so.
 
 ## App content declarations
@@ -91,7 +92,7 @@ serve, and the policy says so.
 | Health, financial, government features | None |
 | Data safety: does the app collect or share user data? | No |
 | Data safety: is data encrypted in transit? | Not applicable: nothing is sent |
-| Data safety: can users ask for data to be deleted? | Not applicable: nothing is collected. Progress is kept on the device only |
+| Data safety: can users ask for data to be deleted? | Not applicable: nothing is collected. Progress, and a lesson half done, are kept on the device only (Android's own backup of the phone, if the user has switched it on, may include the progress record: see the privacy policy) |
 
 **Content rating questionnaire** (category: Reference, News or Educational)
 
@@ -112,3 +113,23 @@ to assign, from your answers.
 The screenshots are produced by the test `theMainScreensAtStoreSize`, which
 runs the real app at 1,080 × 1,920 pixels without a device. They were not
 taken on a phone.
+
+They were made again on 2026-12-13, from version 1.0-rc19, at the owner's
+word that the listing show the reading aloud (decision 24 of the plan).
+The test now runs with the sound of the course on the phone, as every
+build with the reading aloud carries it (decision 23), and writes its
+pictures to `app/build/outputs/screens/store-*.png`; the eight here are
+copies, all from one run of the test, of
+`store-path`, `store-card`, `store-exercise-TilesExercise`,
+`store-feedback-wrong`, `store-reader-word`, `store-reader-scanned`,
+`store-tables` and `store-practice`. (A later run draws another lesson
+by chance, so its third and fourth pictures differ from these.) The
+third picture used to be a question about a word's form, which has no
+button to listen until it is answered; it is now a sentence to
+translate, which has one from the start. Three of the eight show the
+reading aloud: the third, and the fifth and sixth with "Listen line by
+line". In the fifth that row pushes the poem down, so its second line is
+half hidden by the word's panel: the real app, and a matter of taste. The description was brought up to
+date the same day: the reading aloud and the voices' source were added,
+and the counts of cards, tables and passages corrected (276, 199, 32).
+The feature graphic and the icon are as they were.

@@ -1387,9 +1387,11 @@ another, and what it holds comes to 75.6 MB.
   runs the one test of a build without the sound, which was run by
   hand here. A build with the feature `readAloud` alone was not made,
   and the build without the feature was looked at in two places, not
-  walked through. The store's listing and its pictures say nothing of
-  the reading aloud, which every upload now has: that is the owner's
-  to say.
+  walked through. The store's listing and its pictures said nothing of
+  the reading aloud, which every upload now has. (On 2026-12-13 the
+  owner said that they should, and the same day the description names
+  it and the eight pictures were made again, of which three show the
+  reading aloud: `docs/store/listing.md`.)
 - **Until 2026-12-13 nobody had heard anything; since then the owner
   has heard both voices on the phone and found them good ("What the
   owner heard"), and no more than that sentence is known.** What

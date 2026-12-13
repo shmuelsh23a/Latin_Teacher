@@ -216,7 +216,10 @@ now on silent too) and, since 1.0-rc18, for the answer sounds; Sara's
 level, the sentence in Profile and one text in ten without a button
 stand; a lesson half done is to be kept when the app is closed (done in
 1.0-rc19, below); the
-store's listing is to show the reading aloud; the two old cloud branches
+store's listing is to show the reading aloud (done the same day: its
+text, with three counts corrected, and its eight pictures, made again
+from 1.0-rc19, of which three show the reading aloud;
+[store/listing.md](store/listing.md) says how); the two old cloud branches
 were deleted on GitHub. To "can we add some more?" the owner chose more
 moments with a sound, and **1.0-rc18 gives three a sound of their own**:
 a unit finished, the day's goal reached, a stage passed in the placement

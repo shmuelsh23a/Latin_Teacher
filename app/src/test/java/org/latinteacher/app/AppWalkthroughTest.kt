@@ -134,7 +134,8 @@ class AppWalkthroughTest {
 
     /**
      * The texts whose sound is on the phone in each voice, as the test says, which stands in the place of the
-     * pack the app carries. None at first: every test but those of the reading aloud runs the app without a pack.
+     * pack the app carries. None at first: a test runs the app without a pack unless it puts one on the phone,
+     * as the tests of the reading aloud and the tour for the store's pictures do.
      */
     private var pack: Map<Reader, Set<String>> = emptyMap()
     private var tellPack: ((Map<Reader, Set<String>>) -> Unit)? = null
@@ -405,10 +406,14 @@ class AppWalkthroughTest {
         }
     }
 
-    /** The main screens, pictured under [name]: the path, a card, the tabs, a poem scanned, an exercise and its feedback. */
-    private fun tour(name: String) {
+    /**
+     * The main screens, pictured under [name]: the path, a card, the tabs, a poem scanned, an exercise and its
+     * feedback. With [sound] the sound of the course is on the phone, as every build that reads aloud carries it.
+     */
+    private fun tour(name: String, sound: Boolean = false) {
         waitForTag("path")
         val vm = vm()
+        if (sound) onPhone(packOfTheCourse())
         rule.runOnUiThread { vm.setUnlockAll(true) }
         shot("$name-path")
         rule.onNodeWithTag("profile").performClick()
@@ -485,10 +490,14 @@ class AppWalkthroughTest {
     @Config(qualifiers = "+night")
     fun theMainScreensInTheDark() = tour("a11y-dark")
 
-    /** The same tour at 1080 by 1920 pixels, the shape the Play Store asks for in its pictures. */
+    /**
+     * The same tour at 1080 by 1920 pixels, the shape the Play Store asks for in its pictures, and with the
+     * sound of the course on the phone: the store's pictures show the app as it is installed, with its
+     * buttons to listen (docs/store/listing.md says which picture is which).
+     */
     @Test
     @Config(qualifiers = "w360dp-h640dp-480dpi")
-    fun theMainScreensAtStoreSize() = tour("store")
+    fun theMainScreensAtStoreSize() = tour("store", sound = Extras.readAloud)
 
     /**
      * On the board of pairs nothing moves when a pair is matched or refused: the tick or the cross has its
