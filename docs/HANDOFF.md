@@ -388,8 +388,9 @@ an email address. See the working rules in section 2.
 - Everything is on `main` and pushed. The build on GitHub was green
   for 1.0-rc16 and for the commits of documents after it, the last of
   them "The handoff's later sections also say that the owner has heard
-  the voices"; the run for 1.0-rc17, the first whose tests and builds
-  carry the sound, was not watched. The
+  the voices", and for 1.0-rc17, the first whose tests and builds
+  carry the sound: that run was watched to its end on 2026-12-13 and
+  took eight minutes. The
   branch `claude/confident-cori-3zauul`, with the five commits `main`
   took as one, was deleted on GitHub on 2026-12-13 at the owner's
   word; a copy of it is still in the checkout on the owner's computer,

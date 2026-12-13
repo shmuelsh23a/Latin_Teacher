@@ -1351,7 +1351,8 @@ another, and what it holds comes to 75.6 MB.
   Play makes of its size and what a phone then downloads are not
   known, nor how long the install takes on a slow phone. The run of
   the build on GitHub for this version, the first whose tests and
-  builds carry the sound, was not watched; and that build no longer
+  builds carry the sound, was watched after the push and was green in
+  eight minutes; that build no longer
   runs the one test of a build without the sound, which was run by
   hand here. A build with the feature `readAloud` alone was not made,
   and the build without the feature was looked at in two places, not
