@@ -71,8 +71,11 @@ bash .claude/skills/verify/device.sh smoke release    # the shrunk release
 
 About a minute each. It stops, with nothing installed, if the build is
 older than the code it is built from. Otherwise it installs the build over
-what is on the device, starts it cold (a lesson that was open on the
-device is ended), and checks, in this order:
+what is on the device, starts it cold, and checks, in this order (if a
+lesson half done comes back at that start, as it does since 1.0-rc19, it
+stops there with exit code 2 and leaves the lesson alone: finish or leave
+the lesson on the device, on the owner's phone by asking the owner, and
+run it again):
 
 - the package asks for no permission but the one of its own that androidx
   adds (the app is offline only);

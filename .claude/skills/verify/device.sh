@@ -301,7 +301,8 @@ smoke() {
     return 1
   fi
 
-  # 4. Start it cold. (This ends a lesson that was open on the device.)
+  # 4. Start it cold. Until 1.0-rc18 this ended a lesson that was open on the device. Since 1.0-rc19 a lesson
+  # half done is kept on the device and comes back at this start: see below.
   a logcat -c
   a shell am force-stop $PKG
   out=$(a shell am start -W -n $PKG/.MainActivity | tr -d '\r')
@@ -310,6 +311,20 @@ smoke() {
   else
     _fail "start: $(printf '%s' "$out" | tail -2 | tr '\n' ' ')"
   fi
+
+  # A lesson half done has come back: the walk would have to leave it, and it is not this script's to leave.
+  # On a phone it is the owner's lesson. Nothing more is sent; the lesson is on the screen as it was.
+  local shown end=$(( $(date +%s) + 20 ))
+  while [ "$(date +%s)" -lt "$end" ]; do
+    shown=$(texts)
+    if printf '%s\n' "$shown" | grep -qxF "Leave the lesson"; then
+      echo "STOP: a lesson half done is on the screen, kept from before this run. The smoke test leaves it alone." >&2
+      echo "      Finish it or leave it on the device (on the owner's phone: ask the owner), then run this again." >&2
+      return 2
+    fi
+    printf '%s\n' "$shown" | grep -qxF "Cicero" && break
+    sleep 1
+  done
 
   # 5. to 7. The walk.
   _walk
