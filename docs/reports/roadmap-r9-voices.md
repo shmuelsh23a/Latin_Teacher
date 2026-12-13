@@ -1249,6 +1249,15 @@ deleting the branch before the repository is made public is the
 owner's step. What those two commits mean while the branch exists is
 as unread by anyone qualified as before.
 
+Later the same day the owner said "Delete the old branch on GitHub",
+and it was done. Before it, the branch was compared once more with
+the commit that brought the work onto `main`: outside the documents
+the two do not differ in a single file, and no pull request was open
+on the branch. So the five commits are on no branch on GitHub now. A
+copy of the branch is still in the checkout on the owner's computer.
+Whether GitHub still gives out a deleted commit to someone who has
+its number was not looked into.
+
 ## What the owner heard, 2026-12-13
 
 After the merge the session asked once more what Nicola and Sara sound
@@ -1341,7 +1350,7 @@ changed for this section.
   branch is pushed, and the repository is to be made public one day.
   (On 2026-12-13 the owner chose that these commits do not reach
   `main`: "The merge", above. The rest of this point now bears on
-  the branch alone.)
+  the branch alone, which was deleted on GitHub the same day.)
   Whether the commit with the sound also reaches `main` is the owner's
   to choose at the merge: the sound is in a commit of its own for that
   reason, though an ordinary merge of the branch takes it there. Whether those

@@ -157,8 +157,8 @@ After the merge, the same day, the owner said of the sound: "Both
 voices sound good, much better than before"** ("What the owner heard"
 in the report; where in the app the owner listened is not known). It came as one
 commit, by the owner's choice: the branch's first two commits hold
-the pack beside the text of the GPL, and they stay on the branch,
-which is still on GitHub. The report begins with what waited for the owner, and **the
+the pack beside the text of the GPL, and they stayed on the branch,
+which the owner had deleted on GitHub the same day. The report begins with what waited for the owner, and **the
 owner answered all seven points on 2026-12-13, without having heard
 Sara or either voice in the app** (decisions 20 and 21 of the plan;
 "After the owner's answers" in the report). Two answers changed the
@@ -360,8 +360,12 @@ an email address. See the working rules in section 2.
   name "Latin Teacher".
 - Everything is on `main` and pushed. The push that brought 1.0-rc16
   started the build on GitHub, and that run was not watched. The
-  branch `claude/confident-cori-3zauul` is still on GitHub, with the
-  five commits `main` took as one; deleting it is the owner's step. The build on GitHub
+  branch `claude/confident-cori-3zauul`, with the five commits `main`
+  took as one, was deleted on GitHub on 2026-12-13 at the owner's
+  word; a copy of it is still in the checkout on the owner's computer,
+  and nothing needs it. Two older branches of cloud sessions,
+  `claude/kind-wright-zlztwg` and `claude/serene-lamport-80hryq`, are
+  still on GitHub; `main` has every commit of theirs. The build on GitHub
   (`.github/workflows/build.yml`) was green on 2026-12-07 for 1.0-rc10;
   the push of 1.0-rc11 started it again and that of 1.0-rc12 does too;
   neither run was watched. A push to a branch other than `main` does not
@@ -1023,8 +1027,11 @@ Smaller things left open:
   GPL. They stay in the history of the branch, which is pushed.
   **On 2026-12-13 the owner chose that they do not reach `main`**: the
   work came onto `main` as one commit, with the files as the branch
-  ends, and the sound was not made again. What is left of this for
-  the owner is the branch itself, which is still on GitHub. As it
+  ends, and the sound was not made again. **The same day the owner
+  had the branch deleted on GitHub**, so the two commits are on no
+  branch there; whether GitHub still gives out a deleted commit to
+  someone who has its number was not looked into, and a copy of the
+  branch is still on the owner's computer. As it
   stood before the merge:
   whether the second also reaches `main` is the owner's to choose at
   the merge, since the sound is in a commit of its own. An ordinary
