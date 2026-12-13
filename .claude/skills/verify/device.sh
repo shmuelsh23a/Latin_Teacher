@@ -229,7 +229,7 @@ smoke() {
   fi
   # A build older than the code it is meant to show proves nothing about the change.
   local newer
-  newer=$(cd "$VERIFY_ROOT" && find app/src/main app/build.gradle.kts app/proguard-rules.pro build.gradle.kts \
+  newer=$(cd "$VERIFY_ROOT" && find app/src/main app/packs app/build.gradle.kts app/proguard-rules.pro build.gradle.kts \
             settings.gradle.kts gradle.properties -newer "$rel" -type f 2>/dev/null | head -3)
   if [ -n "$newer" ]; then
     echo "STOP: $rel is older than what it is built from ($(echo $newer) ...). Build again." >&2
