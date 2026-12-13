@@ -5,8 +5,9 @@ changed, 2026-12-13.
 
 **Built, tested and measured; run on an emulator and on the owner's
 phone on 2026-12-13, driven by `adb` (the two sections before "What was
-not checked"); what the voices sound like is not yet written down
-anywhere.** **On `main` since 2026-12-13, as one commit, at the owner's
+not checked"); the owner heard both voices on the phone that day and
+said "Both voices sound good, much better than before" ("What the
+owner heard").** **On `main` since 2026-12-13, as one commit, at the owner's
 word** ("The merge", near the end). What follows is as it was written
 before that run and before the merge. On 2026-12-12 the owner heard eSpeak NG's voice in the app,
 called it "very robotic", listened to the page of candidates and chose
@@ -1248,9 +1249,38 @@ deleting the branch before the repository is made public is the
 owner's step. What those two commits mean while the branch exists is
 as unread by anyone qualified as before.
 
+## What the owner heard, 2026-12-13
+
+After the merge the session asked once more what Nicola and Sara sound
+like, and the owner answered:
+
+> Both voices sound good, much better than before
+
+That is the first word of anyone's on the sound of this pack, and the
+whole of it. "Before" the session reads as eSpeak NG's voice of
+1.0-rc14, which the owner had called "very robotic" the day before; the
+owner did not say so. The owner did not say where in the app they
+listened either: the phone had been left on the Profile, at the two
+buttons, so the sentence those buttons read is the likeliest, and a
+lesson, a grammar card, a passage, a poem or the dictionary may or may
+not have been heard.
+
+The session takes from it that both voices stay, Sara as well as
+Nicola, which is one of the three answers that had been given without
+hearing. The other two the owner did not speak of singly, and they
+stand as answered and no more than that: Sara stored at 0.57 of what
+her model gives (whether the two are equally loud), and the short
+texts kept with their sound. Nor did the owner say whether the
+sentence the button reads will do. Nothing in the app or the pack was
+changed for this section.
+
 ## What was not checked
 
-- **Nobody has heard anything.** Not Sara, on the page or in the app;
+- **Until 2026-12-13 nobody had heard anything; since then the owner
+  has heard both voices on the phone and found them good ("What the
+  owner heard"), and no more than that sentence is known.** What
+  follows is as it stood before, and of its particulars none is
+  answered singly. Not Sara, on the page or in the app;
   not Nicola in the app (the owner heard his twenty sentences on the
   page and nothing else); not one of the 5,914 files of the
   pack; not the sentence the button in Profile reads, in Sara's voice
@@ -1375,6 +1405,9 @@ say, and of steps 6 and 7 only the merge is answered.)
 7. **The owner says**, having heard, whether the answers of
    2026-12-13 stand (Sara's level, Sara herself and the short texts
    were answered without hearing), whether the sentence the button in
-   Profile reads will do, and whether the branch is merged.
+   Profile reads will do, and whether the branch is merged. (The
+   owner has said that both voices sound good and that the branch is
+   merged; Sara's level, the short texts and the sentence of the
+   button the owner has not spoken of singly.)
 8. Write what was seen and heard into this report under "What was not
    checked", striking out only what was really checked.

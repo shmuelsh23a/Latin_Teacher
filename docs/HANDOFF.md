@@ -145,15 +145,17 @@ the pack. Under "Reading aloud" in Profile the learner chooses who
 reads, Nicola until they do. Sara is a seventh voice on the listening
 page. Like R8 and R9 it was built by a session in the cloud that could
 reach no phone and no emulator and cannot hear, so it is **tested and
-measured and nothing more: nobody has heard Sara at all, nobody has
+measured and nothing more: nobody had heard Sara at all, nobody had
 heard either voice in the app, it had not run on a device, shrunk or
-not, until 2026-12-13 (step 0 below), and in these voices a long vowel is hardly longer than a short
+not, until 2026-12-13 (step 0 below; the owner heard both that day), and in these voices a long vowel is hardly longer than a short
 one**, which the owner knew on choosing and the app now says. This
 time the plan was kept as far as a session can tell: **the work came
 onto `main` only after a local session had run it on an emulator and
 on the owner's phone (2026-12-13), and after the owner, asked to hear
 both voices on the phone first, said "Yes, merge it" (decision 22).
-What the voices sounded like the owner has not said.** It came as one
+After the merge, the same day, the owner said of the sound: "Both
+voices sound good, much better than before"** ("What the owner heard"
+in the report; where in the app the owner listened is not known). It came as one
 commit, by the owner's choice: the branch's first two commits hold
 the pack beside the text of the GPL, and they stay on the branch,
 which is still on GitHub. The report begins with what waited for the owner, and **the
@@ -168,7 +170,10 @@ reads one sentence in that voice and chooses nothing. The other five
 left the branch as it was: Sara stored at 0.57 of what her model
 gives, both voices kept, the sentence about vowel length as written,
 the sound in the repository, the short texts with their sound. What
-the owner thinks of the sound is written down nowhere yet: ask.
+the owner thinks of the sound is the one sentence above: both voices
+stay. Of Sara's level, of the short texts and of the sentence the
+button in Profile reads the owner has not spoken singly; do not ask
+again unless the owner raises it or something in the sound changes.
 
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
@@ -255,8 +260,11 @@ still has 1.0-rc11.
      the top of `reports/roadmap-r9-voices.md` on 2026-12-13, before
      hearing anything (decisions 20 and 21); what is left for the
      owner's ear is whether those answers stand once the voices are
-     heard, Sara's above all. The work is on `main` (decision 22); what
-     the voices sound like the owner has not said.
+     heard, Sara's above all. The work is on `main` (decision 22), and
+     the owner, having heard both voices on the phone, said on
+     2026-12-13: "Both voices sound good, much better than before". So
+     both voices stay; Sara's level, the short texts and the sentence of
+     the button were not spoken of singly.
    - **Ask the owner whether the phone set to silent should read too**
      (it does now, like vibrate), and what the three sounds for an
      answer were like; write the answers into `reports/device-3.md` and
@@ -280,8 +288,8 @@ still has 1.0-rc11.
      to the app on the phone. R8's build uses `right-1`, `wrong-1` and
      `lesson-1`, chosen without hearing them; another choice is one line
      in `tools/make_sounds.py` (`CHOSEN`) and a run of the script. For
-     R9 the owner has chosen (above): what is left is to ask what the app sounds like
-     in the two chosen voices, which the phone has since 2026-12-13. Do not make a pack
+     R9 the owner has chosen (above) and has heard the app in the two chosen voices,
+     which the phone has since 2026-12-13, and finds both good. Do not make a pack
      here in another voice meanwhile.
    - **Put the reports' open decisions before the owner.** Those of
      the two voices, at the top of `reports/roadmap-r9-voices.md`, are

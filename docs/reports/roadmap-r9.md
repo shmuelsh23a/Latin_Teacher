@@ -5,8 +5,9 @@ Version 1.0-rc14, 2026-12-10.
 **Added on 2026-12-12: the sound was made again in the two voices the
 owner chose**, Kokoro's Nicola and Sara, with a choice between them in
 the app, in version 1.0-rc16, which is on `main` since 2026-12-13; it ran on
-an emulator and on the owner's phone on 2026-12-13, and what it
-sounds like is not yet written down. That work has a report
+an emulator and on the owner's phone on 2026-12-13, and the owner,
+having heard it there, said "Both voices sound good, much better than
+before". That work has a report
 of its own, [the sound in two voices of
 Kokoro's](roadmap-r9-voices.md), which begins with the decisions it
 left to the owner and the answers the owner gave on 2026-12-13; one of

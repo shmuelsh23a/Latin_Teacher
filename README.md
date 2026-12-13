@@ -53,7 +53,7 @@ of others, credited in the app under "Sources and licences" and in
   [device test 2: the app on a phone, for a few minutes](docs/reports/device-2.md);
   [roadmap R8, sounds for an answer: built and tested, run on a phone, not yet heard](docs/reports/roadmap-r8.md);
   [roadmap R9, the Latin read aloud: built, tested and measured, run on a phone, not yet heard](docs/reports/roadmap-r9.md);
-  [roadmap R9, the sound in two voices of Kokoro's: made, tested and measured, run on an emulator and on a phone, on `main`, what it sounds like not yet written down](docs/reports/roadmap-r9-voices.md);
+  [roadmap R9, the sound in two voices of Kokoro's: made, tested and measured, run on an emulator and on a phone, on `main`, heard by the owner, who finds both voices good](docs/reports/roadmap-r9-voices.md);
   [device test 3: the sounds and the voice on a second phone, run and not yet heard](docs/reports/device-3.md).
 - **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
   where it stands, how to set up, the method, the traps, what is next.
@@ -105,8 +105,8 @@ Kokoro's, in a man's and a woman's version. Version 1.0-rc16 has the pack in
 both, Nicola and Sara, and a choice between them in Profile, with a button
 beside each name to hear the voice ([the two
 voices](docs/reports/roadmap-r9-voices.md)): it is tested and measured, ran on an
-emulator and on the second phone on 2026-12-13, driven by `adb`, and is on `main` since that day at the owner's word; **what the voices
-sound like is written down nowhere yet**. In these voices a long vowel is hardly longer than a short one, and
+emulator and on the second phone on 2026-12-13, driven by `adb`, and is on `main` since that day at the owner's word; **the owner heard both on the phone that day and said
+"Both voices sound good, much better than before"**. In these voices a long vowel is hardly longer than a short one, and
 the app says so. No Latinist has checked the vowel lengths or the
 pronunciation. The candidate
 voices are in `studies/voices/index.html`, and each report

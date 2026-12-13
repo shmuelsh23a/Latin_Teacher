@@ -148,8 +148,9 @@ a few hours to a few days.
   chose another, Kokoro's Italian voice, in a man's and a woman's
   version. **Version 1.0-rc16 has the pack in both and a choice between
   them in Profile; it ran on an emulator and on the owner's phone on
-  2026-12-13 and is on `main` since that day at the owner's word; what
-  the voices sound like is written down nowhere yet**
+  2026-12-13 and is on `main` since that day at the owner's word; the
+  owner heard both voices on the phone and said "Both voices sound
+  good, much better than before"**
   ([the two voices](../reports/roadmap-r9-voices.md);
   [roadmap R9](../reports/roadmap-r9.md)). A bundle
   built as this file says does not carry the sound and shows no button:
