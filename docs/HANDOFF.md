@@ -232,7 +232,7 @@ how); the shrunk release passed the smoke test there and played the
 right and the wrong sound, and the three new sounds were not reached in
 it. The screen that ends a lesson now scrolls above its button: the new
 line "You have finished this unit." had squeezed "Continue" on a small
-screen in large text, which the review found and a test now holds. **It has not run on a phone, and nobody has heard the three new
+screen in large text, which the review found and a test now holds. **On the phone only the smoke test of 1.0-rc19 has run, which plays no sound, and nobody has heard the three new
 sounds**: nine candidates wait on `studies/sounds/index.html`. One of
 the owner's examples was changed by the session, "a streak day reached"
 into the day's goal reached, and the owner is to be told (the report
@@ -251,7 +251,8 @@ itself"). It was tested (118 tests) and **ran on the emulator, debug and
 shrunk**: the lesson came back after a forced stop in the background,
 after the emulator was restarted, after the shrunk build was installed
 over the debug build, and after the app was removed from the recent
-apps, and was then recorded once. **It has not run on a phone.** What
+apps, and was then recorded once. **On the phone it passed the smoke
+test and no more: no lesson was left half done there.** What
 the session decided, for the owner to see: it is written when the app
 leaves the screen and not at every answer, so an app that dies in front
 brings back an older state of the lesson or none; a note from the phone
@@ -276,13 +277,20 @@ note is now left in that one case, and the test turned round. Round 3
 could not break it and said it can go in.
 
 **Where that day's session stopped, and what to pick up.** `main` holds
-1.0-rc19 and the store's listing, pushed. **The owner's phone still has
-the shrunk 1.0-rc17**: neither 1.0-rc18 nor 1.0-rc19 has run on a phone,
-and putting a build there needs the owner's yes each time. So the next
-thing, when the owner says so, is the shrunk 1.0-rc19 on the phone: the
-smoke test (ask first whether a lesson is in hand; see above), then, at
-the owner's ear, the three new sounds; then a lesson begun, the app
-swiped away and opened again. The emulator `cicero36` was left with the
+1.0-rc19 and the store's listing, pushed. **The owner's phone has the
+shrunk 1.0-rc19 since the evening of 2026-12-13**, put there at the
+owner's word ("phone is ready, no lesson in hand") over 1.0-rc17: the
+smoke test passed in 118 seconds (the package asks for no permission,
+the four tabs, the dictionary, a lesson opened and left without an
+answer, the crash log empty, no class missing). **That is all that ran
+there.** What 1.0-rc18 and 1.0-rc19 brought was not reached on the
+phone: the answer sounds following the media volume on a phone kept on
+vibrate, the three new sounds, and a lesson half done coming back.
+Putting a build on the phone needs the owner's yes each time, and so
+does an answer given there. So the next thing, when the owner says so:
+at the owner's ear, a right and a wrong answer with the phone on
+vibrate, and the three new sounds; then a lesson begun, the app swiped
+away and opened again. The emulator `cicero36` was left with the
 debug 1.0-rc19, the first unit and one lesson of the second done, 70 XP
 on 2026-12-13, no lesson in hand. One thing was seen in passing and not
 mended, because it is the course's text and means building `content.db`
@@ -1222,8 +1230,10 @@ Smaller things left open:
   phone" stands beside Android's own backup, which the privacy policy
   describes. The line on the voices says that no Latinist has checked
   them.
-- **Say whether 1.0-rc19 may go on the phone**, and whether a lesson is
-  in hand there when it does.
+- **Try 1.0-rc19 on the phone**, which has it since 2026-12-13: with
+  the phone on vibrate and the media volume up, an answer should now
+  have its sound; and a lesson begun, the app swiped away from the
+  recent apps and opened again, should come back where it was.
 - **Listen to the three new sounds and choose** (R8, decision 25): open
   `studies/sounds/index.html` in a browser, play the three candidates
   for a finished unit, for the day's goal reached and for a stage

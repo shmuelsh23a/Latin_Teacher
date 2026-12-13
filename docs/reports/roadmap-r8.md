@@ -553,7 +553,11 @@ the three sounds added in 1.0-rc18:
   were not played in it.
 - **1.0-rc18 has not run on a phone.** It ran on one emulator. The
   owner's phone has 1.0-rc17, where the sounds are still quiet on
-  vibrate, which is how that phone is kept.
+  vibrate, which is how that phone is kept. (Later on 2026-12-13 the
+  shrunk 1.0-rc19, which holds all of 1.0-rc18, went on that phone at
+  the owner's word and passed the smoke test. The smoke test gives no
+  answer, so no sound was played there: that the sounds are heard on
+  vibrate is still to be seen on a phone.)
 - **The ringer was set to silent on the emulator, not to vibrate and
   not to "Do not disturb"**, and not on a phone. Headphones, a
   Bluetooth speaker, a call and music playing were not tried, as

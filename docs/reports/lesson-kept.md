@@ -362,7 +362,10 @@ third is left: one line, which takes away a note that could not be read
 when the app was asked early, is held by no test; without it such a
 note would go one start later.
 
-**Not checked for 1.0-rc19.** No phone: the emulator only. An app left
+**Not checked for 1.0-rc19.** No phone: the emulator only. (Later on
+2026-12-13 the shrunk build went on the owner's phone at the owner's
+word, with no lesson in hand, and passed the smoke test; no lesson was
+left half done there, so nothing of this report was seen on a phone.) An app left
 before the course is loaded was seen in a test; on the emulator the app
 was sent Home at once after opening, and whether that came before the
 load ended cannot be told. A file that cannot be read, or is too long to
