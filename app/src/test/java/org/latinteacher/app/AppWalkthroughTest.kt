@@ -31,6 +31,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.lifecycle.ViewModelProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertEquals
@@ -1459,6 +1461,20 @@ class AppWalkthroughTest {
 
         waitForTag("path")
         val vm = vm()
+
+        // the explanations under an answer: the Latin they quote is marked. (Until 1.0-rc20 none of them
+        // marked any: "The ending -o (or -m in sum)" stood on a picture for the store.) A star in the
+        // wrong place would mark English, or a piece with a space or a quotation mark at its edge.
+        val explanations = vm.content!!.explanations
+        assertEquals(listOf("-o", "-m", "sum"), latinIn(markup(explanations.getValue("person.1sg").text)))
+        for ((key, explanation) in explanations) {
+            for (piece in latinIn(markup(explanation.text))) {
+                assertTrue("$key: '$piece'", piece.isNotEmpty() && piece == piece.trim() && '"' !in piece)
+            }
+            assertFalse("$key: the name of a use is shown as it stands", '*' in explanation.label.orEmpty())
+        }
+        assertEquals("the explanations that quote Latin", 87,
+            explanations.values.count { latinIn(markup(it.text)).isNotEmpty() })
         rule.runOnUiThread { vm.startLesson(0, 0) }
         rule.waitForIdle()
         val latin = setOf("la")
@@ -1513,6 +1529,8 @@ class AppWalkthroughTest {
                 rule.onNodeWithTag("check").performClick()
                 val feedback = rule.onNodeWithTag(if (wrong) "feedback-wrong" else "feedback-right").fetchSemanticsNode()
                     .config.getOrNull(SemanticsProperties.Text).orEmpty()
+                // what is printed after an answer, an explanation of the course among it, shows no star
+                feedback.forEach { assertFalse(it.text, '*' in it.text) }
                 if (wrong) {
                     missed = true
                     val form = (ex as GapExercise).answer
@@ -2014,6 +2032,41 @@ class AppWalkthroughTest {
             assertNotNull("the first lesson's sentences have sound", answered)
             whole("aloud-$answered")
             shot("a11y-large-narrow-aloud-answered")
+
+            // the most that is printed after an answer in this lesson: a sentence built with two forms that are
+            // not the author's, each of them explained. (When chance made it the first exercise above, the button
+            // was cut off, until 1.0-rc20: what was printed left the exercise less room than the button is high.)
+            fun twoTraps() = vm.session?.queue
+                ?.indexOfFirst { it is org.latinteacher.app.exercise.BuildExercise && it.traps.size == 2 } ?: -1
+            var tries = 0
+            do {
+                assertTrue("no lesson has a sentence to build with two wrong forms", tries++ < 300)
+                rule.runOnUiThread { if (vm.session != null) vm.back(); vm.startLesson(0, 0) }
+            } while (twoTraps() < 0)
+            rule.waitForIdle()
+            val tallest = vm.session!!.queue[twoTraps()]
+            steps = 0
+            while (vm.session!!.current !== tallest) {
+                assertTrue("the sentence to build is not reached", steps++ < 40)
+                val now = vm.session!!.current!!
+                answer(now, correctly = true)
+                if (now !is PairsExercise) rule.onNodeWithTag("check").performClick()
+                rule.onNodeWithTag("continue").performClick()
+                rule.waitForIdle()
+            }
+            answer(tallest, correctly = false)
+            rule.onNodeWithTag("check").performClick()
+            whole("aloud-" + assertAloud(tallest, answered = true)!!)
+            shot("a11y-large-narrow-aloud-tallest")
+            // what is printed is longer than half the screen: it keeps to that, and its end can be scrolled to
+            val printed = { rule.onNodeWithTag("feedback-wrong").fetchSemanticsNode() }
+            val shown = printed().boundsInRoot
+            assertTrue("this is not the case that needs room", printed().size.height > shown.height + 1)
+            assertTrue("what is printed takes more than half the screen",
+                shown.height <= rule.onRoot().fetchSemanticsNode().size.height / 2 + 1)
+            rule.onNodeWithTag("feedback-wrong").performTouchInput { swipeUp() }
+            rule.waitForIdle()
+            assertTrue("its end cannot be reached", printed().positionInRoot.y + printed().size.height <= shown.bottom + 1)
 
             // a passage in prose
             rule.runOnUiThread { vm.back(); vm.tab(Screen.Library) }

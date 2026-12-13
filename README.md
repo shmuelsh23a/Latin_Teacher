@@ -88,7 +88,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc19 is a release candidate: the release work of the plan is done,
+Version 1.0-rc20 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). Version 1.0-rc13 added a short
@@ -123,7 +123,7 @@ sound like, only what the owner said of the voice is written down ([device test
 to listen did nothing; since 1.0-rc15 (seen on that phone on 2026-12-13, in
 1.0-rc16) the Latin is read whenever the media
 volume is up. Until 1.0-rc17 the sounds for an answer were still quiet while the phone was
-set to silent or to vibrate; since 1.0-rc18 they follow the media volume too, which was seen on an emulator and on no phone. No person has used the app yet, and nobody who knows Latin has reviewed the content.
+set to silent or to vibrate; since 1.0-rc18 they follow the media volume too, which the owner heard on that phone, kept on vibrate, on 2026-12-13 in 1.0-rc19. No person has used the app yet, and nobody who knows Latin has reviewed the content.
 
 ## Install the app on a phone
 

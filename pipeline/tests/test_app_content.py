@@ -1,6 +1,7 @@
 """Checks on the database that ships inside the app (app/src/main/assets/content.db).
-It is built by export_app.py and committed, so these run without any download."""
-import csv, json, os, sqlite3, unittest
+It is built by export_app.py and committed, so these run without any download. (Once, in 1.0-rc20,
+one table of it was written without the export: decision 27 of the plan.)"""
+import csv, glob, json, os, sqlite3, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DB = os.path.join(ROOT, "app", "src", "main", "assets", "content.db")
@@ -129,6 +130,31 @@ class AppContentTest(unittest.TestCase):
                 self.assertEqual((to["pos"], to["vform"]), ("verb", "fin"))
                 self.assertEqual(t["number"], to["number"])
         self.assertEqual(seen, {"agr", "obj", "subj", "aux", "ant"})
+
+    def test_the_explanations_are_those_of_the_course_files(self):
+        # explain.tsv, read as export_app.py reads it: "name :: text" for a use, the text alone otherwise.
+        # In 1.0-rc20 the texts were marked in the files and written into the table without an export
+        # (the sources were not at hand): this holds the two together whichever way the table is made.
+        units = dict(self.db.execute("select id, n from unit"))
+        want = {}
+        for path in sorted(glob.glob(os.path.join(ROOT, "content", "stage*", "explain.tsv"))):
+            with open(path, encoding="utf8") as f:
+                for line in f:
+                    line = line.rstrip("\n")
+                    if not line.strip() or line.startswith("#"):
+                        continue
+                    key, unit, text = line.split("\t")
+                    label, _, text = text.rpartition(" :: ")
+                    self.assertNotIn(key, want)
+                    want[key] = (units[unit], text, label or None)
+        have = {key: (unit, text, label) for key, unit, text, label in
+                self.db.execute("select key, unit, text, label from explain")}
+        self.assertEqual(have, want)
+        self.assertEqual(sum("*" in text for _, text, _ in have.values()), 87, "the Latin quoted is marked")
+        for key, (_, text, label) in have.items():
+            self.assertEqual(text.count("*") % 2, 0, key)     # *Latin* is opened and closed
+            self.assertNotIn("**", text, key)                 # and is not bold: an explanation has no terms
+            self.assertNotIn("*", label or "", key)           # a name to choose is shown as it stands
 
     def test_uses_have_a_name_and_fit_the_word(self):
         named = {key[4:]: (unit, label) for key, unit, label in

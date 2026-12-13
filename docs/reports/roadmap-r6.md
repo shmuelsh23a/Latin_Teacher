@@ -2,6 +2,11 @@
 
 Version 1.0-rc9, 2026-12-07.
 
+**Added on 2026-12-13.** What is said below of the explanations was not
+so until 1.0-rc20: they were shown through the markup, but none of them
+marked the Latin it quotes. Since 1.0-rc20 the 87 that quote Latin do
+(decision 27 of the plan).
+
 ## What was done
 
 Every piece of Latin on screen now carries its language, the tag `la`. A

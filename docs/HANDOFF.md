@@ -33,7 +33,9 @@ media volume alone, and three more moments have a sound ("the owner's
 answers", below). **1.0-rc19** (the same day) keeps a lesson half done
 when the app is closed from the recent apps, the phone is restarted or
 the app is updated (decision 26; "a lesson kept on the phone itself",
-below).
+below). **1.0-rc20** (the same day) marks the Latin that the
+explanations under an answer quote (decision 27; "the explanations'
+Latin", below).
 
 What that session did, each with its report:
 
@@ -300,14 +302,94 @@ and an update with a lesson in hand. **The owner heard both sounds**
 ("Yes, both", the same evening), so the answer sounds on a phone kept
 on vibrate are settled. Putting a build on the
 phone needs the owner's yes each time, and so does an answer given
-there. The emulator `cicero36` was left with the
-debug 1.0-rc19, the first unit and one lesson of the second done, 70 XP
-on 2026-12-13, no lesson in hand. One thing was seen in passing and not
-mended, because it is the course's text and means building `content.db`
-again: in `content/stage1/explain.tsv` the explanation "The ending -o
-(or -m in sum) means "I"." has its Latin word unmarked, so it is not in
-italics and not marked as Latin; it now shows on the store's fourth
-picture.
+there. The emulator `cicero36` was left, after the checks of 1.0-rc20
+below, with the debug 1.0-rc20 as it was committed, the first unit and
+one lesson of the second done, no lesson in hand, and its text size,
+density and rotation as they were.
+
+**The explanations' Latin, 1.0-rc20: 2026-12-13.** The store's fourth
+picture showed the explanation "The ending -o (or -m in sum) means
+"I"." with its Latin in upright letters, and the owner said to mend it.
+It was not one word: **none of the hundred explanations in
+`content/stage*/explain.tsv` marked the Latin it quotes**, though the
+app shows them through `markup` and would have set it in italics and
+told a screen reader that it is Latin. 87 of them quote Latin, and in
+those every ending, word and example now stands between stars, as on
+the cards; the other 13 quote none. A script did the marking from a
+list of the pieces and stopped unless each line, with its stars taken
+away, was the line as it had been: no letter of the course changed.
+The names of the uses (what stands before ` :: `) are left as they
+are, as the titles of the cards are, so row 3 of the table in section 7
+still stands for them. **The database was not built by the export**
+(decision 27): the sources are not on the owner's computer, and at the
+owner's word the 87 texts were written straight into the table
+`explain` of `content.db`, which was then compacted as the export
+does. A dump of every table before and after differs in those 87 rows
+and nowhere else. A pipeline test now holds the table to the course
+files whichever way it is made. An app test holds that the first
+explanation marks its three pieces, that 87 mark some Latin and no
+piece has a space or a quotation mark at its edge, and that what is
+printed after each answer of a first lesson shows no star. **A lesson half done does not outlive this update**: the
+course's stamp changed with the database, so a lesson begun in
+1.0-rc19 is refused by 1.0-rc20 and the learner starts it again
+(decision 26; it is what the stamp is for). The next true export will
+very probably change the stamp once more, for the same course (decision
+27). **What was run:** the 118 app tests and the 174 pipeline tests; the
+debug and the shrunk build on the emulator, where the smoke test passed
+in both (and passed again in both when they were built once more with
+the change told next), and in the debug build a wrong answer showed
+"The ending -t means ..." with its ending in italics and no star. The review's first
+round found the marking and the database clean, one new assertion that
+could not fail and two statements here that were not so; all three are
+mended, and the second round said it can go in.
+
+**What is printed after an answer keeps to half the screen, also
+1.0-rc20.** The last run of the tests for the change above failed in
+one test that the change does not touch: "the listening buttons in
+large text on a narrow screen" found the button to listen cut off.
+That test answers the first exercise of a lesson that chance brings.
+This time chance brought a sentence to build with two wrong forms
+(*ubi patera nunc est?*), after which the app prints the sentence and
+an account of each form: on a screen 320 dp by 640 dp with the text at
+one and a half times its size that came to two thirds of the screen,
+and the exercise above was left less room than the button is high. So
+it was a fault of the app and not of the test, there since the button
+was put under the exercise (1.0-rc14), and the test had passed by luck:
+a trial over sixteen lessons, 47 wrong answers, found it in this one
+kind of exercise only. **Since 1.0-rc20 what is printed after an
+answer is never taller than half the screen and scrolls within**
+(`Feedback` in `ui/LessonScreen.kt`); where it is shorter nothing
+changes. The test now also looks for a lesson
+with such a sentence, every time, and holds that the button is whole,
+that what is printed keeps to half the screen and that its end can be
+scrolled to; without the mend it fails at the first of these.
+**On the emulator** the two builds with the change passed the smoke
+test, and a wrong answer in a drill was looked at in the debug build
+at 320 dp wide with the text at one and a half times its size, and in
+landscape with the same text: the panel, its link and "Continue" stood
+whole. **The panel at its bound was seen on no device**, only in the
+test's picture (`a11y-large-narrow-aloud-tallest.png`), which draws the
+real screen without one: no answer long enough was reached on the
+emulator. **What is left, and not measured:** the trial covered the
+first lesson at one size, so how often the bound binds elsewhere is not
+known; the three longest explanations, in stages 5 and 6, run to between 300
+and 360 letters, are also printed after a right answer on a use, and
+may pass half of a small screen at the ordinary text size. Where the panel scrolls,
+the link to the unit's cards can be out of sight until it is scrolled
+to, and nothing but a cut line, and sometimes not that, shows that
+there is more. In landscape half the screen is most of what is left,
+so the exercise can still be squeezed there; at 320 dp of height with
+the text at 1.5 "Continue" itself was cut, as it must have been before
+the change too, for the panel there was short and not at its bound. The panel is now a thing that scrolls and a thing announced
+to a screen reader at once, and nobody has listened to what TalkBack
+makes of that. **Not run:** 1.0-rc20 on a phone (the owner's has 1.0-rc19, with
+a lesson in hand that 1.0-rc20 will refuse); a lesson played to its end
+in the shrunk build; a screen reader, which is now told that these
+pieces are Latin and which nobody has listened to. The model phrases in
+the explanations (*si veniet, videbo*, *rogo ut venias* and the like)
+carry no citation; nothing here wrote or changed them, and whether
+each is quoted from a grammar was not looked into: it is one more thing
+for whoever reads the course as a Latinist.
 
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
@@ -457,7 +539,7 @@ still has 1.0-rc11.
      checked, and mark each item done in the plan only when the owner's
      ear has said yes.
 1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)):
-   118 app tests, about six minutes, and 173 pipeline tests, of which 24 skip
+   118 app tests, about six minutes, and 174 pipeline tests, of which 24 skip
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
@@ -495,8 +577,8 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc19** (versionCode 29), on `main` since 2026-12-13
-  (1.0-rc16, 1.0-rc17 and 1.0-rc18 came the same day, 1.0-rc15 on
+- **Version 1.0-rc20** (versionCode 30), on `main` since 2026-12-13
+  (1.0-rc16 to 1.0-rc19 came the same day, 1.0-rc15 on
   2026-12-12). It
   is a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
@@ -750,7 +832,7 @@ while Gradle is testing: the tests read the same file.
 cd pipeline && LATIN_SOURCES=/path/to/sources python3 -m pytest -q tests
 ```
 
-runs the pipeline tests (173). Without `LATIN_SOURCES` those that need the
+runs the pipeline tests (174). Without `LATIN_SOURCES` those that need the
 sources skip themselves, which is what CI does. CI also has no `lxml`: a
 test that loads the source readers (`latin.analysis`, `export_app`) must
 skip itself when the import fails, as `tests/test_copies.py` does.
@@ -1168,13 +1250,13 @@ emulator showed and the session of 2026-12-07 left:
 
 | | What | Note |
 |---|---|---|
-| 1 | A lesson was lost when the app was closed from the recent apps, the phone was restarted or the app was updated | **Mended in 1.0-rc19** at the owner's word (decision 26; [report](reports/lesson-kept.md)), and seen on the emulator only. Still lost: a lesson in an app that dies while it is in front and never left the screen |
+| 1 | A lesson was lost when the app was closed from the recent apps, the phone was restarted or the app was updated | **Mended in 1.0-rc19** at the owner's word (decision 26; [report](reports/lesson-kept.md)), and seen on the emulator and, once, on the owner's phone (the app removed from the recent apps). Still lost: a lesson in an app that dies while it is in front and never left the screen |
 | 2 | TalkBack is told nothing when the next exercise appears | Wants someone who uses a screen reader to say what they expect |
 | 3 | About twenty English words in italics on the cards are marked as Latin, and about nine names of uses quote Latin unmarked | Needs a second markup in `content/` and a rebuild of the course, so the sources (section 3) |
 | 4 | Word tiles accept one order of the English words | The exercise has only the course's translation to compare with |
 | 5 | A question can be answered from the translation under it | For the course's author |
 | 6 | Leaving the placement test loses a stage already passed | As designed; it costs eight questions |
-| 7 | Small things of layout | A gap's answers shift when the tick appears; on a screen 320 dp wide with text at 1.5, some 170 Latin words and as many meanings are wider than a column of the board of pairs and are cut in the middle ([device test 2](reports/device-2.md) counted them); words in a line to scan are hard to tell apart; the streak card at exactly 1.3 times the text size on a narrow screen |
+| 7 | Small things of layout | Since 1.0-rc20 what is printed after an answer scrolls within half the screen: no sign shows that it scrolls, its link to the cards can be out of sight, and in landscape the exercise can still be squeezed ("what is printed after an answer", above). A gap's answers shift when the tick appears; on a screen 320 dp wide with text at 1.5, some 170 Latin words and as many meanings are wider than a column of the board of pairs and are cut in the middle ([device test 2](reports/device-2.md) counted them); words in a line to scan are hard to tell apart; the streak card at exactly 1.3 times the text size on a narrow screen |
 
 Each is described in [reports/device-1.md](reports/device-1.md), "What was
 seen and left", or in [reports/roadmap-r6.md](reports/roadmap-r6.md).

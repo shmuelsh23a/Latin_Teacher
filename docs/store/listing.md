@@ -133,3 +133,11 @@ half hidden by the word's panel: the real app, and a matter of taste. The descri
 date the same day: the reading aloud and the voices' source were added,
 and the counts of cards, tables and passages corrected (276, 199, 32).
 The feature graphic and the icon are as they were.
+
+The same evening the fourth picture showed a fault of the course: the
+explanation under the answer quoted its Latin in upright letters ("The
+ending -o (or -m in sum)"). Version 1.0-rc20 marks the Latin in the
+explanations, and the pictures were made once more, again all eight
+from one run of the test. The fourth changed for that reason; the third
+changed only because the run drew another lesson; the other six came
+out as the same files as before.
