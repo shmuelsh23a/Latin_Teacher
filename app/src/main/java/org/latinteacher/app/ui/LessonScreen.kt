@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -35,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -355,8 +357,13 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
     Column(
         Modifier
             .fillMaxWidth()
+            // Never more than half the screen's height: what is longer scrolls within. On a small screen in large
+            // text a sentence built with two wrong forms printed so much that the exercise above was left less
+            // room than its button to listen is high.
+            .heightIn(max = LocalConfiguration.current.screenHeightDp.dp / 2)
             .clip(RoundedCornerShape(14.dp))
             .background(container)
+            .verticalScroll(rememberScrollState())
             .padding(14.dp)
             // read as one piece, and marked to be said by a screen reader as it appears
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
