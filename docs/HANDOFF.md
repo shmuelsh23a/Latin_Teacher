@@ -932,8 +932,8 @@ hear. **R8 is built and waits for exactly that**: nine candidate sounds
 on a page, and a build that has run on a phone and been judged by nobody
 (the top of this file says what to do). **R9 is built, and the owner has
 heard it and chosen another voice**: the pack is made in it, a man's
-and a woman's, and is on `main` since 2026-12-13; what the owner thinks
-of the sound is not written down (the top of this file). R1 to R7 are
+and a woman's, and is on `main` since 2026-12-13; the owner heard both
+that day and finds them good (the top of this file). R1 to R7 are
 done. **R10 (sync to the learner's Google account) and R11 (a teacher's
 tab)** were added on 2026-12-10 for after 1.0. R11 is settled in outline
 (files from person to person, a wizard that builds tests from the course)
@@ -1019,7 +1019,9 @@ Smaller things left open:
   robotic", `kokoro-it` is best, in a man's and a woman's voice. What is
   left is to hear the woman's voice, which nobody has, and the app in
   both, in 1.0-rc16, and to say, having heard, whether
-  the answers of 2026-12-13 stand (decisions 20 and 21). One more
+  the answers of 2026-12-13 stand (decisions 20 and 21): the owner
+  heard both on 2026-12-13 and finds them good, as the top of this
+  file says. One more
   thing for the owner before the repository is made public: of the
   first two commits of that branch, the first holds the lists of
   Kokoro's pack and the second its 5,914 sound files, both beside the
