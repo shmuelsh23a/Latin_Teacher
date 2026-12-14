@@ -1615,8 +1615,22 @@ Smaller things left open:
   1.0-rc22, passed and said "The bundle is signed with the upload
   key", which it says only after `jarsigner -verify` has found the
   jar verified; its artifact `latin-teacher-release-bundle` is the
-  first bundle Play would take. Nobody has downloaded it or given it
-  to the Console. Still the owner's besides: twelve
+  first bundle Play would take. **That bundle is in the Console, in a
+  draft of a closed-test release** (track "Closed testing - Alpha",
+  release "32 (1.0-rc22)"). At the owner's word ("Yes, upload it") a
+  session downloaded it from the run and found the jar verified on
+  this computer too; the browser tool carries no file over about
+  10 MB, so the owner dropped the file into the Console's page
+  themselves. Google took it (version code 32, Android 8 and later,
+  56 MB for a new install), and the session wrote a note of two
+  sentences for testers and saved the draft. **It has not been sent
+  for review and cannot be yet**: the Console's preview names one
+  error, that no country or region is chosen for the track, and two
+  warnings, that no testers are named and that the bundle holds
+  native code without debug symbols (the only such code is
+  `libandroidx.graphics.path.so`, about 10 kB, which comes with
+  Compose), which only makes a crash report harder to read. The countries and
+  the testers are the owner's to name. Still the owner's besides: twelve
   testers for a closed test of fourteen days, and **one thing to
   decide before the first upload**: the form said "You'll get
   automatic protection", which means Google adds an installer check
