@@ -7,6 +7,13 @@ so until 1.0-rc20: they were shown through the markup, but none of them
 marked the Latin it quotes. Since 1.0-rc20 the 87 that quote Latin do
 (decision 27 of the plan).
 
+**Added on 2026-12-14.** Nine names of uses quote Latin too ("With
+cum", "after timeo, metuo, vereor"), and were unmarked until 1.0-rc21
+(decision 28 of the plan). They are shown on the button of an answer,
+in the line that names the answer after a wrong one, and in the list of
+what is missed most; the last of the three printed its text as it
+stood and now goes through the markup like the others.
+
 ## What was done
 
 Every piece of Latin on screen now carries its language, the tag `la`. A
