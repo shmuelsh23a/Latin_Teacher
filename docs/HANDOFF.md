@@ -1507,13 +1507,34 @@ Smaller things left open:
   which can never be changed now. The three declarations of that form
   (Google's Developer Program Policies, the Play App Signing terms and
   the United States export laws) were ticked in the owner's name, the
-  owner having been shown them first. Nothing has been uploaded and
-  none of the Console's eleven setup tasks is done: privacy policy,
-  sign-in details, ads, content rating, target audience, data safety,
-  government apps, financial features, health, category and contact
-  details, store listing. All but the contact address have their
-  answers in [store/listing.md](store/listing.md). Still the owner's:
-  the contact address shown on the store page, **an upload key in the
+  owner having been shown them first. Nothing has been uploaded. **Of
+  the Console's eleven setup tasks, eight are done** (the dashboard
+  said "8 of 11 complete" that day): at the owner's word ("Yes, fill
+  them in") a session saved the privacy policy address, sign-in
+  details (none needed), ads (none), target audience (13 to 15, 16 to
+  17, 18 and over), data safety (nothing collected or shared),
+  government apps (no), financial features (none) and health (none),
+  all from [store/listing.md](store/listing.md). It also saved "No"
+  to a declaration that was not on the list, the advertising ID: the
+  merged release manifest was read first and holds no permission but
+  the app's own internal one. The same session saved the category
+  (Education) and the tags (Education, Language education), and left
+  the store listing as a **draft**: the name, the two descriptions,
+  the icon, the feature graphic and the eight screenshots in their
+  order are in it. **Three tasks are open, each waiting on the
+  owner.** The store listing cannot be saved until its last step is
+  answered: Google asks whether any picture was "created or edited
+  using AI", and a picture so declared is shown with an AI label on
+  the store. The icon and the feature graphic were drawn by a session,
+  and the screenshots are pictures of the app as a test renders it;
+  what to declare is the owner's, since it is a declaration in their
+  name. The content rating questionnaire wants an email address,
+  which Google says it may share with the rating authorities, and a
+  tick under the terms of use of the International Age Rating
+  Coalition: nothing was typed into it. The contact address shown on
+  the store page has not been given. Nothing was sent to Google for
+  review: saving a form only puts it in the Publishing overview. Still
+  the owner's besides: **an upload key in the
   repository's secrets** (there is none: `gh secret list` was empty on
   2026-12-14, so every bundle the build makes is unsigned), twelve
   testers for a closed test of fourteen days, and **one thing to

@@ -62,13 +62,21 @@ The pictures are in [graphics/](graphics/). The steps are in
 7. `graphics/phone-7-tables.png`: the tables of forms
 8. `graphics/phone-8-practice.png`: the review tab
 
+**AI declaration.** When the listing is saved, the Console asks whether any
+of these pictures was "created or edited using AI"; Google's help page says
+a picture declared so is shown with an AI label on the store, and gives no
+exceptions. The facts: the icon and the feature graphic were drawn by
+Claude, and the screenshots are pictures of the app as a test renders it,
+not made by an image generator. The answer is a declaration in your name,
+so it is left to you.
+
 ## Store settings
 
 | Field | Answer |
 |---|---|
 | App or game | App |
 | Category | Education |
-| Tags | Education, Language |
+| Tags | Education, Language education (the names the Console offers) |
 | Free or paid | Free |
 | Contact email | yours: Play shows it publicly, so choose the address you want shown |
 | Website | https://github.com/shmuelsh23a/latin_teacher (optional) |
@@ -90,6 +98,7 @@ serve, and the policy says so.
 | Target audience | 13 and over. Choosing an age group under 13 brings in Google's Families policy, which this listing has not been prepared for |
 | News app | No |
 | Health, financial, government features | None |
+| Advertising ID: does the app use one? | No. The release manifest has no advertising permission and no Google Play services |
 | Data safety: does the app collect or share user data? | No |
 | Data safety: is data encrypted in transit? | Not applicable: nothing is sent |
 | Data safety: can users ask for data to be deleted? | Not applicable: nothing is collected. Progress, and a lesson half done, are kept on the device only (Android's own backup of the phone, if the user has switched it on, may include the progress record: see the privacy policy) |
