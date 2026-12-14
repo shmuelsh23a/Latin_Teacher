@@ -1607,10 +1607,16 @@ Smaller things left open:
   content" the app features. Nothing was sent to Google for review:
   the Publishing overview lists the listing and the declarations
   under "Changes not yet submitted", and its button to send them is
-  locked until there is a release. Still
-  the owner's besides: **an upload key in the
-  repository's secrets** (there is none: `gh secret list` was empty on
-  2026-12-14, so every bundle the build makes is unsigned), twelve
+  locked until there is a release. **The upload key exists
+  since that evening**: the owner made it on their own computer and
+  put the four secrets in the repository (`gh secret list` names
+  them; the key and its password are the owner's alone and no session
+  has seen either). A Build run started by hand on `main`, at
+  1.0-rc22, passed and said "The bundle is signed with the upload
+  key", which it says only after `jarsigner -verify` has found the
+  jar verified; its artifact `latin-teacher-release-bundle` is the
+  first bundle Play would take. Nobody has downloaded it or given it
+  to the Console. Still the owner's besides: twelve
   testers for a closed test of fourteen days, and **one thing to
   decide before the first upload**: the form said "You'll get
   automatic protection", which means Google adds an installer check

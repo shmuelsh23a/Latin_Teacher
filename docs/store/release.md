@@ -94,6 +94,10 @@ base64 -w0 upload.jks
 
 On a Mac the command is `base64 -i upload.jks`.
 
+Done on 2026-12-14: the four secrets are in the repository, and a Build
+run started by hand that evening said "The bundle is signed with the
+upload key".
+
 From then on every **Build** run for a push to `main`, or started by hand,
 also produces a signed `latin-teacher-release-bundle` (an `.aab` file),
 which is what Play takes, and checks the signature. Runs for pull requests,
