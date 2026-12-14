@@ -78,7 +78,7 @@ so it is left to you.
 | Category | Education |
 | Tags | Education, Language education (the names the Console offers) |
 | Free or paid | Free |
-| Contact email | yours: Play shows it publicly, so choose the address you want shown |
+| Contact email | yours: Play shows it publicly. The address you chose was saved in the Console on 2026-12-14; it is not written here |
 | Website | https://github.com/shmuelsh23a/latin_teacher (optional) |
 | Privacy policy | https://github.com/shmuelsh23a/latin_teacher/blob/main/docs/privacy.md |
 

@@ -1508,8 +1508,8 @@ Smaller things left open:
   (Google's Developer Program Policies, the Play App Signing terms and
   the United States export laws) were ticked in the owner's name, the
   owner having been shown them first. Nothing has been uploaded. **Of
-  the Console's eleven setup tasks, eight are done** (the dashboard
-  said "8 of 11 complete" that day): at the owner's word ("Yes, fill
+  the Console's eleven setup tasks, nine are done** (the dashboard
+  said "9 of 11 complete" that day): at the owner's word ("Yes, fill
   them in") a session saved the privacy policy address, sign-in
   details (none needed), ads (none), target audience (13 to 15, 16 to
   17, 18 and over), data safety (nothing collected or shared),
@@ -1521,7 +1521,10 @@ Smaller things left open:
   (Education) and the tags (Education, Language education), and left
   the store listing as a **draft**: the name, the two descriptions,
   the icon, the feature graphic and the eight screenshots in their
-  order are in it. **Three tasks are open, each waiting on the
+  order are in it. Later that day the owner named the contact address
+  for the store page, and it was saved with the repository's address
+  as the website (the address itself is in the Console and is kept
+  out of this repository). **Two tasks are open, each waiting on the
   owner.** The store listing cannot be saved until its last step is
   answered: Google asks whether any picture was "created or edited
   using AI", and a picture so declared is shown with an AI label on
@@ -1531,8 +1534,7 @@ Smaller things left open:
   name. The content rating questionnaire wants an email address,
   which Google says it may share with the rating authorities, and a
   tick under the terms of use of the International Age Rating
-  Coalition: nothing was typed into it. The contact address shown on
-  the store page has not been given. Nothing was sent to Google for
+  Coalition: nothing was typed into it. Nothing was sent to Google for
   review: saving a form only puts it in the Publishing overview. Still
   the owner's besides: **an upload key in the
   repository's secrets** (there is none: `gh secret list` was empty on

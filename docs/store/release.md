@@ -111,11 +111,12 @@ default).
 The app was created on 2026-12-14: "Cicero: Learn Latin", an app, free,
 default language English (United States), package name
 `org.latinteacher.app`. The package name is fixed for good from that
-moment. Of the Console's eleven setup tasks, eight were done that day:
+moment. Of the Console's eleven setup tasks, nine were done that day:
 privacy policy, sign-in details, ads, target audience, data safety,
-government apps, financial features and health. The advertising ID
-declaration, which is not one of the eleven, was answered "No". The
-category and the tags are saved too. Three tasks are open:
+government apps, financial features, health, and the category with the
+contact details (the tags, the contact address you named and the
+repository as the website). The advertising ID declaration, which is not
+one of the eleven, was answered "No". Two tasks are open:
 
 - **Store listing.** It is saved as a draft, with the texts and all ten
   pictures. Its last step asks whether any picture was created or edited
@@ -125,8 +126,6 @@ category and the tags are saved too. Three tasks are open:
   which may be shared with the rating authorities, and for your agreement
   to the terms of use of the International Age Rating Coalition. The
   answers to its questions are in [listing.md](listing.md).
-- **Contact details.** Store settings wants the email address that the
-  store page shows to everyone.
 
 Saving a form sends nothing to Google for review: the changes wait in the
 Publishing overview until you send them.
