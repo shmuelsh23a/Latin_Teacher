@@ -1629,8 +1629,15 @@ Smaller things left open:
   warnings, that no testers are named and that the bundle holds
   native code without debug symbols (the only such code is
   `libandroidx.graphics.path.so`, about 10 kB, which comes with
-  Compose), which only makes a crash report harder to read. The countries and
-  the testers are the owner's to name. Still the owner's besides: twelve
+  Compose), which only makes a crash report harder to read. **The countries are
+  chosen since**: the owner said "All countries", and all the
+  Console offers, 178 countries and regions, were saved for the track
+  (the preview was not read again afterwards; the track's own list
+  shows "Select countries" as done, 2 of 4). The testers are the
+  owner's to name: a list of Google account addresses, or a Google
+  Group. The Testers tab also takes an address for testers' feedback,
+  empty now, and shows the link for joining only once the release is
+  published. Still the owner's besides: twelve
   testers for a closed test of fourteen days, and **one thing to
   decide before the first upload**: the form said "You'll get
   automatic protection", which means Google adds an installer check

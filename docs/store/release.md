@@ -97,8 +97,9 @@ On a Mac the command is `base64 -i upload.jks`.
 Done on 2026-12-14: the four secrets are in the repository, and a Build
 run started by hand that evening said "The bundle is signed with the
 upload key". That bundle (1.0-rc22, version code 32) lies in the Console
-in a draft of a closed-test release, not sent for review: the track still
-needs its countries and its testers, which are yours to name.
+in a draft of a closed-test release, not sent for review. The track is open
+to all 178 countries and regions the Console offers, as you said; it still
+needs its testers, who are yours to name.
 
 From then on every **Build** run for a push to `main`, or started by hand,
 also produces a signed `latin-teacher-release-bundle` (an `.aab` file),
