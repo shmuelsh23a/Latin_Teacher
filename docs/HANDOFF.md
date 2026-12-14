@@ -278,8 +278,9 @@ note is now left in that one case, and the test turned round. Round 3
 could not break it and said it can go in.
 
 **Where that day's session stopped, and what to pick up.** `main` holds
-1.0-rc19 and the store's listing, pushed. **The owner's phone has the
-shrunk 1.0-rc19 since the evening of 2026-12-13**, put there at the
+1.0-rc19 and the store's listing, pushed. **The owner's phone has the shrunk 1.0-rc20 since 2026-12-14** ("The
+explanations' Latin", below); it had the
+shrunk 1.0-rc19 from the evening of 2026-12-13, put there at the
 owner's word ("phone is ready, no lesson in hand") over 1.0-rc17: the
 smoke test passed in 118 seconds (the package asks for no permission,
 the four tabs, the dictionary, a lesson opened and left without an
@@ -382,8 +383,20 @@ so the exercise can still be squeezed there; at 320 dp of height with
 the text at 1.5 "Continue" itself was cut, as it must have been before
 the change too, for the panel there was short and not at its bound. The panel is now a thing that scrolls and a thing announced
 to a screen reader at once, and nobody has listened to what TalkBack
-makes of that. **Not run:** 1.0-rc20 on a phone (the owner's has 1.0-rc19, with
-a lesson in hand that 1.0-rc20 will refuse); a lesson played to its end
+makes of that. **On the owner's phone, 2026-12-14:** at the owner's
+word ("Phone is ready") the shrunk 1.0-rc20, built from the commit
+`aa0f9c1`, went over 1.0-rc19, and the smoke test passed there in 118
+seconds, every step of it (the package asks for no permission, the
+four tabs, the dictionary, a lesson opened and left without an answer,
+the crash log empty, no class missing). No answer was given and no
+picture taken, so **neither change of 1.0-rc20 was seen on the phone**:
+not an explanation with its Latin in italics, not the panel that
+scrolls. Whether the lesson left in hand on 2026-12-13 was refused by
+the new course or had been ended by the owner was not looked at; the
+smoke test met none on screen. The wireless debugging had switched
+itself off overnight and the owner switched it on again; the computer
+found the phone only after `adb kill-server` and `adb start-server`.
+**Not run:** an answer in 1.0-rc20 on a phone; a lesson played to its end
 in the shrunk build; a screen reader, which is now told that these
 pieces are Latin and which nobody has listened to. The model phrases in
 the explanations (*si veniet, videbo*, *rogo ut venias* and the like)
@@ -1322,10 +1335,10 @@ Smaller things left open:
   phone" stands beside Android's own backup, which the privacy policy
   describes. The line on the voices says that no Latinist has checked
   them.
-- **Finish or leave the lesson that the check of 2026-12-13 left in
-  hand on the phone** (lesson 1 of unit 1, one pair matched). The
-  owner heard the right and the wrong sound there with the phone on
-  vibrate.
+- **Look at one wrong answer in 1.0-rc20 on the phone**, which has it
+  since 2026-12-14: the explanation under it should show its Latin in
+  italics. Nobody has seen that on a phone. (The lesson that the check
+  of 2026-12-13 left in hand does not outlive the update.)
 - **Listen to the three new sounds and choose** (R8, decision 25): open
   `studies/sounds/index.html` in a browser, play the three candidates
   for a finished unit, for the day's goal reached and for a stage
