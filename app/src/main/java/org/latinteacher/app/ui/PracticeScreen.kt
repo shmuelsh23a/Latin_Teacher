@@ -118,7 +118,8 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
                                 item.isVerse -> stringResource(R.string.review_syllable, content.explanations[item.name]?.label ?: item.name)
                                 else -> itemLabel(item.name)
                             }
-                            Text(label, style = MaterialTheme.typography.bodyLarge)
+                            // the name of a use may quote Latin, in the course's markup
+                            Text(markup(label), style = MaterialTheme.typography.bodyLarge)
                         }
                     }
                     Text(pluralStringResource(R.plurals.missed_times, item.lapses, item.lapses),

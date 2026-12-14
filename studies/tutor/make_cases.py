@@ -108,7 +108,7 @@ class Course:
                                 "ant": "it refers back to " + other}[t["link"]]
             if t["use"]:
                 e = self.explain["use." + t["use"]]
-                line += "; use: %s. %s" % (e["label"], e["text"].replace("*", ""))
+                line += "; use: %s. %s" % (e["label"].replace("*", ""), e["text"].replace("*", ""))
             lines.append(line)
         return "\n".join(lines)
 
@@ -148,7 +148,7 @@ def main():
                 q = 'Why is the verb "%s" in the subjunctive in this sentence?' % t["form"]
             cases.append({"id": "why-%d-%d" % (s["id"], t["n"]), "task": "why", "kind": kind, "unit": c.units[s["unit"]]["id"],
                           "sentence": s["text"], "question": q, "facts": c.facts(s),
-                          "truth": {"case": CASES.get(t["gcase"]), "use": t["use"], "label": e["label"],
+                          "truth": {"case": CASES.get(t["gcase"]), "use": t["use"], "label": e["label"].replace("*", ""),
                                     "text": e["text"].replace("*", "")}})
 
     # ---- gap: the learner chose another form of the same word

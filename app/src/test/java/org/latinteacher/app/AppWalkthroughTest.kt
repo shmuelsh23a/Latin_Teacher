@@ -1471,10 +1471,80 @@ class AppWalkthroughTest {
             for (piece in latinIn(markup(explanation.text))) {
                 assertTrue("$key: '$piece'", piece.isNotEmpty() && piece == piece.trim() && '"' !in piece)
             }
-            assertFalse("$key: the name of a use is shown as it stands", '*' in explanation.label.orEmpty())
+            // the name of a use may quote Latin too, marked since 1.0-rc21
+            for (piece in latinIn(markup(explanation.label.orEmpty()))) {
+                assertTrue("$key: '$piece'", piece.isNotEmpty() && piece == piece.trim() && '"' !in piece)
+            }
         }
         assertEquals("the explanations that quote Latin", 87,
             explanations.values.count { latinIn(markup(it.text)).isNotEmpty() })
+        assertEquals("the names of uses that quote Latin", 9,
+            explanations.values.count { latinIn(markup(it.label.orEmpty())).isNotEmpty() })
+        assertEquals(listOf("timeo", "metuo", "vereor"), latinIn(markup(explanations.getValue("use.subj.fear").label!!)))
+        // after a wrong answer the name is printed in bold within a sentence: its Latin is the same there,
+        // also where the name ends in a Latin word and three stars meet ("*mea*, *tua***.")
+        for (explanation in explanations.values) {
+            val name = explanation.label ?: continue
+            val line = markup(rule.activity.getString(R.string.use_answer, name))
+            assertEquals(explanation.key, latinIn(markup(name)), latinIn(line))
+            val bold = line.spanStyles.filter { it.item.fontWeight == androidx.compose.ui.text.font.FontWeight.Bold }
+            assertEquals(explanation.key, org.latinteacher.app.ui.plainText(name), bold.joinToString("") { line.text.substring(it.start, it.end) })
+        }
+
+        // Such a name on the screen: on the button of an answer, in the line that names the answer after a
+        // wrong one, and in the list of what is missed most. Nowhere a star, everywhere its Latin as Latin.
+        val cum = explanations.getValue("use.subj.cum")
+        assertEquals(listOf("cum"), latinIn(markup(cum.label!!)))
+        val plain = org.latinteacher.app.ui.plainText(cum.label!!)
+        fun asksCum(ex: Exercise) = ex is ParseExercise && ex.kind == QuestionKind.USE && ex.answer == "subj.cum"
+        /** Starts lessons of that unit until one asks it, and answers rightly up to the question. */
+        fun reachTheQuestion(): Exercise {
+            var tries = 0
+            do {
+                assertTrue("no lesson asks what a subjunctive after cum is doing", tries < 300)
+                val lesson = tries % vm.content!!.units[cum.unit].lessons
+                rule.runOnUiThread { if (vm.session != null) vm.back(); vm.startLesson(cum.unit, lesson) }
+                tries++
+            } while (vm.session?.queue?.none(::asksCum) != false)
+            rule.waitForIdle()
+            val asked = vm.session!!.queue.first(::asksCum)
+            var before = 0
+            while (vm.session!!.current !== asked) {
+                assertTrue("the question is not reached", before++ < 40)
+                val now = vm.session!!.current!!
+                answer(now, correctly = true)
+                if (now !is PairsExercise) rule.onNodeWithTag("check").performClick()
+                rule.onNodeWithTag("continue").performClick()
+                rule.waitForIdle()
+            }
+            return asked
+        }
+        fun texts(tag: String) = rule.onNodeWithTag(tag).performScrollTo().fetchSemanticsNode()
+            .config[SemanticsProperties.Text]
+        // A use is listed as missed once it was known and then missed (a first wrong answer is no forgetting):
+        // so the question is answered rightly once, and wrongly when it is met again.
+        var asked = reachTheQuestion()
+        val button = texts("option-subj.cum").single()
+        assertEquals(plain, button.text)
+        assertEquals(listOf("cum"), latinIn(button))
+        answer(asked, correctly = true)
+        rule.onNodeWithTag("check").performClick()
+        rule.waitForIdle()
+        asked = reachTheQuestion()
+        answer(asked, correctly = false)
+        rule.onNodeWithTag("check").performClick()
+        rule.waitForIdle()
+        val named = rule.onNodeWithTag("feedback-wrong").fetchSemanticsNode().config[SemanticsProperties.Text]
+            .single { plain in it.text }
+        assertFalse(named.text, '*' in named.text)
+        assertTrue(named.text, "cum" in latinIn(named))
+        rule.runOnUiThread { vm.back(); vm.tab(Screen.Practice) }
+        rule.waitForIdle()
+        val listed = rule.onNodeWithText(plain).performScrollTo().assertIsDisplayed().fetchSemanticsNode()
+            .config[SemanticsProperties.Text].single()
+        assertEquals(listOf("cum"), latinIn(listed))
+        rule.runOnUiThread { vm.tab(Screen.Path) }
+        rule.waitForIdle()
         rule.runOnUiThread { vm.startLesson(0, 0) }
         rule.waitForIdle()
         val latin = setOf("la")

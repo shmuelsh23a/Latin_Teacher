@@ -1,7 +1,7 @@
 """Checks on the database that ships inside the app (app/src/main/assets/content.db).
-It is built by export_app.py and committed, so these run without any download. (Once, in 1.0-rc20,
-one table of it was written without the export: decision 27 of the plan.)"""
-import csv, glob, json, os, sqlite3, unittest
+It is built by export_app.py and committed, so these run without any download. (Twice, in 1.0-rc20
+and in 1.0-rc21, one table of it was written without the export: decisions 27 and 28 of the plan.)"""
+import csv, glob, json, os, re, sqlite3, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DB = os.path.join(ROOT, "app", "src", "main", "assets", "content.db")
@@ -151,10 +151,18 @@ class AppContentTest(unittest.TestCase):
                 self.db.execute("select key, unit, text, label from explain")}
         self.assertEqual(have, want)
         self.assertEqual(sum("*" in text for _, text, _ in have.values()), 87, "the Latin quoted is marked")
+        # the names of nine uses quote Latin too ("With *cum*"), marked since 1.0-rc21: these words and no others
+        marked = {key: re.findall(r"\*([^*]+)\*", label) for key, (_, _, label) in have.items() if "*" in (label or "")}
+        self.assertEqual(marked, {
+            "use.subj.cum": ["cum"], "use.subj.fear": ["timeo", "metuo", "vereor"],
+            "use.subj.asif": ["quasi", "tamquam"], "use.subj.provided": ["dum", "modo"],
+            "use.gv.purpose": ["ad", "causa", "gratia"], "use.acc.feeling": ["pudet"],
+            "use.gen.feeling": ["pudet"], "use.gen.concern": ["interest"], "use.abl.concern": ["mea", "tua"],
+        })
         for key, (_, text, label) in have.items():
-            self.assertEqual(text.count("*") % 2, 0, key)     # *Latin* is opened and closed
-            self.assertNotIn("**", text, key)                 # and is not bold: an explanation has no terms
-            self.assertNotIn("*", label or "", key)           # a name to choose is shown as it stands
+            for piece in (text, label or ""):
+                self.assertEqual(piece.count("*") % 2, 0, key)    # *Latin* is opened and closed
+                self.assertNotIn("**", piece, key)                # and is not bold: an explanation has no terms
 
     def test_uses_have_a_name_and_fit_the_word(self):
         named = {key[4:]: (unit, label) for key, unit, label in
