@@ -450,7 +450,8 @@ table before and after differs in those nine rows alone, each equal to
 its old self without its stars; `pragma integrity_check` says ok; and
 the pipeline test that holds the table to the course files now names
 the nine names and their Latin words. It is one commit by itself, so
-that it can be reverted alone; the owner is asked in section 8. The
+that it can be reverted alone. **Told of all this the same day, the
+owner said "It's fine"**, so it stands (decision 28). The
 course's stamp changed with the database, so a lesson half done in
 1.0-rc20 is begun again after the update, and the next true export
 will change the stamp once more.
@@ -1430,14 +1431,6 @@ Smaller things left open:
   phone" stands beside Android's own backup, which the privacy policy
   describes. The line on the voices says that no Latinist has checked
   them.
-- **Say whether the nine names of uses may stay as 1.0-rc21 has
-  them**, written straight into the course's database a second time
-  (decision 28). The owner said yes to marking them and was not told
-  of the way. If not: revert the one commit "Nine names of uses mark
-  the Latin they quote", run the tests on what that leaves (it was
-  never tested as a tree by itself) and raise the version; the names
-  then go back to upright letters until the course is next built from
-  its sources.
 - **Look at one wrong answer in 1.0-rc20 on the phone**, which has it
   since 2026-12-14: the explanation under it should show its Latin in
   italics. Nobody has seen that on a phone. (The lesson that the check
