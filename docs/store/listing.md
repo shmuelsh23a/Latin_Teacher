@@ -47,7 +47,14 @@ The pictures are in [graphics/](graphics/). The steps are in
     A NOTE ON HOW IT WAS MADE
     Cicero was conceived and directed by Shmuel Shmuel. The app, the translations and the explanations were written by Claude, an AI model made by Anthropic, and checked against the grammar and the annotated sources; the Bible passages use the Douay-Rheims translation. They have not been reviewed by a teacher of Latin. If you find a mistake, please report it.
 
-**App icon**: `graphics/icon-512.png` (512 × 512)
+**App icon**: `graphics/icon-512.png` (512 × 512): the letters SPQR in a
+laurel wreath, gold and cream on the app's red. `tools/make_icon.py` draws
+it, and the launcher icon with it, from nothing but its own lines: no font
+and no picture is used. The owner chose it on 2026-12-14 from eight
+sketches; until then the icon was a dactyl, one long mark and two short.
+The draft of the listing in the Play Console holds the new picture since
+the same day; the old one still lies in the Console's asset library, where
+it does no harm.
 
 **Feature graphic**: `graphics/feature-1024x500.png` (1,024 × 500)
 
