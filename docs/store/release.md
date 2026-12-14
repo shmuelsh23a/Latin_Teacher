@@ -111,21 +111,21 @@ default).
 The app was created on 2026-12-14: "Cicero: Learn Latin", an app, free,
 default language English (United States), package name
 `org.latinteacher.app`. The package name is fixed for good from that
-moment. Of the Console's eleven setup tasks, nine were done that day:
+moment. The Console's eleven setup tasks were all done that day. First nine:
 privacy policy, sign-in details, ads, target audience, data safety,
 government apps, financial features, health, and the category with the
 contact details (the tags, the contact address you named and the
 repository as the website). The advertising ID declaration, which is not
-one of the eleven, was answered "No". Two tasks are open:
+one of the eleven, was answered "No". Then, at your word, the last two:
 
-- **Store listing.** It is saved as a draft, with the texts and all ten
-  pictures. Its last step asks whether any picture was created or edited
-  using AI; a picture declared so is shown with a label on the store. That
-  answer is yours: see the note in [listing.md](listing.md).
-- **Content rating.** The questionnaire asks first for an email address,
-  which may be shared with the rating authorities, and for your agreement
-  to the terms of use of the International Age Rating Coalition. The
-  answers to its questions are in [listing.md](listing.md).
+- **Store listing.** It is saved, with the texts and all ten pictures. The
+  icon and the feature graphic are declared as created using AI, so the
+  store shows them with a label; the screenshots are not. See the note in
+  [listing.md](listing.md).
+- **Content rating.** The contact address you named was given, and the
+  terms of use of the International Age Rating Coalition were agreed to
+  in your name. The questions and the answers given are in
+  [listing.md](listing.md); the ratings are the lowest (Everyone, PEGI 3).
 
 Saving a form sends nothing to Google for review: the changes wait in the
 Publishing overview until you send them.

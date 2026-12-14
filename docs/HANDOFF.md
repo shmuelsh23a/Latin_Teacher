@@ -1565,9 +1565,10 @@ Smaller things left open:
   which can never be changed now. The three declarations of that form
   (Google's Developer Program Policies, the Play App Signing terms and
   the United States export laws) were ticked in the owner's name, the
-  owner having been shown them first. Nothing has been uploaded. **Of
-  the Console's eleven setup tasks, nine are done** (the dashboard
-  said "9 of 11 complete" that day): at the owner's word ("Yes, fill
+  owner having been shown them first. Nothing has been uploaded. **The
+  Console's eleven setup tasks are all done** (the dashboard no longer
+  shows the list, and offers the closed test). Nine came first: at the
+  owner's word ("Yes, fill
   them in") a session saved the privacy policy address, sign-in
   details (none needed), ads (none), target audience (13 to 15, 16 to
   17, 18 and over), data safety (nothing collected or shared),
@@ -1577,25 +1578,36 @@ Smaller things left open:
   merged release manifest was read first and holds no permission but
   the app's own internal one. The same session saved the category
   (Education) and the tags (Education, Language education), and left
-  the store listing as a **draft**: the name, the two descriptions,
+  the store listing as a draft for the time: the name, the two descriptions,
   the icon (since 1.0-rc22 the new one, SPQR in a wreath, put in the
   draft the same day; the dactyl still lies in the Console's asset
   library), the feature graphic and the eight screenshots in their
   order are in it. Later that day the owner named the contact address
   for the store page, and it was saved with the repository's address
   as the website (the address itself is in the Console and is kept
-  out of this repository). **Two tasks are open, each waiting on the
-  owner.** The store listing cannot be saved until its last step is
-  answered: Google asks whether any picture was "created or edited
-  using AI", and a picture so declared is shown with an AI label on
-  the store. The icon and the feature graphic were drawn by a session,
-  and the screenshots are pictures of the app as a test renders it;
-  what to declare is the owner's, since it is a declaration in their
-  name. The content rating questionnaire wants an email address,
-  which Google says it may share with the rating authorities, and a
-  tick under the terms of use of the International Age Rating
-  Coalition: nothing was typed into it. Nothing was sent to Google for
-  review: saving a form only puts it in the Publishing overview. Still
+  out of this repository). **The last two were saved the same
+  evening, at the owner's "Yes to both".** The store listing's last
+  step asks whether any picture was "created or edited using AI", and
+  a picture so declared is shown with an AI label on the store: the
+  icon and the feature graphic, which a session drew, are declared so,
+  and the eight screenshots, pictures of the app as a test renders it,
+  are not. The listing is saved, no longer a draft. For the content
+  rating the owner's contact address was given (Google says it may
+  share it with the rating authorities) and the terms of use of the
+  International Age Rating Coalition were ticked in the owner's name.
+  The questionnaire is not the one listing.md had foreseen; its nine
+  questions and the answers given are there now. All were "No" but
+  the last, "primarily a news or educational product", and the
+  ratings came out the lowest (Everyone, PEGI 3, USK 0, IARC 3+).
+  **Two of those answers are the session's reading and the owner has
+  not been asked about them one by one**: that the texts hold no
+  "ratings-relevant content", though they speak of war and death as
+  Roman literature does, and that the addresses on the Sources
+  screen, which open the phone's browser, are credits and not "online
+  content" the app features. Nothing was sent to Google for review:
+  the Publishing overview lists the listing and the declarations
+  under "Changes not yet submitted", and its button to send them is
+  locked until there is a release. Still
   the owner's besides: **an upload key in the
   repository's secrets** (there is none: `gh secret list` was empty on
   2026-12-14, so every bundle the build makes is unsigned), twelve

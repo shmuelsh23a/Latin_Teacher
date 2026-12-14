@@ -52,7 +52,7 @@ laurel wreath, gold and cream on the app's red. `tools/make_icon.py` draws
 it, and the launcher icon with it, from nothing but its own lines: no font
 and no picture is used. The owner chose it on 2026-12-14 from eight
 sketches; until then the icon was a dactyl, one long mark and two short.
-The draft of the listing in the Play Console holds the new picture since
+The listing in the Play Console holds the new picture since
 the same day; the old one still lies in the Console's asset library, where
 it does no harm.
 
@@ -74,8 +74,9 @@ of these pictures was "created or edited using AI"; Google's help page says
 a picture declared so is shown with an AI label on the store, and gives no
 exceptions. The facts: the icon and the feature graphic were drawn by
 Claude, and the screenshots are pictures of the app as a test renders it,
-not made by an image generator. The answer is a declaration in your name,
-so it is left to you.
+not made by an image generator. The answer is a declaration in your name:
+on 2026-12-14 you said to label the icon and the feature graphic, and they
+are declared so in the Console; the eight screenshots are not.
 
 ## Store settings
 
@@ -110,19 +111,28 @@ serve, and the policy says so.
 | Data safety: is data encrypted in transit? | Not applicable: nothing is sent |
 | Data safety: can users ask for data to be deleted? | Not applicable: nothing is collected. Progress, and a lesson half done, are kept on the device only (Android's own backup of the phone, if the user has switched it on, may include the progress record: see the privacy policy) |
 
-**Content rating questionnaire** (category: Reference, News or Educational)
+**Content rating questionnaire** (category: All Other App Types; the
+Console offers only that, "Game" and "Social or Communication"). It was
+filled in and saved on 2026-12-14, with the contact address you named and
+your agreement to the terms of use of the International Age Rating
+Coalition. These are the questions the Console asked and the answers given:
 
 | Question | Answer |
 |---|---|
-| Violence | No. The texts mention war and death, as Roman literature does, with no graphic description and no pictures |
-| Sexual content or nudity | No. Obscene passages were left out when the sentences were chosen |
-| Profanity or crude humour | No |
-| Controlled substances | No |
-| Gambling | No |
-| User-generated content, sharing of location, purchases | No |
+| Does the app contain any ratings-relevant content (sex, violence, language) in its package? | No. The texts mention war and death, as Roman literature does, with no graphic description and no pictures; obscene passages were left out when the sentences were chosen |
+| Can users interact or exchange content with other users? | No |
+| Does the app feature or promote content that is not part of the download but can be reached from it? | No. The app has no connection of its own; the addresses of the sources on its Sources screen are credits, and open the phone's browser |
+| Does it promote or sell age-restricted products or activities? | No |
+| Does it share the user's precise location with other users? | No |
+| Can users buy digital goods? | No |
+| Cash rewards, gift cards, play-to-earn, cryptocurrency? | No |
+| Is it a web browser or search engine? | No |
+| Is it primarily a news or educational product? | Yes |
 
-This should give the lowest rating (Everyone, PEGI 3). The rating is Google's
-to assign, from your answers.
+The ratings given are the lowest: Everyone (ESRB), PEGI 3, USK 0, L in
+Brazil, 3+ from IARC and from Google Play. The first and the third answer
+are a reading of the question; if you read either otherwise, "Start new
+questionnaire" on the Content ratings page takes new answers.
 
 ## What the pictures show, for the record
 
