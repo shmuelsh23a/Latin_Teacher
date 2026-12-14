@@ -1498,11 +1498,43 @@ Smaller things left open:
   confirmation this list used to ask for. (MIT was a default choice;
   GPL-3.0 would oblige forks to stay open, and is a change to one section
   of LICENSE.md.)
-- For Google Play: a developer account, a developer name and contact
-  address, an upload key in the repository's secrets, a closed test. The
-  steps are in [store/release.md](store/release.md). Search the store for
-  other apps called "Cicero" first, and decide whether the package name
-  stays.
+- For Google Play. **The owner has a developer account, a personal one,
+  whose identity Google verified on 2026-12-14, and the app exists in
+  it since that day**: a session created it in the owner's browser at
+  the owner's word ("Yes, create it"), as "Cicero: Learn Latin", an
+  app, free, default language English (United States), with the
+  package name `org.latinteacher.app`, which Google said was free and
+  which can never be changed now. The three declarations of that form
+  (Google's Developer Program Policies, the Play App Signing terms and
+  the United States export laws) were ticked in the owner's name, the
+  owner having been shown them first. Nothing has been uploaded and
+  none of the Console's eleven setup tasks is done: privacy policy,
+  sign-in details, ads, content rating, target audience, data safety,
+  government apps, financial features, health, category and contact
+  details, store listing. All but the contact address have their
+  answers in [store/listing.md](store/listing.md). Still the owner's:
+  the contact address shown on the store page, **an upload key in the
+  repository's secrets** (there is none: `gh secret list` was empty on
+  2026-12-14, so every bundle the build makes is unsigned), twelve
+  testers for a closed test of fourteen days, and **one thing to
+  decide before the first upload**: the form said "You'll get
+  automatic protection", which means Google adds an installer check
+  to the code of the app it delivers, and a copy of that app got
+  elsewhere asks its user to fetch it from Google Play. Google's page
+  says it works without a connection and can be switched off for a
+  release ("Protected with Play" in the Console). It was left as
+  Google set it, on, because nobody had asked for it to be changed.
+  What it means for an app that is free, open and also given out as an
+  APK from GitHub (those builds are not Google's and get no check),
+  and whether it adds anything to the manifest, nobody has looked at;
+  the app Google delivers would then not be the app that was tested.
+  The steps are in [store/release.md](store/release.md). The store was
+  searched on 2026-12-14 for "cicero" and for "cicero latin": there
+  are other apps called Cicero (a travel guide, a magazine, cue cards,
+  an e-book reader) and none called "Cicero: Learn Latin"; whether any
+  of those names is protected is not something a session can say. The
+  name on the store page can still be changed; the package name
+  cannot.
 
 Questions left open, for the owner to weigh:
 

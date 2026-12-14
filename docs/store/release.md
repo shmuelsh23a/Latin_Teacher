@@ -63,6 +63,9 @@ targets, has only been checked by reading the code.
 At <https://play.google.com/console/signup>. There is a one-time fee of 25
 US dollars, and Google verifies your identity, which can take a few days.
 
+Done: the account is a personal one, and Google verified the identity on
+2026-12-14.
+
 ## 4. Make an upload key and give it to the build
 
 Google signs the app for users; you sign what you upload, with a key that
@@ -104,6 +107,20 @@ texts, the icon, the feature graphic, the eight screenshots, the privacy
 policy address, the data safety form, the content rating questionnaire and
 the target audience. Enrol in Play App Signing when asked (it is the
 default).
+
+The app was created on 2026-12-14: "Cicero: Learn Latin", an app, free,
+default language English (United States), package name
+`org.latinteacher.app`. The package name is fixed for good from that
+moment. The forms are not filled in yet: the Console lists eleven setup
+tasks, and none is done.
+
+The form that creates the app says "You'll get automatic protection":
+Google adds an installer check to the app it delivers, so that a copy got
+from somewhere else asks its user to fetch the app from Google Play. It
+was left on, as Google sets it. It can be switched off for a release,
+under "Protected with Play", and is worth deciding before the first
+upload: with it on, the app Google delivers is not byte for byte the app
+that was tested.
 
 ## 6. Closed testing
 
