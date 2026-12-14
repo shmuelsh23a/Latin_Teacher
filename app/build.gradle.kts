@@ -35,8 +35,8 @@ android {
         applicationId = "org.latinteacher.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 31
-        versionName = "1.0-rc21"
+        versionCode = 32
+        versionName = "1.0-rc22"
         buildConfigField("boolean", "STREAK_FREEZE", ("streakFreeze" in features).toString())
         buildConfigField("boolean", "SOUNDS", ("sounds" in features).toString())
         buildConfigField("boolean", "READ_ALOUD", ("readAloud" in features).toString())

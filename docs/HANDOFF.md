@@ -38,7 +38,8 @@ explanations under an answer quote (decision 27; "the explanations'
 Latin", below). **1.0-rc21** (2026-12-14) marks the Latin in nine names
 of uses, shows where what is printed after an answer goes on, and keeps
 its link to the cards in sight (decision 28; "the names of the uses",
-below).
+below). **1.0-rc22** (the same day) has a new icon, the letters SPQR in
+a laurel wreath, which the owner chose (decision 29; "the icon", below).
 
 What that session did, each with its report:
 
@@ -306,8 +307,8 @@ and an update with a lesson in hand. **The owner heard both sounds**
 ("Yes, both", the same evening), so the answer sounds on a phone kept
 on vibrate are settled. Putting a build on the
 phone needs the owner's yes each time, and so does an answer given
-there. The emulator `cicero36` was left, after the checks of 1.0-rc21
-below, with the debug 1.0-rc21 as it was committed, the first unit and
+there. The emulator `cicero36` was left, after the checks of 1.0-rc22
+below, with the debug 1.0-rc22 as it was committed, the first unit and
 one lesson of the second done, some answers given in lessons of unit 44
 (a few uses and words wait there for review), no lesson in hand, "Open
 all units" off again, and its text size, density and rotation as they
@@ -500,6 +501,63 @@ not looked at, nor a long account after a right answer. The titles of
 the cards and of nine units still quote Latin unmarked, one of them in
 the link of this very panel. No Latinist has read the names.
 
+**The icon: 1.0-rc22, 2026-12-14.** With the app in the Play Console
+the owner asked for "a nicer icon", with something Roman about it. Eight
+sketches were shown in two rounds, the second after the owner asked for
+"something with SPQR", and the owner said "Build E": the letters SPQR in
+a laurel wreath (decision 29). The dactyl, the icon since milestone 6,
+is gone from the launcher and from the store's picture.
+
+`tools/make_icon.py` draws it and writes two files: the launcher's
+drawing, `app/src/main/res/drawable/ic_launcher_foreground.xml`, and
+the store's picture, `docs/store/graphics/icon-512.png`. **No font is
+used, and that was the session's choice**: the computer had no Roman
+font with an open licence, and a font's outlines would have been one
+more work of others. The four capitals are the track of a slanted broad
+pen along lines written in the script, with short level strokes for
+serifs; the wreath is two branches of leaves, one the mirror of the
+other. The drawing is 86 small shapes, the farthest point 30.55 units
+from the middle, inside the circle of 33 that every shape of icon
+shows. The same drawing serves for the icon in one colour that Android
+12 and later can show ("themed icons"): wreath and letters then take
+one tint. The red ground is unchanged. The feature graphic shows a
+scanned line and no icon, and stays.
+
+**What was run:** the 118 app tests on the tree as committed, none
+failing, the accessibility report empty; the 179 pipeline tests (24
+skipped for want of the sources), five of them new
+(`pipeline/tests/test_icon.py`: the drawing in the app is what the
+script makes, it lies in the circle, no shape is drawn twice or is
+empty, no path is too long for Android's lint, and the ground is the
+app's colour); the debug and the shrunk build, and the build without
+its extras compiles. On the emulator (Android 16) the smoke test passed
+in the shrunk and in the debug build. The icon was looked at in the
+emulator's list of apps, in both builds, in a picture enlarged: a round
+red icon, the wreath gold, the letters cream and readable, no hole and
+no seam where the shapes lie over one another.
+**Assertions seen to fail:** that the drawing is what the script makes,
+against a drawing that held two shapes twice. The reviewer made each of
+the five fail on changed copies outside the repository.
+**The review** (two rounds): the first found the script and the drawing
+sound and asked for the Console's draft to be brought in step, for a
+test, and for small corrections (a comment that gave the wrong reason,
+two shapes written twice, a sentence about Roman inscriptions said as
+fact, a reference to LICENSE.md that it does not bear out). All are
+mended. The second round said it can go in, with three small notes that
+were taken (the test now allows three numbers to differ by a rounding
+and no more).
+**Not run:** 1.0-rc22 on a phone: the owner's holds the shrunk
+1.0-rc20, so the owner has seen the icon as a picture only. The icon in
+one colour was not looked at on a device (the reviewer drew it with a
+reader of its own). Other launchers and their shapes (a square, a
+squircle), a small icon in a notification or in the settings, and a
+dark wallpaper were not looked at. The store's picture is not held to
+the script by a test, because the build has no Pillow; it was compared
+with the script's output by the reviewer, dot for dot. Nobody who knows
+Roman lettering has looked at the capitals. LICENSE.md does not name
+the icon: the drawing in `app/` falls under the software's licence and
+the picture in `docs/` under the documents', as their folders do.
+
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
 whenever the media volume is up (decision 18 of the plan): 1.0-rc15.**
@@ -648,7 +706,7 @@ still has 1.0-rc11.
      checked, and mark each item done in the plan only when the owner's
      ear has said yes.
 1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)):
-   118 app tests, about six minutes, and 174 pipeline tests, of which 24 skip
+   118 app tests, about six minutes, and 179 pipeline tests, of which 24 skip
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
@@ -686,8 +744,8 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc21** (versionCode 31), on `main` since 2026-12-14
-  (1.0-rc16 to 1.0-rc20 came on 2026-12-13, 1.0-rc15 on
+- **Version 1.0-rc22** (versionCode 32), on `main` since 2026-12-14
+  (1.0-rc21 came the same day, 1.0-rc16 to 1.0-rc20 on 2026-12-13, 1.0-rc15 on
   2026-12-12). It
   is a release candidate. The course has
   7 stages, 53 units, 254 lessons, 3,029 real sentences and 32 reading
@@ -941,7 +999,7 @@ while Gradle is testing: the tests read the same file.
 cd pipeline && LATIN_SOURCES=/path/to/sources python3 -m pytest -q tests
 ```
 
-runs the pipeline tests (174). Without `LATIN_SOURCES` those that need the
+runs the pipeline tests (179). Without `LATIN_SOURCES` those that need the
 sources skip themselves, which is what CI does. CI also has no `lxml`: a
 test that loads the source readers (`latin.analysis`, `export_app`) must
 skip itself when the import fails, as `tests/test_copies.py` does.
@@ -1520,7 +1578,9 @@ Smaller things left open:
   the app's own internal one. The same session saved the category
   (Education) and the tags (Education, Language education), and left
   the store listing as a **draft**: the name, the two descriptions,
-  the icon, the feature graphic and the eight screenshots in their
+  the icon (since 1.0-rc22 the new one, SPQR in a wreath, put in the
+  draft the same day; the dactyl still lies in the Console's asset
+  library), the feature graphic and the eight screenshots in their
   order are in it. Later that day the owner named the contact address
   for the store page, and it was saved with the repository's address
   as the website (the address itself is in the Console and is kept

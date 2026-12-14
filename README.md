@@ -20,8 +20,8 @@ of others, credited in the app under "Sources and licences" and in
 - **[corpus/](corpus/README.md)** — the Latin texts: about 7 million words by
   56 authors from the Perseus Digital Library, plus the Vulgate Bible, with
   English translations.
-- **tools/** — the scripts that collected and converted the texts, and the
-  one that makes the app's sounds.
+- **tools/** — the scripts that collected and converted the texts, the one
+  that makes the app's sounds and the one that draws its icon.
 - **pipeline/** — builds the graded sentence bank from the corpus and the
   hand-annotated datasets (`fetch_sources.sh`, then `build.py`), and the
   database that ships inside the app (`export_app.py`).
@@ -88,7 +88,7 @@ syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
 
-Version 1.0-rc21 is a release candidate: the release work of the plan is done,
+Version 1.0-rc22 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
 account, a signing key, a closed test). See
 [docs/store/release.md](docs/store/release.md). Version 1.0-rc13 added a short
