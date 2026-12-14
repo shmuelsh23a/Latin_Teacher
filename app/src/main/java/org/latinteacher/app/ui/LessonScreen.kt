@@ -36,7 +36,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -354,6 +359,11 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
     }
     val container = if (correct) AnswerColors.rightContainer() else MaterialTheme.colorScheme.errorContainer
     val ink = if (correct) AnswerColors.right() else MaterialTheme.colorScheme.onErrorContainer
+    val scroll = rememberScrollState()
+    // A line and a half of the texts, at the size the learner reads them in: the last line in sight is then
+    // plainly fading wherever the cut falls, also between two lines.
+    val lineHeight = MaterialTheme.typography.bodyMedium.lineHeight
+    val fade = with(LocalDensity.current) { if (lineHeight.isSp) (lineHeight * 1.5f).toPx() else FEEDBACK_FADE.toPx() }
     Column(
         Modifier
             .fillMaxWidth()
@@ -363,27 +373,58 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
             .heightIn(max = LocalConfiguration.current.screenHeightDp.dp / 2)
             .clip(RoundedCornerShape(14.dp))
             .background(container)
-            .verticalScroll(rememberScrollState())
             .padding(14.dp)
             // read as one piece, and marked to be said by a screen reader as it appears
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
             .testTag(if (correct) "feedback-right" else "feedback-wrong")
     ) {
-        Text(stringResource(if (correct) R.string.correct else R.string.not_quite), fontWeight = FontWeight.Bold,
-            style = MaterialTheme.typography.titleMedium, color = ink)
-        for (line in lines) {
-            if (line.isNotEmpty()) {
-                Text(markup(line), style = MaterialTheme.typography.bodyMedium, color = ink, modifier = Modifier.padding(top = 4.dp))
+        // The texts are what scrolls. The link under them keeps its place, so it is in reach however much is
+        // printed; and where more stands below or above, that edge of the texts fades, which is the one sign
+        // that there is more.
+        Column(
+            Modifier
+                .weight(1f, fill = false)
+                .drawWithContent {
+                    drawContent()
+                    val clear = container.copy(alpha = 0f)
+                    // never more than a third of the room: where the link leaves the texts little of it (a small
+                    // window), the two edges must not meet and veil every line
+                    val edge = minOf(fade, size.height / 3)
+                    if (scroll.canScrollBackward) {
+                        drawRect(Brush.verticalGradient(listOf(container, clear), startY = 0f, endY = edge),
+                            size = Size(size.width, edge))
+                    }
+                    if (scroll.canScrollForward) {
+                        drawRect(Brush.verticalGradient(listOf(clear, container), startY = size.height - edge, endY = size.height),
+                            topLeft = Offset(0f, size.height - edge), size = Size(size.width, edge))
+                    }
+                }
+                .verticalScroll(scroll)
+                .testTag("feedback-text")
+        ) {
+            Text(stringResource(if (correct) R.string.correct else R.string.not_quite), fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleMedium, color = ink)
+            for (line in lines) {
+                if (line.isNotEmpty()) {
+                    Text(markup(line), style = MaterialTheme.typography.bodyMedium, color = ink, modifier = Modifier.padding(top = 4.dp))
+                }
             }
         }
         linkUnit?.let { unit ->
-            TextButton(onClick = { onOpenCards(unit) }, modifier = Modifier.testTag("open-cards")) {
+            // Its corners are a little rounded and not the half circles a button has by default: a long title
+            // in large text runs to four lines, and the half circles then cut into the first letter of the first
+            // line and of the last.
+            TextButton(onClick = { onOpenCards(unit) }, shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.testTag("open-cards")) {
                 Text(stringResource(R.string.open_unit, unit + 1, content.units[unit].title), color = ink,
                     fontWeight = FontWeight.SemiBold)
             }
         }
     }
 }
+
+/** How much of the edge of what is printed after an answer fades, where the theme names no height of a line. */
+private val FEEDBACK_FADE = 30.dp
 
 @Composable
 fun LessonDoneScreen(vm: AppViewModel, content: Content, done: Screen.LessonDone) {

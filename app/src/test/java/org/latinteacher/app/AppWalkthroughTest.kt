@@ -2045,28 +2045,85 @@ class AppWalkthroughTest {
             } while (twoTraps() < 0)
             rule.waitForIdle()
             val tallest = vm.session!!.queue[twoTraps()]
-            steps = 0
-            while (vm.session!!.current !== tallest) {
-                assertTrue("the sentence to build is not reached", steps++ < 40)
-                val now = vm.session!!.current!!
-                answer(now, correctly = true)
-                if (now !is PairsExercise) rule.onNodeWithTag("check").performClick()
-                rule.onNodeWithTag("continue").performClick()
+            /** Answers rightly up to [target], and answers it wrongly. */
+            fun missAt(target: Exercise) {
+                steps = 0
+                while (vm.session!!.current !== target) {
+                    assertTrue("the exercise is not reached", steps++ < 40)
+                    val now = vm.session!!.current!!
+                    answer(now, correctly = true)
+                    if (now !is PairsExercise) rule.onNodeWithTag("check").performClick()
+                    rule.onNodeWithTag("continue").performClick()
+                    rule.waitForIdle()
+                }
+                answer(target, correctly = false)
+                rule.onNodeWithTag("check").performClick()
                 rule.waitForIdle()
             }
-            answer(tallest, correctly = false)
-            rule.onNodeWithTag("check").performClick()
+            /**
+             * What is printed is longer than its room: the panel keeps to half the screen, and the end of its texts
+             * can be scrolled to. (Since 1.0-rc21 the texts scroll and not the panel: a link stays under them.)
+             */
+            fun keepsToHalfAndScrolls() {
+                val panel = rule.onNodeWithTag("feedback-wrong").fetchSemanticsNode().boundsInRoot
+                // the node is what stands within the panel's margin of 14 dp, above and below
+                val margins = 2 * 14 * rule.activity.resources.displayMetrics.density
+                assertTrue("what is printed takes more than half the screen",
+                    panel.height + margins <= rule.onRoot().fetchSemanticsNode().size.height / 2 + 1)
+                val texts = { rule.onNodeWithTag("feedback-text", useUnmergedTree = true).fetchSemanticsNode() }
+                // how far the texts are scrolled, and how far they can be
+                val scrolled = { texts().config[androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange] }
+                val shown = texts().boundsInRoot
+                assertTrue("this is not the case that needs room", scrolled().maxValue() > 1f)
+                assertEquals("the texts do not begin at their beginning", 0f, scrolled().value())
+                assertTrue("the texts leave the panel", shown.top >= panel.top && shown.bottom <= panel.bottom)
+                // as many strokes as the texts are long: one does not reach the end of the longest accounts
+                var strokes = 0
+                do {
+                    val was = scrolled().value()
+                    rule.onNodeWithTag("feedback-text", useUnmergedTree = true).performTouchInput { swipeUp() }
+                    rule.waitForIdle()
+                } while (scrolled().value() > was && scrolled().value() < scrolled().maxValue() - 1f && ++strokes < 20)
+                assertTrue("its end cannot be reached", scrolled().value() >= scrolled().maxValue() - 1f)
+            }
+            missAt(tallest)
             whole("aloud-" + assertAloud(tallest, answered = true)!!)
             shot("a11y-large-narrow-aloud-tallest")
-            // what is printed is longer than half the screen: it keeps to that, and its end can be scrolled to
-            val printed = { rule.onNodeWithTag("feedback-wrong").fetchSemanticsNode() }
-            val shown = printed().boundsInRoot
-            assertTrue("this is not the case that needs room", printed().size.height > shown.height + 1)
-            assertTrue("what is printed takes more than half the screen",
-                shown.height <= rule.onRoot().fetchSemanticsNode().size.height / 2 + 1)
-            rule.onNodeWithTag("feedback-wrong").performTouchInput { swipeUp() }
+            keepsToHalfAndScrolls()
+
+            // The same where the unit's cards are linked, which is after a question on what a case or a mood is
+            // doing: the longest of those accounts run to 230 letters and more. The link keeps its place under the
+            // texts, whole and in reach, before they are scrolled and after.
+            fun longUse(ex: Exercise) = ex is ParseExercise && ex.kind == QuestionKind.USE &&
+                (content.explanations["use.${ex.answer}"]?.text?.length ?: 0) >= 230
+            val units = content.explanations.values
+                .filter { it.key.startsWith("use.") && it.text.length >= 230 }.map { it.unit }.distinct()
+            tries = 0
+            do {
+                assertTrue("no lesson asks for a use with a long account", tries < 300)
+                val unit = units[tries % units.size]
+                val lesson = (tries / units.size) % content.units[unit].lessons
+                rule.runOnUiThread { if (vm.session != null) vm.back(); vm.startLesson(unit, lesson) }
+                tries++
+            } while (vm.session?.queue?.none(::longUse) != false)
             rule.waitForIdle()
-            assertTrue("its end cannot be reached", printed().positionInRoot.y + printed().size.height <= shown.bottom + 1)
+            missAt(vm.session!!.queue.first(::longUse))
+            fun link(): androidx.compose.ui.geometry.Rect {
+                val panel = rule.onNodeWithTag("feedback-wrong").fetchSemanticsNode().boundsInRoot
+                val node = rule.onNodeWithTag("open-cards").assertIsDisplayed().assertHasClickAction().fetchSemanticsNode()
+                assertTrue("the link to the cards is cut off", node.boundsInRoot.height >= node.size.height - 1 &&
+                    node.boundsInRoot.width >= node.size.width - 1)
+                assertTrue("the link to the cards is not in the panel",
+                    node.boundsInRoot.top >= panel.top && node.boundsInRoot.bottom <= panel.bottom + 1)
+                assertTrue("the link to the cards is too low for a finger",
+                    node.size.height >= 48 * rule.activity.resources.displayMetrics.density - 1)
+                return node.boundsInRoot
+            }
+            val linkBefore = link()
+            shot("a11y-large-narrow-feedback-link")
+            keepsToHalfAndScrolls()
+            assertEquals("the link moved when the texts were scrolled", linkBefore, link())
+            shot("a11y-large-narrow-feedback-link-end")
 
             // a passage in prose
             rule.runOnUiThread { vm.back(); vm.tab(Screen.Library) }
