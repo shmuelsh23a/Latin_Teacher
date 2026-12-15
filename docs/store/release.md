@@ -97,14 +97,17 @@ On a Mac the command is `base64 -i upload.jks`.
 Done on 2026-12-14: the four secrets are in the repository, and a Build
 run started by hand that evening said "The bundle is signed with the
 upload key". That bundle (1.0-rc22, version code 32) lies in the Console
-in a draft of a closed-test release, not sent for review. The track is open
+in a closed-test release. The track is open
 to all 178 countries and regions the Console offers, as you said. On
 2026-12-15 the first tester you named went into an email list called
 "Cicero testers", ticked for the track; the address is kept in the Console
 and not here. Add the others to the same list: the arrow beside it on the
 track's Testers tab opens it. The preview of the release now shows no error
 and one warning, that the bundle holds native code without debug symbols,
-which does not stop a release.
+which does not stop a release. That same day, at your word, the release
+was sent to Google for review, with the listing, the rating and the
+declarations: fourteen changes in all. Google's page says a review is
+typically done within seven days.
 
 From then on every **Build** run for a push to `main`, or started by hand,
 also produces a signed `latin-teacher-release-bundle` (an `.aab` file),
@@ -157,6 +160,14 @@ A personal developer account created after 13 November 2023 must run a
 before it may publish. Upload the `.aab` to the closed testing track, invite
 at least twelve people by email, and ask them to install the app and keep it
 installed. After 14 days the Console lets you apply for production access.
+
+The release is in review since 2026-12-15, with one tester named so far.
+When Google approves it, the track's Testers tab (Test and release, Closed
+testing, the track, Testers) shows a link under "How testers join your
+test". Send that link to each tester: they open it signed in with the
+Google account you listed, accept the invitation, and install the app from
+Google Play. A tester whose address is not in the list cannot join, so add
+each address to the list "Cicero testers" before you send them the link.
 
 ## 7. Production
 

@@ -1604,10 +1604,10 @@ Smaller things left open:
   "ratings-relevant content", though they speak of war and death as
   Roman literature does, and that the addresses on the Sources
   screen, which open the phone's browser, are credits and not "online
-  content" the app features. Nothing was sent to Google for review:
-  the Publishing overview lists the listing and the declarations
-  under "Changes not yet submitted", and its button to send them is
-  locked until there is a release. **The upload key exists
+  content" the app features. Nothing was sent to Google for review
+  that day: the Publishing overview listed the listing and the
+  declarations under "Changes not yet submitted", and its button to
+  send them was locked until there was a release. **The upload key exists
   since that evening**: the owner made it on their own computer and
   put the four secrets in the repository (`gh secret list` names
   them; the key and its password are the owner's alone and no session
@@ -1623,8 +1623,18 @@ Smaller things left open:
   10 MB, so the owner dropped the file into the Console's page
   themselves. Google took it (version code 32, Android 8 and later,
   56 MB for a new install), and the session wrote a note of two
-  sentences for testers and saved the draft. **It has not been sent
-  for review**: sending it is the owner's word to give. The Console's
+  sentences for testers and saved the draft. **It was sent to Google
+  for review on 2026-12-15**, at the owner's word ("Yes, send it"),
+  with everything else that waited: fourteen changes in all, which
+  are the release, the track's countries and testers, the store
+  listing, the content rating, five declarations and the category.
+  The Publishing overview lists them under "Changes in review" and
+  the track reads "Active, Release 32 (1.0-rc22) in review"; the
+  Console's quick checks were still running when the page was last
+  read, and Google's page says a review is typically done within
+  seven days. Managed publishing is off, as Google set it, so the
+  release reaches the testers as soon as it is approved. What led up
+  to that follows. The Console's
   preview at first named one error, that no country or region was
   chosen for the track, and two warnings, that no testers were named
   and that the bundle holds native code without debug symbols (the
@@ -1642,7 +1652,9 @@ Smaller things left open:
   More testers go into the same list (the arrow beside it on the
   Testers tab). The Testers tab also takes an address for testers'
   feedback, empty now, and shows the link for joining only once the
-  release is published. Still the owner's besides: twelve
+  release is published: its "Copy link" was still greyed after the
+  sending. **Next: when Google approves, copy that link and give it
+  to the testers.** Still the owner's besides: twelve
   testers for a closed test of fourteen days, and **one thing to
   decide before the first upload**: the form said "You'll get
   automatic protection", which means Google adds an installer check
