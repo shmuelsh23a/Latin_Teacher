@@ -1624,20 +1624,25 @@ Smaller things left open:
   themselves. Google took it (version code 32, Android 8 and later,
   56 MB for a new install), and the session wrote a note of two
   sentences for testers and saved the draft. **It has not been sent
-  for review and cannot be yet**: the Console's preview names one
-  error, that no country or region is chosen for the track, and two
-  warnings, that no testers are named and that the bundle holds
-  native code without debug symbols (the only such code is
-  `libandroidx.graphics.path.so`, about 10 kB, which comes with
-  Compose), which only makes a crash report harder to read. **The countries are
-  chosen since**: the owner said "All countries", and all the
-  Console offers, 178 countries and regions, were saved for the track
-  (the preview was not read again afterwards; the track's own list
-  shows "Select countries" as done, 2 of 4). The testers are the
-  owner's to name: a list of Google account addresses, or a Google
-  Group. The Testers tab also takes an address for testers' feedback,
-  empty now, and shows the link for joining only once the release is
-  published. Still the owner's besides: twelve
+  for review**: sending it is the owner's word to give. The Console's
+  preview at first named one error, that no country or region was
+  chosen for the track, and two warnings, that no testers were named
+  and that the bundle holds native code without debug symbols (the
+  only such code is `libandroidx.graphics.path.so`, about 10 kB, which
+  comes with Compose), which only makes a crash report harder to read.
+  **The countries are chosen since**: the owner said "All countries",
+  and all the Console offers, 178 countries and regions, were saved
+  for the track. **The first tester is named since** (2026-12-15): the
+  owner gave one Google account address, and it is in an email list
+  called "Cicero testers", ticked for the track and saved. The address
+  is in the Console only, not in this repository, and the Console says
+  such a list can be used by every app of the developer account. The
+  track's own list then showed 3 of 4 done, and the preview, read
+  again, shows no error and one warning, the one about debug symbols.
+  More testers go into the same list (the arrow beside it on the
+  Testers tab). The Testers tab also takes an address for testers'
+  feedback, empty now, and shows the link for joining only once the
+  release is published. Still the owner's besides: twelve
   testers for a closed test of fourteen days, and **one thing to
   decide before the first upload**: the form said "You'll get
   automatic protection", which means Google adds an installer check

@@ -98,8 +98,13 @@ Done on 2026-12-14: the four secrets are in the repository, and a Build
 run started by hand that evening said "The bundle is signed with the
 upload key". That bundle (1.0-rc22, version code 32) lies in the Console
 in a draft of a closed-test release, not sent for review. The track is open
-to all 178 countries and regions the Console offers, as you said; it still
-needs its testers, who are yours to name.
+to all 178 countries and regions the Console offers, as you said. On
+2026-12-15 the first tester you named went into an email list called
+"Cicero testers", ticked for the track; the address is kept in the Console
+and not here. Add the others to the same list: the arrow beside it on the
+track's Testers tab opens it. The preview of the release now shows no error
+and one warning, that the bundle holds native code without debug symbols,
+which does not stop a release.
 
 From then on every **Build** run for a push to `main`, or started by hand,
 also produces a signed `latin-teacher-release-bundle` (an `.aab` file),
