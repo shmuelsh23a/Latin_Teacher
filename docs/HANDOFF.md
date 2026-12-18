@@ -1628,13 +1628,21 @@ Smaller things left open:
   with everything else that waited: fourteen changes in all, which
   are the release, the track's countries and testers, the store
   listing, the content rating, five declarations and the category.
-  The Publishing overview lists them under "Changes in review" and
-  the track reads "Active, Release 32 (1.0-rc22) in review"; the
-  Console's quick checks were still running when the page was last
-  read, and Google's page says a review is typically done within
-  seven days. Managed publishing is off, as Google set it, so the
-  release reaches the testers as soon as it is approved. What led up
-  to that follows. The Console's
+  **Google published it**: read on 2026-12-18, the Publishing
+  overview says "Last published on December 15, 2026" and lists
+  nothing waiting, and the track reads "Active, Latest release: 32
+  (1.0-rc22)". Managed publishing is off, as Google set it, so the
+  release went to the testers' track as soon as it was approved. **The
+  closed test is open, with four testers named**: three more addresses
+  from the owner went into the list "Cicero testers" on 2026-12-18
+  (one of them the owner's own account), and a change to a list needed
+  no review. The Testers tab now gives the links for joining:
+  `https://play.google.com/apps/testing/org.latinteacher.app` on the
+  web and `https://play.google.com/store/apps/details?id=org.latinteacher.app`
+  on Android. **Next: the owner sends a link to each tester.** Nobody
+  has opened either link or installed the app from Google Play yet,
+  so that the delivered app starts is not known. What led up to that
+  follows. The Console's
   preview at first named one error, that no country or region was
   chosen for the track, and two warnings, that no testers were named
   and that the bundle holds native code without debug symbols (the
@@ -1651,10 +1659,7 @@ Smaller things left open:
   again, shows no error and one warning, the one about debug symbols.
   More testers go into the same list (the arrow beside it on the
   Testers tab). The Testers tab also takes an address for testers'
-  feedback, empty now, and shows the link for joining only once the
-  release is published: its "Copy link" was still greyed after the
-  sending. **Next: when Google approves, copy that link and give it
-  to the testers.** Still the owner's besides: twelve
+  feedback, empty now. Still the owner's besides: twelve
   testers for a closed test of fourteen days, and **one thing to
   decide before the first upload**: the form said "You'll get
   automatic protection", which means Google adds an installer check
