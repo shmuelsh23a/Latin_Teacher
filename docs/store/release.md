@@ -161,7 +161,7 @@ before it may publish. Upload the `.aab` to the closed testing track, invite
 at least twelve people by email, and ask them to install the app and keep it
 installed. After 14 days the Console lets you apply for production access.
 
-Google published the release on 2026-12-15, and since 2026-12-18 four
+Google published the release on 2026-12-15, and since 2026-12-19 five
 testers are named. The track's Testers tab (Test and release, Closed
 testing, the track, Testers) gives two links under "How testers join your
 test":
@@ -174,7 +174,7 @@ account you listed, accept the invitation, and install the app from Google
 Play. A tester whose address is not in the list cannot join, so add each
 address to the list "Cicero testers" before you send them the link; a
 change to the list needs no review. The fourteen days count for the testers
-who have accepted, so the test needs eight more people yet.
+who have accepted, so the test needs seven more people yet.
 
 ## 7. Production
 

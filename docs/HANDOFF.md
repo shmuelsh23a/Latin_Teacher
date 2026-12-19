@@ -1633,10 +1633,10 @@ Smaller things left open:
   nothing waiting, and the track reads "Active, Latest release: 32
   (1.0-rc22)". Managed publishing is off, as Google set it, so the
   release went to the testers' track as soon as it was approved. **The
-  closed test is open, with four testers named**: three more addresses
+  closed test is open, with five testers named**: three more addresses
   from the owner went into the list "Cicero testers" on 2026-12-18
-  (one of them the owner's own account), and a change to a list needed
-  no review. The Testers tab now gives the links for joining:
+  (one of them the owner's own account) and a fifth on 2026-12-19,
+  and a change to a list needed no review. The Testers tab now gives the links for joining:
   `https://play.google.com/apps/testing/org.latinteacher.app` on the
   web and `https://play.google.com/store/apps/details?id=org.latinteacher.app`
   on Android. **Next: the owner sends a link to each tester.** Nobody
