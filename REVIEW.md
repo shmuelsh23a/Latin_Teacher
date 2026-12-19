@@ -167,7 +167,10 @@ to this file is its own commit, made before the code it would judge.
   passes. A bound in a test says what the app promises; a bound made wider
   is said in the report, with the reason.
 - **Why:** three tests have passed by luck and failed when the order of
-  chance moved. In the review rounds of R6 (2026-12-07; they are recorded
+  chance moved, and a fourth failed by chance on 2026-12-19 for a fault
+  in the app itself (a question answered by tapping a word, with no wrong
+  word to tap): the root may be in the app and not in the test. In the
+  review rounds of R6 (2026-12-07; they are recorded
   only here), two new assertions could not fail and one count was looser
   than the claim it stood for.
 
