@@ -46,8 +46,11 @@ company, and her widget for the home screen (roadmap R12, decision 30).
 placement test, standing and glad, and names the widget in the privacy
 text (decision 31). Both were built by a session in the cloud on the
 branch `claude/practical-knuth-8qqnlh`, are **on `main` at the owner's
-word**, and **have run on no phone and no emulator** ("the companion",
-below).
+word**, and were built without a phone or an emulator ("the companion",
+below). **1.0-rc24 has since passed the smoke test on the emulator and
+is in the closed test's track on Google Play**, sent for review on
+2026-12-19 (section 8); her movements and the widget are still unseen
+on a device.
 
 What that session did, each with its report:
 
@@ -855,9 +858,13 @@ an email address. See the working rules in section 2.
 
 - **Version 1.0-rc24** (versionCode 34) is on `main` since 2026-12-19,
   with Catula and her widget (roadmap R12; 1.0-rc23, versionCode 33, came
-  earlier that day). The owner said "Merge now" (decision 31). It has run
-  on no device, and nothing of it has been uploaded to Google Play: the
-  Console holds 1.0-rc22.
+  earlier that day). The owner said "Merge now" (decision 31). Its
+  shrunk release passed the smoke test on the emulator that evening
+  (20 checks, installed over 1.0-rc22), and its signed bundle, from the
+  Build run for commit `a8d58d1`, is release "34 (1.0-rc24)" of the
+  closed test, **sent to Google for review on 2026-12-19** at the
+  owner's word (section 8). On no phone yet; the widget has been on no
+  home screen.
 - **Version 1.0-rc22** (versionCode 32), on `main` since 2026-12-14
   (1.0-rc21 came the same day, 1.0-rc16 to 1.0-rc20 on 2026-12-13, 1.0-rc15 on
   2026-12-12). It
@@ -1436,6 +1443,26 @@ and every surprise of the last one.
   measures them against the Latin Macronizer's list, which is used for
   that and for nothing else. The R9 report says how a word's lengths are
   found and what is known to be weak.
+- **The Gmail connector rewrites every link in a message it writes**
+  into `https://www.google.com/url?q=...`, which opens a page called
+  "Redirect Notice" before the real one. It does so to a plain address,
+  to a bare domain and to the `href` of a link in HTML. A draft whose
+  body is typed in Gmail's own page in the browser keeps its links, and
+  sending that draft by its id sends it as it is. Read a draft back
+  through the connector before sending it and look at the link.
+- **The emulator's keyboard can cover the app with a lesson, "Try out
+  your stylus"**, the first time a text field is tapped after a cold
+  start. The smoke test then fails at "the dictionary finds puella" and
+  at "unit 1 is on the path and opens", and the app is not at fault.
+  Take a picture (`adb exec-out screencap -p`), tap "Cancel", and run
+  the smoke test again. Seen on 2026-12-19 with 1.0-rc24.
+- **Do not reload the Play Console's page while the owner is uploading
+  a bundle into it.** The owner drags the bundle in (it is over the 10
+  MB the session's upload tool takes); a reload cuts the upload off and
+  nothing reaches Google. Wait for the owner to say the row with the
+  version shows, then read the page without loading it again. "All app
+  bundles" (Test and release, Latest releases and bundles) says what
+  Google holds.
 
 ### Measured once: do not derive again
 
@@ -1759,9 +1786,23 @@ Smaller things left open:
   and a change to a list needed no review. The Testers tab now gives the links for joining:
   `https://play.google.com/apps/testing/org.latinteacher.app` on the
   web and `https://play.google.com/store/apps/details?id=org.latinteacher.app`
-  on Android. **Next: the owner sends a link to each tester.** Nobody
-  has opened either link or installed the app from Google Play yet,
-  so that the delivered app starts is not known. What led up to that
+  on Android. **The link was sent on 2026-12-19**: at the owner's word
+  an email with the web link went from the owner's account to each of
+  the four testers who are not the owner (how the link was nearly
+  spoiled is in section 6). Whether anybody has opened it or installed
+  the app from Google Play was not read, so that the delivered app
+  starts is not known. **1.0-rc24 followed the same day**: the owner
+  asked for the new build to be uploaded and said "roll it out". The
+  bundle of the Build run for `a8d58d1` was dragged into a new release
+  by the owner (it is 60 MB; the session's upload tool stops at 10 MB),
+  the release is named "34 (1.0-rc24)" and carries a note of two
+  sentences about Catula, the preview showed no error, no change in the
+  devices supported and the one warning about debug symbols, and it was
+  sent for review as the only change waiting. The Console then read
+  "Changes in review", with Google's quick checks still running.
+  **Next: read the Publishing overview and the track again**; when the
+  track reads "Latest release: 34 (1.0-rc24)", the testers get it as an
+  update from Google Play. What led up to the first release
   follows. The Console's
   preview at first named one error, that no country or region was
   chosen for the track, and two warnings, that no testers were named

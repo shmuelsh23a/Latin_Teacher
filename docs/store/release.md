@@ -176,6 +176,20 @@ address to the list "Cicero testers" before you send them the link; a
 change to the list needs no review. The fourteen days count for the testers
 who have accepted, so the test needs seven more people yet.
 
+On 2026-12-19 an email with the first link went from your account to each
+of the four testers who are not you.
+
+**A new build for the testers** goes the same way as the first. Take the
+signed bundle from the Build run for the commit (`gh run download RUN -n
+latin-teacher-release-bundle`), open the track, "Create new release", drag
+the bundle onto "Drop app bundles here to upload" and wait for the row with
+its version, write a note for testers between the `<en-US>` tags, "Next",
+read the preview, "Save", and send the change for review from the
+Publishing overview. 1.0-rc24 (version code 34) was sent this way on
+2026-12-19: its preview showed no error, the same devices as before and
+the one warning about debug symbols. Testers who have the app get the new
+build as an update from Google Play once Google has approved it.
+
 ## 7. Production
 
 Before the build that goes to production, set the version in
