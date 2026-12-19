@@ -200,6 +200,9 @@ What was run, on the JVM, in this session:
   widget, switched on by the build's flag and closed to other apps; the
   release build's code still holds the widget's class. The app without
   its extras compiles (`:app:compileDebugKotlin -Pfeatures=none`).
+- **The build on GitHub**, started by hand on the branch after the
+  commit: it passed, tests and both builds, and its release bundle is
+  signed with the upload key. The bundle was not uploaded anywhere.
 - **The pipeline tests:** 179 run, none failing, 24 skipped for want of
   the sources. Nothing of the pipeline or the course was touched.
 - **An old fault was found on the way, and mended in a commit of its

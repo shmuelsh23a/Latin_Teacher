@@ -623,8 +623,13 @@ skill's smoke test was not run and **this change is not done** by the
 rule of this file. Nobody has seen her move. The widget has been on no
 home screen: the list where widgets are chosen, the change from narrow
 to wide, the blink, the alarm at midnight and the widget after a
-restart are untested on Android itself. The build on GitHub
-was not watched.
+restart are untested on Android itself.
+**The build on GitHub** was started by hand on the branch for the commit
+`b7e2708` and passed: the pipeline tests, the app without its extras,
+the app's tests, the debug APK and the release bundle, which the run
+says is signed with the upload key (1.0-rc23, version code 33). That
+bundle is an artifact of the run and **has not been uploaded to the
+Play Console**; the app in it has run on no device.
 **For the next session with a device:** install the debug build, play a
 lesson with a wrong answer in it and watch her; place the widget narrow
 and wide; run `device.sh smoke` and `device.sh smoke release`; write
