@@ -360,6 +360,21 @@
     <string name="streak_freeze_used">The last one was used on %1$s.</string>
     <string name="sounds">Sounds</string>
     <string name="sounds_hint">Short sounds for an answer, right or wrong, and for a finished lesson, a finished unit, the day\'s goal reached and a stage passed in the placement test. They follow the media volume alone, also while the phone is set to silent or to vibrate.</string>
+    <string name="companion">Catula, the wolf cub</string>
+    <string name="companion_hint">She keeps you company on the path and in the lessons, and is glad when a lesson is done. A widget of hers on the home screen stays as you placed it.</string>
+    <string name="companion_widget_name">Cicero: streak and goal</string>
+    <string name="companion_widget_description">Catula, the wolf cub, with your streak and the day\'s goal. She sleeps until the day\'s first lesson.</string>
+    <plurals name="companion_widget_says">
+        <item quantity="one">%1$d day streak. Today: %2$d of %3$d XP.</item>
+        <item quantity="other">%1$d day streak. Today: %2$d of %3$d XP.</item>
+    </plurals>
+    <string name="companion_widget_keep">A lesson today keeps the streak</string>
+    <string name="companion_widget_begin">A lesson today begins a streak</string>
+    <plurals name="companion_widget_more">
+        <item quantity="one">%1$d more XP to the day\'s goal</item>
+        <item quantity="other">%1$d more XP to the day\'s goal</item>
+    </plurals>
+    <string name="companion_widget_reached">The day\'s goal is reached</string>
     <string name="read_aloud">Listen</string>
     <string name="cd_read_aloud">Listen to the Latin</string>
     <string name="cd_read_aloud_line">Listen to line %1$d</string>

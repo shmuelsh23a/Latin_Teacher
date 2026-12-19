@@ -4,7 +4,7 @@ This repository holds five kinds of thing, and each has its own terms.
 
 | Part | Where | Licence |
 |---|---|---|
-| The software, and the sounds it plays for an answer | `app/` (except `app/src/main/assets/content.db` and `app/packs/`), `pipeline/`, `tools/`, the build files, `studies/sounds/` | MIT, below; for the sounds see "The sounds" |
+| The software, the sounds it plays for an answer, and the companion it draws | `app/` (except `app/src/main/assets/content.db` and `app/packs/`), `pipeline/`, `tools/`, the build files, `studies/sounds/`, `studies/avatar/` | MIT, below; for the sounds see "The sounds". Catula, the wolf cub, is drawn by the app's code and was drawn for this app; the page of candidates in `studies/avatar/` is code of the same kind |
 | The course | `content/`, and the course's own writing inside `app/src/main/assets/content.db`: grammar explanations, translations, notes, questions, dictionary entries | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | The documents | `README.md`, `docs/` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | The Latin read aloud | `app/packs/readAloud/`, `studies/voices/` | The pack: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), by the owner's decision of 2026-12-13; each voice of the listening page under its own terms: see "The reading aloud" |

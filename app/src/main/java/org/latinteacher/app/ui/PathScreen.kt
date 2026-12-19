@@ -33,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.latinteacher.app.R
+import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.model.Content
 import org.latinteacher.app.model.CourseUnit
 import org.latinteacher.app.progress.ProgressSnapshot
@@ -49,7 +50,10 @@ fun PathScreen(vm: AppViewModel, content: Content) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f).heading())
+                fontWeight = FontWeight.Bold, modifier = Modifier.heading())
+            // whoever the extras put beside the name; without them the name stands alone, as it did
+            Extras.OnPath(Modifier.padding(start = 8.dp))
+            Spacer(Modifier.weight(1f))
             TextButton(onClick = { vm.open(Screen.Profile) }, modifier = Modifier.testTag("profile")) {
                 Text(stringResource(R.string.profile))
             }

@@ -54,7 +54,8 @@ of others, credited in the app under "Sources and licences" and in
   [roadmap R8, sounds for an answer: built and tested, run on a phone, not yet heard](docs/reports/roadmap-r8.md);
   [roadmap R9, the Latin read aloud: built, tested and measured, run on a phone, not yet heard](docs/reports/roadmap-r9.md);
   [roadmap R9, the sound in two voices of Kokoro's: made, tested and measured, run on an emulator and on a phone, on `main`, heard by the owner, who finds both voices good](docs/reports/roadmap-r9-voices.md);
-  [device test 3: the sounds and the voice on a second phone, run and not yet heard](docs/reports/device-3.md).
+  [device test 3: the sounds and the voice on a second phone, run and not yet heard](docs/reports/device-3.md);
+  [roadmap R12, a companion, Catula the wolf cub, and her widget: built and tested, run on no device, seen by nobody](docs/reports/roadmap-r12.md).
 - **[docs/HANDOFF.md](docs/HANDOFF.md)** — for whoever carries the work on:
   where it stands, how to set up, the method, the traps, what is next.
 - **[docs/OTHER_LANGUAGES.md](docs/OTHER_LANGUAGES.md)** — how to instruct an
@@ -87,6 +88,12 @@ translation of your own and scanning a line of verse by tapping its
 syllables; a placement test lets a learner who has some Latin
 start further on. The app works in dark mode and with large text, and tells a
 screen reader what is on each screen.
+
+Version 1.0-rc23 adds Catula, a wolf cub with a laurel wreath who keeps the
+learner company on the path and in the lessons, and a widget for the home
+screen that shows her with the streak and the day's goal ([roadmap
+R12](docs/reports/roadmap-r12.md)). It is on a branch and not on `main`, is
+tested on a computer, and has run on no phone: nobody has seen her move.
 
 Version 1.0-rc22 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer

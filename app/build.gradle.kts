@@ -14,7 +14,7 @@ val copyRobolectricSdk by tasks.registering(Copy::class) {
 
 // The extras this build has, by name (docs/PLAN.md, section 8: every extra is a module).
 // -Pfeatures=none builds the app without any; -Pfeatures=a,b with those only.
-val allFeatures = listOf("streakFreeze", "sounds", "readAloud")
+val allFeatures = listOf("streakFreeze", "sounds", "readAloud", "companion")
 val features = providers.gradleProperty("features").orNull
     ?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() && it != "none" }
     ?.onEach { require(it in allFeatures) { "unknown feature $it: the features are $allFeatures" } }
@@ -35,11 +35,14 @@ android {
         applicationId = "org.latinteacher.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 32
-        versionName = "1.0-rc22"
+        versionCode = 33
+        versionName = "1.0-rc23"
         buildConfigField("boolean", "STREAK_FREEZE", ("streakFreeze" in features).toString())
         buildConfigField("boolean", "SOUNDS", ("sounds" in features).toString())
         buildConfigField("boolean", "READ_ALOUD", ("readAloud" in features).toString())
+        buildConfigField("boolean", "COMPANION", ("companion" in features).toString())
+        // the widget of the companion is named in the manifest, which reads there whether this build has it
+        resValue("bool", "companion_widget", ("companion" in features).toString())
     }
     // The upload key is yours alone and is never in the repository. The build signs the release when it is
     // given one in the environment (docs/store/release.md); without it the release bundle is unsigned.

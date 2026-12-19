@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Catula's blink in the widget: her open eyes close and open again, once, about the middle of their picture.
+     The widget's picture of her is made so that the line of her eyes is its middle (extras/CompanionWidget.kt,
+     PICTURE_ROOM), and a picture fitted into a wider or a higher place keeps its middle in the middle. -->
+<scale xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="90"
+    android:fromXScale="1"
+    android:fromYScale="1"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    android:repeatCount="1"
+    android:repeatMode="reverse"
+    android:toXScale="1"
+    android:toYScale="0.08" />

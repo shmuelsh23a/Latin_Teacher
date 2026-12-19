@@ -94,6 +94,8 @@ fun LessonScreen(vm: AppViewModel, content: Content, session: LessonSession) {
                 modifier = Modifier.weight(1f).height(10.dp).clip(RoundedCornerShape(5.dp)),
                 drawStopIndicator = {},     // no dot at the far end: it reads as a mark the lesson must reach
             )
+            // whoever the extras put beside the bar, to answer what happens in the lesson
+            Extras.InLesson(Modifier.padding(start = 8.dp))
         }
         val ex = session.current
         val answer = session.answer
@@ -441,6 +443,7 @@ fun LessonDoneScreen(vm: AppViewModel, content: Content, done: Screen.LessonDone
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+            Extras.AtTheEnd(Modifier.padding(bottom = 8.dp))
             val headline = when (done.activity) {
                 Activity.LESSON -> R.string.lesson_complete
                 Activity.REVIEW -> R.string.review_complete

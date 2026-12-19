@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget for the home screen (extras/CompanionWidget.kt): two cells by two at first, and it can be made
+     wider and taller. Android asks for it anew four times a day at most; what brings it up to date is the app
+     leaving the screen and the turn of the day, which the widget asks to be told of itself. The picture shown
+     where widgets are chosen is the narrow widget as CompanionTest draws it, and that test holds it to it. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/companion_widget_description"
+    android:initialLayout="@layout/companion_widget_small"
+    android:previewImage="@drawable/companion_widget_preview"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="21600000"
+    android:widgetCategory="home_screen" />

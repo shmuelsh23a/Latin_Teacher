@@ -63,6 +63,9 @@ import org.latinteacher.app.exercise.PairsExercise
 import org.latinteacher.app.exercise.ParseExercise
 import org.latinteacher.app.exercise.TableExercise
 import org.latinteacher.app.exercise.TilesExercise
+import org.latinteacher.app.extras.Catula
+import org.latinteacher.app.extras.CompanionMood
+import org.latinteacher.app.extras.CompanionWidget
 import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.model.Block
 import org.latinteacher.app.exercise.heardAfterAnswer
@@ -424,6 +427,10 @@ class AppWalkthroughTest {
         if (Extras.sounds) {
             rule.onNodeWithTag("sounds").performScrollTo().assertIsDisplayed()
             shot("$name-profile-sounds")
+        }
+        if (Extras.companion) {
+            rule.onNodeWithTag("companion").performScrollTo().assertIsDisplayed()
+            shot("$name-profile-companion")
         }
         rule.onNodeWithTag("sources-open").performScrollTo().performClick()
         rule.onNodeWithTag("sources-title").assertIsDisplayed()
@@ -1678,6 +1685,181 @@ class AppWalkthroughTest {
             assertTrue("the session does not end", steps < 40)
         }
         return steps
+    }
+
+    /**
+     * Catula, the wolf cub (roadmap R12). She waits beside the app's name on the path, sits beside the bar of a
+     * lesson and answers a right and a wrong answer, and cheers at the lesson's end. A screen reader is told
+     * nothing of her and she cannot be tapped. The learner's switch in Profile takes her away and is kept. Where
+     * the phone is set to show no animations she answers with her face alone. In a build without the extra
+     * there is nobody, no switch, and the screens are as they were.
+     */
+    @Test
+    fun catulaKeepsCompanyAndTheAppIsWholeWithoutHer() {
+        waitForTag("path")
+        val vm = vm()
+        val had = Extras.companion
+        val resolver = rule.activity.contentResolver
+        // a widget of hers on a home screen, and one day for the app and for the widget
+        val day = LocalDate.of(2026, 12, 20)
+        rule.runOnUiThread { vm.clock = { day } }
+        CompanionWidget.clock = { day }
+        val home = org.robolectric.Shadows.shadowOf(android.appwidget.AppWidgetManager.getInstance(rule.activity))
+        val widget = home.createWidget(CompanionWidget::class.java, R.layout.companion_widget_small)
+        fun onWidget() = home.getViewFor(widget).findViewById<android.widget.TextView>(R.id.companion_streak).text.toString()
+        /** The app leaves the screen, as when the learner goes to the home screen, and comes back. */
+        fun leaveAndComeBack() {
+            rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.CREATED)
+            rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+            rule.waitForIdle()
+        }
+        fun mood(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().config[CompanionMood]
+        /** The screens are built anew, as they are when the learner goes from one to another. */
+        fun again() {
+            rule.onNodeWithTag("profile").performClick()
+            rule.waitForIdle()
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+        }
+        /**
+         * Plays a lesson to its end and returns the moods she was seen in after a wrong and a right answer and
+         * as the end came; each is null where she was not there. The clock is held while she answers, so that
+         * the answer does not pass before it is looked at.
+         */
+        fun lesson(shots: String?): Triple<String?, String?, String?> {
+            rule.runOnUiThread { vm.startLesson(0, 0) }
+            rule.waitForIdle()
+            var afterWrong: String? = null
+            var afterRight: String? = null
+            var missed = false
+            var steps = 0
+            fun there() = rule.onAllNodesWithTag("companion-lesson").fetchSemanticsNodes().isNotEmpty()
+            while (true) {
+                val ex = vm.session!!.current!!
+                if (there()) assertEquals("between two answers she waits", "waiting", mood("companion-lesson"))
+                val wrong = !missed && (ex is ParseExercise || ex is GapExercise)
+                answer(ex, correctly = !wrong)
+                rule.waitForIdle()
+                if (ex !is PairsExercise) {
+                    rule.mainClock.autoAdvance = false
+                    rule.onNodeWithTag("check").performClick()
+                    rule.mainClock.advanceTimeBy(300)
+                    if (there()) {
+                        val now = mood("companion-lesson")
+                        if (wrong) afterWrong = now else afterRight = now
+                        if (shots != null && seen.add("$shots-${if (wrong) "wrong" else "right"}")) shot("$shots-${if (wrong) "wrong" else "right"}")
+                    }
+                    // her answer passes: two seconds and a half are more than the longer of the two lasts
+                    rule.mainClock.advanceTimeBy(2500)
+                    rule.mainClock.autoAdvance = true
+                    rule.waitForIdle()
+                }
+                if (wrong) missed = true
+                rule.mainClock.autoAdvance = false
+                rule.onNodeWithTag("continue").performClick()
+                rule.mainClock.advanceTimeBy(280)
+                if (vm.session == null) break
+                // what she answered to the pairs of a board passes as well
+                rule.mainClock.advanceTimeBy(2500)
+                rule.mainClock.autoAdvance = true
+                rule.waitForIdle()
+                assertTrue("the lesson does not end", ++steps < 40)
+            }
+            // the screen that ends the lesson, a quarter of a second old: she is in the air of her first jump
+            val atTheEnd = if (rule.onAllNodesWithTag("companion-end").fetchSemanticsNodes().isNotEmpty()) mood("companion-end") else null
+            if (shots != null && atTheEnd != null) shot("$shots-end-$atTheEnd")
+            rule.mainClock.autoAdvance = true
+            rule.waitForIdle()
+            assertTrue("a wrong answer was given", missed)
+            return Triple(afterWrong, afterRight, atTheEnd)
+        }
+        try {
+            Extras.companion = true
+            rule.runOnUiThread { vm.setUnlockAll(true) }
+            again()
+            // on the path she waits, and is nothing to a screen reader or to a finger
+            assertEquals("waiting", mood("companion-path"))
+            val onPath = rule.onNodeWithTag("companion-path").fetchSemanticsNode().config
+            assertFalse(onPath.contains(SemanticsProperties.ContentDescription))
+            assertFalse(onPath.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick))
+            rule.onNodeWithTag("profile").assertIsDisplayed()
+            shot("42-companion-path")
+
+            // in a lesson she answers what happens, and at its end she cheers, and then is glad
+            assertEquals(Triple("wrong", "right", "cheering"), lesson("42-companion"))
+            assertEquals("glad", mood("companion-end"))
+            shot("42-companion-end-glad")
+            // the widget does not know of the lesson yet; it does when the app has left the screen
+            assertEquals("🔥 0", onWidget())
+            leaveAndComeBack()
+            assertEquals("🔥 1", onWidget())
+            assertEquals("glad", mood("companion-end"))
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+
+            // the learner's switch: off, she is nowhere, and that is kept
+            rule.onNodeWithTag("profile").performClick()
+            rule.onNodeWithTag("companion").performScrollTo().assertIsOn()
+            shot("42-companion-profile")
+            rule.onNodeWithTag("companion").performClick()
+            rule.onNodeWithTag("companion").assertIsOff()
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+            rule.onAllNodesWithTag("companion-path").assertCountEquals(0)
+            assertEquals(Triple(null, null, null), lesson(null))
+            rule.runOnUiThread { vm.back() }
+            assertFalse(rule.activity.getSharedPreferences(Catula.FILE, android.content.Context.MODE_PRIVATE).getBoolean(Catula.ON, true))
+            rule.activityRule.scenario.recreate()
+            waitForTag("path")
+            rule.onAllNodesWithTag("companion-path").assertCountEquals(0)
+            rule.onNodeWithTag("profile").performClick()
+            rule.onNodeWithTag("companion").performScrollTo().assertIsOff()
+            rule.onNodeWithTag("companion").performClick()
+            rule.onNodeWithTag("companion").assertIsOn()
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+            assertEquals("waiting", mood("companion-path"))
+
+            // a phone set to show no animations: she answers with her face, and at the end she is glad at once
+            android.provider.Settings.Global.putFloat(resolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+            assertEquals(Triple("wrong", "right", "glad"), lesson("42-companion-still"))
+            // movement is switched on again outside the app: when the app comes back she is asked anew, and cheers
+            android.provider.Settings.Global.putFloat(resolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+            rule.mainClock.autoAdvance = false
+            rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.CREATED)
+            rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+            rule.mainClock.advanceTimeBy(300)
+            assertEquals("cheering", mood("companion-end"))
+            rule.mainClock.autoAdvance = true
+            rule.waitForIdle()
+            assertEquals("glad", mood("companion-end"))
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+
+            // a build without the extra: nobody anywhere, no switch, and the path's top as it was
+            Extras.companion = false
+            again()
+            rule.onAllNodesWithTag("companion-path").assertCountEquals(0)
+            rule.onNodeWithTag("profile").performClick()
+            rule.onNodeWithTag("review-constructions").assertExists()
+            rule.onAllNodesWithTag("companion").assertCountEquals(0)
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+            shot("42-path-without-companion")
+            assertEquals(Triple(null, null, null), lesson(null))
+            // and leaving the screen brings no widget up to date: the day has turned, and the widget has not
+            CompanionWidget.clock = { day.plusDays(2) }
+            leaveAndComeBack()
+            assertEquals("🔥 1", onWidget())
+            Extras.companion = true
+            leaveAndComeBack()
+            assertEquals("🔥 0", onWidget())
+        } finally {
+            rule.mainClock.autoAdvance = true
+            android.provider.Settings.Global.putFloat(resolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+            CompanionWidget.clock = { LocalDate.now() }
+            Extras.companion = had
+        }
     }
 
     @Test

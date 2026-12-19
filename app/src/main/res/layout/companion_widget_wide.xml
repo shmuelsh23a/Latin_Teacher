@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget on the home screen where it is wide (three cells or more): Catula beside the streak and the
+     day's goal. The texts and the pictures are put in by extras/CompanionWidget.kt. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/companion_widget"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/companion_widget_ground"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="6dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp">
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="4">
+        <!-- Catula: her picture, and over it her open eyes alone, twice, which a flipper shows in turn. Each
+             time it turns to the other the eyes close and open once (anim/companion_blink): that is her blink,
+             the one movement a widget allows. The eyes are hidden where her picture has them shut or glad. -->
+        <ImageView
+            android:id="@+id/companion_body"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter" />
+        <ViewFlipper
+            android:id="@+id/companion_eyes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:autoStart="true"
+            android:flipInterval="4200"
+            android:importantForAccessibility="no"
+            android:inAnimation="@anim/companion_blink">
+            <ImageView
+                android:id="@+id/companion_eyes_one"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter" />
+            <ImageView
+                android:id="@+id/companion_eyes_two"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter" />
+        </ViewFlipper>
+    </FrameLayout>
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_weight="6"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/companion_streak"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="@color/companion_widget_ink"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/companion_streak_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/streak_label"
+            android:textColor="@color/companion_widget_ink"
+            android:textSize="14sp" />
+        <TextView
+            android:id="@+id/companion_xp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/companion_widget_ink"
+            android:textSize="13sp" />
+        <ProgressBar
+            android:id="@+id/companion_bar"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="4dp"
+            android:importantForAccessibility="no"
+            android:progressDrawable="@drawable/companion_widget_bar" />
+        <TextView
+            android:id="@+id/companion_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/companion_widget_ink"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -40,6 +40,11 @@ of uses, shows where what is printed after an answer goes on, and keeps
 its link to the cards in sight (decision 28; "the names of the uses",
 below). **1.0-rc22** (the same day) has a new icon, the letters SPQR in
 a laurel wreath, which the owner chose (decision 29; "the icon", below).
+**1.0-rc23** (2026-12-19) has Catula, a wolf cub who keeps the learner
+company, and her widget for the home screen (roadmap R12, decision 30).
+It is **on the branch `claude/practical-knuth-8qqnlh` and not on
+`main`**, was built by a session in the cloud, and **has run on no phone
+and no emulator** ("the companion", below).
 
 What that session did, each with its report:
 
@@ -558,6 +563,77 @@ Roman lettering has looked at the capitals. LICENSE.md does not name
 the icon: the drawing in `app/` falls under the software's licence and
 the picture in `docs/` under the documents', as their folders do.
 
+**The companion: 1.0-rc23, 2026-12-19, on a branch.** The owner asked
+for "a cute avatar and animations for in game and android widget", was
+shown four candidates on `studies/avatar/index.html` and said "Let's go
+with catula. Just improve the wreath. It's not consistent" (decision
+30). The wreath was drawn again as the icon's is, and she was built the
+same day as the extra `companion` (roadmap R12;
+[reports/roadmap-r12.md](reports/roadmap-r12.md)).
+
+She is drawn by the app's own code (`extras/CompanionDrawing.kt`: ovals,
+a few curves, the leaves of the wreath; no picture file) and moved by
+Compose (`extras/Companion.kt`). She waits beside the app's name on the
+path, sits at the end of a lesson's bar and answers a right and a wrong
+answer, and jumps under falling laurel leaves on the screen that ends a
+lesson. A switch in Profile takes her out of the app's screens; where
+the phone shows no animations she stands still; a screen reader passes
+her by. The widget (`extras/CompanionWidget.kt`, Android's own classes,
+no library) shows her with the streak, from 215 dp of width (meant as
+three cells) also the day's points, and from 150 dp of height a line on
+what the day still wants: asleep
+until the day's first lesson, awake while the goal is being reached,
+glad once it is. It is brought up to date when the app leaves the
+screen and soon after the turn of the day; only her blink moves there.
+She is not on the screen that ends the placement test. The
+build without the extra has nobody, no switch, and the widget switched
+off in the manifest. No permission was added.
+
+**What was run** (all of it on the JVM, in the cloud): the 118 app tests
+on a clean copy of the branch as it stood before, none failing; the 134
+app tests with the feature, none failing, the accessibility report
+empty; the same 134 on a build made with `-Pfeatures=none`, none
+failing; the 179 pipeline tests (24 skipped for want of the sources);
+the debug APK and the shrunk release APK were built, and both
+ask Android for what the app asked before and hold the widget, switched
+by the build's flag and closed to other apps. The pictures the tests
+save were looked at: her poses, the widget in each state, light and
+dark, and the screens with her in them, also in large text.
+**Assertions seen to fail:** that she waits between two answers, against
+a clock that had not been moved on; that nobody is on the path in a
+build without her, against a screen that had not been built anew; that
+no two poses are one picture, against two that were; and the test of
+the manifest's switch failed on the build without extras for as long as
+it asked Android for the widget without asking for what is switched off.
+**The review** went four rounds (they are told in the report): two said
+"mend first", for a sentence in the report that was not true, a widget
+that chose its layout by the way the app was held, a widget that blinked
+where the phone shows no animations, and tests that were missing or
+could not fail; the third said "ship" and asked for one more test, and
+the fourth looked at that test. **An old fault was found on the way and
+mended in a commit of its own:** one run without the extras failed in
+`thePlacementTestOpensTheStagesThatArePassed`, which draws by chance,
+because `LessonBuilder.find` could ask for the subject or the object in
+a sentence of three words where both other words are right, so that no
+tap was wrong. It no longer makes such a question, and
+`findQuestionsHaveOneKindOfRightAnswer` holds every lesson to it.
+**Not run:** the app on any device, with her or without: the machine in
+the cloud can run no emulator and no phone was at hand, so the `verify`
+skill's smoke test was not run and **this change is not done** by the
+rule of this file. Nobody has seen her move. The widget has been on no
+home screen: the list where widgets are chosen, the change from narrow
+to wide, the blink, the alarm at midnight and the widget after a
+restart are untested on Android itself. The build on GitHub
+was not watched.
+**For the next session with a device:** install the debug build, play a
+lesson with a wrong answer in it and watch her; place the widget narrow
+and wide; run `device.sh smoke` and `device.sh smoke release`; write
+what is seen into the report under "What was not checked". **For the
+owner:** whether she and her movements are right, whether the privacy
+text should name the widget (it shows the streak on the home screen),
+whether the store's pictures are taken again with her in them, and
+whether the branch goes to `main`.
+
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
 whenever the media volume is up (decision 18 of the plan): 1.0-rc15.**
@@ -706,7 +782,7 @@ still has 1.0-rc11.
      checked, and mark each item done in the plan only when the owner's
      ear has said yes.
 1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)):
-   118 app tests, about six minutes, and 179 pipeline tests, of which 24 skip
+   134 app tests on the branch with Catula (118 on `main`), about six minutes, and 179 pipeline tests, of which 24 skip
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
@@ -744,6 +820,10 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
+- **Version 1.0-rc23** (versionCode 33) is on the branch
+  `claude/practical-knuth-8qqnlh` since 2026-12-19, with Catula and her
+  widget (roadmap R12). It is not on `main`, has run on no device, and
+  nothing of it has been uploaded to Google Play.
 - **Version 1.0-rc22** (versionCode 32), on `main` since 2026-12-14
   (1.0-rc21 came the same day, 1.0-rc16 to 1.0-rc20 on 2026-12-13, 1.0-rc15 on
   2026-12-12). It
@@ -1413,12 +1493,12 @@ and stays offline; for R10 do not start before the questions under "R10
 and R11 in detail" in PLAN.md are settled with the owner, and do not add
 a network permission to any build until then. **A companion character**,
 for the lessons and for a widget on the home screen, was asked for by the
-owner on 2026-12-19. Nothing is built. Of four candidates, each drawn in
+owner on 2026-12-19. Of four candidates, each drawn in
 five moods on `studies/avatar/index.html`, **the owner chose Catula, the
-wolf cub**, the same day, with a wreath drawn again as the icon's is. The
-page also sets out how it would be built (an extra, drawn and moved by Compose
-alone; the widget with Android's own classes, since Glance brings
-WorkManager and its permissions). The phone, as set out at
+wolf cub**, the same day, with a wreath drawn again as the icon's is, and
+**she is built, as roadmap R12, in 1.0-rc23 on the branch
+`claude/practical-knuth-8qqnlh`: tested on the JVM, run on no device, not
+on `main`** ("the companion", at the top of this file). The phone, as set out at
 the top of this file, still comes first, and then these, which the
 emulator showed and the session of 2026-12-07 left:
 

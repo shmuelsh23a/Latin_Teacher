@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="window_background">#1A1210</color>
+    <color name="companion_widget_ground">#524519</color>
+    <color name="companion_widget_ink">#F4E0A6</color>
+    <color name="companion_widget_bar">#FFB4A6</color>
+    <color name="companion_widget_track">#26F4E0A6</color>
 </resources>

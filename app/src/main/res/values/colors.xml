@@ -3,4 +3,9 @@
     <color name="ic_launcher_background">#8E2F23</color>
     <!-- the same as the background in ui/Theme.kt -->
     <color name="window_background">#FFF8F3</color>
+    <!-- the widget (layout/companion_widget_*): secondaryContainer, onSecondaryContainer and primary of ui/Theme.kt -->
+    <color name="companion_widget_ground">#F4E0A6</color>
+    <color name="companion_widget_ink">#231B00</color>
+    <color name="companion_widget_bar">#8E2F23</color>
+    <color name="companion_widget_track">#26231B00</color>
 </resources>

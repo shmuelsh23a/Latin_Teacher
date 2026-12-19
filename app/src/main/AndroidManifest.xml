@@ -16,5 +16,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- The widget for the home screen, which belongs to the extra "companion" (docs/PLAN.md, section 8):
+             a build without that extra switches it off here, so that the home screen offers no widget.
+             Android alone sends to it; it is given no data from outside and asks for no permission. -->
+        <receiver
+            android:name=".extras.CompanionWidget"
+            android:enabled="@bool/companion_widget"
+            android:exported="false"
+            android:label="@string/companion_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/companion_widget" />
+        </receiver>
     </application>
 </manifest>

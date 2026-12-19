@@ -41,6 +41,14 @@ object Extras {
     @VisibleForTesting
     var readAloud: Boolean = BuildConfig.READ_ALOUD
 
+    /**
+     * Whether this build has the companion: Catula, who keeps the learner company in the app, and her widget
+     * for the home screen ([CompanionWidget]). The tests set it to run the app both ways. Whether the widget
+     * is offered at all is settled when the app is built and cannot be set here.
+     */
+    @VisibleForTesting
+    var companion: Boolean = BuildConfig.COMPANION
+
     /** The rule the streak is counted by: days in a row, unless the freeze is in the build and switched on. */
     fun streakRule(switchedOn: Boolean): StreakRule = if (streakFreeze && switchedOn) StreakFreeze::state else Streak.plain
 
@@ -90,6 +98,27 @@ object Extras {
     }
 
     /**
+     * Beside the app's name at the top of the path: who the extras put there to keep the learner company.
+     * Nothing is drawn and no room is kept where nobody is.
+     */
+    @Composable
+    fun OnPath(modifier: Modifier = Modifier) {
+        here.current?.Company(CompanionPlace.PATH, modifier)
+    }
+
+    /** The same beside the bar of a lesson, where what happens in the lesson ([Running.mark]) can be answered. */
+    @Composable
+    fun InLesson(modifier: Modifier = Modifier) {
+        here.current?.Company(CompanionPlace.LESSON, modifier)
+    }
+
+    /** The same above the words that end a lesson, a review, a drill or a reading. */
+    @Composable
+    fun AtTheEnd(modifier: Modifier = Modifier) {
+        here.current?.Company(CompanionPlace.END, modifier)
+    }
+
+    /**
      * On the screen of sources: what the extras have to credit, drawn with the screen's own headings,
      * paragraphs and addresses that open when tapped.
      */
@@ -106,6 +135,7 @@ object Extras {
         private val app = context.applicationContext
         private var made: Sounds? = null
         private var readsAloud: ReadAloud? = null
+        private var keepsCompany: Catula? = null
 
         /**
          * The sounds, if the build has them. They are made when first wanted, and the build is asked each
@@ -116,6 +146,9 @@ object Extras {
         /** What reads the Latin aloud, if the build has it: made when first wanted, like the sounds. */
         private fun aloud(): ReadAloud? = if (!Extras.readAloud) null else readsAloud ?: ReadAloud(app).also { readsAloud = it }
 
+        /** Who keeps the learner company, if the build has her: made when first wanted, like the sounds. */
+        private fun company(): Catula? = if (!Extras.companion) null else keepsCompany ?: Catula(app).also { keepsCompany = it }
+
         /** At the start of the app: whatever takes time to make ready is begun now. */
         fun start() {
             sounds()
@@ -125,9 +158,10 @@ object Extras {
         /**
          * Something has happened in a lesson that an extra may mark: with the sounds, it is heard. The two
          * never sound together: what was being read aloud stops for the verdict, and a text asked for while
-         * the sound of a verdict lasts is read when that has ended.
+         * the sound of a verdict lasts is read when that has ended. With the companion, it is seen as well.
          */
         fun mark(moment: Moment) {
+            company()?.mark(moment)
             aloud()?.quiet()
             val lasts = sounds()?.play(moment) ?: 0
             if (lasts > 0) aloud()?.after(lasts)
@@ -135,17 +169,29 @@ object Extras {
 
         /**
          * Around the screens of the app: they can then ask for what the extras put beside a text, and whatever
-         * is being read aloud stops when the app leaves the front of the phone.
+         * is being read aloud stops when the app leaves the front of the phone. That is also when the widget
+         * on the home screen is brought up to date: it is not seen before, and whatever the learner did in
+         * the app (a lesson, another goal for the day) is recorded by then.
          */
         @Composable
         fun Shown(screens: @Composable () -> Unit) {
             val owner = LocalLifecycleOwner.current
             DisposableEffect(owner) {
-                val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) readsAloud?.quiet() }
+                val observer = LifecycleEventObserver { _, event ->
+                    if (event == Lifecycle.Event.ON_STOP) {
+                        readsAloud?.quiet()
+                        if (Extras.companion) CompanionWidget.refresh(app)
+                    }
+                }
                 owner.lifecycle.addObserver(observer)
                 onDispose { owner.lifecycle.removeObserver(observer) }
             }
             androidx.compose.runtime.CompositionLocalProvider(here provides this, content = screens)
+        }
+
+        @Composable
+        internal fun Company(place: CompanionPlace, modifier: Modifier) {
+            company()?.takeIf { it.on }?.let { CompanionFigure(it, place, modifier) }
         }
 
         @Composable
@@ -170,6 +216,7 @@ object Extras {
             if (streakFreeze) StreakFreezeSetting(progress, today, setStreakFreeze)
             sounds()?.let { SoundsSetting(it.on, it::switch) }
             aloud()?.let { AloudNote(it) }
+            company()?.let { CompanionSetting(it.on, it::switch) }
         }
 
         fun close() {
@@ -177,6 +224,7 @@ object Extras {
             made = null
             readsAloud?.close()
             readsAloud = null
+            keepsCompany = null
         }
     }
 }
