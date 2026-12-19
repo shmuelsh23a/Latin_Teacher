@@ -481,6 +481,9 @@ class LessonBuilder(private val content: Content, private val random: Random = R
             candidates += FindExercise(s, FindKind.MOOD, null, "subj", subjunctive.map { it.n }.toSet()) to
                 (2 + if (subjunctive.any { Forms.explainKey(it.formKey!!) in focus }) 5 else 0)
         }
+        // The word asked about cannot be tapped. Where every other word is right ("nuptias specto novas",
+        // asked for the object of "specto"), no answer would be wrong and the question would ask nothing.
+        candidates.removeAll { (ex, _) -> tokens.all { it.n in ex.answers || it.n == ex.about } }
         return weighted(candidates)
     }
 

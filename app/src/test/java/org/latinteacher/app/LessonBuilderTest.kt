@@ -382,6 +382,8 @@ class LessonBuilderTest {
                 assertTrue(text, ex.answers.isNotEmpty() && ex.answers.all { it in tokens.indices })
                 assertTrue(text, ex.answers.size < tokens.size)
                 assertFalse(text, ex.about != null && ex.about in ex.answers)
+                // the word asked about cannot be tapped: without another, no answer would be wrong
+                assertTrue(text, tokens.any { it.n !in ex.answers && it.n != ex.about })
                 for (n in ex.answers) assertEquals(text, n, tokens[n].n)
                 assertTrue(text, Checker.find(ex, ex.answers.first()))
                 assertFalse(text, Checker.find(ex, null))
