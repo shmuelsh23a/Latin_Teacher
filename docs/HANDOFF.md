@@ -1411,7 +1411,13 @@ tab)** were added on 2026-12-10 for after 1.0. R11 is settled in outline
 (files from person to person, a wizard that builds tests from the course)
 and stays offline; for R10 do not start before the questions under "R10
 and R11 in detail" in PLAN.md are settled with the owner, and do not add
-a network permission to any build until then. The phone, as set out at
+a network permission to any build until then. **A companion character**,
+for the lessons and for a widget on the home screen, was asked for by the
+owner on 2026-12-19. Nothing is built: four candidates, each drawn in five
+moods, wait for the owner's choice on `studies/avatar/index.html`, which
+also sets out how it would be built (an extra, drawn and moved by Compose
+alone; the widget with Android's own classes, since Glance brings
+WorkManager and its permissions). The phone, as set out at
 the top of this file, still comes first, and then these, which the
 emulator showed and the session of 2026-12-07 left:
 

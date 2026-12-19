@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cicero: a companion for the app and the home screen</title>
+<style>
+  :root {
+    --bg: #FFF8F3; --ink: #221A17; --muted: #53433E; --tile: #FCF1EB; --line: #D8C2BB;
+    --red: #8E2F23; --gold: #F4E0A6; --goldInk: #231B00; --pick: #8E2F23;
+  }
+  body.dark {
+    --bg: #1A1210; --ink: #F0DFD9; --muted: #D8C2BB; --tile: #271E1B; --line: #53433E;
+    --red: #FFB4A6; --gold: #524519; --goldInk: #F4E0A6; --pick: #FFB4A6;
+  }
+  body { font-family: system-ui, sans-serif; max-width: 62em; margin: 2em auto; padding: 0 1em; line-height: 1.5;
+         color: var(--ink); background: var(--bg); transition: background .2s; }
+  h1 { margin-bottom: .2em; }
+  h2 { margin-top: 1.8em; color: var(--red); }
+  .bar { display: flex; gap: .6em; flex-wrap: wrap; align-items: center; margin: 1em 0; }
+  button { font: inherit; padding: .4em .9em; border-radius: 999px; border: 1px solid var(--line);
+           background: var(--tile); color: var(--ink); cursor: pointer; }
+  button[aria-pressed=true] { background: var(--red); color: var(--bg); border-color: var(--red); }
+  .who { border: 2px solid var(--line); border-radius: 20px; padding: .8em 1em 1em; margin: 1.2em 0; background: var(--bg); }
+  .who.picked { border-color: var(--pick); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pick) 25%, transparent); }
+  .who h3 { margin: 0; display: flex; gap: .6em; align-items: baseline; flex-wrap: wrap; }
+  .who h3 small { font-weight: normal; color: var(--muted); }
+  .who p { margin: .3em 0 .7em; color: var(--muted); }
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6em; }
+  @media (max-width: 700px) { .row { grid-template-columns: repeat(3, 1fr); } }
+  .tile { background: var(--tile); border-radius: 16px; padding: .3em .3em .5em; text-align: center; }
+  .tile svg { width: 100%; height: auto; display: block; }
+  .tile span { font-size: .8em; color: var(--muted); display: block; line-height: 1.25; }
+  .tile b { font-size: .85em; display: block; }
+  .widgets { display: flex; gap: 1.2em; flex-wrap: wrap; align-items: flex-end; }
+  .widgets figure { margin: 0; }
+  .widgets figcaption { font-size: .85em; color: var(--muted); text-align: center; margin-top: .4em; }
+  .wg { background: var(--gold); color: var(--goldInk); border-radius: 24px; display: flex; align-items: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .wg.small { width: 150px; height: 150px; flex-direction: column; justify-content: center; }
+  .wg.small svg { width: 104px; height: 104px; }
+  .wg.small .streak { font-weight: 700; font-size: 1.05em; margin-top: -4px; }
+  .wg.wide { width: 320px; height: 150px; padding: 0 16px 0 6px; gap: 6px; }
+  .wg.wide svg { width: 130px; height: 130px; flex: none; }
+  .wg.wide .txt { flex: 1; }
+  .wg.wide .big { font-size: 1.7em; font-weight: 700; line-height: 1.1; }
+  .wg.wide .xp { font-size: .9em; margin-top: .4em; }
+  .meter { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--goldInk) 15%, transparent); margin-top: 4px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--red); border-radius: 4px; }
+  .wg.wide .hint { font-size: .8em; margin-top: .5em; opacity: .8; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; }
+  td, th { padding: .4em .6em; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  code { font-size: .92em; }
+
+  /* ---- the rig: which parts each mood shows ---- */
+  .v { display: none; }
+  .mood-idle  :is(.eo,.ms),
+  .mood-right :is(.ej,.mg,.fs),
+  .mood-wrong :is(.eo,.mh,.fq),
+  .mood-done  :is(.ej,.mg,.fc),
+  .mood-sleep :is(.es,.mz,.fz) { display: inline; }
+
+  .rig, .head, .eo, .armL, .armR, .tail, .fx * { transform-box: fill-box; }
+  .rig  { transform-origin: 50% 100%; }
+  .head { transform-origin: 50% 85%; }
+  .eo   { transform-origin: 50% 50%; }
+  .armL, .armR { transform-origin: 50% 8%; }
+  .tail { transform-origin: 0% 100%; }
+
+  /* waiting: breathes, blinks, wags */
+  .mood-idle .rig  { animation: breathe 3s ease-in-out infinite; }
+  .mood-idle .eo   { animation: blink 4.2s infinite; }
+  .mood-idle .tail { animation: wag 1.6s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1,1); } 50% { transform: scale(.99,1.025); } }
+  @keyframes blink { 0%,91%,100% { transform: scaleY(1); } 94% { transform: scaleY(.08); } }
+  @keyframes wag { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+
+  /* a right answer: one happy hop */
+  .mood-right .rig  { animation: hop 1.5s cubic-bezier(.3,.7,.4,1) infinite; }
+  .mood-right .armL { animation: waveL 1.5s ease-in-out infinite; }
+  .mood-right .armR { animation: waveR 1.5s ease-in-out infinite; }
+  .mood-right .tail { animation: wag .4s ease-in-out infinite; }
+  .fs path { transform-origin: 50% 50%; animation: twinkle 1.5s ease-in-out infinite; }
+  .fs path:nth-child(2) { animation-delay: .25s; }
+  .fs path:nth-child(3) { animation-delay: .5s; }
+  @keyframes hop { 0% { transform: translateY(0) scale(1.06,.94); } 18% { transform: translateY(-20px) scale(.96,1.05); }
+                   36% { transform: translateY(0) scale(1.07,.93); } 48%,100% { transform: translateY(0) scale(1,1); } }
+  @keyframes waveL { 0%,100% { transform: rotate(0); } 18%,30% { transform: rotate(70deg); } }
+  @keyframes waveR { 0%,100% { transform: rotate(0); } 18%,30% { transform: rotate(-70deg); } }
+  @keyframes twinkle { 0%,100% { transform: scale(0); opacity: 0; } 20%,45% { transform: scale(1); opacity: 1; } 60% { transform: scale(0); opacity: 0; } }
+
+  /* not quite: tilts the head and thinks; nothing sad, nothing taken away */
+  .mood-wrong .head { animation: tilt 2.8s ease-in-out infinite; }
+  .mood-wrong .eo   { animation: blink 2.8s infinite; }
+  .fq { animation: ponder 2.8s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes tilt { 0%,100% { transform: rotate(0); } 25%,70% { transform: rotate(-9deg); } }
+  @keyframes ponder { 0%,10% { opacity: 0; transform: translateY(6px) scale(.6); } 25%,70% { opacity: 1; transform: translateY(0) scale(1); } 85%,100% { opacity: 0; transform: translateY(-4px) scale(.9); } }
+
+  /* a lesson, a unit or the day's goal done: a big jump, arms up, laurel leaves falling */
+  .mood-done .rig  { animation: jump 1.3s cubic-bezier(.3,.7,.4,1) infinite; }
+  .mood-done .armL { animation: upL 1.3s ease-in-out infinite; }
+  .mood-done .armR { animation: upR 1.3s ease-in-out infinite; }
+  .mood-done .tail { animation: wag .35s ease-in-out infinite; }
+  .fc .leaf { animation: fall linear infinite; }
+  @keyframes jump { 0% { transform: translateY(0) scale(1.08,.92); } 25% { transform: translateY(-34px) scale(.95,1.06); }
+                    50% { transform: translateY(0) scale(1.08,.92); } 62%,100% { transform: translateY(0) scale(1,1); } }
+  @keyframes upL { 0%,100% { transform: rotate(20deg); } 25%,50% { transform: rotate(118deg); } }
+  @keyframes upR { 0%,100% { transform: rotate(-20deg); } 25%,50% { transform: rotate(-118deg); } }
+  @keyframes fall { from { transform: translateY(-30px) rotate(0deg); opacity: 1; } 85% { opacity: 1; } to { transform: translateY(210px) rotate(320deg); opacity: 0; } }
+
+  /* nothing done today yet: asleep, which is what the widget shows until the first lesson of the day */
+  .mood-sleep .rig  { animation: breathe 4.6s ease-in-out infinite; }
+  .mood-sleep .head { transform: rotate(6deg); }
+  .fz text { animation: zzz 3.6s ease-out infinite; opacity: 0; transform-box: fill-box; }
+  .fz text:nth-child(2) { animation-delay: 1.2s; }
+  .fz text:nth-child(3) { animation-delay: 2.4s; }
+  @keyframes zzz { 0% { opacity: 0; transform: translate(0,0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(14px,-34px) scale(1.15); } }
+
+  body.still *, body.still *::before { animation: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<h1>Cicero: a companion for the app and the home screen</h1>
+<p>Four candidates for a small character who keeps the learner company: in the lessons, where it
+answers what happens, and on the phone's home screen, in a widget that shows the streak and the
+day's goal. Each is drawn here in the five moods the app needs. <strong>Nothing is built yet.</strong>
+As with the icon and the sounds, the owner chooses first: press <em>Choose this one</em> under the
+one you like, and the widgets at the bottom take it on.</p>
+<p>All four are drawn from simple shapes (circles, curves, a few leaves), so that the same drawing can
+be made in the app's own code with no picture files and no animation library, and so that it stays
+clear at the size of a widget. The colours are the app's: its red, the gold of the wreath on the icon,
+the cream of its pages. The names are placeholders.</p>
+
+<div class="bar">
+  <button type="button" id="dark" aria-pressed="false">Dark theme</button>
+  <button type="button" id="still" aria-pressed="false">Stop the movement</button>
+</div>
+
+<div id="who"></div>
+
+<h2>On the home screen</h2>
+<p>Two sizes, each in the three states of a day. The character sleeps until the day's first lesson,
+is awake while the day's goal is being reached, and is glad once it is. Tapping the widget opens the
+app on the path.</p>
+<div class="widgets" id="widgets"></div>
+<p><strong>What a widget can and cannot do.</strong> Android draws a widget for the app, from a short list of
+things an app may put there, and gives it no running code. So on the home screen the character cannot
+hop or wave as it does here: it can change its pose when the day changes state, and it can blink, by
+a frame shown for a moment now and then. The full movements are for the lessons.</p>
+
+<h2>When each mood is shown in the app</h2>
+<table>
+<tr><th>Mood</th><th>When</th><th>How long</th></tr>
+<tr><td>Waiting</td><td>On the path, beside the streak card; in the widget once the day has begun</td><td>All the time, quietly: it breathes and blinks</td></tr>
+<tr><td>Right answer</td><td>A right answer (the moment that already plays the right sound)</td><td>One hop, under a second, then waiting</td></tr>
+<tr><td>Not quite</td><td>A wrong answer. It thinks; it is never sad or cross, and nothing is taken away (decision 2)</td><td>One tilt of the head, then waiting</td></tr>
+<tr><td>Done</td><td>The end of a lesson, a unit finished, the day's goal reached, a stage of the placement test passed</td><td>On the screen that ends the lesson, two or three jumps</td></tr>
+<tr><td>Asleep</td><td>In the widget, until the day's first lesson</td><td>Until then</td></tr>
+</table>
+
+<h2>How it would be built</h2>
+<ul>
+<li><strong>As an extra</strong>, like the sounds: a feature named in <code>allFeatures</code>, reached only
+through <code>extras/Extras.kt</code>, and tested with the flag both ways. A build without it shows no
+character and offers no widget. A switch in Profile hides the character for a learner who would rather
+not have it.</li>
+<li><strong>In the app</strong>, drawn with Compose from the same shapes as here, moved by Compose's own
+animation. There's no new library and no new permission. It is still when the phone's setting
+<em>Remove animations</em> is on.</li>
+<li><strong>The widget</strong> is made with Android's own widget classes, not with Google's newer widget
+library (Glance). Glance depends on WorkManager, and WorkManager adds permissions to the app, which this
+app does not allow. The widget reads the progress the app already keeps; it adds nothing to it.</li>
+</ul>
+
+<script>
+const OUT = '#4A3328';
+const GOLD = '#E9BC5C', GOLD_EDGE = '#B88A2E';
+
+// The parts every character has, in the same places, so that the moods work on all four.
+// v = shown only in some moods (see the CSS): eo eyes open, ej eyes glad, es eyes shut,
+// ms smile, mg open smile, mh "hmm", mz asleep; fs sparkles, fq question, fc leaves, fz zzz.
+function eyes(lx, rx, y, rxE, ryE) {
+  const hl = (x) => `<circle cx="${x + rxE * .35}" cy="${y - ryE * .4}" r="${rxE * .38}" fill="#fff"/>
+                     <circle cx="${x - rxE * .3}" cy="${y + ryE * .35}" r="${rxE * .16}" fill="#fff"/>`;
+  const glad = (x) => `M${x - 8} ${y + 2} Q${x} ${y - 9} ${x + 8} ${y + 2}`;
+  const shut = (x) => `M${x - 8} ${y - 1} Q${x} ${y + 6} ${x + 8} ${y - 1}`;
+  return `
+    <g class="v eo"><ellipse cx="${lx}" cy="${y}" rx="${rxE}" ry="${ryE}" fill="#2B1D18"/>
+       <ellipse cx="${rx}" cy="${y}" rx="${rxE}" ry="${ryE}" fill="#2B1D18"/>${hl(lx)}${hl(rx)}</g>
+    <g class="v ej" fill="none" stroke="#2B1D18" stroke-width="4" stroke-linecap="round"><path d="${glad(lx)}"/><path d="${glad(rx)}"/></g>
+    <g class="v es" fill="none" stroke="#2B1D18" stroke-width="3.5" stroke-linecap="round"><path d="${shut(lx)}"/><path d="${shut(rx)}"/></g>`;
+}
+function mouths(x, y, ink = '#2B1D18') {
+  return `
+    <path class="v ms" d="M${x - 8} ${y} Q${x - 4} ${y + 5} ${x} ${y} Q${x + 4} ${y + 5} ${x + 8} ${y}" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>
+    <g class="v mg"><path d="M${x - 10} ${y - 1} Q${x} ${y + 15} ${x + 10} ${y - 1} Z" fill="#7A2E2A" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>
+       <ellipse cx="${x}" cy="${y + 7}" rx="4.5" ry="2.6" fill="#F08F8A"/></g>
+    <path class="v mh" d="M${x - 8} ${y + 2} Q${x - 4} ${y - 2} ${x} ${y + 2} Q${x + 4} ${y + 6} ${x + 8} ${y + 2}" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse class="v mz" cx="${x}" cy="${y + 2}" rx="3" ry="3.6" fill="${ink}"/>`;
+}
+function blush(lx, rx, y) {
+  return `<ellipse cx="${lx}" cy="${y}" rx="8" ry="5" fill="#F2A2A0" opacity=".65"/>
+          <ellipse cx="${rx}" cy="${y}" rx="8" ry="5" fill="#F2A2A0" opacity=".65"/>`;
+}
+// A laurel wreath like the icon's: two branches that rise from the sides and meet at the brow, each a stem
+// along an arc of a circle with pointed leaves set alternately outside and inside it, pointing up the branch.
+function wreath(cx, cy, r, a0, a1, n) {
+  const pt = (a, rr) => [cx + rr * Math.cos(a * Math.PI / 180), cy + rr * Math.sin(a * Math.PI / 180)];
+  const mid = (a0 + a1) / 2;
+  let stems = '', leaves = '';
+  for (const [from, to] of [[a0, mid - 3], [a1, mid + 3]]) {
+    const [x0, y0] = pt(from, r), [x1, y1] = pt(to, r);
+    stems += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 ${to > from ? 1 : 0} ${x1.toFixed(1)} ${y1.toFixed(1)}"
+               fill="none" stroke="${GOLD_EDGE}" stroke-width="2.2" stroke-linecap="round"/>`;
+    const dir = to > from ? 1 : -1;            // the way the branch grows, in degrees of the circle
+    for (let i = 0; i < n; i++) {
+      const a = from + (to - from) * (i + .4) / n;
+      const side = i % 2 ? 1 : -1;            // outside or inside the stem
+      const [x, y] = pt(a, r);
+      const along = a + 90 * dir;              // the stem's direction here
+      const rot = along - side * 38 * dir;     // turned out from the stem
+      const L = 17 - i * .6, W = 6 - i * .2;
+      leaves += `<path d="M0 0 Q${L * .45} ${-W} ${L} 0 Q${L * .45} ${W} 0 0 Z"
+                 transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})"
+                 fill="${GOLD}" stroke="${GOLD_EDGE}" stroke-width="1.1" stroke-linejoin="round"/>`;
+    }
+  }
+  return `<g class="wreath">${stems}${leaves}</g>`;
+}
+const star = (x, y, s) => `<path d="M${x} ${y - s} Q${x + s * .2} ${y - s * .2} ${x + s} ${y} Q${x + s * .2} ${y + s * .2} ${x} ${y + s}
+                                    Q${x - s * .2} ${y + s * .2} ${x - s} ${y} Q${x - s * .2} ${y - s * .2} ${x} ${y - s} Z" fill="${GOLD}" stroke="${GOLD_EDGE}" stroke-width="1"/>`;
+function fx() {
+  let leaves = '';
+  let seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 12; i++) {
+    const x = 12 + rnd() * 176, d = 1.6 + rnd() * 1.1, delay = -rnd() * 2.6, rot = rnd() * 180;
+    leaves += `<g class="leaf" style="animation-duration:${d.toFixed(2)}s;animation-delay:${delay.toFixed(2)}s">
+      <ellipse cx="${x.toFixed(0)}" cy="0" rx="6" ry="2.8" transform="rotate(${rot.toFixed(0)} ${x.toFixed(0)} 0)"
+       fill="${i % 3 ? GOLD : '#C9503F'}" stroke="${i % 3 ? GOLD_EDGE : '#8E2F23'}" stroke-width="1"/></g>`;
+  }
+  return `
+    <g class="fx">
+      <g class="v fs">${star(40, 50, 9)}${star(164, 40, 7)}${star(160, 92, 5)}</g>
+      <g class="v fq"><circle cx="164" cy="44" r="17" fill="#fff" stroke="${OUT}" stroke-width="2.5"/>
+         <circle cx="148" cy="66" r="4" fill="#fff" stroke="${OUT}" stroke-width="2"/>
+         <text x="164" y="52" font-size="23" font-weight="700" text-anchor="middle" fill="#8E2F23" font-family="Georgia, serif">?</text></g>
+      <g class="v fc">${leaves}</g>
+      <g class="v fz" fill="#6B5B2E" font-family="Georgia, serif" font-weight="700">
+         <text x="146" y="56" font-size="16">z</text><text x="146" y="56" font-size="16">z</text><text x="146" y="56" font-size="16">z</text></g>
+    </g>`;
+}
+const shadow = `<ellipse cx="100" cy="190" rx="48" ry="6" fill="#000" opacity=".13"/>`;
+const S = `stroke="${OUT}" stroke-width="3" stroke-linejoin="round"`;
+
+const CHARACTERS = [
+  {
+    id: 'catula', name: 'Catula', gloss: 'a wolf cub',
+    blurb: 'The she-wolf who fed Romulus and Remus, as a cub, with a laurel wreath. Called Catula ("little whelp") and not Lupa, because Latin <em>lupa</em> is also a word for a prostitute, which a class of learners would find quickly.',
+    svg: () => {
+      const fur = '#A08572', cream = '#F6E9D7', dark = '#7E6656';
+      return `${shadow}<g class="rig">
+        <g class="tail"><path d="M134 168 C164 168 182 140 174 108 C168 128 152 140 130 146 Z" fill="${fur}" ${S}/>
+          <path d="M174 108 C176 118 173 126 168 131 C165 123 168 114 174 108 Z" fill="${cream}"/></g>
+        <ellipse cx="100" cy="153" rx="44" ry="34" fill="${fur}" ${S}/>
+        <ellipse cx="100" cy="160" rx="25" ry="21" fill="${cream}"/>
+        <ellipse cx="80" cy="185" rx="15" ry="8" fill="${fur}" ${S}/><ellipse cx="120" cy="185" rx="15" ry="8" fill="${fur}" ${S}/>
+        <g class="armL"><ellipse cx="68" cy="152" rx="10" ry="17" fill="${fur}" ${S}/></g>
+        <g class="armR"><ellipse cx="132" cy="152" rx="10" ry="17" fill="${fur}" ${S}/></g>
+        <g class="head">
+          <path d="M56 76 L58 24 L96 54 Z" fill="${fur}" ${S}/><path d="M63 64 L64 37 L84 54 Z" fill="#E8A99A"/>
+          <path d="M144 76 L142 24 L104 54 Z" fill="${fur}" ${S}/><path d="M137 64 L136 37 L116 54 Z" fill="#E8A99A"/>
+          <ellipse cx="100" cy="94" rx="57" ry="48" fill="${fur}" ${S}/>
+          <path d="M60 112 Q70 128 100 132 Q130 128 140 112 Q120 120 100 120 Q80 120 60 112 Z" fill="${dark}" opacity=".25"/>
+          <ellipse cx="100" cy="113" rx="26" ry="19" fill="${cream}"/>
+          <ellipse cx="100" cy="103" rx="8.5" ry="5.8" fill="#3B2A24"/>
+          ${blush(66, 134, 108)}
+          ${eyes(78, 122, 90, 6.5, 8.5)}
+          ${mouths(100, 113)}
+          ${wreath(100, 100, 52, 212, 328, 6)}
+        </g></g>${fx()}`;
+    }
+  },
+  {
+    id: 'anser', name: 'Anser', gloss: 'a goose of the Capitol',
+    blurb: 'The sacred geese of Juno, whose cackling woke the guards when the Gauls climbed the Capitol by night (Livy 5.47). A goose who keeps watch suits a streak. Wears a legionary\'s helmet with a red crest.',
+    svg: () => {
+      const w = '#FFFFFF', shade = '#EAE2DA', beak = '#F4A23C', beakEdge = '#B5651D';
+      return `${shadow}<g class="rig">
+        <g class="tail"><path d="M140 150 L172 122 L168 142 L178 140 L150 168 Z" fill="${w}" ${S}/></g>
+        <ellipse cx="82" cy="187" rx="14" ry="6.5" fill="${beak}" stroke="${beakEdge}" stroke-width="2.4"/>
+        <ellipse cx="118" cy="187" rx="14" ry="6.5" fill="${beak}" stroke="${beakEdge}" stroke-width="2.4"/>
+        <ellipse cx="100" cy="148" rx="50" ry="38" fill="${w}" ${S}/>
+        <path d="M66 162 Q100 186 134 162 Q120 178 100 180 Q80 178 66 162 Z" fill="${shade}"/>
+        <g class="armL"><ellipse cx="58" cy="146" rx="13" ry="26" transform="rotate(16 58 146)" fill="${shade}" ${S}/></g>
+        <g class="armR"><ellipse cx="142" cy="146" rx="13" ry="26" transform="rotate(-16 142 146)" fill="${shade}" ${S}/></g>
+        <g class="head">
+          <ellipse cx="100" cy="84" rx="42" ry="40" fill="${w}" ${S}/>
+          <path d="M78 38 C78 6 122 6 122 38 Z" fill="#B23A2C" ${S}/>
+          <path d="M88 34 L88 16 M100 33 L100 12 M112 34 L112 16" stroke="#7E2318" stroke-width="2" stroke-linecap="round"/>
+          <path d="M60 72 C60 34 140 34 140 72 Z" fill="#D9A441" ${S}/>
+          <rect x="56" y="64" width="88" height="10" rx="5" fill="#C08A2E" ${S}/>
+          <circle cx="100" cy="52" r="4" fill="#F2D27A" stroke="${OUT}" stroke-width="1.5"/>
+          ${blush(70, 130, 102)}
+          ${eyes(83, 117, 86, 5.5, 7.5)}
+          <path d="M85 96 Q100 88 115 96 Q113 110 100 112 Q87 110 85 96 Z" fill="${beak}" stroke="${beakEdge}" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="95" cy="96" r="1.4" fill="${beakEdge}"/><circle cx="105" cy="96" r="1.4" fill="${beakEdge}"/>
+          ${mouths(100, 103, beakEdge)}
+        </g></g>${fx()}`;
+    }
+  },
+  {
+    id: 'pullus', name: 'Pullus', gloss: 'an eagle chick',
+    blurb: 'A chick of the eagle that a legion carried as its standard, still fluffy and round, with a laurel crown and a tuft that will not lie flat. <em>Pullus</em> is the Latin for a young bird.',
+    svg: () => {
+      const fur = '#C4925A', belly = '#F3DFBC', dark = '#8C5E33', beak = '#F2B33D', beakEdge = '#A8741E';
+      return `${shadow}<g class="rig">
+        <path d="M84 180 l-6 9 m6 -9 l0 10 m0 -10 l6 9" stroke="${beakEdge}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M116 180 l-6 9 m6 -9 l0 10 m0 -10 l6 9" stroke="${beakEdge}" stroke-width="3" stroke-linecap="round"/>
+        <g class="armL"><ellipse cx="47" cy="128" rx="12" ry="25" transform="rotate(22 47 128)" fill="${dark}" ${S}/></g>
+        <g class="armR"><ellipse cx="153" cy="128" rx="12" ry="25" transform="rotate(-22 153 128)" fill="${dark}" ${S}/></g>
+        <g class="head">
+          <path d="M92 62 Q84 36 97 42 Q100 24 107 42 Q119 34 110 62 Z" fill="${dark}" ${S}/>
+          <ellipse cx="100" cy="120" rx="58" ry="62" fill="${fur}" ${S}/>
+          <ellipse cx="100" cy="145" rx="34" ry="32" fill="${belly}"/>
+          <path d="M84 150 q4 5 8 0 M100 158 q4 5 8 0 M92 168 q4 5 8 0" stroke="${fur}" stroke-width="2" fill="none" stroke-linecap="round"/>
+          ${blush(68, 132, 114)}
+          ${eyes(80, 120, 98, 7.5, 9.5)}
+          <path d="M90 107 Q100 102 110 107 Q109 118 100 125 Q91 118 90 107 Z" fill="${beak}" stroke="${beakEdge}" stroke-width="2.4" stroke-linejoin="round"/>
+          ${mouths(100, 113, beakEdge)}
+          ${wreath(100, 112, 54, 214, 326, 6)}
+        </g></g>${fx()}`;
+    }
+  },
+  {
+    id: 'tiro', name: 'Tiro', gloss: 'a little scribe',
+    blurb: 'A boy in a toga with a red border, holding a wax tablet. Named after Cicero\'s secretary Tiro, who took down his speeches and is said to have devised a Latin shorthand: the one person who listened to more of Cicero than this app\'s learners will.',
+    svg: () => {
+      const skin = '#F2C8A0', hair = '#5B3A26', toga = '#FBF7F0', red = '#A3352A';
+      return `${shadow}<g class="rig">
+        <ellipse cx="86" cy="187" rx="12" ry="6" fill="#8A5A34" ${S}/><ellipse cx="114" cy="187" rx="12" ry="6" fill="#8A5A34" ${S}/>
+        <path d="M62 184 C60 142 74 122 100 122 C126 122 140 142 138 184 Z" fill="${toga}" ${S}/>
+        <path d="M72 130 Q104 148 136 178" fill="none" stroke="${red}" stroke-width="8"/>
+        <path d="M76 160 Q90 168 92 182 M110 150 Q116 166 114 182" fill="none" stroke="#D9CFC4" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="armL"><path d="M70 136 C60 144 58 160 62 170" fill="none" stroke="${OUT}" stroke-width="20" stroke-linecap="round"/>
+           <path d="M70 136 C60 144 58 160 62 170" fill="none" stroke="${toga}" stroke-width="14" stroke-linecap="round"/>
+           <circle cx="62" cy="172" r="7" fill="${skin}" ${S}/></g>
+        <g class="armR"><path d="M130 136 C140 144 142 152 138 160" fill="none" stroke="${OUT}" stroke-width="20" stroke-linecap="round"/>
+           <path d="M130 136 C140 144 142 152 138 160" fill="none" stroke="${toga}" stroke-width="14" stroke-linecap="round"/>
+           <rect x="120" y="150" width="34" height="26" rx="3" fill="#9B6B3E" ${S} transform="rotate(-8 137 163)"/>
+           <rect x="125" y="154" width="24" height="18" rx="2" fill="#D8B276" transform="rotate(-8 137 163)"/>
+           <path d="M128 160 h16 M128 165 h12" stroke="#9B6B3E" stroke-width="1.6" transform="rotate(-8 137 163)"/>
+           <circle cx="138" cy="166" r="7" fill="${skin}" ${S}/></g>
+        <g class="head">
+          <circle cx="54" cy="88" r="8" fill="${skin}" ${S}/><circle cx="146" cy="88" r="8" fill="${skin}" ${S}/>
+          <circle cx="100" cy="82" r="46" fill="${skin}" ${S}/>
+          <path d="M55 86 C48 36 152 36 145 86 C140 66 126 58 112 58 Q100 66 88 58 C74 58 60 66 55 86 Z" fill="${hair}" ${S}/>
+          ${blush(72, 128, 100)}
+          ${eyes(84, 116, 86, 6, 8)}
+          ${mouths(100, 104)}
+          ${wreath(100, 86, 47, 208, 332, 6)}
+        </g></g>${fx()}`;
+    }
+  },
+];
+
+const MOODS = [
+  ['idle', 'Waiting', 'on the path'],
+  ['right', 'Right', 'a right answer'],
+  ['wrong', 'Not quite', 'a wrong answer'],
+  ['done', 'Done', 'lesson, unit or goal'],
+  ['sleep', 'Asleep', 'nothing yet today'],
+];
+
+const svgOf = (c, mood, label) =>
+  `<svg viewBox="0 0 200 200" role="img" aria-label="${label}" class="mood-${mood}">${c.svg()}</svg>`;
+
+let picked = localStorage.getItem('cicero-avatar') || 'catula';
+
+function drawWho() {
+  document.getElementById('who').innerHTML = CHARACTERS.map(c => `
+    <section class="who ${c.id === picked ? 'picked' : ''}" id="${c.id}">
+      <h3>${c.name} <small>${c.gloss}</small></h3>
+      <p>${c.blurb}</p>
+      <div class="row">${MOODS.map(([m, t, w]) => `
+        <div class="tile">${svgOf(c, m, `${c.name}, ${t}`)}<b>${t}</b><span>${w}</span></div>`).join('')}
+      </div>
+      <p style="margin:.7em 0 0"><button type="button" data-pick="${c.id}" aria-pressed="${c.id === picked}">
+        ${c.id === picked ? 'Chosen' : 'Choose this one'}</button></p>
+    </section>`).join('');
+}
+
+function drawWidgets() {
+  const c = CHARACTERS.find(x => x.id === picked);
+  const days = [
+    ['sleep', 12, 0, 'Not yet today', 'A lesson keeps the streak'],
+    ['idle', 12, 8, 'Under way', '12 more XP to the goal'],
+    ['done', 13, 20, 'Goal reached', 'Well done; until tomorrow'],
+  ];
+  document.getElementById('widgets').innerHTML = days.map(([m, streak, xp, cap, hint]) => `
+    <figure>
+      <div class="wg small">${svgOf(c, m, `${c.name}, ${cap}`)}<div class="streak">🔥 ${streak}</div></div>
+      <figcaption>${cap}, 2 × 2</figcaption>
+    </figure>`).join('') + days.map(([m, streak, xp, cap, hint]) => `
+    <figure>
+      <div class="wg wide">${svgOf(c, m, `${c.name}, ${cap}`)}
+        <div class="txt"><div class="big">🔥 ${streak}</div><div>day streak</div>
+          <div class="xp">Today: ${xp} of 20 XP</div><div class="meter"><i style="width:${xp / 20 * 100}%"></i></div>
+          <div class="hint">${hint}</div></div></div>
+      <figcaption>${cap}, 4 × 2</figcaption>
+    </figure>`).join('');
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.pick) {
+    picked = b.dataset.pick;
+    localStorage.setItem('cicero-avatar', picked);
+    drawWho(); drawWidgets();
+  } else if (b.id === 'dark' || b.id === 'still') {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    document.body.classList.toggle(b.id, on);
+  }
+});
+drawWho();
+drawWidgets();
+</script>
+</body>
+</html>
