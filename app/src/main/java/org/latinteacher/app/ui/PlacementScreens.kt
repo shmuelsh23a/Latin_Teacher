@@ -1,5 +1,6 @@
 package org.latinteacher.app.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.latinteacher.app.R
+import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.exercise.LessonBuilder
 import org.latinteacher.app.model.Content
 
@@ -66,35 +68,42 @@ fun PlacementScreen(vm: AppViewModel, content: Content) {
 @Composable
 fun PlacementDoneScreen(vm: AppViewModel, content: Content, done: Screen.PlacementDone) {
     Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.weight(1f))
-        Text(stringResource(R.string.placement_done), style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.heading().testTag("done-title"))
-        Text(stringResource(R.string.placement_score, done.right, done.asked), style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
-        Spacer(Modifier.height(28.dp))
-        val start = done.start?.let(content.units::getOrNull)
-        val headline = when {
-            start == null -> stringResource(R.string.placement_result_all)
-            start.n == 0 -> stringResource(R.string.placement_result_start)
-            else -> stringResource(R.string.placement_result_unit, start.n + 1)
+        // What the test found stands in the middle and scrolls where it is taller than the screen (a narrow
+        // screen in large text); "Continue" keeps its place and its size under it.
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Extras.WherePlaced(Modifier.padding(bottom = 8.dp))
+            Text(stringResource(R.string.placement_done), style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.heading().testTag("done-title"))
+            Text(stringResource(R.string.placement_score, done.right, done.asked), style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            Spacer(Modifier.height(28.dp))
+            val start = done.start?.let(content.units::getOrNull)
+            val headline = when {
+                start == null -> stringResource(R.string.placement_result_all)
+                start.n == 0 -> stringResource(R.string.placement_result_start)
+                else -> stringResource(R.string.placement_result_unit, start.n + 1)
+            }
+            Text(headline, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center, modifier = Modifier.testTag("placement-result"))
+            if (start != null) {
+                Text(start.title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 4.dp))
+            }
+            Text(
+                text = when {
+                    start == null -> stringResource(R.string.placement_note_all)
+                    start.n == 0 -> stringResource(R.string.placement_note_start)
+                    else -> pluralStringResource(R.plurals.placement_note_unit_plural, done.stages, done.stages)
+                },
+                style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 16.dp).testTag("placement-note"),
+            )
         }
-        Text(headline, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center, modifier = Modifier.testTag("placement-result"))
-        if (start != null) {
-            Text(start.title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 4.dp))
-        }
-        Text(
-            text = when {
-                start == null -> stringResource(R.string.placement_note_all)
-                start.n == 0 -> stringResource(R.string.placement_note_start)
-                else -> pluralStringResource(R.plurals.placement_note_unit_plural, done.stages, done.stages)
-            },
-            style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 16.dp),
-        )
-        Spacer(Modifier.weight(1f))
-        Button(onClick = { vm.tab(Screen.Path) }, modifier = Modifier.fillMaxWidth().testTag("continue")) {
+        Button(onClick = { vm.tab(Screen.Path) }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("continue")) {
             Text(stringResource(R.string.continue_))
         }
     }

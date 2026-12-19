@@ -1,6 +1,8 @@
 # Roadmap R12: a companion, Catula the wolf cub
 
-Version 1.0-rc23, 2026-12-19, on the branch `claude/practical-knuth-8qqnlh`.
+Version 1.0-rc23, 2026-12-19, on the branch `claude/practical-knuth-8qqnlh`;
+on `main` since the same day at the owner's word, with 1.0-rc24 (see
+"The owner's answers", at the end).
 
 **Built and tested, not seen on a device.** This item was built in a
 session that ran in the cloud. It could reach no phone and no emulator
@@ -39,10 +41,12 @@ of her has. This is decision 30 of the plan.
     in a lesson, but the screen that says where the learner is placed is
     another screen and has nobody on it; and the hop for the last stage
     passed is not seen, because that answer leaves the lesson's screen.
-    The reviewer found this; it is left as it is, for the owner to say
-    whether she belongs there.
-  - Wherever she is she breathes, blinks about every four seconds and
-    wags her tail.
+    The reviewer found this; it was left as it was, for the owner to say
+    whether she belongs there. (The owner said so the same day: since
+    1.0-rc24 she stands on that screen and is glad. See the end.)
+  - Wherever she is she breathes and wags her tail, and where her eyes
+    are open she blinks about every four seconds (glad, her eyes are
+    shut in a smile, and she does not blink).
 - **Her widget for the home screen**, "Cicero: streak and goal". Two
   cells by two it shows her over the streak. From 215 dp of width, which
   is meant to be three cells, it shows her beside the streak and the
@@ -297,6 +301,7 @@ What was run, on the JVM, in this session:
   phone, and that is unchanged. It does not say that a widget, once
   placed, shows the streak and the day's points on the home screen to
   whoever looks at the phone. Whether it should is the owner's to decide.
+  (Decided the same day: since 1.0-rc24 it says so. See the end.)
 - **Nobody who knows Latin has reviewed the course.** This item added no
   Latin. Her name is a Latin word, *catula*, a cub or whelp; no Latinist
   was asked about it.
@@ -322,3 +327,86 @@ What was run, on the JVM, in this session:
    name her drawing and `studies/avatar/` with the software (it was
    written so in this item, and nobody qualified has read it); and
    whether this goes to `main`.
+
+## The owner's answers, and 1.0-rc24
+
+The open points were put to the owner the same day, each as a card with
+two or three answers. This is decision 31 of the plan.
+
+- **Does this go to `main`?** "Merge now." The branch was brought to
+  `main` as it stood, a plain fast-forward, though it has run on no
+  device.
+- **Does she belong on the screen that ends the placement test?**
+  "Standing, glad." She stands there above the words and is glad,
+  without the jumps and the leaves: the test may put a learner at the
+  very beginning. Her breath and her tail go on as elsewhere; glad, she
+  does not blink. So she now stands in four places, not three. **The
+  screen was laid out anew for her:** with her on it, it was too tall
+  for a small phone in large text (320 by 568 dp at text size 1.5), and
+  "Continue", which came last, was squeezed to 37 dp. The reviewer found
+  this by arithmetic and a new test measured it. The screen is now laid
+  out as the screen that ends a lesson is: she and the words scroll
+  where they are taller than the screen, and "Continue" keeps its place
+  and its size under them.
+- **Should the privacy text name the widget?** "Add a sentence." The
+  app's screen of privacy has a new part, "The widget on the home
+  screen": placed, it shows the streak and the day's points there, where
+  anyone who looks at the phone can see them; it reads them from the
+  record on the phone, gives them to the home screen to show, and sends
+  nothing off the phone. The extra hands the screen that
+  part, so a build without the widget says nothing of one.
+  `docs/privacy.md`, which the store's listing points to, says the same
+  and carries the day's date.
+- **Are the store's pictures taken again?** "Keep the old ones", until
+  she has been seen on a phone.
+- **Is her drawing under the software's licence?** "Keep it under MIT."
+  LICENSE.md stays as this item wrote it. Nobody qualified has read it.
+
+What was run for 1.0-rc24, on the JVM:
+
+- **The app's tests: 135 of 135 pass** with every feature, and 135 of
+  135 on a build made with `-Pfeatures=none`; the accessibility check
+  reports no fault either time. One test is new,
+  `thePlacementTestEndsInLargeTextOnANarrowScreen`: on a screen of 320
+  by 568 dp at text size 1.5, for a learner put at the beginning, for
+  one put at the unit with the longest title and for one who passed
+  every stage, "Continue" is whole, at least 48 dp high and on the
+  screen, and she, the title, the result and the note can each be
+  reached above it. After the suites, that test gained its third case
+  and a picture taken from the top of the screen; it and the walk with
+  her were then run again, with every feature and without the extras,
+  and passed.
+- The walk through the placement test now holds that she is on its last
+  screen and glad in a build that has her, and not there in one that has
+  not, and that she does not cheer there. The tours hold that the screen
+  of privacy names the widget in a build that has it and not otherwise.
+  The walk with her holds the same with her switch off and with the
+  extra switched off and on again.
+- **Assertions seen to fail:** the five tests above failed with the two
+  new lines of the core taken out (the placement test, the three tours
+  and the walk with her), and the new test failed against the screen as
+  it was laid out before ("Continue is 37.0 dp high").
+- **Both builds were made**, 1.0-rc24, versionCode 34: the debug APK
+  (76,828,532 bytes) and the shrunk release APK signed with the debug
+  key (67,221,564 bytes). Both ask Android for what the app asked
+  before.
+- The pictures were looked at: her on the screen that ends the placement
+  test at the usual size and on the small screen in large text, and the
+  screen of privacy with its new part.
+- **The review** went three more rounds. The fifth said "mend first":
+  with her on it the placement test's last screen no longer fitted a
+  small phone in large text. It also asked that the privacy sentence say
+  the numbers are given to the home screen to show, that the documents
+  not say she blinks while glad, and that a default run hold a build
+  without her to a screen of privacy without the widget. All were done.
+  The sixth said "ship" and asked for the test's third case and its
+  picture from the top; the seventh looked at those.
+- The pipeline tests were not run again: nothing of the pipeline or the
+  course was touched since they passed for 1.0-rc23.
+
+What was not checked is what was not checked above: **1.0-rc24 has run
+on no phone and no emulator either**, and nobody has seen her on the
+screen that ends the placement test except in the tests' pictures. The
+privacy text was read by nobody qualified. Nothing has been uploaded to
+the Play Console, which still holds 1.0-rc22; the privacy page therefore
+says "newer versions" of the app offer the widget.

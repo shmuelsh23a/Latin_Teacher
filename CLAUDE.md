@@ -17,7 +17,7 @@ for `./gradlew`, or `.\gradlew.bat` in PowerShell.
 
 | What | Command | Takes |
 |---|---|---|
-| App tests (Robolectric, 134) | `./gradlew :app:testDebugUnitTest` | ~6 min |
+| App tests (Robolectric, 135) | `./gradlew :app:testDebugUnitTest` | ~6 min |
 | Debug APK | `./gradlew :app:assembleDebug` | ~1 min |
 | App without its extras | `./gradlew :app:compileDebugKotlin -Pfeatures=none` | ~1 min |
 | Release bundle | `./gradlew :app:bundleRelease` | ~2 min |

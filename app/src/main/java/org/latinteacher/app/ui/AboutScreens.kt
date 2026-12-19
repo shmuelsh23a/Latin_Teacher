@@ -90,6 +90,8 @@ fun PrivacyScreen(vm: AppViewModel) {
             Paragraph(stringResource(R.string.privacy_summary))
             Part(stringResource(R.string.privacy_stored))
             Paragraph(stringResource(R.string.privacy_stored_text))
+            // what the extras of this build show of it outside the app: without them, nothing
+            Extras.Privacy(part = { Part(it) }, paragraph = { Paragraph(it) })
             Part(stringResource(R.string.privacy_backup))
             Paragraph(stringResource(R.string.privacy_backup_text))
             Part(stringResource(R.string.privacy_delete))

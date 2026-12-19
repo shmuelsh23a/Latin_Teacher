@@ -92,6 +92,8 @@ internal enum class CompanionPlace(val tag: String, val wide: Dp, val high: Dp =
     PATH("companion-path", 56.dp),
     LESSON("companion-lesson", 48.dp),
     END("companion-end", 120.dp, 152.dp),
+    /** Where the placement test says where the learner begins: she stands and is glad, whatever it says. */
+    PLACED("companion-placed", 120.dp),
 }
 
 /**
@@ -199,6 +201,11 @@ internal fun CompanionFigure(catula: Catula, place: CompanionPlace, modifier: Mo
             val cheering by remember(moves) { derivedStateOf { moves && seconds.value < Poses.DONE_LASTS } }
             pose = { if (cheering) Poses.done(seconds.value) else Poses.glad }
             mood = if (cheering) "cheering" else "glad"
+        }
+        CompanionPlace.PLACED -> {
+            // no jumps and no leaves: the test may have put the learner at the very beginning
+            pose = { Poses.glad }
+            mood = "glad"
         }
     }
     // She is a layer of her own: a breath draws her again and nothing about her. The leaves fall from above

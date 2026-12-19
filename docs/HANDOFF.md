@@ -42,9 +42,12 @@ below). **1.0-rc22** (the same day) has a new icon, the letters SPQR in
 a laurel wreath, which the owner chose (decision 29; "the icon", below).
 **1.0-rc23** (2026-12-19) has Catula, a wolf cub who keeps the learner
 company, and her widget for the home screen (roadmap R12, decision 30).
-It is **on the branch `claude/practical-knuth-8qqnlh` and not on
-`main`**, was built by a session in the cloud, and **has run on no phone
-and no emulator** ("the companion", below).
+**1.0-rc24** (the same day) puts her on the screen that ends the
+placement test, standing and glad, and names the widget in the privacy
+text (decision 31). Both were built by a session in the cloud on the
+branch `claude/practical-knuth-8qqnlh`, are **on `main` at the owner's
+word**, and **have run on no phone and no emulator** ("the companion",
+below).
 
 What that session did, each with its report:
 
@@ -563,7 +566,7 @@ Roman lettering has looked at the capitals. LICENSE.md does not name
 the icon: the drawing in `app/` falls under the software's licence and
 the picture in `docs/` under the documents', as their folders do.
 
-**The companion: 1.0-rc23, 2026-12-19, on a branch.** The owner asked
+**The companion: 1.0-rc23 and 1.0-rc24, 2026-12-19, on `main` at the owner's word.** The owner asked
 for "a cute avatar and animations for in game and android widget", was
 shown four candidates on `studies/avatar/index.html` and said "Let's go
 with catula. Just improve the wreath. It's not consistent" (decision
@@ -585,7 +588,8 @@ what the day still wants: asleep
 until the day's first lesson, awake while the goal is being reached,
 glad once it is. It is brought up to date when the app leaves the
 screen and soon after the turn of the day; only her blink moves there.
-She is not on the screen that ends the placement test. The
+On the screen that ends the placement test she stands and is glad,
+without the jumps and the leaves (1.0-rc24). The
 build without the extra has nobody, no switch, and the widget switched
 off in the manifest. No permission was added.
 
@@ -630,14 +634,38 @@ the app's tests, the debug APK and the release bundle, which the run
 says is signed with the upload key (1.0-rc23, version code 33). That
 bundle is an artifact of the run and **has not been uploaded to the
 Play Console**; the app in it has run on no device.
+**The owner's five answers, the same day (decision 31), and 1.0-rc24.**
+The open points were put to the owner as cards. "Merge now": the branch
+was brought to `main` as it stood, a plain fast-forward. "Standing,
+glad": she is on the screen that ends the placement test
+(`Extras.WherePlaced`, `CompanionPlace.PLACED`), glad and still but for
+her breath and her tail (her eyes are shut in gladness, so she does
+not blink there). With her on it that screen was too tall for a small
+phone in large text, and "Continue" was squeezed to 37 dp: it is laid
+out now as the screen that ends a lesson is, scrolling above a
+"Continue" that keeps its place
+(`thePlacementTestEndsInLargeTextOnANarrowScreen`). "Add a sentence": the app's screen of
+privacy gained a part, "The widget on the home screen", which the extra
+hands it (`Extras.Privacy`), so that a build without the widget says
+nothing of one; `docs/privacy.md`, which the store's listing points to
+on `main`, says the same and is dated 2026-12-19. "Keep the old ones":
+the store's pictures stay. "Keep it under MIT": LICENSE.md stays.
+**What was run for 1.0-rc24** (on the JVM): the 135 app tests with
+every feature and the same 135 on a build made with `-Pfeatures=none`,
+none failing, the accessibility report empty; both APKs built, version
+code 34, asking Android for what the app asked before. The new
+assertions were seen to fail without the change they are for. The
+review went three more rounds, of which the fifth found the screen too
+tall and the last two said "ship". **Not run:** anything on a device;
+the pipeline tests, since nothing of theirs was touched.
 **For the next session with a device:** install the debug build, play a
 lesson with a wrong answer in it and watch her; place the widget narrow
 and wide; run `device.sh smoke` and `device.sh smoke release`; write
 what is seen into the report under "What was not checked". **For the
-owner:** whether she and her movements are right, whether the privacy
-text should name the widget (it shows the streak on the home screen),
-whether the store's pictures are taken again with her in them, and
-whether the branch goes to `main`.
+owner:** whether she and her movements are right, once she has been seen
+on a phone; and the upload to the Play Console, which only the owner can
+make: the bundle of a Build run on `main` (version code 34), to the
+closed-testing track.
 
 **The owner's phone is kept on vibrate, where "Listen" was a dead
 button, and the owner decided the same day that the reading plays
@@ -787,7 +815,7 @@ still has 1.0-rc11.
      checked, and mark each item done in the plan only when the owner's
      ear has said yes.
 1. Prove the machine (the commands are in [CLAUDE.md](../CLAUDE.md)):
-   134 app tests on the branch with Catula (118 on `main`), about six minutes, and 179 pipeline tests, of which 24 skip
+   135 app tests, about six minutes, and 179 pipeline tests, of which 24 skip
    where the sources are not at hand. Both should pass before anything is
    changed.
 2. Look for a phone: `adb devices`. **If there is one, that is the work.**
@@ -825,10 +853,11 @@ an email address. See the working rules in section 2.
 
 ## 1. Where things stand
 
-- **Version 1.0-rc23** (versionCode 33) is on the branch
-  `claude/practical-knuth-8qqnlh` since 2026-12-19, with Catula and her
-  widget (roadmap R12). It is not on `main`, has run on no device, and
-  nothing of it has been uploaded to Google Play.
+- **Version 1.0-rc24** (versionCode 34) is on `main` since 2026-12-19,
+  with Catula and her widget (roadmap R12; 1.0-rc23, versionCode 33, came
+  earlier that day). The owner said "Merge now" (decision 31). It has run
+  on no device, and nothing of it has been uploaded to Google Play: the
+  Console holds 1.0-rc22.
 - **Version 1.0-rc22** (versionCode 32), on `main` since 2026-12-14
   (1.0-rc21 came the same day, 1.0-rc16 to 1.0-rc20 on 2026-12-13, 1.0-rc15 on
   2026-12-12). It
@@ -1501,9 +1530,8 @@ for the lessons and for a widget on the home screen, was asked for by the
 owner on 2026-12-19. Of four candidates, each drawn in
 five moods on `studies/avatar/index.html`, **the owner chose Catula, the
 wolf cub**, the same day, with a wreath drawn again as the icon's is, and
-**she is built, as roadmap R12, in 1.0-rc23 on the branch
-`claude/practical-knuth-8qqnlh`: tested on the JVM, run on no device, not
-on `main`** ("the companion", at the top of this file). The phone, as set out at
+**she is built, as roadmap R12, in 1.0-rc23 and 1.0-rc24: tested on the
+JVM, run on no device, on `main` at the owner's word** ("the companion", at the top of this file). The phone, as set out at
 the top of this file, still comes first, and then these, which the
 emulator showed and the session of 2026-12-07 left:
 

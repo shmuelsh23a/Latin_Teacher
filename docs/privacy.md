@@ -1,6 +1,6 @@
 # Privacy policy for Cicero
 
-Last updated: 13 December 2026
+Last updated: 19 December 2026
 
 Cicero is an app for learning Latin. This page says what the app does
 with information about you. The short answer is that it collects none.
@@ -49,6 +49,16 @@ update the app. This note holds the exercises still to come, your count so
 far and what you had entered in the exercise in hand, a translation you were
 typing included. It stays in the app's private storage, is taken away when
 you finish or leave the lesson, and is not part of Android's backup.
+
+## The widget on the home screen
+
+Newer versions of the app offer a widget for your phone's home screen,
+with the app's wolf cub, your streak and the day's points. If you place
+it, those numbers are shown on the home screen, where anyone who looks at
+your phone can see them. The widget reads them from the record on the
+phone, gives them to your home screen to show, and sends nothing off the
+phone. Take the widget from the home screen and they are shown no longer.
+The app places no widget by itself.
 
 ## Android backup
 

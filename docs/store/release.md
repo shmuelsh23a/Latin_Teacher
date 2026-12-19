@@ -179,7 +179,7 @@ who have accepted, so the test needs seven more people yet.
 ## 7. Production
 
 Before the build that goes to production, set the version in
-`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc23`
+`app/build.gradle.kts`: `versionName` is what users see (it is `1.0-rc24`
 now; make it `1.0`), and `versionCode` must be higher than in any earlier
 upload.
 

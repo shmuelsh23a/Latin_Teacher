@@ -24,6 +24,7 @@ import java.time.LocalDate
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -440,6 +441,8 @@ class AppWalkthroughTest {
         rule.runOnUiThread { vm.back() }
         rule.onNodeWithTag("privacy-open").performScrollTo().performClick()
         rule.onNodeWithTag("privacy-title").assertIsDisplayed()
+        // a build with the widget says that it shows the streak on the home screen; a build without says nothing of it
+        rule.onAllNodesWithText("The widget on the home screen").assertCountEquals(if (Extras.companion) 1 else 0)
         shot("$name-privacy")
         rule.runOnUiThread { vm.back() }
         rule.runOnUiThread { vm.back() }
@@ -1129,6 +1132,13 @@ class AppWalkthroughTest {
         assertEquals(24, done.start)
         assertEquals(12, done.right)
         rule.onNodeWithTag("placement-result").assertTextEquals("Start at Unit 25")
+        // in a build that has her, Catula stands here and is glad; she does not cheer as at a lesson's end
+        if (Extras.companion) {
+            assertEquals("glad", rule.onNodeWithTag("companion-placed").fetchSemanticsNode().config[CompanionMood])
+        } else {
+            rule.onAllNodesWithTag("companion-placed").assertCountEquals(0)
+        }
+        rule.onAllNodesWithTag("companion-end").assertCountEquals(0)
         shot("17-placement-done")
         rule.onNodeWithTag("continue").performClick()
         rule.waitForIdle()
@@ -1797,6 +1807,21 @@ class AppWalkthroughTest {
             rule.runOnUiThread { vm.back() }
             rule.waitForIdle()
 
+            // where the placement test says where the learner begins, she stands and is glad, and stays so
+            fun placed(): String? {
+                rule.runOnUiThread { vm.open(Screen.PlacementDone(0, 0, 2, 5)) }
+                rule.waitForIdle()
+                rule.onNodeWithTag("placement-result").assertIsDisplayed()
+                rule.onNodeWithTag("continue").assertIsDisplayed()
+                val there = rule.onAllNodesWithTag("companion-placed").fetchSemanticsNodes().isNotEmpty()
+                val mood = if (there) mood("companion-placed") else null
+                if (there) shot("42-companion-placed")
+                rule.runOnUiThread { vm.back() }
+                rule.waitForIdle()
+                return mood
+            }
+            assertEquals("glad", placed())
+
             // the learner's switch: off, she is nowhere, and that is kept
             rule.onNodeWithTag("profile").performClick()
             rule.onNodeWithTag("companion").performScrollTo().assertIsOn()
@@ -1808,6 +1833,7 @@ class AppWalkthroughTest {
             rule.onAllNodesWithTag("companion-path").assertCountEquals(0)
             assertEquals(Triple(null, null, null), lesson(null))
             rule.runOnUiThread { vm.back() }
+            assertNull(placed())
             assertFalse(rule.activity.getSharedPreferences(Catula.FILE, android.content.Context.MODE_PRIVATE).getBoolean(Catula.ON, true))
             rule.activityRule.scenario.recreate()
             waitForTag("path")
@@ -1847,6 +1873,23 @@ class AppWalkthroughTest {
             rule.waitForIdle()
             shot("42-path-without-companion")
             assertEquals(Triple(null, null, null), lesson(null))
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+            assertNull(placed())
+            // and the screen of privacy, which named the widget, says nothing of one
+            fun privacyNamesTheWidget(): Boolean {
+                rule.runOnUiThread { vm.open(Screen.Privacy) }
+                rule.waitForIdle()
+                rule.onNodeWithTag("privacy-title").assertIsDisplayed()
+                val named = rule.onAllNodesWithText("The widget on the home screen").fetchSemanticsNodes().isNotEmpty()
+                rule.runOnUiThread { vm.back() }
+                rule.waitForIdle()
+                return named
+            }
+            assertFalse(privacyNamesTheWidget())
+            Extras.companion = true
+            assertTrue(privacyNamesTheWidget())
+            Extras.companion = false
             // and leaving the screen brings no widget up to date: the day has turned, and the widget has not
             CompanionWidget.clock = { day.plusDays(2) }
             leaveAndComeBack()
@@ -2854,6 +2897,47 @@ class AppWalkthroughTest {
             assertTrue("$tag lies under Continue", node.boundsInRoot.bottom <= button.boundsInRoot.top + 1)
         }
         shot("41-unit-done-narrow-large")
+    }
+
+    /**
+     * The screen that ends the placement test on the same narrow screen in large text, with Catula on it in a
+     * build that has her: for a learner put at the beginning, for one put at the unit with the longest title,
+     * and for one who passed every stage. "Continue" is whole and large enough for a finger, and she and the
+     * words can be reached above it.
+     */
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-480dpi")
+    fun thePlacementTestEndsInLargeTextOnANarrowScreen() {
+        waitForTag("path")
+        val vm = vm()
+        val longest = vm.content!!.units.filter { it.n > 0 }.maxBy { it.title.length }
+        val density = rule.activity.resources.displayMetrics.density
+        val stages = vm.content!!.units.maxOf { it.stage }
+        val cases = listOf(
+            "start" to Screen.PlacementDone(0, 0, 2, 5),
+            "long" to Screen.PlacementDone(longest.stage, longest.n, 20, 24),
+            "all" to Screen.PlacementDone(stages, null, 42, 42),
+        )
+        for ((name, done) in cases) {
+            rule.runOnUiThread { vm.open(done) }
+            rule.waitForIdle()
+            val button = rule.onNodeWithTag("continue").assertIsDisplayed().fetchSemanticsNode()
+            assertTrue("$name: Continue is cut off: ${button.boundsInRoot.height / density} of ${button.size.height / density} dp",
+                button.boundsInRoot.width >= button.size.width - 1 && button.boundsInRoot.height >= button.size.height - 1)
+            assertTrue("$name: Continue is ${button.size.height / density} dp high", button.size.height >= 48 * density - 1)
+            assertTrue("$name: Continue stands on the screen", button.boundsInRoot.bottom <= rule.onRoot().fetchSemanticsNode().size.height)
+            val tags = listOfNotNull("companion-placed".takeIf { Extras.companion }, "done-title", "placement-result", "placement-note")
+            for (tag in tags) {
+                val node = rule.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().fetchSemanticsNode()
+                assertTrue("$name: $tag is cut off", node.boundsInRoot.height >= node.size.height - 1)
+                assertTrue("$name: $tag lies under Continue", node.boundsInRoot.bottom <= button.boundsInRoot.top + 1)
+            }
+            // pictured as the screen opens, from its top
+            rule.onNodeWithTag(tags.first()).performScrollTo()
+            shot("43-placement-done-narrow-large-$name")
+            rule.runOnUiThread { vm.back() }
+            rule.waitForIdle()
+        }
     }
 
     @Test

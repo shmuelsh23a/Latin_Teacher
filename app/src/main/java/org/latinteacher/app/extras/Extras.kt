@@ -9,10 +9,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import org.latinteacher.app.BuildConfig
+import org.latinteacher.app.R
 import org.latinteacher.app.progress.ProgressSnapshot
 import org.latinteacher.app.progress.Streak
 import org.latinteacher.app.progress.StreakRule
@@ -118,6 +120,18 @@ object Extras {
         here.current?.Company(CompanionPlace.END, modifier)
     }
 
+    /** The same where the placement test says where the learner begins: she is glad, and celebrates nothing. */
+    @Composable
+    fun WherePlaced(modifier: Modifier = Modifier) {
+        here.current?.Company(CompanionPlace.PLACED, modifier)
+    }
+
+    /** On the screen of privacy: what the extras of this build show of the learner, and where. Without them, nothing. */
+    @Composable
+    fun Privacy(part: @Composable (String) -> Unit, paragraph: @Composable (String) -> Unit) {
+        here.current?.Privacy(part, paragraph)
+    }
+
     /**
      * On the screen of sources: what the extras have to credit, drawn with the screen's own headings,
      * paragraphs and addresses that open when tapped.
@@ -208,6 +222,15 @@ object Extras {
         internal fun Sources(part: @Composable (String) -> Unit, paragraph: @Composable (String) -> Unit,
                              address: @Composable (String) -> Unit) {
             aloud()?.let { AloudSources(it, part, paragraph, address) }
+        }
+
+        /** The widget shows the streak and the day's points on the home screen: the screen of privacy says so. */
+        @Composable
+        internal fun Privacy(part: @Composable (String) -> Unit, paragraph: @Composable (String) -> Unit) {
+            if (Extras.companion) {
+                part(stringResource(R.string.privacy_widget))
+                paragraph(stringResource(R.string.privacy_widget_text))
+            }
         }
 
         /** The switches of the extras, for the settings on the profile screen. Without extras it draws nothing. */

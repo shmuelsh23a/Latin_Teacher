@@ -92,8 +92,10 @@ screen reader what is on each screen.
 Version 1.0-rc23 adds Catula, a wolf cub with a laurel wreath who keeps the
 learner company on the path and in the lessons, and a widget for the home
 screen that shows her with the streak and the day's goal ([roadmap
-R12](docs/reports/roadmap-r12.md)). It is on a branch and not on `main`, is
-tested on a computer, and has run on no phone: nobody has seen her move.
+R12](docs/reports/roadmap-r12.md)). Version 1.0-rc24 puts her on the screen
+that ends the placement test and names the widget in the privacy text. Both
+are on `main` at the owner's word, are tested on a computer, and have run on
+no phone: nobody has seen her move.
 
 Version 1.0-rc22 is a release candidate: the release work of the plan is done,
 and what is left needs the owner of the app (a real phone, a Play developer
