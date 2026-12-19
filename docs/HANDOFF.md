@@ -1413,9 +1413,10 @@ and stays offline; for R10 do not start before the questions under "R10
 and R11 in detail" in PLAN.md are settled with the owner, and do not add
 a network permission to any build until then. **A companion character**,
 for the lessons and for a widget on the home screen, was asked for by the
-owner on 2026-12-19. Nothing is built: four candidates, each drawn in five
-moods, wait for the owner's choice on `studies/avatar/index.html`, which
-also sets out how it would be built (an extra, drawn and moved by Compose
+owner on 2026-12-19. Nothing is built. Of four candidates, each drawn in
+five moods on `studies/avatar/index.html`, **the owner chose Catula, the
+wolf cub**, the same day, with a wreath drawn again as the icon's is. The
+page also sets out how it would be built (an extra, drawn and moved by Compose
 alone; the widget with Android's own classes, since Glance brings
 WorkManager and its permissions). The phone, as set out at
 the top of this file, still comes first, and then these, which the
